@@ -1,0 +1,3181 @@
+[Page 1]
+Republic of the Philippines
+PHILIPPINE HEALTH INSURANCE CORPORATION
+9 Citystate Centre, 709 Shaw Boulevard, Pasig City
+C(02) 8662-2588 ©www.philhealth.gov.ph
+n PhilHeaithOfficial X teamphilhealth
+iPhilHealth
+7
+Your Partner in HeaMi
+m
+BACONC PIUPINAS
+CIRCULAR
+PHILH
+ms^
+No.
+ALL DRUG DISPENSING FACILITIES, HEALTHCARE
+INSTITUTIONS/PROVIDERS,
+AND
+ALL
+OTHERS
+CONCERNED
+TO
+Guidelines
+on
+Expanding
+Access
+to
+Outpatient
+First-line
+Anti-TB
+Drugs
+through
+PhilHealth
+Guaranteed and Accessible Medications for Outpatient
+Treatment (PhilHealth GAMOT)
+SUBJECT
+I.
+RATIONALE
+Pursuant to Republic Act No. 11223 (Universal Health Care Act), Republic Act
+No.
+10767
+(Comprehensive
+Tuberculosis
+Elimination
+Plan
+Act),
+and
+PhilHealth
+Board
+Resolution
+No.
+3161
+s.
+2026,
+the
+Philippine
+Health
+Insurance Corporation (PhilHealth) hereby integrates the pharmaceutical
+component of Drug-Susceptible Tuberculosis (DS-TB) management into the
+PhilHealth Guaranteed and Accessible Medications for Outpatient Treatment
+(GAMOT) Program.
+While
+the
+Outpatient
+Anti-Tuberculosis
+Directly
+Observed
+Treatment
+Short-Course (TB-DOTS) Package under PhilHealth Circular No. 2014-0014
+remains the primary mechanism for comprehensive TB care, this Circular
+establishes
+a supplemental mechanism enabling accredited Primary Care
+Clinics (PC Clinics) and accredited Primary Care Physicians to prescribe
+first-line anti-TB drugs for dispensing through accredited GAMOT Facilities,
+facilitating increased access to quality-assured medications at the point of
+care.
+H.
+OBJECTIVES
+This Circular aims to outline guidelines for PhilHealth accredited PC Clinics,
+TB-DOTS Facilities, and GAMOT Facilities.
+e
+»
+A. Expand the current GAMOT List with first-line anti-TB drugs for drug-
+susceptible tuberculosis (DS-TB).
+B.
+Ensure continuous and increased access to anti-TB medications by
+leveraging accredited GAMOT Facilities for drug dispensing.
+C. Define the payment adjustments and reimbursement mechanism for
+both TB-DOTS Facilities and GAMOT Facilities.
+my
+j-a.
+§
+F
+Q
+SOD
+Page 1 of 7
+
+
+[Page 2]
+SCOPE
+III.
+This Circular encompasses the rules governing access to outpatient first-line
+anti-TB drugs for eligible PhilHealth members and dependents diagnosed
+with DS-TB through the PhilHealth GAMOT Program.
+DEFINITION OF TERMS
+IV.
+For the purpose of this Circular, the operational definitions of terms used in
+this issuance are the following:
+A. Authorized Physician - accredited physician with a PhilHealth GAMOT
+Application account.
+B. Continuation Phase
+-
+the second phase of tuberculosis
+treatment
+focused on eliminating residual bacilli, typically lasting 2 to 10 months
+using a reduced combination of anti-TB drugs.
+C. First-line anti-TB drugs - a standard fixed-dose combination (FDC) or
+single-drug
+formulation
+used
+for
+the
+primary
+treatment
+of
+drug-susceptible tuberculosis
+as defined
+in the Department
+of Health
+National TB Control Program (NTP) Manual of Procedures (MOP) 6th
+edition.
+D. GAMOT Application (GAMOT App)
+-
+a
+software
+that
+can
+be
+interoperable
+with
+existing
+operating
+systems,
+used
+to
+prescribe
+medications,
+validate
+prescriptions,
+record
+dispensing,
+and
+monitor
+performance of GAMOT Facilities, as applicable.
+E. GAMOT
+Facility
+-
+a
+drug
+dispensing
+facility that
+is
+engaged by
+PhilHealth to provide the contents of the outpatient drug benefit package.
+F. Intensive Phase
+- the initial phase of tuberculosis treatment aimed at
+rapidly killing active bacilli, typically lasting 2 months using a four-drug
+combination regimen.
+G. Outpatient
+Anti-Tuberculosis
+Directly
+Observed
+Treatment
+Short-Course
+Package
+(Outpatient
+TB-DOTS
+Package)
+comprehensive
+outpatient
+benefit
+package
+rendered
+by
+accredited
+TB-DOTS facilities for TB cases diagnosed that are sensitive to first line
+anti-TB drugs, covering diagnostic exams, consultation services, drugs,
+health education and counseling during TB DOTS treatment following the
+National TB Control Program (NTP) guidelines.
+r
+a
+©
+a
+oQ
+Page 2 of 7
+
+
+[Page 3]
+H. PhilHealth GAMOT
+- PhilHealth’s
+outpatient drug benefit package
+which covers select medications used in the outpatient management and
+shall function as the pharmaceutical service delivery arm of PhilHealth’s
+outpatient benefits. It shall be referred to as PhilHealth Guaranteed and
+Accessible Medications for Outpatient Treatment or PhilHealth GAMOT.
+I. TB-DOTS Facility - a health facility accredited by PhilHealth to provide
+directly observed treatment short-course (DOTS) services for tuberculosis
+patients.
+V.
+POLICY STATEMENTS
+A.
+General Guidelines
+1.
+This Circular shall serve as a supportive measure to promote treatment
+initiation
+and
+prevent
+treatment
+interruption
+for
+members
+and
+dependents
+diagnosed with DS-TB
+of first-line
+anti-TB drugs hy
+incorporating these medications into PhilHealth GAMOT.
+2. Accredited TB-DOTS Facilities with adequate and sustainable supplies
+of first-line anti-TB drugs shall continue providing comprehensive
+care—including
+directly dispensing anti-TB medications—and filing
+their full claims under the standard Outpatient TB-DOTS Package.
+3.
+PhilHealth Circular (PC) No. 2014-0014 (Revised Guidelines for the
+PhilHealth Outpatient Anti-Tuberculosis Directly Observed Treatment
+Short-Course [DOTS]
+Benefit Package) remains the primary policy
+guidelines for the overall conduct, accreditation, and filing of claims
+under the Outpatient TB-DOTS Package.
+4.
+PhilHealth Circular Nos. 2025-0013 (Nationwide Implementation of
+PhilHealth
+Guaranteed
+and
+Accessible Medications
+for Outpatient
+Treatment), 2026-0002 (Supplemental Guidelines for the Nationwide
+Implementation of PhilHealth Guaranteed and Accessible Medications
+for Outpatient Treatment [GAMOT]), and 2026-0007 (Clinical and
+Pharmaceutical
+Standards
+for
+PhilHealth
+Yaman
+ng
+Kalusugan
+Program [YAKAP]) remains the governing policies for the general
+conduct, accreditation, quality standards, and filing of claims under the
+PhilHealth GAMOT Program.
+5.
+PhilHealth GAMOT
+shall
+cover
+select first-line
+anti-TB drugs for
+outpatient management of confirmed drug-susceptible
+tuberculosis
+(DS-TB) patients,
+a.
+The updated GAMOT List shall include the select first-line anti-TB
+drugs (Annex A.i: GAMOT List),
+b. Each first-line anti-TB drug included in the GAMOT
+List
+shall
+correspond to a fixed fee (Annex A.2: GAMOT Fixed Fee Schedule).
+K
+Q
+mo
+<0
+o
+4
+I
+Page 3 of 7
+
+
+[Page 4]
+6.
+Only medications prescribed by authorized physicians through the
+GAMOT App shall be covered by this benefit.
+7.
+All clinical management, prescribing, and dispensing protocols shall
+strictly adhere to the standards mandated by the Department of Health
+- National TB Control Program (DOH-NTP).
+8.
+All accredited GAMOT Facilities shall update and submit an updated
+Certification of Availability of GAMOT signed by the Head of the
+Facility (Annex B: Certification of Availability of GAMOT Template) to
+their respective PROs prior to dispensing first-line anti-TB drugs under
+this policy.
+B. Specific Guidelines
+1.
+Prescribing of first-line anti-TB drugs by Authorized Physicians
+Authorized physicians shall be able to prescribe select first-line
+anti-TB drugs for outpatient management of confirmed DS-TB
+patients through the GAMOT Application (GAMOT App).
+a.
+b. Authorized
+physicians
+shall
+align
+the
+prescriptions
+with
+the
+patient’s needs, clinical condition, and the first-line anti-TB drugs’
+approved therapeutic indications:
+Table 1. Medications for DS-TB and Indications
+Indications
+Drug
+Isoniazid + Rifampicin +
+P)a'azinamide + Ethambutol
+Treatment of tuberculosis
+Isoniazid + Rifampicin
+Treatment of tuberculosis
+Isoniazid + Rifampicin +
+Pyrazinamide
+Treatment of tuberculosis
+r_.
+i
+o
+Ethambutol
+Treatment of tuberculosis in
+combination with isoniazid, rifampicin,
+and pyrazinamide
+K
+a
+Source: Electronic Philippine National Formulary (ePNF) accessed through
+https://pndf.doh.gov.ph/ last September 2, 2026
+c.
+The maximum dosing and treatment duration for first-line anti-TB
+drugs for outpatient management of confirmed DS-TB adults and
+children shall follow the guidelines of the DOH-NTP Manual of
+Procedures 6th Edition and its subsequent revisions.
+L
+Page 4 of 7
+
+
+[Page 5]
+c.i. To
+ensure
+close
+clinical
+monitoring
+and
+adherence,
+a
+maximum of one (i) month’s worth of first-line anti-TB drugs
+may be prescribed per transaction.
+C.2. To ensure uninterrupted care, refill prescriptions for first-line
+anti-TB medications may be issued and dispensed beginning
+14 days after the previous prescription date.
+2.
+Dispensing of First-Line Anti-TB Drugs by GAMOT Facilities
+a.
+The GAMOT Facility shall dispense in full the prescribed first-line
+anti-TB
+drugs within two
+(2)
+days from the date of GAMOT
+prescription issuance. Beyond the claiming period, the medications
+can still be dispensed by the pharmacy but paid out of pocket. The
+GAMOT prescription shall be updated by the authorized physician if
+the medications remain medically necessary.
+b. A
+maximum
+of
+one
+month’s
+worth
+of
+medications
+shall
+be
+dispensed (Annex C: PhilHealth GAMOT First-Line Anti-TB Drugs
+Dispensing Limits).
+3.
+Payment Mechanism
+a.
+First-line anti-TB drugs dispensed under PhilHealth GAMOT shall
+not be deductible from the member's Annual Benefit Limit (ABL).
+b.
+Accredited GAMOT
+Facilities
+shall
+be
+reimbursed
+directly by
+PhilHealth based on the fixed fee set for first-line anti-TB drugs
+(Annex A.2: GAMOT Fixed Fee Schedule).
+4.
+Adjustment of TB-DOTS Package Claims
+a. A
+corresponding 50%
+deduction
+shall
+apply to the TB-DOTS
+package claims per treatment phase filed by the TB-DOTS Facility
+when first-line anti-TB drugs are dispensed through
+a GAMOT
+Facility instead of the TB-DOTS Facility.
+.Si
+CO
+U,i>-
+(S
+Ha.
+b. The
+deduction process shall be automatically triggered by the
+PhilHealth
+claims
+processing
+system
+upon
+detection
+and
+verification of a completed dispensing transaction
+for first-line
+anti-TB drugs under the GAMOT App for the specified member and
+treatment phase. Manual intervention by the facility to calculate
+deductions is not required.
+o
+Page 5 of 7
+
+
+[Page 6]
+c.
+The applicable claim rate adjustments are summarized below:
+Adjusted
+Facility Claim
+Package
+Code
+Treatment Phase
+Case Rate
+Php 4,875-00
+Php 2,437.50
+Intensive Phase
+89221
+Continuous Phase
+Php 2,925.00
+Php 1,462.50
+89222
+d. The provision of the complete set of required anti-TB medications
+for each treatment phase (Intensive Phase or Continuation Phase)
+shall strictly be sourced from a single provider entity. For any given
+phase, the full set of required drugs shall be provided entirely by
+either the TB-DOTS
+Facility or through an accredited GAMOT
+Facility,
+d.i.
+Split
+or
+partial
+drug sourcing within the same
+treatment
+phase—where a portion of the medications is provided by the
+TB-DOTS facility and another portion by a GAMOT facility—is
+strictly prohibited.
+d.2. The TB-DOTS facility shall be eligible to claim the full benefit
+amount corresponding to a treatment phase only if it directly
+provides the complete regimen
+of first-line anti-TB drugs
+required for that entire phase.
+d.3.
+If the required first-line anti-TB drugs for a specific phase are
+provided
+through
+a GAMOT
+facility,
+the
+corresponding
+medicine component of the claim shall be governed by the
+applicable GAMOT dispensing and reimbursement guidelines.
+C.
+List of Annexes
+Annex A.i: GAMOT List
+Annex A.2: GAMOT Fixed Fee Schedule
+Annex B: Certification of Availability of GAMOT Template
+Annex C: PhilHealth GAMOT First-Line Anti-TB Drugs Dispensing Limits
+VI.
+PENALTY CLAUSE
+Any violation of this
+Circular, terms and conditions
+of the Performance
+Commitment, and all existing related PhilHealth issuances shall be dealt with
+and penalized following the pertinent provision of RA 7875, as amended by
+rj
+RA 9241 and RA 10606 [National Health Insurance Act of 2013] and RA 11223
+I
+[Universal Health Care Act], and their respective Implementing Rules and
+S
+Regulations.
+5)
+Si
+TOO
+<0
+Page 6 of 7
+
+
+[Page 7]
+VII.
+SEPARABILITY CLAUSE
+If any provision of this Circular shall be declared invalid, unconstitutional, or
+unenforceable, the validity of the remaining provisions shall not in any way be
+affected and shall remain enforceable.
+VIII.
+REPEALING CLAUSE
+Section
+V.A.3.C.
+Medications
+covered
+by
+other
+outpatient
+benefits
+of
+PhilHealth
+Circular
+No.
+2025-0013
+is
+hereby amended
+to exempt
+the
+Outpatient TB-DOTS
+Package,
+thereby permitting
+the prescription and
+dispensing of first-line anti-TB drugs under PhilHealth GAMOT as provided
+herein.
+IX.
+DATE OF EFFECTIVITY
+This Circular shall be published in any newspaper of general circulation and
+shall take effect fifteen (15) days after its publication. Further, this Circular
+shall be subsequently deposited with the Office of the National Administrative
+Register (ONAR) at the University of the Philippines Law Center.
+11
+beve:
+Acting
+Y LORRAINE C. HO, MD, MPH
+isident and Chief Executive Officer
+|0
+Date:
+Guidelines on Expanding Access to
+Outpatient First-line Anti-TB Drugs through PhilHealth
+Guaranteed and Accessible Medications for Outpatient Treatment fPhilHealth GAMOTl
+6)
+<*»mQ
+§
+o
+Page 7 of 7
+
+
+[Page 8]
+Annex A.i: GAMOT List
+GAMOT LIST
+Anti-hvpertensive and
+Cardiology
+59.
+Amlodipine®
+60.
+Atenolol
+61.
+Captopril
+62.
+Clonidine
+63.
+Diltiazem
+64.
+Enalapril**
+65.
+Enalapril +
+Hydrochlorothiazide
+66.
+Hydrochlorothiazide**
+67.
+Isosorbide Dinitrate
+68.
+Isosorbide Mononitrate
+69.
+Losartan**
+70.
+Losartan +
+Hydrochlorothiazide
+71.
+Methyldopa
+72.
+MetoproloH
+73.
+Telmisartan
+74.
+Telmisartan +
+Hydrochlorothiazide
+75.
+Valsartan
+76.
+Valsartan +
+Hydrochlorothiazide
+Supportive/Other
+Therapy
+33.
+Aluminum
+Hydroxide +
+Magnesium
+Hydroxide
+34.
+Butamirate
+35.
+Celecoxib
+36.
+Cetirizine
+37.
+Colchicine
+38.
+Chlorphenamine**
+39.
+Diphenhydramine
+40.
+Ferrous Salt (Iron
+Preparations)
+41.
+Folic acid + Iron
+Ferrous
+42.
+Ibuprofen
+43.
+Lagundi (Vitex
+Negundo)
+44.
+Loratadine
+45.
+Mefenamic Acid
+46.
+Naproxen
+47.
+Omeprazole
+48.
+Oral Rehydration
+Salts**
+49.
+Paracetamol®
+50.
+Tamsulosin
+51.
+Zinc
+Anti-infectiyes
+1.
+Albendazole
+2.
+Amoxicillin®
+3.
+Azithromycin
+4.
+Cefixime
+5.
+Cefuroxime
+6.
+Ciprofloxacin®
+7.
+Clarithromycin®
+8.
+Clindamycin
+9.
+Clotrimazole
+10.
+Cloxacillin
+11.
+Co-amoxiclav®
+12.
+Co-trimoxazole
+(Sulfamethoxazole +
+Trimethoprim)®
+13.
+Doxycycline
+14.
+Erythromycin
+15.
+Fluconazole
+16.
+Ketoconazole
+17.
+Mebendazole
+18.
+Metronidazole
+19.
+Nitrofurantoin®
+20.
+Oseltamivir
+21.
+Tobramycin
+22.
+Tobramycin +
+Dexamethasone
+Nerypus System
+77.
+Gabapentin
+Anti-thrombotics
+23.
+Clopidogrel
+24.
+Aspirin®
+First-Line anti-TB
+78.
+Ethambutol
+79.
+Isoniazid + Rifampicin
+80.
+Isoniazid + Rifampicin
++ Pyrazinamide
+81.
+Isoniazid + Rifampicin
++ Pyrazinamide +
+Ethambutol
+Anti-diabetics
+52.
+Dapagliflozin
+53.
+Gliclazide®
+54.
+Metformin®
+Anti-asthma and COPD
+25.
+Budesonide +
+Formoterol
+26.
+Fluticasone +
+Salmeterol®
+27.
+Ipratropium
+28.
+Montelukast
+29.
+Prednisone®
+30.
+Salbutamol®
+31.
+Ipratropium +
+Salbutamol
+32.
+Tiotropium
+Anti-dyslipidemia
+55.
+Atorvastatin
+56.
+Fenofibrate
+57.
+Rosuvastatin
+58.
+Simvastatin®
+°2i drugs included in PhilHealth YAKAP (formerly Konsulta); covered under PhilHealth YAKAP for CY 2026
+5S
+CBQ
+<0
+vHL
+Page 1 of 1 of Annex A.i
+t
+B
+oaj
+
+
+[Page 9]
+Annex A.2: GAMOT Fixed Fee Schedule
+Preparation
+Molecule
+fixed fee
+No.
+Albendazole
+400 mg chewable tablet
+P9-75
+1
+Aluminum Hydroxide +
+Magnesium Hydroxide
+Aluminum Hydroxide +
+Magnesium Hydroxide
+Aluminum Hydroxide +
+Magnesium Hydroxide
+Amlodipine**
+200 mg + 100 mg tablet
+P8.50
+2
+225 mg + 200 mg/5 mL suspension in 60 mL
+P50.50
+3
+225 mg + 200 mg/5 mL suspension in 120 mL
+P104.00
+4
+5 mg (as besilate/camsylate) tablet
+P4.50
+5
+10 mg (as besilate/camsylate) tablet
+Amlodipine®
+P6.50
+6
+250 mg (as trihydrate) capsule
+Amoxicillin®
+P4.00
+7
+500 mg (as trihydrate) capsule
+8
+Amoxicillin®
+P5-25
+too mg/mL (as trihydrate) granules/powder for drops in
+15 mL
+Amoxicillin®
+P58.25
+9
+250 mg/5 mL (as trihydrate) granules/powder for
+suspension in 60 mL
+500 mg (as trihydrate) + 125 mg (as potassium
+clavulanate) tablet
+Amoxicillin®
+P92.50
+10
+Amoxicillin + Clavulanic
+acid (Co-Amoxiclav)®
+Amoxicillin + Clavulanic
+acid (Co-Amoxiclav)®
+Amoxicillin + Clavulanic
+acid (Co-Amoxiclav)®
+P25.75
+11
+875 mg (as trihydrate) + 125 mg (as potassium
+clavulanate) tablet
+P41-25
+12
+200 mg (as trihydrate) + 28.5 mg (as potassium
+clavulanate) per 5 mL granules/powder for suspension in
+70 mL
+400 mg (as Trihydrate) + 57 mg (as Potassium
+clavulanate) per 5 mL granules/powder for suspension in
+70 mL
+600 mg (as Trihydrate) + 42.9 mg (as Potassium
+clavulanate) per 5 mL granules/powder for suspension in
+70 mL
+P244.50
+13
+Amoxicillin + Clavulanic
+acid (Co-Amoxiclav)®
+P312.00
+14
+Amoxicillin + Clavulanic
+acid (Co-Amoxiclav)®
+P230.00
+15
+16
+Aspirin®
+80 mg tablet
+P2.75
+Aspirin®
+100 mg tablet
+Pi-75
+17
+18
+Atenolol
+50 mg tablet
+P5-50
+Atenolol
+100 mg tablet
+Pll-75
+19
+Atorvastatin
+10 mg (as calcium) tablet
+Pio.oo
+20
+Atorvastatin
+20 mg (as calcium) tablet
+21
+P12.25
+Atorvastatin
+40 mg (as calcium) tablet
+22
+P17.25
+Atorvastatin
+80 mg (as calcium) tablet
+23
+P25.00
+Azithromycin
+250 mg (as base/dihydrate) capsule
+24
+P35-00
+Azithromycin
+250 mg (as base/dihydrate/ monohydrate) tablet
+25
+Pioo.oo
+26
+Azithromycin
+500 mg (as base/dihydrate/ monohydrate) tablet
+P74.25
+200 mg/5 mL (as base/dihydrate/ monohydrate) powder
+for suspension in 15 mL
+200 mg/5 mL (as base/dihydrate/ monohydrate) powder
+for suspension in 60 mL
+80 meg + 4.5 meg (as fumarate dihydrate) x 60 doses DPI
+with appropriate accompanying dispenser
+160 meg + 4.5 meg (as fumarate dihydrate) x 60 doses DPI
+with appropriate accompanying dispenser
+Azithromycin
+.27.
+P270.00
+Azithromycin
+5^
+2f
+P262.50
+Si
+Budesonide + Formoterol
+P853.25
+yj>-
+Q
+Budesonide + Formoterol
+3^
+Pi,105.00
+mo
+]
+<0
+320 meg + 9 meg (as fumarate) x 60 doses DPI with
+appropriate accompanying dispenser
+Budesonide + Formoterol
+Pi,533-50
+80 meg + 4.5 meg (as fumarate dihydrate) x 120 doses
+MDI with appropriate accompanying dispenser
+Budesonide + Formoterol
+P590.50
+Q
+Page 1 of 7 of Annex A.2
+
+
+[Page 10]
+Annex A. 2: GAMOT Fixed Fee Schedule
+Preparation
+Molecule
+fixed fee
+No.
+160 meg + 4.5 meg (as fumarate dihydrate) x 120 doses
+MDI with appropriate aeeompanying dispenser
+Budesonide + Formoterol
+P719.75
+33
+50 mg (as eitrate) modified release tablet
+Butamirate
+P8.50
+34
+7.5 mg/5 mL (as eitrate) syrup in 120 mL
+Butamirate
+P121.75
+35
+25 mg tablet
+Captopril
+P5-25
+36
+Captopril
+50 mg tablet
+P28.00
+37
+Cefixime
+200 mg eapsule
+P63.00
+38
+Cefixime
+400 mg eapsule
+P127.25
+39
+20 mg/mL granules for suspension (drops) in 10 mL
+Cefixime
+P298.75
+40
+100 mg/5 mL granules for suspension in 60 mL
+Cefixime
+P317-50
+41
+Cefuroxime
+500 mg (as axetil) tablet
+P37-25
+42
+125 mg/s mL (as axetil) granules for suspension in 70 mL
+Cefuroxime
+P309.00
+43
+250 mg/5 mL granules for suspension in (50 mL eontent)
+in 120 mL Bottle
+Cefuroxime
+P320.25
+44
+100 mg eapsule
+Celeeoxib
+P31.00
+45
+200 mg eapsule
+Celeeoxib
+46
+P21.00
+Celeeoxib
+400 mg eapsule
+P39.50
+47
+Cetirizine
+10 mg (as dihydroehloride) tablet
+48
+P11.25
+2.5 mg/mL (as dihydroehloride) syrup (drops) in 10 mL
+Cetirizine
+P126.50
+49
+10 mg/mL (as dihydroehloride) drops in 10 ml
+Cetirizine
+P110.25
+50
+1 mg/mL (as dihydroehloride) solution in 30 mL
+Cetirizine
+P91.00
+51
+Cetirizine
+1 mg/mL (as dihydroehloride) solution in 60 mL
+P119-50
+52
+Cetirizine
+5 mg/5 mL (as dihydroehloride) syrup 30 mL
+P122.50
+53
+4 mg (as maleate) tablet
+Chlorphenamine°
+P4.00
+54
+2.5 mg/5 mL (as maleate) syrup in 60 mL
+Chlorphenamine’*
+P37-75
+55
+56
+Ciprofloxaein^
+250 mg (as hydroehloride) tablet
+P32.00
+Ciprofloxaein**
+500 mg (as hydroehloride) tablet
+P25.00
+57
+Clarithromyein'
+250 mg (as base) tablet
+58
+^48.25
+Clarithromyein’*
+500 mg (as base) tablet
+P56.00
+59
+Clarithromyein'
+125 mg/5 mL granules/powder for suspension in 50 mL
+250 mg/5 mL granules/powder for suspension in 50 mL
+60
+P277.00
+Clarithromyein'
+61
+P632.50
+Clindamyein
+150 mg (as hydroehloride) eapsule
+62
+P14-75
+Clindamyein
+63
+300 mg (as hydrochloride) eapsule
+P29.75
+75 nig/5 mL (as palmitate hydrochloride) granules for
+suspension in 60 mL
+64
+Clindamycin
+P568.75
+65
+Clonidine
+75 meg (as hydrochloride) tablet
+Pi6.50
+Clonidine
+66
+150 meg (as hydrochloride) tablet
+P21.50
+Clopidogrel
+75 m'g tablet
+P20.25
+Clotrimazole
+6B
+1% Cream in 3 g Aluminum collapsible tube
+P63.00
+Clotrimazole
+1% Cream in 10 g Aluminum collapsible tube
+Pii8.25
+Clotrimazole
+1% Cream in 20 g Aluminum collapsible tube
+P80.75
+!4J>>
+%
+Cloxacillin
+Ha.
+500 mg (as sodium) capsule
+P7-75
+72
+Cloxacillin
+250 mg/5 mL (as sodium) powder for solution in 60 mL
+P74-50
+i
+Colchicine
+500 meg tablet
+P3-25
+Dapagliflozin
+10 mg film-coated tablet
+P25.75
+y^5
+Diltiazem
+60 mg (as hydrochloride) modified release capsule
+P15-75
+Page 2 of 7 of Annex A.2
+
+
+[Page 11]
+Annex A.2: GAMOT Fixed Fee Schedule
+Molecule
+Preparation
+fixed fee
+No.
+120 mg (as hydrochloride) modified release capsule
+P96.50
+Diltiazem
+76
+180 mg (as hydrochloride) modified release capsule
+Diltiazem
+?115.75
+77
+60 mg (as hydrochloride) tablet
+Diltiazem
+78
+P21.00
+120 mg (as hydrochloride) modified release tablet
+P96.50
+Diltiazem
+79
+180 mg (as hydrochloride) modified release tablet
+Diltiazem
+80
+P115-75
+25 mg (as hydrochloride) capsule
+Diphenhydramine
+81
+P14-75
+50 mg (as hydrochloride) capsule
+Diphenhydramine
+P12.75
+82
+12.5 mg/5 mL (as hydrochloride) syrup in 30 mL
+Diphenhydramine
+83
+P77.25
+Diphenhydramine
+12.5 mg/ 5 mL (as hydrochloride) syrup in 60 mL
+P108.00
+84
+100 mg (as hyclate) capsule
+Doxycycline
+,
+85
+P23.75
+Ethambutol
+100 mg (as Hydrochloride) tablet (pediatric)
+86
+P4-25
+200 mg (as Hydrochloride) tablet
+Ethambutol
+87
+P4.25
+Ethambutol
+400 mg (as Hydrochloride) tablet
+P5.00
+88
+5 mg (as maleate) tablet
+EnalapriP
+P6.00
+89
+20 mg (as maleate) tablet
+EnalapriP
+Pll.OO
+90
+Enalapril +
+Hydrochlorothiazide
+Erythromycin
+20 mg + 12.5 mg tablet
+P16.00
+91
+500 mg (as stearate) tablet
+PiO-75
+92
+Erythromycin
+200 mg/5 mL (as ethyl succinate) for suspension in 60 mL
+P318.50
+93
+Er34hromycin
+0.5% ophthalmic ointment in 3.5 g tube
+P167-50
+94
+Erythromycin
+0.5% ophthalmic ointment in 5 g tube
+P153-50
+95
+Fenofibrate
+200 mg capsule
+96
+P15.75
+Fenofibrate
+160 mg tablet
+P27.25
+97
+Fluconazole
+50 mg capsule
+98
+P186.75
+Fluconazole
+150 mg capsule
+P375.00
+99
+Fluconazole
+200 mg capsule
+P693.00
+too
+50 meg (as propionate) + 25 meg (as xinafoate) x 120
+actuations MDI with dose counter
+Fluticasone + Salmeterol®
+P429.25
+101
+125 meg (as propionate) + 25 meg (as xinafoate) x 120
+actuations MDI with dose counter
+Fluticasone + Salmeterol®
+P569.25
+102
+250 meg (as propionate) + 25 meg (as xinafoate) x 120
+actuations MDI with dose counter
+Fluticasone + Salmeterol®
+P737.00
+103
+100 meg (as propionate) + 50 meg (as xinafoate) x 28
+doses DPI with appropriate accompanying dispenser
+Fluticasone + SalmeteroF
+Pi,084.50
+104
+100 meg (as propionate) + 50 meg (as xinafoate) x 60
+doses DPI with appropriate accompanying dispenser
+250 meg (as propionate) + 50 meg (as xinafoate) x 28
+doses DPI with appropriate accompanying dispenser
+250 meg (as propionate) + 50 meg (as xinafoate) x 60
+doses DPI with appropriate accompanying dispenser
+500 meg (as propionate) + 50 meg (as xinafoate) x 28
+doses DPI with appropriate accompanying dispenser
+500 meg (as propionate) + 50 meg (as xinafoate) x 60
+doses DPI with appropriate accompanying dispenser
+Fluticasone + Salmeteror
+Pi,084.50
+105
+106
+Fluticasone + Salmeterol®
+Pi,500.75
+1
+Fluticasone + SalmeteroH
+Pi,156.25
+10I
+Fluticasone + Salmeterol®
+P798.50
+%
+Fluticasone + Salmeterol®
+Pi,981.75
+O
+Folic Acid + Iron Ferrous
+60 mg (elemental iron) + 400 meg capsule
+P8.75
+Folic Acid + Iron Ferrous
+60 mg (elemental iron) + 400 meg tablet
+P8.75
+i
+Folic Acid + Iron Ferrous
+60 mg (elemental iron) + 400 meg film-coated tablet
+P8.75
+Gabapentin
+100 mg capsule
+att3
+P25-75
+M
+Gabapentin
+300 mg capsule
+P32.50
+Page 3 of 7 of Annex A.2
+
+
+[Page 12]
+Annex A.2: GAMOT Fixed Fee Schedule
+Molecule
+Preparation
+fixed fee
+No.
+30 mg modified release tablet
+Gliclazide®
+f6.75
+115
+60 mg modified release tablet
+116
+Gliclazide®
+P27.00
+80 mg tablet
+Gliclazide*
+P2.50
+117
+12.5 mg tablet
+Hydrochlorothiazide’*
+118
+P3-50
+25 mg tablet
+Hydrochlorothiazide^
+P4.00
+119
+Ibuprofen
+200 mg tablet
+P5-00
+120
+Ibuprofen
+400 mg tablet
+?8.75
+121
+Ibuprofen
+100 mg/5 mL syrup/suspension in 60 mL
+P67.75
+122
+Ibuprofen
+200 mg/5 mL syrup/suspension in 60 mL
+P103.75
+123
+250 mcg/mL (as bromide) respiratory solution in 2 mL
+unit dose (for nebulization)
+500 meg (as bromide anhydrous) + 2.5 mg (as base)
+respiratory solution in 2.5 mL unit dose (for nebulization)
+20 meg (as bromide) + 100 meg x 200 doses x 10 mL MDI
+Ipratropium
+P29.75
+124
+Ipratropium + Salbutamol
+P45-25
+125
+Ipratropium + Salbutamol
+Pi,083.00
+126
+Equivalent to 60 mg elemental iron tablet
+Iron (Ferrous Salt)
+Pi.25
+127
+Equivalent to 15 mg elemental iron per 0.6 mL solution
+(drops) in 15 mL
+Equivalent to 15 mg elemental iron per 0.6 mL solution
+(drops) in 30 mL
+Equivalent to 30 mg elemental iron per 5 mL solution
+(syrup) in 60 ml
+50 mg isoniazid + 75 mg rifampicin dispersible fixed-dose
+combination tablet (pediatric)
+75 mg isoniazid + 150 mg rifampicin tablet
+Iron (Ferrous Salt)
+128
+P31.50
+Iron (Ferrous Salt)
+P252.00
+129
+Iron (Ferrous Salt)
+P259.00
+130
+Isoniazid + Rifampicin
+P7.25
+131
+Isoniazid + Rifampicin
+f 8.25
+132
+50 mg isoniazid + 75 mg rifampicin + 150 mg
+pyrazinamide dispersible fixed-dose combination tablets
+(pediatric)
+Isoniazid + Rifampicin +
+Pyrazinamide
+P8.75
+133
+Isoniazid + Rifampicin +
+Pyrazinamide +
+Ethambutol
+75 mg isoniazid + 150 mg rifampicin + 400 mg
+pyrazinamide + 275 mg ethambutol tablet
+P9-75
+134
+Isosorbide Dinitrate
+5 mg (as dinitrate) sublingual tablet
+P18.00
+135
+136
+Isosorbide Dinitrate
+10 mg (as dinitrate) tablet
+P15-75
+Isosorbide Dinitrate
+20 mg (as dinitrate) tablet
+P4-75
+137
+Isosorbide Dinitrate
+20 mg (as dinitrate) modified release tablet
+138
+P18.50
+Isosorbide Mononitrate
+40 mg (as 5-mononitrate) tablet
+P8.25
+139
+Isosorbide Mononitrate
+30 mg (as 5-mononitrate) modified release capsule
+P14.50
+140
+Isosorbide Mononitrate
+60 mg (as 5-mononitrate) modified release capsule
+P20.75
+141
+Isosorbide Mononitrate
+30 mg (as 5-mononitrate) modified release tablet
+P17.00
+142
+Isosorbide Mononitrate
+60 mg (as 5-mononitrate) modified release tablet
+143
+P37-50
+Ketoconazole
+2% (20 mg/g) cream in 3.5 g aluminum collapsible tube
+2% (20 mg/g) cream in 15 g aluminum collapsible tube
+P118.75
+144
+Ketoconazole
+145
+P91-50
+Ketoconazole
+M6
+2% (20 mg/g) shampoo in 6 mL foil sachet
+P51-75
+Ketoconazole
+2% (20 mg/g) shampoo in 60 mL bottle
+P242.25
+Ketoconazole
+2% (20 mg/g) shampoo in 100 mL bottle
+P433-50
+£r:
+^49
+Ly>'
+Loratadine
+10 mg tablet
+P4-25
+,SU-
+Loratadine
+10 mg film-coated tablet
+SO
+P4-25
+I
+Loratadine
+5 mg/5 mL syrup in 30 mL
+51
+P208.50
+§
+(
+Losartan”
+50 mg (as potassium) tablet
+S2
+P9-00
+Losartan®
+100 mg (as potassium) tablet
+453
+fl2.00
+Page 4 of 7 of Annex A.2
+
+
+[Page 13]
+Annex A. 2: GAMOT Fixed Fee Schedule
+Molecule
+Preparation
+No.
+fixed fee
+Losartan +
+Hydrochlorothiazide
+Mebendazole
+50 mg + 12.5 mg tablet
+fg.so
+154
+too mg tablet
+P6.00
+155
+Mebendazole
+100 mg capsule
+156
+P6.00
+Mebendazole
+500 mg tablet
+P41.50
+157
+Mebendazole
+500 mg chewable tablet
+158
+Pii.25
+Mebendazole
+50 mg/mL suspension in 10 mL
+P127.00
+159
+Mebendazole
+160
+100 mg/5 mL suspension in 30 mL
+P305-00
+Mebendazole
+161
+too mg/5 mL suspension in 60 mL
+P40-75
+Mefenamic Acid
+250 mg capsule
+162
+P3.00
+Mefenamic Acid
+500 mg capsule
+163
+P3-50
+Mefenamic Acid
+164
+230 mg tablet
+300 mg tablet
+P3-00
+Mefenamic Acid
+P3-50
+P4-75
+166
+Metformin®
+500 mg (as hydrochloride) film-coated tablet
+167
+500 mg (as hydrochloride) tablet
+Metformin®
+P4-75
+168
+Metformin®
+850 mg (as hydrochloride) tablet
+P5-25
+169
+Methyldopa
+250 mg tablet
+Pll.OO
+Metoprolol®
+50 mg (as tartrate) tablet
+170
+P2.25
+Metoprolof
+100 mg (as tartrate) tablet
+171
+P3.50
+Metronidazole
+250 mg tablet
+172
+Pll.OO
+Metronidazole
+500 mg tablet
+173
+P13-25
+125 mg/5 mL (as base) or 200 mg/mL (as benzoate)
+suspension in 60 mL
+Metronidazole
+174
+P81.50
+Montelukast
+4 mg (as sodium) granules in Sachet
+175
+P22.00
+176
+Montelukast
+4 mg (as sodium) chewable tablet
+P20.50
+Montelukast
+5 mg (as sodium) chewable tablet
+177
+PiS-SO
+178
+Montelukast
+10 mg (as sodium) tablet
+P28.75
+Naproxen
+275 mg (as sodium) or 250 mg (base) tablet
+179
+P7.00
+180
+Naproxen
+550 mg (as sodium) or 200 mg (base) tablet
+P12.50
+181
+Nitrofurantoin®
+50 mg (as macrocrystals) capsule
+P35-75
+182
+Nitrofurantoin®
+100 mg (as macrocrystals) capsule
+Piy.oo
+183
+Omeprazole
+20 mg capsule
+P19.00
+184
+Omeprazole
+40 mg capsule
+P27.50
+Composition (gram per L of water):
+Sodium chloride = 2.6 g
+Trisodium citrate dihydrate = 2.9 g
+Potassium chloride = 1.5 g
+Glucose anhydrous = 13.5 g
+Total weight = 20.5 g
+S’
+©
+Ly>-
+4-©
+rs
+Oral Rehydration Salts
+(ORS 75-replacement)®
+WO
+P12.00
+Composed of (mmol/L):
+Sodium = 75
+Chloride = 65
+Potassium = 20
+Citrate = 10
+Glucose anhydrous = 75
+Total osmolaritv = 243
+53
+cs
+O
+□
+186
+Oseltamivir
+75 mg (as phosphate) capsule
+Piio.oo
+187
+Paracetamol®
+300 mg tablet
+P3-00
+188
+Paracetamol®
+500 mg tablet
+P2.25
+Page 5 of 7 of Annex A.2
+
+
+[Page 14]
+Annex A. 2: GAMOT Fixed Fee Schedule
+Preparation
+fixed fee
+Molecule
+No.
+100 mg/rtiL drops (alcohol-free) in 15 mL
+^49-50
+189
+Paracetamol®
+120 mg/5 mL (125 mg/5 mL) syrup (alcohol-free) in 30 ml
+120 mg/5 mL (125 mg/5 mL) suspension (alcohol-free) in
+SO ml
+120 mg/5 mL (125 mg/5 mL) syrup (alcohol-free) in 60
+P95-00
+Paracetamol®
+190
+P95.00
+Paracetamol®
+191
+P35.00
+Paracetamol®
+192
+mL
+120 mg/5 mL (125 mg/5 mL) suspension (alcohol-free) in
+60 mL
+120 mg/5 mL (125 mg/5 mL) syrup (alcohol-free) in 120
+P35.00
+Paracetamol®
+193
+P138.75
+Paracetamol®
+194
+ml
+120 mg/5 mL (125 mg/5 mL) suspension (alcohol-free) in
+120ml
+P138.75
+Paracetamol®
+195
+250 mg/5 mL syrup (alcohol-free) in 30 ml
+196
+Paracetamol®
+P77-75
+250 mg/5 mL suspension (alcohol-free) in 30 ml
+Paracetamol®
+P77-75
+197
+198
+250 mg/5 mL syrup (alcohol-free) in 60 mL
+P52.50
+Paracetamol®
+250 mg/5 mL suspension (alcohol-free) in 60 mL
+Paracetamol®
+P52.50
+199
+250 mg/5 mL syrup (alcohol-free) in 120 ml
+Paracetamol®
+P255-00
+200
+250 mg/5 mL suspension (alcohol-free) in 120 ml
+Paracetamol®
+P255-00
+201
+Paracetamol®
+125 mg suppository
+P6-75
+202
+250 mg suppository
+Paracetamol®
+P29-25
+203
+5 mg tablet
+Prednisone®
+Pi-75
+204
+10 mg tablet
+Prednisone®
+P3-25
+205
+206
+20 mg tablet
+Prednisone®
+P6.50
+Prednisone®
+10 mg/5 mL suspension in 60 mL
+P134-25
+207
+208
+Rosuvastatin
+10 mg (as calcium) tablet
+P16.25
+20 mg (as calcium) tablet
+Rosuvastatin
+P23-25
+209
+2 mg/5 mL (as sulfate) syrup in 60 mL
+Salbutamol®
+P60.00
+210
+1 mg/mL (as sulfate) respiratory solution in 2.5 mL unit
+dose (for nebulization)
+2 mg/mL (as sulfate) respiratory solution in 2.5 mL unit
+dose (for nebulization)
+200 mcg/dose (as sulfate) DPI with appropriate
+accompanying dispenser
+Salbutamol®
+•
+P18.00
+211
+Salbutamol®
+P32.00
+212
+Salbutamol
+P7.00
+213
+100 mcg/dose (as sulfate) x 200 actuations MDI
+Salbutamol
+214
+P195-50
+20 mg tablet
+Simvastatin®
+P6.50
+215
+216
+40 mg tablet
+Simvastatin®
+Pio.oo
+Sulfamethoxazole +
+Trimethoprim
+(Co-trimoxazole)®
+Sulfamethoxazole +
+Trimethoprim
+(Co-trimoxazole)®
+400 mg + 80 mg tablet
+217
+P3-00
+.8
+800 mg + 160 mg tablet
+P9-50
+Sulfamethoxazole +
+ee
+3
+Trimethoprim
+(Co-trimoxazole)®
+g2W
+200 mg + 40 mg/5 mL suspension in 70 mL
+P56.00
+!i-e=
+Sulfamethoxazole +
+o
+l20
+Trimethoprim
+(Co-trimoxazole)
+200 mg + 40 mg/5 mL suspension in 120 mL
+^53-25
+Sulfamethoxazole +
+Trimethoprim
+(Co-trimoxazole)®
+400 mg + 80 mg/5 mL suspension in 60 mL
+:l
+P139.00
+Page 6 of 7 of Annex A. 2
+
+
+[Page 15]
+Annex A. 2: GAMOT Fixed Fee Schedule
+fixed fee
+Preparation
+Molecule
+No.
+200 meg (as hydrochloride) capsule
+P47.00
+222
+Tamsulosin
+200 meg orally disintegrating tablet
+P10.50
+223
+Tamsulosin
+400 meg prolonged release film coated tablet
+P30-50
+224
+Tamsulosin
+Pio.oo
+40 mg tablet
+Telmisartan
+225
+80 mg tablet
+P13.75
+226
+Telmisartan
+Telmisartan +
+Hydrochlorothiazide
+Tiotropium
+40 mg + 12.5 mg tablet
+Pii.75
+227
+18 meg/dose (as bromide) DPI with appropriate
+accompanying dispenser
+P52.50
+228
+0.3% ophthalmic drop solution in 5 mL bottle
+P345-00
+Tobramycin
+229
+0.3% ophthalmic ointment in 3.5 g tube
+P519-50
+Tobramycin
+230
+Tobramycin +
+Dexamethasone
+0.3% + 0.1% ophthalmic drop suspension in 5 mL bottle
+P164.50
+231
+Tobramycin +
+Dexamethasone
+0.3% + 0.1% ophthalmic ointment in 3.5 g tube
+P491.00
+232
+80 mg tablet
+Valsartan
+P14.50
+233
+160 mg tablet
+P17-50
+Valsartan
+234
+80 mg film-coated tablet
+Valsartan
+P14.50
+235
+236
+160 mg film-coated tablet
+Valsartan
+P17.50
+Valsartan +
+Hydrochlorothiazide
+Vitex Negundo (Lagundi)
+80 mg + 12.5 mg tablet
+P16.75
+237
+238
+300 mg tablet
+P4.00
+Vitex Negundo (Lagundi)
+600 mg tablet
+P5-25
+239
+Vitex Negundo (Lagundi)
+300 mg/5 mL s3Tup in 60 mL
+P79.OO
+240
+Vitex Negundo (Lagundi)
+300 mg/5 mL syrup in 120 mL
+P128.00
+241
+Vitex Negundo (Lagundi)
+600 mg/5 mL syrup in 60 mL
+P97-50
+242
+Vitex Negundo (Lagundi)
+600 mg/5 mL syrup in 120 mL
+P139-75
+243
+Equivalent to 10 mg elemental zinc (as gluconate)
+chewable tablet
+Zinc
+P3.25
+244
+Equiyalent to 30 mg elemental zinc (as gluconate
+trihydrate) tablet
+Equivalent to 10 mg elemental zinc per mL (as sulfate
+monohydrate) drops in 13 mL
+Equivalent to 20 mg elemental zinc per 5 mL (as sulfate
+monohydrate) syrup in 60 mL
+70 mg/s mL (equivalent to 10 mg elemental zinc) (as
+gluconate) syrup in 60 mL
+70 mg/s mL (equivalent to 10 mg elemental zinc) (as
+gluconate) syrup in 120 mL
+“21 drugs included in PhilHealth YAKAP (formerly Konsulta); covered under PhilHealth YAKAP for CY 2026
+Zinc
+P5-00
+245
+246
+Zinc
+P51-50
+Zinc
+P8S.00
+247
+248
+Zinc
+P93.00
+Zinc
+P88.SO
+249
+sS.
+S'
+6)
+yj>
+{3
+<0
+OQ
+Page 7 of 7 of Annex A. 2
+
+
+[Page 16]
+Annex B: Certification of Availability of GAMOT Template
+PhilHealth
+[Name of Pharmacy]
+[Address of Pharmacy]
+[Contact Number of Pharmacy]
+Your Partner in Health
+This certifies that [Name of Drug Dispensing Facility] currently stocks
+the molecules
+and
+preparations
+listed below.
+Furthermore, [Name of Drug
+Dispensing Facility] commits to maintaining the availability of these specific
+molecules and preparations at all times, upon engagement with PhilHealth.
+Available
+(Yes or No)
+Brand(s)
+Preparation
+Molecule
+No.
+400 mg chewable tablet
+Albendazole
+1
+Aluminum Hydroxide
++ Magnesium
+Hydroxide
+200 mg + too mg tablet
+2
+Aluminum Hydroxide
++ Magnesium
+Hydroxide
+225 mg + 200 mg/5 mL suspension in
+60 mL
+3
+Aluminum Hydroxide
++ Magnesium
+Hydroxide
+225 mg + 200 mg/5 mL suspension in
+120 mL
+4
+5 mg (as besilate/camsylate) tablet
+Amlodipine
+5
+10 mg (as besilate/camsylate) tablet
+Amlodipine
+6
+Amoxicillin
+250 mg (as tribydrate) capsule
+7
+500 mg (as tribydrate) capsule
+Amoxicillin
+8
+too mg/mL (as tribydrate)
+granules/powder for drops in 15 mL
+250 mg/5 mL (as tribydrate)
+granules/powder for suspension in 60
+Amoxicillin
+9
+Amoxicillin
+10
+mL
+Amoxicillin +
+Clayulanic acid
+(Co-Amoxiclay)
+Amoxicillin +
+Clayulanic acid
+(Co-Amoxiclay)
+Amoxicillin +
+Clayulanic acid
+(Co-Amoxiclay)
+500 mg (as tribydrate) + 125 mg (as
+potassium clayulanate) tablet
+11
+875 mg (as tribydrate) + 125 mg (as
+potassium clayulanate) tablet
+12
+200 mg (as tribydrate) + 28.5 mg (as
+potassium clayulanate) per 5 mL
+granules/powder for suspension in 70
+13
+mL
+400 mg (as Tribydrate) + 57 mg (as
+Potassium clayulanate) per 5 mL
+granules/powder for suspension in 70
+Amoxicillin +
+Clayulanic acid
+(Co-Amoxiclay)
+14
+mL
+600 mg (as Tribydrate) + 42.9 mg (as
+Potassium clayulanate) per 5 mL
+granules/powder for suspension in 70
+Amoxicillin +
+Clayulanic acid
+(Co-Amoxiclay)
+45
+:§■
+mL
+80 mg tablet
+16
+Aspirin
+Aspirin
+too mg tablet
+7
+-!
+Atenolol
+50 mg tablet
+LU>-
+8
+t;
+H&.
+Atenolol
+100 mg tablet
+9
+<0
+Atoryastatin
+10 mg (as calcium) tablet
+:o
+Atoryastatin
+20 mg (as calcium) tablet
+Atoryastatin
+40 mg (as calcium) tablet
+h
+Atoryastatin
+80 mg (as calcium) tablet
+Cl
+Azithromycin
+250 mg (as base/dibydrate) capsule
+■b4
+Page 1 of 8 of Annex B
+
+
+[Page 17]
+Annex B: Certification of Availability of GAMOT Template
+Available
+CYes or No)
+Brand(s)
+Preparation
+Molecule
+No.
+250 mg (as base/dihydrate/
+monohvdrate') tablet
+Azithromycin
+25
+500 mg (as base/dihydrate/
+monohydratei tablet
+Azithromycin
+26
+200 mg/5 mL (as base/dihydrate/
+monohydrate) powder for suspension
+in 15 mL
+Azithromycin
+27
+200 mg/5 mL (as base/dihydrate/
+monohydrate) powder for suspension
+in 60 mL
+Azithromycin
+28
+80 meg + 4.5 meg (as fumarate
+dihydrate) x 60 doses DPI with
+appropriate accompanying dispenser
+160 meg + 4.5 meg (as fumarate
+dihydrate) x 60 doses DPI with
+appropriate accompanying dispenser
+Budesonide +
+Formoterol
+29
+Budesonide +
+Formoterol
+30
+320 meg + 9 meg (as fumarate) x 60
+doses DPI with appropriate
+accompanying dispenser
+Budesonide +
+Formoterol
+31
+80 meg + 4.5 meg (as fumarate
+dihydrate) x 120 doses MDI with
+appropriate accompanying dispenser
+160 meg + 4.5 meg (as fumarate
+dihydrate) x 120 doses MDI with
+appropriate accompanying dispenser
+50 mg (as citrate) modified release
+tablet
+Budesonide +
+Formoterol
+32
+Budesonide +
+Formoterol
+33
+Butamirate
+34
+7’5 mg/5 mL (as citrate) syrup in 120
+Butamirate
+35
+mL
+25 mg tablet
+Captopril
+36
+Captopril
+50 mg tablet
+37
+200 mg capsule
+38
+Cefixime
+Cefixime
+400 mg capsule
+39
+20 mg/mL granules for suspension
+(drops) in 10 mL
+100 mg/5 mL granules for suspension
+in 60 mL
+Cefixime
+40
+Cefixime
+41
+Cefuroxime
+500 mg (as axetil) tablet
+42
+125 mg/5 mL (as axetil) granules for
+suspension in 70 mL
+250 mg/5 mL granules for suspension
+in (fiO mL content) in 120 mL Bottle
+100 mg capsule
+Cefuroxime
+43
+Cefuroxime
+44
+Celecoxib
+45
+Celecoxib
+200 mg capsule
+46
+Celecoxib
+400 mg capsule
+47
+10 mg (as dihydrochloride) tablet
+48
+Cetirizine
+2.5 mg/mL (as dihydrochloride) syrup
+(drops) in 10 mL
+Cetirizine
+49
+10 mg/mL (as dihydrochloride) drops
+in 10 ml
+Cetirizine
+50
+1 mg/mL (as dihydrochloride) solution
+in 30 mL
+1 mg/mL (as dihydrochloride) solution
+in 60 mL
+Cetirizine
+51
+Cetirizine
+52
+5 mg/5 mL (as dihydrochloride) syrup
+30 mL
+Cetirizine
+S3
+Chlorphenamine
+4 mg (as maleate) tablet
+54
+2.5 mg/5 mL (as maleate) syrup in 60
+Ly>-
+(5^5
+Chlorphenamine
+mL
+Ciprofloxacin
+250 mg (as hydrochloride) tablet
+5.6
+<0
+Ciprofloxacin
+500 mg (as hydrochloride) tablet
+T
+Clarithromycin
+250 mg (as base) tablet
+58
+I
+^59
+Clarithromycin
+500 mg (as base) tablet
+<
+Q
+Page 2 of 8 of Annex B
+
+
+[Page 18]
+Annex B: Certification of Availability of GAMOT Template
+Available
+(Yes or No)
+Brand(s)
+Preparation
+Molecule
+No.
+125 mg/5 mL granules/powder for
+suspension in 50 mL
+Clarithromycin
+60
+250 mg/5 mL granules/powder for
+suspension in 50 mL
+Clarithromycin
+61
+150 mg (as hydrochloride) capsule
+Clindamycin
+62
+300 mg (as hydrochloride) capsule
+Clindamycin
+63
+75 nig/5 mL (as palmitate
+hydrochloride) granules for
+suspension in 60 mL
+Clindamycin
+64
+75 meg (as hydrochloride) tablet
+Clonidine
+65
+66
+150 meg (as hydrochloride) tablet
+Clonidine
+75 mg tablet
+Clopidogrel
+67
+1% Cream in 3 g Aluminum collapsible
+tube
+Clotrimazole
+68
+1% Cream in 10 g Aluminum
+collapsible tube
+Clotrimazole
+69
+1% Cream in 20 g Aluminum
+collapsible tube
+Clotrimazole
+70
+500 mg (as sodium) capsule
+Cloxacillin
+71
+250 mg/5 mL (as sodium) powder for
+solution in 60 mL
+Cloxacillin
+72
+500 meg tablet
+Colchicine
+73
+10 mg film-coated tablet
+Dapaglifiozin
+74
+60 mg (as hydrochloride) modified
+release capsule
+120 mg (as hydrochloride) modified
+release capsule
+180 mg (as hydrochloride) modified
+release capsule
+Diltiazem
+75
+Diltiazem
+76
+Diltiazem
+77
+Diltiazem
+60 mg (as hydrochloride) tablet
+78
+120 mg (as hydrochloride) modified
+release tablet
+Diltiazem
+79
+180 mg (as hydrochloride) modified
+release tablet
+Diltiazem
+80
+Diphenhydramine
+25 mg (as hydrochloride) capsule
+81
+50 mg (as hydrochloride) capsule
+Diphenhydramine
+82
+12.5 mg/mL (as hydrochloride) syrup
+in 30 mL
+12.5 mg/ 5mL (as hydrochloride) syrup
+in 60 mL
+Diphenhydramine
+83
+Diphenhydramine
+84
+Doxycycline
+too mg (as hyclate) capsuie
+85
+100 mg (as Hydrochloride) tabiet
+(pediatric)
+200 mg (as Hydrochloride) tablet
+Ethambutol
+86
+87
+Ethambutol
+Ethambutol
+400 mg (as Hydrochloride) tablet
+88
+Enalapril
+5 mg (as maleate) tablet
+89
+Enalapril
+20 mg (as maleate) tablet
+90
+Enalapril +
+Hydrochlorothiazide
+Erythromycin
+20 mg + 12.5 mg tabiet
+91
+500 mg (as stearate) tablet
+92
+UJ>-
+200 mg/5 mL (as ethyl succinate) for
+suspension in 60 mL
+0.5% ophthalmic ointment in 3.5 g
+tube
+Erythromycin
+C
+93
+us.
+100
+<0
+Erythromycin
+94
+Erythromycin
+0.5% Ophthalmic ointment in 5 g Tube
+95
+1196
+Fenofibrate
+200 mg capsule
+c.
+I
+Fenofibrate
+160 mg tablet
+clM
+Fluconazole
+50 mg capsule
+Page 3 of 8 of Annex B
+
+
+[Page 19]
+Annex B: Certification of Availability of GAMOT Template
+Available
+(Yes or No)
+Brand(s)
+Preparation
+Molecule
+No.
+150 mg capsule
+Fluconazole
+99
+200 mg capsule
+Fluconazole
+100
+50 meg (as propionate) + 25 meg (as
+xinafoate) x 120 actuations MDI with
+dose counter
+Fluticasone +
+Salmeterol
+101
+125 meg (as propionate) + 25 meg (as
+xinafoate) x 120 actuations MDI with
+dose counter
+Fluticasone +
+Salmeterol
+102
+250 meg (as propionate) + 25 meg (as
+xinafoate) x 120 actuations MDI with
+dose counter
+Fluticasone +
+Salmeterol
+103
+100 meg (as propionate) + 50 meg (as
+xinafoate) x 28 doses DPI with
+appropriate accompanying dispenser
+Fluticasone +
+Salmeterol
+104
+100 meg (as propionate) + 50 meg (as
+xinafoate) x 60 doses DPI with
+appropriate accompanying dispenser
+250 meg (as propionate) + 50 meg (as
+xinafoate) x 28 doses DPI with
+appropriate accompanying dispenser
+250 meg (as propionate) + 50 meg (as
+xinafoate) x 60 doses DPI with
+appropriate accompanying dispenser
+500 meg (as propionate) + 50 meg (as
+xinafoate) x 28 doses DPI with
+appropriate accompanying dispenser
+Fluticasone +
+Salmeterol
+105
+Fluticasone +
+Salmeterol
+106
+Fluticasone +
+Salmeterol
+107
+Fluticasone +
+Salmeterol
+108
+500 meg (as propionate) + 50 meg (as
+xinafoate) x 60 doses DPI with
+appropriate accompanying dispenser
+Fluticasone +
+Salmeterol
+109
+Folic Acid + Iron
+Ferrous
+60 mg (elemental iron) + 400 meg
+capsule
+60 mg (elemental iron) + 400 meg
+tablet
+110
+Folic Acid + Iron
+Ferrous
+111
+60 mg (elemental iron) + 400 meg
+film-coated tablet
+Folic Acid + Iron
+Ferrous
+112
+100 mg capsule
+Gabapentin
+113
+Gabapentin
+300 mg capsule
+114
+30 mg modified release tablet
+Gliclazide
+115
+Gliclazide
+60 mg modified release tablet
+116
+Gliclazide
+80 mg tablet
+117
+12.5 mg tablet
+118
+Hydrochlorothiazide
+25 mg tablet
+Hydrochlorothiazide
+119
+200 mg tablet
+Ibuprofen
+120
+Ibuprofen
+400 mg tablet
+121
+100 mg/s mL syrup/suspension in 60
+Ibuprofen
+122
+mL
+200 mg/s mL syrup/suspension in 60
+Ibuprofen
+123
+mL
+2S0 mcg/mL (as bromide) respiratory
+solution in 2 mL unit dose (for
+nebulization)
+Ipratropium
+124
+-T1
+SOO meg (as bromide anhydrous) + 2.s
+mg (as base) respiratory solution in 2.5
+mL unit dose (for nebulization)
+Ipratropium +
+Salbutamol
+11
+Si
+o'l'pb
+■«
+J
+I
+Ipratropium +
+Salbutamol
+20 meg (as bromide) + 100 meg x 200
+doses X10 mL MDI
+UJ>-
+Equivalent to 60 mg elemental iron
+tablet
+Iron (Ferrous Salt)
+Equivalent to is mg elemental iron per
+0.6 mL solution (drops) in is mL
+Equivalent to is mg elemental iron per
+0.6 mL solution (drops) in 30 mL
+Equivalent to 30 mg elemental iron
+per s mL solution (syrup) in 60 ml
+Iron (Ferrous Salt)
+<0
+Iron (Ferrous Salt)
+29
+6'1^0
+Iron (Ferrous Salt)
+Page 4 of 8 of Annex B
+
+
+[Page 20]
+Annex B: Certification of Availability of GAMOT Template
+Available
+(Yes or No)
+Brand(s)
+Preparation
+Molecule
+No.
+50 mg isoniazid + 75 mg rifampicin
+dispersible fixed-dose combination
+tabiet (pediatrici
+.
+Isoniazid + Rifampicin
+131
+75 mg isoniazid + 150 mg rifampicin
+tablet
+Isoniazid + Rifampicin
+132
+50 mg isoniazid + 75 mg rifampicin +
+150 mg pyrazinamide dispersible
+fixed-dose combination tabiets
+(pediatrici
+75 mg isoniazid + 150 mg rifampicin +
+400 mg pyrazinamide + 275 mg
+ethambutoi tablet
+Isoniazid + Rifampicin
++ Pyrazinamide
+133
+Isoniazid + Rifampicin
++ Pyrazinamide +
+Ethambutoi
+134
+5 mg (as dinitrate) sublinguai tabiet
+Isosorbide Dinitrate
+135
+Isosorbide Dinitrate
+10 mg (as dinitrate) tablet
+136
+20 mg (as dinitrate) tabiet
+Isosorbide Dinitrate
+137
+20 mg (as dinitrate) modified reiease
+tablet
+Isosorbide Dinitrate
+138
+Isosorbide
+Mononitrate
+40 mg (as 5-mononitrate) tabiet
+139
+Isosorbide
+Mononitrate
+30 mg (as 5-mononitrate) modified
+release capsule
+60 mg (as 5-mononitrate) modified
+reiease eapsuie
+30 mg (as 5-mononitrate) modified
+release tablet
+140
+Isosorbide
+Mononitrate
+141
+Isosorbide
+Mononitrate
+142
+Isosorbide
+Mononitrate
+60 mg (as 5-mononitrate) modified
+release tablet
+143
+2% (20 mg/g) cream in 3.5 g
+aluminum collapsible tube
+2% (20 mg/g) cream in 15 g aluminum
+coliapsible tube
+2% (20 mg/g) shampoo in 6 mLfoil
+sachet
+Ketoconazole
+144
+Ketoconazole
+145
+Ketoconazole
+146
+2% (20 mg/g) shampoo in 60 mL
+bottle
+Ketoconazole
+147
+2% (20 mg/g) shampoo in too mL
+bottle
+148
+Ketoconazole
+Loratadine
+10 mg tablet
+149
+Loratadine
+10 mg film-coated tablet
+150
+Loratadine
+5 mg/5 mL syrup in 30 mL
+151
+50 mg (as potassium) tablet
+Losartan
+152
+too mg (as potassium) tablet
+Losartan
+153
+Losartan +
+Hydrochlorothiazide
+50 mg + 12.5 mg tablet
+154
+Mebendazole
+too mg tablet
+155
+Mebendazole
+too mg capsule
+156
+Mebendazole
+500 mg tablet
+157
+Mebendazole
+500 mg chewable tablet
+158
+Mebendazole
+50 mg/mL suspension in 10 mL
+159
+^6p
+Mebendazoie
+too mg/5 mL suspension in 30 mL
+A
+Mebendazole
+too mg/5 mL suspension in 60 mL
+U2
+Mefenamic Acid
+250 mg capsule
+Si
+«
+k
+mi^3
+K
+Mefenamic Acid
+500 mg eapsuie
+yj>
+fgid'4
+Mefenamic Acid
+250 mg tablet
+-■165
+Mefenamic Acid
+500 mg tablet
+500 mg (as hydrochloride) fiim-coated
+tablet
+6
+Metformin
+<0
+s
+Metformin
+500 mg (as hydrochloride) tablet
+^8
+Metformin
+850 mg (as hydrochloride) tablet
+uQ
+Page 5 of 8 of Annex B
+
+
+[Page 21]
+Annex B: Certification of Availability of GAMOT Template
+Available
+(Yes or No)
+Brand(s)
+Preparation
+Molecule
+No.
+250 mg tablet
+169
+Methyldopa
+50 mg (as tartrate) tablet
+Metoprolol
+170
+too mg (as tartrate) tablet
+Metoprolol
+171
+250 mg tablet
+Metronidazole
+172
+500 mg tablet
+Metronidazole
+173
+125 mg/5 mL (as base) or 200 mg/mL
+(as benzoate) suspension in 60 mL
+Metronidazole
+174
+4 mg (as sodium) granules in Sachet
+Montelukast
+175
+4 mg (as sodium) chewable tablet
+176
+Montelukast
+5 mg (as sodium) chewable tablet
+Montelukast
+177
+10 mg (as sodium) tablet
+178
+Montelukast
+275 mg (as sodium) or 250 mg (base)
+tablet
+Naproxen
+179
+550 mg (as sodium) or 200 mg (base)
+tablet
+180
+Naproxen
+50 mg (as macrocrystals) capsule
+181
+Nitrofurantoin
+182
+100 mg (as macrocrystals) capsule
+Nitrofurantoin
+183
+Omeprazole
+20 mg capsule
+184
+Omeprazole
+40 mg capsule
+Composition (gram per L of water):
+Sodium chloride = 2.6 g
+Trisodium citrate dihydrate = 2.9 g
+Potassium chloride = 1.5 g
+Glucose anhydrous = 13.5 g
+Total weight = 20.5 g
+Oral Rehydration Salts
+(ORS 75-replacement)
+185
+Composed of (mmol/L):
+Sodium = 75
+Chloride = 65
+Potassium = 20
+Citrate = 10
+Glucose anhydrous = 75
+Total osmolaritv = 245
+75 mg (as phosphate) capsule
+186
+Oseltamivir
+187
+Paracetamol
+300 mg tablet
+188
+Paracetamol
+500 mg tablet
+100 mg/mL drops (alcohol-free) in 15
+189
+Paracetamol
+mL
+120 mg/5 mL (125 mg/5 mL) syrup
+(alcohol-free) in 30 ml
+Paracetamol
+190
+120 mg/5 mL (125 mg/5 mL)
+suspension (alcohol-free) in 30 ml
+Paracetamol
+191
+120 mg/5 mL (125 mg/5 mL) syrup
+(alcohol-free) in 60 mL
+Paracetamol
+192
+120 mg/5 mL (125 mg/5 mL)
+suspension (alcohol-free) in 60 mL
+Paracetamol
+193
+120 mg/5 mL (125 mg/5 mL) syrup
+(alcohol-free) in 120 ml
+Paracetamol
+194
+120 mg/5 mL (125 mg/5 mL)
+suspension (alcohol-free) in 120 ml
+Paracetamol
+195
+lU
+250 mg/5 mL syrup (alcohol-free) in
+30 ml
+Paracetamol
+250 mg/5 mL suspension
+(alcohol-free) in 30 ml
+Paracetamol
+250 mg/5 mL syrup (alcohol-free) in
+60 mL
+c
+Paracetamol
+■»
+yj>-
+1J99
+250 mg/5 mL suspension
+(alcohol-free) in 60 mL
+h-Q.
+Paracetamol
+WO
+250 mg/5 mL syrup (alcohol-free) in
+120 ml
+<0
+Paracetamol
+sOO
+s
+250 mg/5 mL suspension
+(alcohol-free) in 120 ml
+Paracetamol
+201
+Oa
+Page 6 of 8 of Annex B
+
+
+[Page 22]
+Annex B: Certification of Availability of GAMOT Template
+Available
+(Yes or No)
+Brand(s)
+Preparation
+Molecule
+No.
+Paracetamol
+125 mg suppository
+202
+Paracetamol
+250 mg suppository
+203
+5 mg tablet
+Prednisone
+204
+Prednisone
+10 mg tablet
+205
+20 mg tablet
+206
+Prednisone
+Prednisone
+10 mg/5 mL suspension in 60 mL
+207
+10 mg (as calcium) tablet
+208
+Rosuvastatin
+20 mg (as calcium) tablet
+Rosuvastatin
+209
+Salbutamol
+2 mg/5 mL (as sulfate) syrup in 60 mL
+210
+1 mg/mL (as sulfate) respiratory
+solution in 2.5 mL unit dose (for
+nebulization)
+2 mg/mL (as sulfate) respiratory
+solution in 2.5 mL unit dose (for
+nebulization)
+Salbutamol
+211
+Salbutamol
+212
+200 mcg/dose (as sulfate) DPI with
+appropriate accompanying dispenser
+100 mcg/dose (as sulfate) x 200
+actuations MDI
+Salbutamol
+213
+Salbutamol
+214
+20 mg tablet
+Simvastatin
+215
+216
+Simvastatin
+40 mg tablet
+Sulfamethoxazole +
+Trimethoprim
+(Co-trimoxazole)
+Sulfamethoxazole +
+Trimethoprim
+(Co-trimoxazole)
+Sulfamethoxazole +
+Trimethoprim
+(Co-trimoxazole)
+Sulfamethoxazole +
+Trimethoprim
+(Co-trimoxazole)
+400 mg + 80 mg tablet
+217
+218
+800 mg + 160 mg tablet
+200 mg + 40 mg/5 mL suspension in
+70 mL
+219
+200 mg + 40 mg/5 mL suspension in
+120 mL
+220
+Sulfamethoxazole +
+Trimethoprim
+(Co-trimoxazole)
+400 mg + 80 mg/5 mL suspension in
+60 mL
+221
+Tamsulosin
+200 meg (as hydrochloride) capsule
+222
+Tamsulosin
+200 meg orally disintegrating tablet
+223
+400 meg prolonged release film coated
+tablet
+Tamsulosin
+224
+Telmisartan
+40 mg tablet
+225
+226
+Telmisartan
+80 mg tablet
+Telmisartan +
+Hydrochlorothiazide
+40 mg + 12.5 mg tablet
+227
+18 mcg/dose (as bromide) DPI ivith
+appropriate accompanying dispenser
+228
+Tiotropium
+0.3% ophthalmic drop solution in 5
+mL bottle
+Tobramyein
+229
+0.3% ophthalmic ointment in 3.5 g
+Tobramycin
+230
+tube
+I
+5^
+I
+Tobramycin +
+Dexamethasone
+0.3% + 0.1% ophthalmic drop
+suspension in f; mL bottle
+31
+I
+I
+Tobramycin +
+Dexamethasone
+0.3% + 0.1% ophthalmic ointment in
+S'fifitube
+J: 232
+{v--|—
+C‘ i33
+LU>-
+Valsartan
+80 mg tablet
+Valsartan
+160 mg tablet
+234
+<0
+Valsartan
+80 mg film-coated tablet
+35
+g
+336
+Valsartan
+160 mg film-coated tablet
+h?
+Valsartan +
+Hydrochlorothiazide
+c
+80 mg + 12.5 mg tablet
+c
+L
+Page 7 of 8 of Annex B
+
+
+[Page 23]
+Annex B: Certification of Availability of GAMOT Template
+Available
+(Yes or No)
+Brand(s)
+Preparation
+Molecule
+No.
+Vitex Negundo
+(LagundO
+Vitex Negundo
+fLagundil
+Vitex Negundo
+fLagundil
+Vitex Negundo
+CLagundi)
+Vitex Negundo
+fLagundil
+Vitex Negundo
+fLagundi)
+Zinc
+238
+300 mg tablet
+600 mg tablet
+239
+300 mg/s mL syrup in 60 mL
+240
+300 mg/s mL syrup in 120 mL
+241
+600 mg/s mL syrup in 60 mL
+242
+600 mg/s mL syrup in 120 mL
+243
+Equivalent to 10 mg elemental zinc (as
+gluconatel chewable tablet
+244
+Equivalent to 30 mg elemental zinc (as
+gluconate trihydrate) tablet
+Equivalent to 10 mg elemental zinc per
+mL (as sulfate monohydrate) drops in
+IS mL
+Zinc
+245
+246
+Zinc
+Equivalent to 20 mg elemental zinc
+per s mL (as sulfate monohydrate)
+syrup in 60 mL
+70 mg/s mL (equivalent to 10 mg
+elemental zinc) (as gluconate) syrup in
+60 mL
+Zinc
+247
+248
+Zinc
+70 mg/s mL (equivalent to 10 mg
+elemental zinc) (as gluconate) syrup in
+120 mL
+Zinc
+249
+This certificate is being issued to PhilHealth as part of the requirements for
+accreditation as a GAMOT Facility.
+(Name and Signature of the Pharmacy Head / Representative)
+Date:
+n
+3J
+ceD
+<0
+g
+uQ
+Page 8 of 8 of Annex B
+
+
+[Page 24]
+Annex C: PhilHealth GAMOT First-Line
+Anti-TB Drugs Dispensing Limits
+Dispensing Limit
+Preparation and
+Form
+Use Case
+Molecule
+30 days
+Medication for
+drug-susceptible
+tuberculosis
+(children < 25 kg)
+100 mg (as
+Hydrochloride)
+tablet (pediatric)
+Ethambutol
+Medication for
+drug-susceptible
+tuberculosis
+(children < 25 kg)
+30 days
+200 mg (as
+Hydrochloride)
+tablet
+30 days
+Medication for
+drug-susceptible
+tuberculosis
+(children < 25 kg)
+400 mg (as
+Hydrochloride)
+tablet
+Medication for
+drug-susceptible
+tuberculosis
+(children < 25 kg)
+30 days
+50 mg isoniazid + 75
+mg rifampicin
+dispersible
+fixed-dose
+combination tablet
+(pediatric)
+Isoniazid +
+Rifampicin
+75 mg isoniazid +
+150 mg rifampicin
+tablet
+Medication for
+drug-susceptible
+tuberculosis
+(children > 25 kg
+and adults)
+30 days
+50 mg isoniazid + 75
+mg rifampicin + 150
+mg pyrazinamide
+dispersible
+fixed-dose
+combination tablets
+(pediatric)
+Medication for
+drug-susceptible
+tuberculosis
+(children < 25 kg)
+30 days
+Isoniazid +
+Rifampicin +
+Pyrazinamide
+75 mg isoniazid +
+150 mg rifampicin +
+400 mg
+pyrazinamide + 275
+mg ethambutol
+tablet
+Medication for
+drug-susceptible
+tuberculosis
+(children > 25 kg
+and adults)
+30 days
+Isoniazid +
+Rifampicin +
+Pyrazinamide +
+Ethambutol
+Source: Department of Health National Tuberculosis Control Program Manual of Procedures 6th edition.
+!
+K
+9)
+yj>
+«sQ
+mo
+<0
+8
+Page 1 of 1 of Annex C

@@ -1,0 +1,85 @@
+{
+  "processed_at": "2026-11-28T21:03:21.962385+00:00",
+  "html_sources": [
+    {
+      "source_file": "benefits.html",
+      "text_file": "benefits.txt",
+      "characters": 42969
+    },
+    {
+      "source_file": "case_rates_search.html",
+      "text_file": "case_rates_search.txt",
+      "characters": 503
+    },
+    {
+      "source_file": "circulars_2026.html",
+      "text_file": "circulars_2026.txt",
+      "characters": 2766
+    }
+  ],
+  "pdf_sources": [
+    {
+      "source_file": "circulars_2026/PC-2026-0013.pdf",
+      "text_file": "philhealth/circulars_2026/PC-2026-0013.txt",
+      "pages": 22,
+      "characters": 46524,
+      "text_extracted": true
+    },
+    {
+      "source_file": "circulars_2026/PC-2026-0014.pdf",
+      "text_file": "philhealth/circulars_2026/PC-2026-0014.txt",
+      "pages": 56,
+      "characters": 102771,
+      "text_extracted": true
+    },
+    {
+      "source_file": "circulars_2026/PC-2026-0016.pdf",
+      "text_file": "philhealth/circulars_2026/PC-2026-0016.txt",
+      "pages": 15,
+      "characters": 26307,
+      "text_extracted": true
+    },
+    {
+      "source_file": "circulars_2026/PC-2026-0017.pdf",
+      "text_file": "philhealth/circulars_2026/PC-2026-0017.txt",
+      "pages": 10,
+      "characters": 23467,
+      "text_extracted": true
+    },
+    {
+      "source_file": "circulars_2026/PC-2026-0018.pdf",
+      "text_file": "philhealth/circulars_2026/PC-2026-0018.txt",
+      "pages": 24,
+      "characters": 51976,
+      "text_extracted": true
+    },
+    {
+      "source_file": "circulars_2026/PC2026-0015.pdf",
+      "text_file": "philhealth/circulars_2026/PC2026-0015.txt",
+      "pages": 9,
+      "characters": 21947,
+      "text_extracted": true
+    },
+    {
+      "source_file": "circulars_2026/PC2026-0019.pdf",
+      "text_file": "philhealth/circulars_2026/PC2026-0019.txt",
+      "pages": 42,
+      "characters": 87443,
+      "text_extracted": true
+    },
+    {
+      "source_file": "circulars_2026/PC2026-0020.pdf",
+      "text_file": "philhealth/circulars_2026/PC2026-0020.txt",
+      "pages": 71,
+      "characters": 117593,
+      "text_extracted": true
+    },
+    {
+      "source_file": "circulars_2026/PC2026-0022.pdf",
+      "text_file": "philhealth/circulars_2026/PC2026-0022.txt",
+      "pages": 71,
+      "characters": 138666,
+      "text_extracted": true
+    }
+  ]
+}

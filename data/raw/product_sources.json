@@ -1,0 +1,34 @@
+[
+  {
+    "source_id": "abundance_primer",
+    "product": "Abundance",
+    "document_type": "product_primer",
+    "source_file": "products/abundance_product_primer.pdf",
+    "source_origin": "provided_by_user",
+    "version": null
+  },
+  {
+    "source_id": "global_care_primer",
+    "product": "Global Care",
+    "document_type": "product_primer",
+    "source_file": "products/global_care_product_primer.pdf",
+    "source_origin": "provided_by_user",
+    "version": null
+  },
+  {
+    "source_id": "wealth_assure_plus_primer",
+    "product": "Wealth Assure Plus",
+    "document_type": "product_primer",
+    "source_file": "products/wealth_assure_plus_product_primer.pdf",
+    "source_origin": "provided_by_user",
+    "version": null
+  },
+  {
+    "source_id": "iprotect_primer",
+    "product": "iProtect",
+    "document_type": "product_primer",
+    "source_file": "products/iprotect_product_primer.pdf",
+    "source_origin": "provided_by_user",
+    "version": null
+  }
+]

@@ -1,0 +1,164 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Rates Search | PhilHealth</title>
+    <link rel="stylesheet" href="/template/css/dl_pop.css">
+    <link rel="stylesheet" href="/template/css/floating-div.css">
+    <link rel="stylesheet" href="/template/css/layout.css">
+    <link rel="stylesheet" href="/template/css/tags.css">
+    <link rel="stylesheet" href="/template/css/header.css">
+    <link rel="stylesheet" href="/template/css/nav.css">
+    <link rel="stylesheet" href="/template/css/responsive.css">    <link rel="stylesheet" href="/services/services.css">    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3C3DFBLNER"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-3C3DFBLNER');
+</script></head>
+<body>
+
+<header class="site-header">
+  <div class="header">
+    <div class="header-left">
+      <div class="logo" id="logo1">
+        <div class="tabletop0">
+          <div id="imageContainer" oncontextmenu="return showContextMenu(event);">
+            <a href="/">
+              <img src="/images/ph_logobb.png" alt="PhilHealth Logo">
+            </a>
+            <div id="downloadPopup" class="popup">
+              <a href="/images/philhealth-official-logo.png" download="PhilHealth_Logo.png">Download Official Logo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button id="hamburger-menu" class="hamburger-menu" type="button" aria-label="Menu" aria-controls="nav-menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <form class="site-search-form" action="/search/" method="get" role="search">
+    <label for="site-search" class="site-search-label">Search</label>
+    <input id="site-search" name="q" type="search" value="" placeholder="Search" aria-label="Search PhilHealth pages">
+    <button type="submit">Search</button>
+</form>
+      <a href="https://chatbot-drph.onemagellan.com/philhealth/clicktocontact" title="Click to Call or Chat" target="_blank" rel="noopener" class="click2call">
+        <img src="/images/click-to-contact-chatbot.png" alt="Click to Call or Chat">
+      </a>
+    </div>
+  </div>
+
+  <nav id="nav-menu" class="nav">
+          <a href="/about_us/" class="">
+        About Us      </a>
+          <a href="/benefits/" class="">
+        Benefits      </a>
+          <a href="/members/" class="">
+        Members      </a>
+          <a href="/partners/" class="">
+        Partners      </a>
+          <a href="/services/" class="active">
+        Online Services      </a>
+          <a href="/downloads/" class="">
+        Downloads      </a>
+          <a href="https://philhealth.open.gov.ph/" class="">
+        Transparency      </a>
+      </nav>
+</header>
+<script src="/template/js/dl_pop.js"></script>
+<div id="top"></div>
+
+<section id="features">
+    <div class="section-container">
+        <div class="feature">
+            <img src="/services/images/os_banner.jpg" alt="Online Services" title="Online Services">
+        </div>
+    </div>
+</section>
+
+<main class="oscontainer service-detail">
+    <div class="section">
+        <div class="service-page-shell">
+            <div class="service-page-header">
+                <div>
+                    <h1>Case Rates Search</h1>
+                    <p>Look up PhilHealth case rates and benefit package information using any available case detail.</p>
+                </div>
+            </div>
+
+            <div class="service-body-grid">
+                <section class="service-panel">
+                    <div class="panel-heading">
+                        <h2>Find a Case Rate</h2>
+                        <p>Enter at least one search detail below. You may search by benefit description, ICD 10 code, or RVS code.</p>
+                    </div>
+
+                    <form class="service-form acr-search-form" action="https://crs.philhealth.gov.ph/" name="searchForm" id="searchForm" method="post">
+                        <div class="field-group">
+                            <label for="pDescription">Description</label>
+                            <input type="text" name="pDescription" id="pDescription" autocomplete="off" placeholder="Benefit, diagnosis, or procedure name">
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field-group">
+                                <label for="pICD">ICD 10 Code</label>
+                                <input type="text" name="pICD" id="pICD" autocomplete="off" placeholder="Example: A00">
+                            </div>
+
+                            <div class="field-group">
+                                <label for="pRVS">RVS Code</label>
+                                <input type="text" name="pRVS" id="pRVS" maxlength="7" autocomplete="off" placeholder="Up to 7 characters">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <input type="submit" value="Search" id="search" name="search">
+                            <input class="secondary" type="reset" value="Clear" id="clear" name="clear">
+                        </div>
+                    </form>
+                </section>
+
+                <aside class="service-side-panel">
+                    <h2>Search Options</h2>
+                    <ul class="service-list">
+                        <li>Use description for benefit or procedure names.</li>
+                        <li>Use ICD 10 for diagnosis-based searches.</li>
+                        <li>Use RVS for procedure-based searches.</li>
+                    </ul>
+                    <a class="service-cta" href="/services/">Back to Online Services</a>
+                </aside>
+            </div>
+        </div>
+    </div>
+</main>
+
+<section id="links2">
+    <div class="section-container">
+        <div class="link-item white"><a href="/about_us/directory/">Contact Us</a></div>
+        <div class="link-item white"><a href="/disclaimer/">Disclaimer</a></div>
+        <div class="link-item white"><a href="/privacy/">Privacy Notice</a></div>
+    </div>
+</section>
+<a href="#top" class="back-to-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M12 7l-6 6h4v4h4v-4h4z" fill="currentColor"></path>
+  </svg>
+</a>
+<script src="/template/js/responsive.js"></script>
+<footer>
+    <div class="footer"> 
+  <ul>
+    <li>&copy; 2025 PHILIPPINE HEALTH INSURANCE CORPORATION</li>
+  </ul>
+</div></footer>
+</body>
+</html>
+

@@ -1,0 +1,7556 @@
+[Page 1]
+Republic of the Philippines
+PHILIPPINE HEALTH INSURANCE CORPORATION
+9 Citystate Centre, 709 Shaw Boulevard, Pasig City
+C(02) 8662-2588 ©www.philhealth.gov.ph
+n PhilHealthOfficial X teamphilhealth
+.^PhllHeafth
+i
+Yoor Partner in Health
+PHILHEALTH CIRCULAR
+No. 70^-
+AT T. DRUG DISPENSING FACILITIES, HEALTHCARE
+INSTITUTIONS/PROVIDERS,
+AND
+ALL
+OTHERS
+CONCERNED
+TO
+Nationwide Implementation of PhilHealth Guaranteed
+and Accessible Medications for Outpatient Treatment
+SUBJECT
+:
+fPhilHealth GAMOTI (Revision i)
+I.
+RATIONALE
+In compliance with the Universal Health Care Act, PhilHealth shall implement
+an outpatient drug benefit^ to reduce the burden of pharmaceutical expenses
+upon Filipino families by covering outpatient medications, and expanding
+access points through the engagement of pharmaceutical service entities to be
+part of a comprehensive outpatient benefit.
+PhilHealth Circular (PC) No. 2023-0029: Implementing Guidelines for the
+Outpatient
+Drug
+Benefit
+Package
+enables
+the
+implementation
+of
+the
+PhilHealth Guaranteed and Accessible Medications for Outpatient Treatment
+(PhilHealth GAMOT) through drug dispensing facilities under
+a contract
+Health Care Provider Network (HCPN).
+By virtue of PhilHealth Board Resolution No. 3019 s. 2025 and PhilHealth
+Board Resolution No. 3161 s. 2026, this policy allows the implementation of
+PhilHealth GAMOT by directly engaging drug dispensing facilities throughout
+the country. PhilHealth GAMOT shall be a component of the comprehensive
+outpatient care coverage in support of achieving UHC.
+OBJECTIVES
+This PhilHealth Circular aims to
+outline
+rules for directly engaging drug
+dispensing facilities.
+A.
+Identify qualified beneficiaries and define benefit package; and
+B.
+Provide specific rules on engaging the providers, availing the benefit,
+provider
+payment
+mechanisms,
+risk
+sharing
+arrangements,
+and
+monitoring of the GAMOT facility’s performance.
+‘Sec. 6(b), Republic Act No. 11223
+Page 1 of 28
+
+
+[Page 2]
+SCOPE
+III.
+This PhilHealth Circular encompasses the rules governing access to outpatient
+drugs
+through
+directly
+engaged
+drug
+dispensing
+facilities.
+This
+policy
+identifies drugs subject to PhilHealth coverage.
+DEFINITION OF TERMS
+IV.
+A.
+Authorized
+Physician
+-
+accredited
+physician
+with
+a
+PhilHealth
+GAMOT Application account.
+B.
+Drug Dispensing Facility - any establishment carrying on the retail
+business of sale of drugs and medicines to customers, with a license to
+operate (LTO) as a drug retailer from the Food and Drug Administration
+(FDA) or the Departmentof Health (DOH).
+C.
+First-lineAnti-TB Drugs - a standardfixed-dosecombination (FDC)
+or
+single-drug
+formulation
+used for
+the
+primary
+treatment
+of
+drug-susceptible tuberculosis as defined in the Department of Health
+National TB Control Program (NTP) Manual of Procedures (MOP) 6th
+edition and its subsequent revisions.
+D.
+Fixed Fee Schedule
+-
+a
+set
+of standard
+rates
+per
+specific drug
+preparation to be dispensed and shall be the basis of the reimbursable
+cost to the GAMOT Facility.
+E. GAMOT Application (GAMOT App)
+-
+a
+software
+that
+can
+be
+interoperable
+with
+existing
+operating
+systems,
+used
+to
+prescribe
+medications,
+validate
+prescriptions,
+record
+dispensing,
+and
+monitor
+performance of GAMOT Facilities, as applicable
+F.
+GAMOT Availment
+Slip (GAS)
+-
+a form
+that
+is
+automatically
+generated
+for
+each
+transaction which
+contains
+information
+on
+the
+dispensed medications, amount covered by PhilHealth, and remaining
+benefit coverage under this benefit
+G. GAMOT
+Facility
+-
+a drug
+dispensing
+facility
+that
+is
+engaged by
+PhilHealth to provide the contents of the outpatient drug benefit package
+H. GAMOT List
+- a list of essential medications, as referenced from the
+latest edition of the Philippine National Formulary (PNF) unless explicit
+exception^ is granted by the Corporation for specific drugs, used in the
+outpatient management of conditions.
+I.
+Inappropriate Polypharmacy
+- the condition when
+one
+or more
+medicines are prescribed that are not or no longer needed. This occurs
+when
+(a)
+there
+is no evidence based indication,
+the
+indication
+has
+expired or the dose is unnecessarily high; (b) one or more medicines fail
+m
+yj>-
+oa
+“Section 37, Republic Act No. 7875: National Health Insurance Act of 1995
+Page 2 of 28
+
+
+[Page 3]
+to achieve the therapeutic objectives they are intended to achieve; (c)
+one, or the combination of several medicines cause ADRs, or put the
+patient at a high risk ofADRs or because (d) the patient is not willing or
+able to take one or more medicines as intended.
+J.
+Molecules
+- the chemical or generic name of a particular drug or
+medication.
+K.
+Outpatient Drugs - the drugs or medications used in the management
+of outpatient disease conditions.
+L.
+Outpatient Services - health services that do not require the overnight
+or 24-hour admission/confmement of patients in a health facility for case
+management.
+M. Pharmacy Chain
+- drug dispensing facilities with multiple branches,
+managed and organized by partnerships or corporations.
+N.
+PhilHealth GAMOT
+- PhilHealth’s outpatient drug benefit package
+which covers select medications used in the outpatient case management
+and
+shall
+function
+as
+the
+pharmaceutical
+service
+delivery
+arm
+of
+PhilHealth’s outpatient benefits.
+It shall be referred to
+as PhilHealth
+Guaranteed and Accessible Medications for Outpatient Treatment
+or
+PhilHealth GAMOT.
+O. Primary Care Clinic or PC Clinic
+- accredited public or private
+healthcare provider offering primary care services, in accordance with
+PhilHealth Circular No. 2024-0013 and its succeeding
+revisions. PC
+Clinic is currently referred to as a YAKAP Clinic.
+P.
+Polypharmacy - defined as the routine use offive or more medications
+at the same time.
+Q. Standalone Drug Dispensing Facility - a health facility whose sole
+function is to dispense medications and is not part of another health
+facility
+such
+as
+a hospital
+or primary
+care
+facility and/or
+not yet
+accredited for other PhilHealth benefits.
+■tFI
+R.
+TB-DOTS Facility -
+a health facility accredited by PhilHealth
+to
+provide directly observed treatment short-course (DOTS) services for
+tuberculosis patients.
+S.
+TB-DOTS Authorized Physicians - an accredited physician affiliated
+with a TB-DOTS Facility authorized to prescribe first-line anti-TB drugs
+using the GAMOT App.
+T.
+Unique Prescription Security Code (UPSC) - a computer-generated
+code which provides a unique identifier to a GAMOT prescription issued
+by an authorized physician.
+§
+Q
+Page 3 of 28
+
+
+[Page 4]
+V.
+POLICY STATEMENTS
+A.
+Benefit Package
+1.
+All Filipinos by virtue of the UHC Act and member-foreign nationals
+with qualifying contributions, and their duly qualified dependents shall
+be eligible to avail of PhilHealth GAMOT.
+a.
+Filipinos
+and
+qualified
+foreign
+nationals
+not yet registered to
+PhilHealth may
+register
+at any Local Health Insurance
+Office
+(LHIO) or PhilHealth Express outlet nationwide,
+b. A PhilHealth Identification Number (PIN) shall be the basis for
+verification of PhilHealth membership, as well as recording and
+tracking of the consumption of the benefit.
+2.
+PhilHealth
+GAMOT
+shall
+cover
+select
+medications
+used
+in
+the
+outpatient management of various health conditions,
+a.
+The GAMOT List shall enumerate the specific medications covered
+under PhilHealth GAMOT (Annex A.i: GAMOT List),
+b. Each medication preparation included in the GAMOT List shall
+correspond to a fixed fee (Annex A.2: GAMOT Fixed Fee Schedule),
+c.
+The GAMOT List and
+its fixed fee schedule may be subject to
+revision
+as the benefit expands
+or as deemed necessary. Each
+revision of the GAMOT List shall be publicly disseminated through
+a supplemental PhilHealth Circular.
+3.
+PhilHealth GAMOT shall NOT cover the following:
+a.
+Medications
+intended
+for
+consumption
+during
+the
+period
+of
+confinement and during outpatient emergency care;
+A
+b. Medications preferred by the beneficiary that are priced above the
+GAMOT
+fixed
+fee
+schedule
+unless
+the GAMOT
+Facility
+shall
+dispense these medications at the agreed-upon fixed fee;
+c.
+Medications covered by other outpatient benefits, except Outpatient
+TB-DOTS Package (PC No. 2014-0014) and Outpatient Mental
+Health Package (PC No. 2023-0018); and
+<0
+1
+o
+d.
+Medications included in PNF but NOT included in GAMOT List,
+unless explicit exception is granted by the Corporation.
+D
+B. Provider Engagement
+1.
+Accreditation of GAMOT Facilities
+Page 4 of 28
+
+
+[Page 5]
+a.
+The following FDA and/or DOH-licensed facilities as drug retailer
+shall be eligible to apply for PhilHealth accreditation to operate as a
+GAMOT Facility:
+a.i. Retail drug stores or pharmacies;
+a.2. Hospital pharmacies;
+a.3. Primary care facilities with drug dispensing capacity; and
+a.4. Any other drug dispensing facilities
+b.
+Currently accredited health facilities that opt to apply as a GAMOT
+Facility shall submit an application for re-accreditation (additional
+service)
+with complete documentary requirements
+for GAMOT
+Facility as enumerated in the succeeding section,
+c.
+Pre-accreditation survey for applicant drug dispensing facility shall
+not be required.
+d. GAMOT Facilities shall be required to install and regularly maintain
+PhilHealth signage compliant with the specifications set by the
+Corporation in PC No. 0013, s. 2009 (New PhilHealth Signage) and
+its
+subsequent
+amendments,
+as
+further
+reinforced
+through
+PhilHealth Advisory No. 2023-0020 (Installation and Maintenance
+of PhilHealth Signages in All Accredited Facilities).
+d.i. GAMOT Facilities shall install the official PhilHealth YAKAP
+signage
+as
+reiterated
+under
+PhilHealth
+Advisory
+No.
+2025-0061 [Mandatory Signage Requirement for All YAKAP
+Providers (YAKAP
+Clinics, GAMOT and Cancer Screening
+Facilities)]
+and
+PhilHealth
+Advisory
+No.
+2026-0020
+(Supplemental
+Guidelines
+on
+PhilHealth
+YAKAP
+Signage
+Specifications);
+d.2. Signage
+display
+specifications for GAMOT Facilities
+with
+Mobile Pharmacy shall be issued through a separate issuance.
+e.
+During their periodic accreditation, GAMOT facilities shall ensure
+the availability of all committed molecules and preparations at all
+times. The GAMOT Facility shall post a list of available medicines in
+a conspicuous area within its premise and in any other available
+channels owned by the facility.
+e.i. A
+core
+set
+of medications
+in
+the GAMOT List shall
+be
+mandatoryfor all participating GAMOT Facilities to provide.
+e.1.1.
+GAMOT
+Facilities
+shall
+commit
+and
+maintain
+availability of at least one (1) preparation for every
+molecule listed under the Mandatory Commitment List
+(Annex A.3).
+(3Q
+mo
+<0
+A
+oQ
+e.i.2.
+Lack of capacity orfailure to maintain availability of at
+least one (1) preparation for each mandatory molecule
+Page 5 of 28
+
+
+[Page 6]
+shall
+serve
+as
+grounds for
+the
+denial
+of
+initial
+accreditation, suspension, or non-renewal as a GAMOT
+provider, notwithstanding the validity period of the
+facility’s accreditation.
+e.2. The PRO shall conduct annual compliance monitoring
+or
+routine facility
+visits
+to
+ensure
+continuous
+adherence of
+GAMOT Facilities to the Mandatory Commitment List and
+committed molecules and preparations.
+f.
+The GAMOT Facility shall display their regular operating hours,
+wherein the pharmacist shall be available in the facility to dispense
+the medicines covered by PhilHealth GAMOT at all times,
+f.i. Dispensing of PhilHealth GAMOT covered medicines
+shall
+coincide
+continuously
+and
+without
+interruption
+with
+the
+facility's regular operating hours.
+f.2. The GAMOT Facility shall not establish exclusive, restrictive,
+or
+limited
+timeframes for GAMOT dispensing
+within
+its
+established regular operating hours, except for dispensing of
+vaccines and adult vaccination, which shall be subject to the
+scheduling arrangement of the authorized GAMOT Facility.
+g.
+Select GAMOT Facility may be required to participate in retail price
+surveys and other costing activities, as needed. They are enjoined to
+participate to the fullest extent of their capabilities.
+h. For a select set of medications in the GAMOT List, relevant special
+FDA/DOH licenses shall be required,
+h.i. For Insulins: Dispense Vaccines and Biologicals; and
+h.2. For Vaccines: Dispense Vaccines and Biologicals, and Adult
+Vaccination.
+i.
+Modalities in dispensing of medicines such as mobile pharmacy
+and online ordering and delivery shall require relevant FDA/DOH
+LTO authorizationfor additional activity.
+i
+i.i.
+The operation of a mobile pharmacy requires authorization
+from
+the FDA based on
+existing policies and regulations,
+alongside a formal coordination and clearance from the Local
+Government Unit (LGU) and its Local Health Office prior to
+deployment.
+I
+8=S=
+mo
+i.2. For online ordering and delivery, only in-house delivery shall
+be accommodated under this policy; delivery via third-party
+delivery-hailing services is strictly prohibited,
+j.
+GAMOT Facilities operating alternative dispensing modalities (i.e.,
+online ordering and delivery
+services,
+or mobile pharmacies)
+oDJ
+Page 6 of 28
+
+
+[Page 7]
+without the requisite FDA/DOH authorization or licenses shall be
+reported
+to
+the FDA and
+be
+dealt with
+in accordance
+with
+applicable national laws, regulatory enforcement procedures, and
+the
+existing
+internal
+policies,
+rules,
+and procedures
+of the
+Corporation,
+k.
+All GAMOT Facilities shall adhere to Good Dispensing Guidelines,
+Good Storage and Distribution Practices (GSDP) for
+medical
+products, and the Philippine Practice Standards for Pharmacists,
+adopted or instituted by the FDA to ensure product quality, safety,
+and efficacy throughout the supply chain.
+1.
+All GAMOT Facilities shall maintain full compliance with
+all
+existing laws, guidelines, and regulations established by the FDA
+and other relevantregulatory bodies,
+m. All GAMOT Facilities shall strictly prohibit the display, affixing,
+printing, posting, or placement of the name, picture, image, motto,
+logo,
+color motif,
+initials,
+signature,
+or any other symbol or
+graphic
+representation
+associated
+with
+any
+public
+official—whether
+elected
+or
+appointed,
+national
+or
+local—on
+dispensed
+medicines,
+prescription
+packaging,
+signboards,
+billboards, posters, or promotional materials under or in relation
+with the Gj^OTProgram;
+n.
+All other accreditation processes not specifically detailed in this
+Circular shall follow indicated procedures outlined in the PC No.
+2023-0012 (Omnibus Guidelines on the Accreditation of Health
+Facilities [HFs] to the National Health Insurance Program) and its
+subsequent amendments, and other related issuances.
+2. DocumentaryRequirementsof GAMOT Facilities
+a.
+Interested drug dispensing facilities shall submit the following
+documentary requirements
+to
+the
+nearest
+PhilHealth
+Regional
+Office (PRO) or LHIO for initial accreditation, re-accreditation , and
+renewal:
+1
+a.i. Checklist of Documentary Requirements for GAMOT facility
+(Annex B: Checklist of Documentary Requirements for GAMOT
+Facility);
+a.2. Provider Data Record (PDR) for Health Facilities for GAMOT
+the
+PhilHealth
+website:
+(posted
+https://www.philhealth.gov.ph/);
+Facility
+on
+a.3. Notarized Performance Commitment for Health Facilities as a
+GAMOT
+Facility (posted on the official PhilHealth website;
+https://www.philhealth.gov.ph/);
+Page 7 of 28
+
+
+[Page 8]
+a.4- Copy
+of valid FDA/DOH
+License to Operate (LTO)
+as
+a
+drugstore,
+hospital
+pharmacy,
+or
+institutional
+pharmacy,
+including any FDA/DOH Licenses for authorized additional
+activities
+(e.g., Adult Vaccination,
+Dispense
+Vaccines
+and
+Biologicals, Online Ordering and Delivery, Mobile Pharmacy,
+etc.), as appropriate;
+a.5. GAMOT Commitment Form (Annex C) signed by Head of the
+Facility;
+a. 6. Certification of Compliance to IT Requirements signed by Head
+of the Facility. The specifications are prescribed in the Annex D:
+Information System Requirements and Specifications;
+a.7. Copy of BIR Certificate of Registration (COR) and valid Sales
+Invoice
+indicating
+non-VAT
+Registration
+for
+non-VAT
+facilities, as appropriate; and
+a.8. Additional requirements for facilities owned by partnerships
+and/or Corporations:
+a.8.1. Copy of the latest General Information Sheet;
+a.8.2. Certified True Copy ofArticles ofIncorporation; and
+a.8.3. Certified
+True
+Copy
+of
+the
+Franchise Agreement
+between thefranchisor andfranchisee.
+b. When applying for accreditation, GAMOT Facilities shall indicate
+the
+additional molecules and preparations they are capable of
+dispensing (Annex C: GAMOT Commitment Form), beyond the
+Mandatory Commitment list (Annex A.3).
+c.
+For
+any
+changes
+or
+updates
+to
+the
+specific
+molecules
+and
+preparations the GAMOT Facility
+is capable of dispensing, the
+GAMOT facility shall immediately notify its respective PRO or
+LHIO by submitting
+an updated GAMOT Commitment Form.
+Consequently, the Pharmacy Manager shall update as verified by
+the PRO, the facility's committed drug list within the GAMOT App
+to ensure system alignment,
+d.
+The GAMOT Facility shall declare and inform PhilHealth their
+regular operating hours and indicate in the GAMOT Commitment
+Form (Annex C).
+1
+yj>-
+mo
+<0
+e.
+Pharmacy Chains
+shall be allowed to submit the documentary
+requirements for all its facilities and branches to the PRO that has
+jurisdiction over its main headquarters.
+oQ
+3.
+Validity of Accreditation of GAMOT Facilities
+a.
+The accreditation shall be in consonance with the DOH or FDA
+LTO.
+Page 8 of 28
+
+
+[Page 9]
+b.
+Continuous accreditation, with a maximum of three (3) calendar
+years, may be granted
+unless
+earlier terminated, temporarily
+withdrawn, suspended or revoked by the Corporation,
+c.
+Initial application, re-accreditation, and renewal of accreditation of
+the GAMOT Facilities shall follow provisions of PC No. 2023-0012
+and its subsequent amendments. The following concerns regarding
+accreditation validity shall follow the rules of the same PhilHealth
+Circular:
+c.i.
+Revocation of LTO
+C.2.
+PhilHealth-imposed suspension
+C.3.
+Decisions on application
+C.4.
+Appeals and motions for reconsideration
+C.5.
+Grounds
+for
+grant or denial
+of accreditation, provisional
+accreditation and temporary withdrawal of application.
+C.
+Benefit Availment
+1.
+Both authorized physicians and GAMOT Facility shall have access to
+the GAMOT Application (GAMOT App) to prescribe and dispense
+medications under PhilHealth GAMOT, respectively.
+2. Pharmacy managers shall apply to gain access to the GAMOTApp by
+submitting
+user account creation form
+(Annex E: GAMOT User
+Account Management Form)
+to
+their respective PRO for account
+verification
+and by
+utilizing
+the
+self-registration module
+of the
+GAMOTApp.
+a.
+The pharmacy
+manager
+shall submit GAMOT User Account
+Management Form (Annex E) and register its pharmacist and
+delivery personnel (ifwith FDA/DOH LTO authorization for online
+ordering and delivery) to the GAMOTApp.
+a.i.
+Pharmacist account creation shall be subject to the declared
+personnel from
+FDA/DOH LTO
+and
+approval
+of
+the
+respective PRO ofthe GAMOTFacility; and
+a.2.
+Delivery Personnel, for facilities with additional activity for
+online ordering and delivery, shall provide Driver’s License.
+3. Authorized physicians shall apply to gain access to the GAMOTApp
+by utilizing the self-registration module of the GAMOT App or by
+submitting user account management form (Annex E: GAMOT User
+Account Management Form)
+to their respective PROs for account
+verification.
+o
+a.
+PhilHealth-accredited primary care physicians shall indicate the
+Name
+and
+PhilHealth Accreditation Number
+of their
+affiliated
+primary care benefit package provider when applying to gain access
+to the GAMOT App.
+Page 9 of 28
+
+
+[Page 10]
+b.
+In line with PC No. 2025-0017 Section V.B.4.b and c, PhilHealth
+shall limit the access
+to physician accounts for the PhilHealth
+GAMOT Application (PhilHealth Circular No. 2025-0013) to four
+(4) per Primary Care Clinic (PC Clinic) but may request more once
+exceeded the declared beneficiary limit subject to the approval of
+the Corporation.
+PC Clinics shall submit their signed Nomination Form for
+authorized physicians GAMOT App access (Annex F).
+b.i.
+4.
+TB-DOTS authorized physicians shall be granted GAMOT App Access
+upon
+system
+readiness
+and
+integration
+of DOH-Integrated
+TB
+Information System (ITIS) and PhilHealth Systems.
+a. A maximum of two (2) TB-DOTS authorized physicians affiliated
+with an accredited TB-DOTS Facility treating drug-sensitive TB
+cases
+shall
+be granted
+access
+to
+the GAMOT App and
+are
+authorized
+to prescribe only first-line anti-TB drugs through
+PhilHealth GAMOT.
+b. TB-DOTS authorized physicians shall apply to gain access to the
+GAMOT App
+by
+utilizing
+the
+self-registration module of the
+GAMOT App or by submitting user account management form
+(Annex E: GAMOT User Account Management Form) to their
+respective PROsfor account verification.
+5.
+The authorized physician and TB-DOTS authorized physicians shall
+ensure accurate and up to date personal information in their Provider
+Data Record (PDR) prior to GAMOTApp account creation.
+6.
+PhilHealth shall implement robust identity verification mechanisms,
+security
+standards,
+and
+authentication
+protocols
+to
+ensure
+the
+integrity,
+authenticity,
+and authorization
+of all
+registered
+users
+accessing the GAMOTApp.
+7. GAMOT App users shall maintain strict confidentiality over
+their
+account
+credentials
+(including
+usernames,
+passwords,
+and
+multi-factor authentication) and shall be solely accountable for all
+activities, data entries, transactions, and requests conducted through
+their
+account.
+Users
+shall immediately
+notify PhilHealth of any
+unauthorized
+access,
+suspected
+compromise,
+or
+security
+breach
+involving their account. PhilHealth shall not be liablefor any losses or
+damages arisingfrom a user's failure to maintain account security.
+rf
+Q
+IHSL
+.o
+8.
+Only medications prescribed by authorized physicians and TB-DOTS
+authorized physicians through the GAMOT App shall be covered by
+this benefit.
+Page 10 of 28
+
+
+[Page 11]
+a. Any tampering with, orfalsification of the GAMOTApp-generated
+Unique Prescription Security Code (UPSC) or its corresponding QR
+Code—specifically intended to obscure the UPSC, force or restrict a
+member
+to
+a
+specific
+health
+facility,
+or
+commit
+similar
+infractions—shall be referred
+to Legal
+Office for appropriate
+action and any additional actions deemed necessary in accordance
+with existing PhilHealth rules and regulations.
+9. Access
+to
+the GAMOT App shall be limited only
+to
+the regular
+operating hours of the YAKAP Clinic, TB-DOTS Facility, and GAMOT
+Facility.
+10. Authorized physicians, TB-DOTS authorized physicians, and GAMOT
+Facilities
+shall adhere
+to
+the
+specific
+guidelines
+set
+in PC No.
+2026-0018 (Guidelines on Expanding Access to Outpatient First-line
+Anti-TB Drugs through PhilHealth GAMOT) and
+its subsequent
+revisions.
+11. Prescription of Medications by Authorized Physicians
+a.
+The authorized physician and TB-DOTS authorized physician shall
+further
+confirm
+the
+beneficiary’s
+identity
+by
+requesting
+the
+beneficiary’s PhilHealth Identification Number (PIN) or any valid
+government-issued identification (ID) card (see Annex H for the
+complete
+list of acceptable
+identification) prior to prescribing
+medications.
+a.i.
+The authorized physician shall observe and follow special
+conditions for OFWs
+in
+the succeeding
+sections of this
+Circular as applicable.
+b. The authorized physician and TB-DOTS authorized physician shall
+abide by
+International
+Classification
+of Diseases
+10th
+Edition
+(ICD-10) coding standard —or any updated version that may
+subsequently replace or amend it— and shall accurately encode the
+appropriate diagnosis(es) for each prescription,
+c.
+The authorized physician and TB-DOTS authorized physician shall
+prescribe
+medications
+through
+the GAMOT
+App,
+and
+each
+prescription shall contain the following information;
+c.i.
+Date of prescription;
+C.2.
+Unique
+Prescription
+Security Code
+(UPSC)
+generated by
+GAMOT App;
+C.3.
+Beneficiary Name
+(Surname, Given Name, Middle Name,
+Extension);
+C.4.
+Age, Sex, and Address;
+C.5.
+Medications: Generic Name (in accordance with the RA 6675
+or the Generics Act of 1988), dosage strength, dosage form,
+quantity, and directions for medication use;
+C.6.
+Follow-up Date (if applicable); and
+s
+Page 11 of 28
+
+
+[Page 12]
+Physician’s Name, Physician’s signature, and license number.
+d.
+The absence of a physician’s signature and any inconsistencies
+with the prescription (e.g., varying instructions vs total quantity
+prescribed) shall invalidate the prescription and prompt a flag by
+the GAMOT Facility. Non-compliance with prescription quality
+standards
+shall
+be
+dealt
+with
+in
+accordance
+with
+existing
+PhilHealth rules and regulations,
+e. Any revisions or cancellation of an existing prescription shall be
+accomplished through the GAMOT App.
+f.
+A copy of
+the prescription, containing all the above-mentioned
+information shall be provided to the beneficiary. This shall be done
+by either directly printing the prescription from the GAMOT App,
+manually
+(handwritten)
+replicating
+the
+prescription,
+or
+the
+authorized physician shall send a digital copy of the prescriptionto
+the beneficiary (Annex G: GAMOT App-Generated Prescription
+Template),
+g. The following medications shall be prescribed only up to maximum
+quantity, unless explicit exemption is granted by the Corporation:
+c.y.
+Maximum Quantity That Can Be Prescribed
+Medicine
+Three (3) months
+Maintenance
+medications
+Non-steroidal
+anti-inflammatory
+drugs (NSAIDs)
+First-line anti-TB
+drugs
+One (1) week
+Prevailing guidelines based on PC No.
+2026-0018 (Guidelines on Expanding Access
+to Outpatient First-line Anti-TB Drugs
+through PhilHealth GAMOT) and its
+subsequent revisions.
+Prevailing clinical practice guidelines (CPGs)
+approved by the DOH, DOHprogram
+policies and guidelines, the Omnibus Health
+Guidelines (OHG), and quality standards
+established by the Corporation, as applicable
+or available.
+Other medications
+i
+fl
+Table 1: Maximum Prescription Quantity
+ra
+a
+h. Authorized physicians and TB-DOTS authorized physicians may
+prescribe medication refills when necessary.
+i.
+Prior to issuing any new prescription, authorized physicians shall
+check for any existing active prescriptions for the beneficiary and
+carefully review all included molecules and preparations,
+i.i.
+In
+cases
+wherein
+there
+are
+no
+active
+prescriptions,
+the
+authorized physician can prescribe the intended medicines.
+o
+ii.
+Page 12 of 28
+
+
+[Page 13]
+i.2. If active prescriptions
+exist, the authorized physician shall
+review the prescription where:
+i.2.1. If the active prescription already includes molecule(s)
+with
+the
+appropriate
+dosage
+or
+preparation,
+the
+authorized
+physician
+shall honor
+the
+existing
+active
+prescription.
+i.2.2. If
+the
+active
+prescription
+includes
+molecule(s)
+but
+requires different dosage or preparation and has not yet
+been
+partially
+availed,
+the authorized physician shall
+revise the active prescription to reflect the new dosage or
+preparation. If the active prescription has already been
+partially availed, then the authorized physician shall
+cancel the active prescription and issue a new one.
+i.2.3. If the active prescription does not include niolecule(s)
+intended for prescription, the authorized physician can
+issue a new prescription for the unlisted niolecule(s)
+j.
+Succeeding
+prescription
+of
+medicines
+that
+were
+previously
+dispensed shall only be allowed within a threshold relative to the
+expected
+consumption
+date
+of
+the
+dispensed
+medicine
+as
+determined by the GAMOT App.
+k.
+Prescribed medications by an authorized physician for their own
+personal use (self-prescription) shall be eligiblefor reimbursement
+under the GAMOT program and shall be subject to post-audit.
+1. A PhilHealth-accreditedphysician who holds valid credentials as
+both a licensed Physician and a licensed Pharmacist shall not
+exercise both prescribing and dispensing functions for the same
+patient within the same medical encounter, treatment cycle, or
+prescription transaction processed through the GAMOT App. Any
+attempt to bypass or circumvent this policy shall constitute
+a
+violation of these terms and may result in suspension of user
+account and PhilHealth accreditation.
+1
+m. Authorized physicians and TB-DOTS authorized physicians shall
+abide by the highest standards of medical care. Physicians found
+engaging in unethical or fraudulent activities shall be subject to
+sanctions in accordance with applicable guidelines and regulations
+of PhilHealth,
+Professional
+Regulation
+Commission,
+and
+other
+regulatory bodies.
+12. Dispensing Medicines by GAMOT Facilities
+a.
+GAMOT Facilities shall serve all PhilHealth beneficiaries availing of
+PhilHealth GAMOT subject to availment rules.
+m
+m©
+<0
+cr?
+as-
+■i
+b.
+Beneficiaries
+can
+avail
+medications
+covered
+under
+PhilHealth
+GAMOT at any GAMOT Facility.
+Page 13 of 28
+
+
+[Page 14]
+c. A GAMOT
+Facility’s
+refusal
+to
+serve
+any beneficiary
+shall be
+grounds
+for
+investigation.
+PhilHealth beneficiaries
+shall notify
+PhilHealth
+for
+any
+instance
+of
+refusal
+through
+official
+communication channels.
+d.
+Prior to dispensing medications, GAMOT Facility shall verify the
+authenticity of transaction through any government-issued ID card
+(see Annex Hfor the complete list of acceptable identification) and
+the prescription,
+d.i. In cases when the consultation is conducted remotely and the
+beneficiary does not possess a physical copy of the prescription,
+the
+beneficiary
+shall
+provide
+the
+UPSC
+and
+any
+government-issued ID card to the GAMOT Facility.
+d.2.7n cases of the beneficiary's incapacity to personally claim the
+medications, a duly authorized representative may be allowed
+to claim on their behalf
+d.2.1. The following
+individuals
+are permitted
+to
+act
+as
+authorized representatives:
+d.2.1.1.
+A
+member
+of
+the
+beneficiary’s
+immediate
+household;
+d.2.1.2.
+An individual living within the same residence
+as the beneficiary; or
+d.2.1.3.
+The
+designated
+attending
+personal/home
+health care provider of the member.
+d.2.2. In no case shall an employee, staff, or personnel of the
+accredited
+GAMOT
+facility
+act
+as
+an
+authorized
+representative for a beneficiary, unless they qualify
+under Section V items C.l2.d.2.i.i.
+(as an immediate
+household member).
+d.2.3. Transactions governed by the dispensing protocols for
+closed
+and
+institutional
+settings
+shall follow
+the
+provisions in Section V.C.14.
+d.3. For minor dependent availing GAMOT benefit, the principal
+member
+shall
+claim
+the
+medications.
+If claimed
+by
+an
+individual other than the principal member, an authorization
+letter and a valid government-issued ID from the principal
+member are mandatory for upload,
+e.
+For GAMOT Facilities with FDA/DOH LTO authorization for
+additional
+activity
+specifically for
+the
+online
+ordering
+and
+delivery, the following shall be additionally required entries to the
+GAMOTApp for every dispensing instance:
+Q
+OQ
+Sign-offfrom delivery personnel; and
+e.i.
+Page 14 of 28
+
+
+[Page 15]
+e.2.
+Photo documentation of receipt of patient or authorized
+representative.
+f.
+If any form of inconsistencies to the prescription is present, the
+pharmacist may seek confirmation with the authorized physician
+regarding the authenticity of the prescription. At the same time, the
+pharmacist reserves the right to withhold the dispensing of any
+inappropriate medications that have been prescribed (e.g., drug
+interactions,
+allergic
+reactions)
+and
+instruct the beneficiary to
+return to the authorized physician for appropriate action.
+GAMOT Facility shall dispense prescribed anti-infectious, vaccines,
+and other medications within two (2) days, seven (7) days, and two
+(2) weeks,
+respectively, from the date
+of GAMOT prescription
+issuance
+to
+the
+beneficiary.
+Beyond
+the
+claiming
+period,
+the
+medications can still be dispensed by the pharmacy but paid out of
+pocket. The GAMOT prescription shall be updated by the authorized
+physician if the medications remain medically necessary,
+g.i.
+Upon
+initial
+claiming
+of
+the
+medication,
+the GAMOT
+prescription shall remain valid for coverage in the GAMOT
+App for 90 days from the date of prescription.
+g.2.
+All GAMOT prescriptions shall automatically be cancelled in
+the GAMOT App after 90 days from the date of prescription.
+h.
+The PC Clinic and GAMOT Facility shall adhere to the existing
+provisions of PC No. 2026-0007 [Clinical and Pharmaceutical
+Standards
+for
+PhilHealth
+Yaman
+ng
+Kalusugan
+Program
+(YAKAP)] and its subsequent revisions.
+i.
+The GAMOT Facility shall dispense the prescribed medication(s) to
+the beneficiary either as partial or complete course of medication,
+i.i.
+A maximum of one (1) monthly provision for at least one (1)
+maintenance medication
+in the same prescription can be
+dispensed.
+i.2.
+The GAMOT Facility may dispense the succeeding one
+(1)
+month provision of maintenance medication, two (2) weeks
+from the date of the previous dispensing.
+g-
+a
+If there are
+still remaining un-dispensed medications, the
+GAMOT prescription shall remain valid for subsequent visits
+to any GAMOT Facility until full quantity is dispensed.
+Anti-infectious medications shall always be dispensed in full,
+within the claiming period, if not previously availed.
+1.3-
+oQ
+1.4.
+First-line anti-TB drugs dispensing
+rules shall follow
+the
+prevailing guidelines under PC No. 2026-0018 (Guidelines
+1.5-
+Page 15 of 28
+
+
+[Page 16]
+on Expanding Access to Outpatient First-line Anti-TB Drugs
+through PhilHealth GAMOT) and its subsequent revisions.
+i.6.
+Maximum
+dispensing
+limits for
+other medications
+shall
+adhere to the provisions under PC No. 2026-0007 [Clinical
+and Pharmaceutical Standards for PhilHealth Yaman Ng
+Kalusugan Program (YAKAP)] and its subsequent revisions,
+j.
+GAMOT
+Facilities
+possessing
+a
+valid FDA/DOH LTO
+with
+authorization for additional activity for vaccine dispensing and
+administration—specifically
+Adult
+Vaccination
+and
+Dispense
+Vaccines and Biologicals—shall be permitted to engage
+in
+the
+dispensing and administration of vaccines,
+j.i.
+GAMOT
+Facilities
+must
+document
+every
+immunization
+instance within the GAMOT App;
+j.2.
+The GAMOT Facility shall upload a clear, legible digital copy
+of the beneficiary's updated vaccination record;
+j.3.
+The uploaded vaccination record must explicitly display the
+following:
+Vaccine product label;
+Manufacturing lot number sticker or batch number
+sticker corresponding directly to the vial or pre-filled
+syringe utilized;
+Clear and
+legible Full Name with signature and
+license number of the Healthcare Professional that
+administered
+the
+vaccine
+(i.e.,
+Physician,
+Nurse,
+Midwife, or Certified Immunizing Pharmacist); and
+Date of vaccination.
+J-3-1-
+j.3.2.
+j-3-3-
+J-3-4-
+j.4.
+This systematic upload serves as the primary, non-negotiable
+proof of actual
+clinical
+administration. Any
+transaction
+lacking and/or mismatched uploaded vaccination verification
+details shall be flagged as non-compliant and transitioned to
+Return to GAMOT Facility (RTF) status,
+k.
+Consequently,
+the
+dispensing
+of
+insulin
+and
+other
+temperature-sensitive therapeutic biological products shall only be
+allowed in GAMOT Facilities possessing a valid FDA/DOH LTO
+with
+an
+authorization for
+the
+additional
+activity:
+Dispense
+Vaccines and Biologicals.
+UJ>-
+Gi
+‘€0
+1.
+A GAMOT Facility
+Pharmacist
+is
+authorized
+to
+dispense
+a
+prescription intended for his or her own use, provided that the
+issuing authorized physician is a distinct individual and not by the
+pharmacist themselves.
+Page 16 of 28
+
+
+[Page 17]
+13. Special
+rule on
+the availment of PhilHealth GAMOT Benefit for
+departing or outbound Overseas Filipino Workers (OFWs)
+a.
+Prior to the prescribing and dispensing of any medications under
+the PhilHealth GAMOT benefit package following the special rules
+for OFWs, the beneficiary’s membership status must be verified
+andfully updated:
+The OFW must ensure
+that their Member Data Record
+(MDR), PhilHealth Member Portal, or eGovPH Super App
+reflects their current member type as a migrant worker
+(land-based or sea-based OFW).
+a.i.
+For member type updating,
+it shall be performed via the
+PhilHealth Member Portal or through any Local Health
+Insurance Office (LHIO) prior to scheduling a consultation
+with a YAKAP Clinic provider.
+Once the necessary update and verification have been made,
+the GAMOT App shall override the standard prescribing
+and dispensing validation and enable the special provisions
+on prescribing and dispensing limitsfor OFWs.
+a.2.
+a.3.
+b.
+To ensure
+clinical safety, accurate diagnosis, and appropriate
+treatment plans, the following strict conditions for availment shall
+apply:
+b.i.
+The actual OFW member must personally appear at the
+YAKAP
+Clinic
+for
+the
+empanelment
+and
+medical
+consultation, and must personally receive the dispensed
+medications to the GAMOT Facility. Availment through an
+authorized representative or proxy is strictly prohibited.
+b.2.
+The GAMOT benefit under this special rule shall only be
+availed of prior to the member's departure. This ensures
+that
+the
+authorized physician can conduct a thorough,
+face-to-face physical and clinical assessment before
+the
+member leaves the country.
+#
+(uy^
+c. An
+authorized
+physician
+and
+GAMOT
+Facility
+may
+issue
+maintenance medications included in the approved GAMOT listfor
+an OFW member, subject to the distinct rules below:
+Rules on Prescribing for authorized physician
+c.i.i.
+The
+authorized
+physician
+shall
+conduct
+a
+face-to-face clinical assessment of the actual OFW
+member prior to their departure.
+c.1.2.
+The GAMOT prescription shall be strictly based on
+the declared deployment duration indicated in the
+iS
+Ha,
+wo
+<o
+$
+c.i.
+o ^
+n
+Page 17 of 28
+
+
+[Page 18]
+member's deployment document with the following
+maximum prescribing limits:
+c.i.2.1.
+For Land-based OFWs, a maximumof three
+(3)
+months'
+worth
+of
+maintenance
+medications;
+c.1.2.2. For Sea-based OFWs, a maximum of twelve
+(12)
+months'
+worth
+of
+maintenance
+medications.
+c.1.3.
+The authorized physician must upload any of the
+following to the GAMOT App during prescribing as
+mandatory
+proof
+of
+the
+deployment
+and
+its
+duration:
+c.1.3.1.
+Recently issued OFWPass by Department of
+Migrant Workers (DMW);
+c.1.3.2. Deployment
+certification
+from
+the
+Manning/Recruitment Agency or Employer
+(Annex
+I:
+Deployment
+Certification
+Template); or.
+c.1.3.3. Any equivalent proof of deployment shall be
+land-based
+accepted
+Balik-Manggagawa OFWs.
+for
+Rules on Dispensingfor GAMOT Facility
+c.2.1. Prior to dispensing, the pharmacist shall access the
+GAMOT App and use
+the uploaded deployment
+document as a mandatory cross-reference to verify
+the permitted medication volume and deployment
+duration:
+C.2.
+c.2.1.1.
+For Land-based OFWs, up to the declared
+duration, capped at a maximum ofthree (3)
+months' supply.
+c.2.1.2.
+For Sea-based OFWs, up
+to the declared
+duration, capped at a maximum of twelve
+(12) months' supply.
+c.2.2. The GAMOT Facility shall dispense the prescribed
+medications subject to the maximum annual benefit
+limit (ABL) ofPhp 20,000 per beneficiary.
+c.2.2.1.
+Once
+the
+beneficiary’s
+ABL
+is
+fully
+consumed, any excess amount shall be paid
+by the beneficiary as Out-of-Pocket (OOP).
+-•^SS3
+0
+ra
+a
+mo
+<0
+c.2.2.2. The
+GAMOT
+Facility
+shall
+charge
+the
+beneficiary for the excess volume strictly in
+Page 18 of 28
+
+
+[Page 19]
+accordance with
+the established fixed fee
+schedule,
+unless
+the
+beneficiary prefers
+medications
+priced
+above
+the fixed fee
+schedule.
+c.2.3. The
+GAMOT
+Facility
+must
+ensure
+that
+the
+medications are personally received by the actual
+OFWmember before their departure,
+d.
+In the event that compliance to the special rules for OFWs
+is
+unmet, they shall be considered as a regular beneficiary wherein
+the regular prescribing and dispensing rules shall apply.
+14. Dispensing Protocols for Closed and Institutional Settings under
+PhilHealth GAMOT
+a. Dispensing
+under
+PhilHealth
+GAMOT
+within
+closed
+and
+institutional settings—such as correctional facilities, workplaces,
+and educational institutions—is permitted subject to full statutory
+compliance:
+a.i.
+In accordance with the Philippine Pharmacy Act (RA 10918)
+and FDA regulations, medication dispensing remains
+the
+exclusive responsibility of a licensed Pharmacist attached to
+an accredited GAMOT Facility holding a valid FDA/DOH
+LTO;
+a.2.
+Non-medical administrators, wardens, school officers, and
+corporate management personnel are strictly prohibited
+from
+dispensing,
+repackaging,
+or
+relabeling
+GAMOT
+medications;
+a.3.
+The Head of a closed or institutional setting shall formally
+designate an authorized representative—who must be
+an
+in-house healthcare provider (e.g., a company doctor/nurse
+for workplaces, a school doctor/nurse for schools,
+or
+a
+correctional
+healthcare
+practitioner
+for
+correctional
+facilities)—to receive the batched GAMOT medications.;
+a.4.
+The
+authorized
+representative
+shall
+avail
+and
+transact
+directly at the GAMOT Facility counter, or through mobile
+pharmacy
+and
+delivery
+modalities,
+subject
+to
+the
+appropriate
+FDA/DOH
+LTO
+additional
+activity
+authorization.
+yj>-
+P
+I
+a.5.
+The following shall be uploaded through the GAMOTAppfor
+every dispensing instance per member availing under closed
+and institutional settings:
+a.5.1.
+Letter from
+the Head of closed and
+institutional
+settings appointing the authorized representative;
+Page 19 of 28
+
+
+[Page 20]
+a.5.2. Authorization Letter signed by the member indicating
+that the authorized representative will receive the
+medicine/s on behalf of the member;
+a.5.2.1. In
+case
+the
+member
+availing
+PhilHealth
+GAMOT is a minor, an authorization letter
+and a valid government-issued ID from the
+principal member are mandatory; and
+a.5.3. Government-issued
+ID
+of
+the
+member
+and
+the
+authorizedrepresentative.
+a.6.
+The dispensing GAMOT Facility shall be held accountablefor
+all of the availment and transactions committed,
+b. Medications
+must
+be
+individually
+unit-dosed,
+sealed
+in
+patient-specific packages by the dispensing GAMOT Facility, and
+transported in tamper-evident, temperature-controlled containers
+to ensure cold-chain integrity where required,
+c. A copy of the GAMOT Availment Slip (GAS) must be provided to
+the beneficiary,
+d.
+The
+actual
+handover,
+distribution,
+or
+administration
+of
+medications to individual beneficiaries shall be executed by the
+institutions’ authorized representative and logged in an official
+Institutional Patient Logbook,
+d.i. The Institutional Patient Logbook must contain:
+d.1.1. Beneficiary Full Name and PIN;
+d.1.2. Contact number;
+d.1.3. Medications received (molecule, preparation and form,
+quantity);
+d.1.4. Date of handover;
+d.1.5. Signature of the Member (or principal member, if the
+beneficiary is a minor); and
+d.1.6. Full Name and signature of the institution’s authorized
+representative.
+d.2. The GAMOT Facility,
+in coordination with the closed and
+institutional settings, shall secure a copy of the Institutional
+Patient Logbook to ensure all medications are received and
+distributed accordingly to the intended beneficiary.
+d.3. The Institutional Patient Logbook containing distribution and
+handover
+documentation
+of
+medications
+in
+closed
+and
+institutional
+settings
+shall
+strictly
+uphold
+patient
+confidentiality and data privacy in accordance with Republic
+Act No.
+10173
+(Data
+Privacy Act
+of 2012) and
+relevant
+National Privacy Commission (NPC) issuances.
+0
+0
+a
+mo
+Page 20 of 28
+
+
+[Page 21]
+d.4- The Institutional Patient Logbook shall be maintained with
+rigorous
+administrative,
+physical,
+and
+technical
+security
+safeguards by the accredited GAMOT Facility and institution.
+Physical logbooks shall be stored in secure, locked containers
+accessible
+only
+to authorized healthcare personnel,
+while
+digital
+versions
+must
+be
+maintained
+within
+encrypted,
+password-protected databases.
+d.5. Both the GAMOT Facility and the institution shall ensure that
+all records within the logbook are securely retained for a
+mandatory
+minimum
+period
+of five
+(5)
+years.
+Upon
+expiration, records shall be disposed of securely to prevent
+unauthorized access or disclosure.
+d.6.Any
+verified breach
+of confidentiality,
+unauthorized
+data
+exposure, or non-compliance with data privacy standards
+shall be dealt with in accordance with applicable laws and
+existing PhilHealth rules and regulations,
+e.
+PhilHealth reserves the right to further examine, validate, and
+cross-verify
+the GAMOT App transaction
+records against
+the
+Institutional Patient Logbook for closed and institutional setting
+dispensing and availment.
+f.
+Discrepancies between GAMOT claim submissions. Institutional
+Patient
+Logbook,
+other
+documentary
+requirements—or
+any
+instance of loose, unlabeled bulk drug distribution, temperature
+excursions
+during
+transit,
+or
+compromise
+of
+drug
+packaging—shall
+be
+dealt
+with
+in
+accordance
+with
+existing
+PhilHealth rules and regulations.
+15. Product Replacement and Return ofDispensed Medications
+a. Pursuant to the Consumer Act of the Philippines (Republic Act No.
+7394), consumers possess an absolute right to remedy and redress
+for defective goods. In the context of pharmaceutical services
+under
+the PhilHealth GAMOT Benefit,
+the accredited GAMOT
+facility is obligated to immediately replace medications without
+incurring additional cost or benefit deduction under any of the
+following conditions:
+a.i.
+The
+medication
+dispensed
+is
+verified
+to
+be
+counterfeit,
+adulterated, or misbranded;
+a
+mo
+<0
+6 K
+a.2. The product’s expiration date has already lapsed at the itme
+of dispensing, or its remaining shelf-life fails tofully cover the
+entire prescribed medication period; or
+a.3. The product exhibits manufacturing imperfections,
+broken
+seals, or physical defects prior to leaving thejacility.
+Page 21 of 28
+
+
+[Page 22]
+b. In accordance with Department of Trade and Industry (DTI)
+policies and guidelines, the standard consumer right to exchange
+goods does not apply to non-defective pharmaceutical products,
+b.i.
+If the dispensed medication is in perfect condition, authentic,
+and possesses an
+expiration
+date
+that safely covers
+the
+prescribed medication period, the GAMOTfacility may refuse
+replacement requests based on consumer "change of mind,"
+surplus allocation, or patient non-adherence.
+b.2. Once health-sensitive items leave the pharmacy's physical
+custody, their storage history can no longer be verified. To
+protect
+public
+health
+and
+maintain
+product
+safety
+frameworks, GAMOT Facilities cannot restock or re-dispense
+returned medications.
+b.3. Commercial goodwill or voluntary replacement shall not be
+extended if it violates FDA safety standards or compromises
+the clinical integrity of the program.
+D. Payment Mechanism
+1.
+PhilHealth GAMOT
+shall
+be
+reimbursed
+to
+the GAMOT
+Facility
+following
+the
+fixed
+fee
+schedule (Annex A.2: GAMOT
+Fixed Fee
+Schedule).
+2.
+PhilHealth
+GAMOT
+shall
+apply
+an
+annual
+benefit
+limit
+(ABL)
+amounting to Twenty Thousand Pesos (Php 20,000.00).
+a.
+Beneficiaries shall not incur out-of-pocket (OOP) payment until the
+ABL is fully consumed,
+b. The ABL may
+be
+adjusted
+subsequently
+as approved by
+the
+PhilHealth Board through a supplemental PhilHealth Circular.
+t
+3.
+In line with PC No. 2026-0018 (Guidelines on Expanding Access to
+Outpatient First-line Anti-TB Drugs through PhilHealth GAMOT),
+first-line anti-tb drugs dispensed shall not be deductible from the
+member's ABLfor outpatient medicines.
+E. Risk Sharing Arrangement
+-Si
+<8
+1.
+Upon the full consumption of the ABL, the cost of medicines shall be
+shouldered by the beneficiary. The GAMOT Facility shall charge the
+beneficiary in accordance with the fixed fee, unless the beneficiary
+prefers branded medications that are priced above the GAMOT fixed
+fee schedule. The availment rules for dispensing quantity shall also be
+waived upon full consumption of the ABL.
+2.
+Beneficiaries shall be informed of the remaining balance of their ABL
+through the GAMOT Availment Slip (GAS) (refer to Annex J: GAMOT
+Page 22 of 28
+
+
+[Page 23]
+Availment Slip Sample). GAMOT Facility shall provide the beneficiary
+with GAS at each dispensing instance.
+3. The ABL shall be reset to the maximum amount every start of the
+calendar year on the 1st day of January. Any unused balance from the
+previous year shall not be added to the ABL upon reset.
+4. The GAS shall be signed by the pharmacists and beneficiary (or the
+authorized representative).
+a.
+If the beneficiary (or the authorized representative)
+is unable to
+write, a thumbmark and an uploaded valid government-issued ID
+will be required,
+b.
+If a thumbmark cannot be provided due to a physical disability
+(e.g., limb impairment, paralysis, or amputation), only the upload
+ofa valid government-issued ID will be required.
+5. A
+printed
+copy
+of
+the
+GAS
+and pertinent
+attachments
+(e.g.,
+authorization letter, copy of government-issued IDs) shall be retained
+by the GAMOT Facility.
+6. Ancillary and operational service fees—including compounding fees,
+delivery fees, and mobile pharmacy fees—are not covered under this
+benefit,
+a.
+Prior to dispensing, the GAMOT Facility shall explicitly inform the
+beneficiary of all out-of-pocket expenses related to the selected
+dispensing and preparation modality,
+b. Any associated costs for the chosen dispensing and preparation
+modality shall be shouldered entirely by the beneficiary,
+c.
+All eligible claims shall be reimbursed strictly according to the
+prescribed fixed fee schedule.
+^
+F. Reimbursement Rules
+1.
+All accredited GAMOT Facilities shall comply with the Auto-Credit
+Payment Scheme (ACPS)
+as
+detailed through PC No. 2025-0028
+[Implementation ofAuto-CreditPayment Scheme (ACPS) to All Health
+Care Institutions (Revision 1)] and its succeeding revisions,
+a.
+Each GAMOT Facility shall submit the specified requirements to its
+respective PRO after the issuance of Certification of Accreditation,
+b.
+PhilHealth
+shall
+issue an Auto-Credit Payment Notice (ACPN)
+containing the breakdown of the paid claims to the GAMOT Facility.
+The ACPN may be used to reconcile paid claims against the filed
+claims.
+i:
+B
+toD
+mo
+<0
+o <
+a
+Page 23 of 28
+
+
+[Page 24]
+c. GAMOT Facilities shall issue an invoice or any equivalent document
+(e.g.,
+official receipt or sales invoice) for every reimbursement
+credited
+to
+their
+designated
+deposit
+account(s),
+following
+the
+deadline
+and
+rules
+stipulated
+in PC No. 2025-0028 and
+its
+succeeding revisions.
+2.
+PhilHealth
+shall
+reimburse
+GAMOT
+Facilities
+for
+dispensed
+medications based on the published fixed fee schedule.
+3. GAMOT Facility shall apply all existing^ and prospective laws providing
+mandatory discounts and value-added tax exemptions once the ABL is
+fully consumed and for all transactions paid by the beneficiary as OOP.
+4.
+Every duly signed GAS, containing the dispensed medication(s) and
+their
+corresponding
+fixed
+fee,
+shall be
+automatically
+filed
+as
+a
+reimbursement claim through the GAMOT App.
+5.
+PhilHealth
+shall
+process
+the
+reimbursement
+claims
+and
+its
+corresponding payments in accordance with the existing procedures of
+the Corporation.
+6. Any payment made
+to GAMOT
+Facilities
+shall be
+subjected
+to
+applicable taxes.
+7.
+PhilHealth reserves the right to subject any or all claims to billing audit
+before and/or after payment to GAMOT Facility, following existing
+rules.
+8.
+Claims shall be classified as Return to GAMOT Facility (RTF) under
+the following categorized grounds:
+a.
+Signature and Identity Verification Deficiencies
+a.i. Incomplete signatures on the GAMOT Availment Slip (GAS)
+from
+the
+dispensing
+pharmacist,
+the
+beneficiary,
+the
+authorized representative, or delivery personnel;
+a.2. Lack of a valid signature from the prescribing authorized
+physician on the prescription; and
+a.3. All other signature-related issues and inconsistencies,
+b. Documentation and System Upload Deficiencies
+b.i.
+Failure to upload mandatory supporting attachments, such
+as
+the
+authorization
+letter,
+the
+required
+valid
+government-issued
+IDs
+of
+the
+member/representative.
+6 V
+3RA No. 9994 (Expanded Senior Citizens Act of 2010), RANo. 10754 (Act Expanding the Benefits and
+Privileges
+of Persons
+with
+Disability);
+Joint Administrative Order No. 2020-0001 (Operational
+Guidelines
+for the
+Implementation
+of the
+Medical
+and
+Financial Assistance to Indigent and
+Financially-Incapacitated Patients Pursuant to Republic Act No. 11463, also known as Malasakit
+Centers Act of 2019).
+Page 24 of 28
+
+
+[Page 25]
+vaccination record
+(as
+applicable), proof of delivery
+(as
+applicable); and
+b.2. All other mandatory supporting document-related issues and
+inconsistencies.
+c.
+Clinical and Prescription Discrepancies
+c.i.
+Prescriptions
+with
+missing
+or
+containing
+incomplete
+directions
+for
+medication
+use
+entries,
+or
+exhibiting
+mathematical
+discrepancies
+between
+the
+total
+quantity
+prescribed/dispensed versus the directions for medication
+use; and
+C.2.
+Claims involving medicines dispensed beyond the prescribed
+maximum limits set under this policy and PC No. 2026-0007
+and its subsequent revisions shall be subject to either payment
+reduction corresponding to the excess quantity dispensed, or
+complete denial as may be applicable,
+d. Any
+other
+specific
+inconsistencies
+requiring standard facility
+correction within the 60-day window.
+9.
+Claims shall be denied under thefollowing categorical grounds:
+a.
+Failure of the accredited GAMOT facility
+to submit complete,
+corrected,
+or rectified documents within sixty
+(60) days upon
+receipt of RTF notice and official notice via the GAMOT App
+through its Pharmacy Manager User Account;
+b.
+The prescribed and subsequently dispensed medication is verified
+to
+be
+contrary
+to
+established clinical standards,
+treatment
+guidelines,
+patient
+safety
+protocols,
+or
+is
+determined
+to
+be
+clinically inappropriate or unsafe for the patient (e.g., adult tablet
+formulations dispensedfor an infant or young pediatric patient);
+c.
+Claims verified that no medication was actually dispensed to the
+beneficiary, or where a member attests that they did not receive
+the medications;
+d. Any instance where an employee, staff member, or personnel of
+the accredited GAMOT Facility signs the GAS and acts as the
+authorized representative for a beneficiary, except if provisions
+under Section Vitem C.i2.d.2.i.i. (i.e., as an immediate household
+member) has been satisfied;
+e.
+Claims where
+a
+dual-licensed professional
+acts
+as
+both
+the
+authorized physician or TB-DOTS authorized physician and the
+GAMOT dispensing pharmacist for the same patient encounter;
+and
+r-v^
+.'-.V
+I’i;
+Page 25 of 28
+
+
+[Page 26]
+/.
+Claims of inappropriate polypharmacy and undertaken primarily
+to qualify for undue PhilHealth reimbursement rather than
+to
+address a medically necessary clinical indication,
+lo. PhilHealth
+reserves
+the
+right
+to
+conduct
+post-claims
+review,
+utilization
+review
+(UR),
+medical
+audit,
+validation,
+and
+other
+verification activities to determine compliance with this circular.
+11. Accredited GAMOT Facilities may file a motion for reconsideration
+(MR) and appeal for claims denied by PhilHealth following existing
+policies.
+12. Multiple claims denied under Section V items F.g.d, F.g.e, and F.g.f
+that exhibit a repetitive, continuous, or systematic pattern—defined as
+three (3) or more claim submissions within a single month—shall be
+immediately endorsed
+to
+the Legal Office for appropriate action,
+alongside the immediate suspension of provider engagement, and
+other actions authorized under existing PhilHealth policies, rules, and
+regulations.
+13. All payments disbursed for PhilHealth GAMOT shall be subject to PC
+No. 2021-0001 (PhilHealth Payment Recovery [PRR] Policy) and its
+subsequent revisions.
+G. Monitoring and Evaluation
+1.
+Monitoring activities shall be conducted by PhilHealth at least once a
+year.
+PhilHealth may conduct
+facility assessment to
+evaluate
+the
+operationalization of PhilHealth GAMOT, particularly the availability
+of medicines and the implementation of the cost-sharing mechanisms.
+2.
+PhilHealth
+shall
+continuously
+monitor
+and
+investigate
+grievance
+reports
+filed by
+beneficiaries
+following
+existing
+guidelines
+of
+the
+Corporation,
+a.
+Beneficiaries
+may
+file
+reports
+or
+complaints
+through
+official
+channels
+of
+PhilHealth.
+These
+complaints
+will be handled
+in
+accordance with the quasi-judicial process of PhilHealth, as needed,
+b. The authorized physicians and GAMOT Facilities may likewise file
+any sort of complaint or issue through the official channels
+of
+C
+PhilHealth.
+4=,
+S
+esO
+mo
+<0
+oQ
+3.
+The GAMOT Facilities shall be evaluated based on their compliance
+with the commitments of being a service provider. One of the sources of
+information include performance reports generated from the GAMOT
+App (Annex K: Performance Evaluation Report).
+4.
+This policy issuance shall be regularly reviewed and enhanced, as
+necessary.
+Page 26 of 28
+
+
+[Page 27]
+H. List of Annexes
+Annex A,i,: GAMOT List
+Annex A.2.: GAMOT Fixed Fee Schedule
+Annex A.3: GAMOTMandatory Commitment List
+Annex B: Checklist of Documentary Requirements for GAMOT Facility
+Annex C: GAMOT Commitment Form
+Annex D: Information System Requirements and Specifications
+Annex E: GAMOT User Account Management Form
+Annex F: Nomination Formfor Authorized Physicians
+Annex G: GAMOTApp-Generated Prescription Template
+Annex H: List of Government-issuedID Card
+Annex I: Deployment Certification Template
+Annex J: GAMOTAvailmentSlip Sample
+Annex K: Performance Evaluation Report
+VI.
+PENALTY CLAUSE
+Any violation
+of this
+PhilHealth
+Circular, terms and conditions
+of the
+Performance Commitment, and all existing related PhilHealth issuances shall
+be dealt with and penalized following the pertinent provision of RA 7875, as
+amended by RA 9241 and RA 10606 [National Health Insurance Act of 2013] and
+RA 11223 [Universal Health Care Act], and their respective Implementing Rules and
+Regulations.
+VII.
+TRANSITORY CLAUSE
+The
+PhilHealth
+GAMOT
+implementation
+will
+undergo
+transition
+in
+compliance with the mandates of the UHC Act. These transitions shall cover
+provider requirements, terms of engagement, benefit expansion, participation
+in an HCPN, and benefit implementation.
+A.
+All
+21
+medications under
+the enhanced
+PhilHealth YAKAP (formerly
+Konsulta)^, including
+its dispensing and payments,
+shall be subsumed
+under
+the
+PhilHealth
+GAMOT
+beginning
+January
+01,
+2027.
+The
+PhilHealth YAKAP (formerly Konsulta) shall be evaluated as necessary for
+adjustment of covered services and payment rates.
+B. The
+accreditation
+fee
+shall be waived
+for the
+first three
+(3) years of
+implementation.
+C.
+For initial implementation, the accreditation of GAMOT Facilities shall be
+Q k
+valid for three (3) years subject to readmission of FDA/DOH LTO.
+D. In the case of a fortuitous event, PhilHealth may release a supplemental
+issuance detailing temporary guidelines and/or revisions,
+as deemed
+necessary and appropriate.
+1.
+‘•PC No. 2024-0013 (Enhancement of the PhilHealth Konsulta Benefit Package)
+Page 27 of 28
+
+
+[Page 28]
+E. All
+currently
+accredited GAMOT Facilities
+shall
+comply
+with
+the
+provisions under Section V.B.i.e.i effective January i, 2027. GAMOT
+Facilities shall submit the updated GAMOT Commitment Form (Annex C)
+and the Certification of Compliance to IT Requirements as prescribed in
+Annex D, signed by the Head of the Facility, prior to the effectivity date.
+F. The implementation date and fixed fee schedule for vaccines will be
+provided by PhilHealth in a separate issuance.
+G. Access to the GAMOT App for TB-DOTS authorized physicians is subject
+to the integration ofDOH-ITIS with PhilHealth Systems within CY2027.
+SEPARABILITY CLAUSE
+VIII.
+If any provision
+of this PhilHealth
+Circular
+shall be
+declared
+invalid,
+unconstitutional, or unenforceable, the validity of the remaining provisions
+shall not in any way be affected and shall remain enforceable.
+REPEALING CLAUSE
+IX.
+This PhilHealth Circular shall repeal the provisions of PhilHealth Circular No.
+2025-0013 entitled “Nationwide Implementation of PhilHealth Guaranteed
+and Accessible Medications for Outpatient Treatment (PhilHealth GAMOT)”
+that are inconsistent with this issuance. Additionally,
+all other previous
+issuances containing provisions that are inconsistent with this PhilHealth
+Circular are hereby mandated, modified, or repealed accordingly.
+X.
+DATE OF EFFECTIVITY
+This PhilHealth Circular shall be published in any newspaper of general
+circulation and shall take effect by January
+1, 2027, after its publication.
+Further, this PhilHealth Circular shall be subsequently deposited with the
+Office of the National Administrative Register (ONAR) at the University of the
+Philippines Law Center.
+Ll. //
+X LORRAINE C. HO, MD, MPH
+BEVE
+Acting I^resident and Chief Executive Officer
+Date signed:
+LU>
+§
+Nationwide Implementation of PhilHealth Guaranteed
+and Accessible Medications for
+Outpatient Treatment fPhilHealth GAMOTl (Revision it
+OQ
+Page 28 of 28
+
+
+[Page 29]
+Annex A.i: GAMOT List
+GAMOT LIST
+Endocrine and
+Metabolism
+65.
+Atorvastatin
+66.
+Biphasic Isophane
+Human Insulin
+70/30 (Recombinant
+DMA)
+67.
+Dapagliflozin
+68.
+Fenofibrate
+69.
+Gliclazide®
+70.
+Insulin Glargine
+yi.
+Isophane Human
+Insulin/NPH Human
+Insulin
+(Recombinant DNA)
+y2.
+Levothyroxine
+73.
+Metformin'’
+74.
+Methimazole
+(Thiamazole)
+75.
+Propylthiouracil
+y6.
+Regular Insulin
+77.
+Rosuvastatin
+78.
+Simvastatin®
+Anti-hvpertensive and
+Cardiology
+Anti-infectives
+1.
+Aciclovir
+(Acyclovir)
+2.
+Albendazole
+3.
+Amoxicillin®
+4.
+Amoxicillin +
+Clavulanic Acid
+(Co-amoxiclau )“
+5.
+Azithromycin
+6.
+Cefixime
+7.
+Cefuroxime
+8.
+Ciprofloxacin®
+9.
+Clarithromycin®
+10.
+Clindamycin
+11.
+Clotrimazole
+12.
+Cloxacillin
+13.
+Doxycycline
+14.
+Entecavir
+15.
+Erythromycin
+16.
+Fluconazole
+17.
+Ketoconazole
+18.
+Mebendazole
+19.
+Metronidazole
+20.
+Nitrofurantoin®
+21.
+Oseltamivir
+22.
+Sulfamethoxazole +
+Trimethoprim
+(Co-trimoxazole)“
+23.
+Tenofovir
+Alafenamide
+Fumarate
+24.
+Tenofovir
+Disoproxil
+Fumarate
+25.
+Tobramycin
+26.
+Tobramycin +
+Dexamethasone
+27.
+Valaciclovir
+(Valacylovir)
+Amlodipine®
+Atenolol
+33
+34
+Bisoprolol
+Captopril
+Carvedilol
+Clonidine
+Diltiazem
+Enalapril®
+Enalapril +
+Hydrochlorothiazide
+Felodipine
+Hydrochlorothiazide®
+Irbesartan
+Irbesartan +
+Hydrochlorothiazide
+Isosorbide Dinitrate
+Isosorbide
+Mononitrate
+Losartan®
+Losartan +
+Hydrochlorothiazide
+Methyldopa
+Metoprolol®
+Nifedipine
+Sacubitril +
+Valsartan
+Spironolactone
+Tamsulosin
+Telmisartan
+Telmisartan +
+Hydrochlorothiazide
+Valsartan
+Valsartan +
+Hydrochlorothiazide
+Verapamil
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+Famihi Planning
+79.
+Ethinylestradiol +
+Desogestrel
+80.
+Ethinylestradiol +
+Levonorgestrel
+81.
+Ethinylestradiol +
+Norethisterone
+82.
+Lynestrenol
+51
+52
+53
+54
+55
+56
+57
+First-line Anti-TB
+83.
+Ethambutol
+84.
+Isoniazid +
+Rifampicin
+85.
+Isoniazid +
+Rifampicin +
+Pyrazinamide
+86.
+Isoniazid +
+Rifampicin +
+Pyrazinamide +
+Ethambutol
+58
+59
+60.
+Dermatologic
+61.
+Betamethasone
+62.
+Clobetasol
+63.
+Cyclosporine
+64.
+Hydrocortisone
+Anti-thrombotics
+28.
+Apixaban
+29.
+Aspirin®
+30.
+Clopidogrel
+-^31.
+Rivaroxaban
+Warfarin
+■J- 32.
+rs
+S=“CL
+D
+'€0
+§
+Page 1 of 2 of Annex A.i
+1.^
+
+
+[Page 30]
+Smoking Cessation
+128.
+Nicotine Gum/Pastille
+Gastrointestinal
+87.
+Aluminum
+Hydroxide +
+Magnesium
+Hydroxide
+88.
+Metoclopramide
+89.
+Omeprazole
+90.
+Oral Rehydration
+Salts*
+91.
+Zinc
+Mental Health
+92.
+Biperiden
+93.
+Carbamazepine
+94.
+Chlorpromazine
+95.
+Clozapine
+96.
+Escitalopram
+97.
+Olanzapine
+98.
+Risperidone
+99.
+Sertraline
+100.
+Valproic Acid (as
+divalproex sodium)
+Nervous System
+106.
+Gabapentin
+Supportive/Other
+Therapy
+129.
+Folic acid + Iron
+Ferrous
+130.
+Iron (Ferrous Salt)
+131.
+Prednisolone
+132.
+Topiramate
+133.
+Tranexamic Acid
+Pain Relievers
+107.
+Celecoxib
+108.
+Diclofenac
+109.
+Ibuprofen
+110.
+Mefenamic Acid
+111.
+Naproxen
+112.
+Paracetamol*
+113.
+Tramadol
+Respiratory
+114.
+Budesonide +
+Formoterol
+115.
+Butamirate
+116.
+Cetirizine
+117.
+Chlorphenamine*
+118.
+Diphenhydramine
+119.
+Fluticasone +
+Salmeterol*
+120.
+Ipratropium
+121.
+Ipratropium +
+Salbutamol
+122.
+Loratadine
+123.
+Montelukast
+124.
+Prednisone*
+125.
+Salbutamol*
+126.
+Tiotropium
+127.
+VitexNegundo
+(Lagundi)
+Vaccine
+Pneumococcal
+Polyvalent Vaccine
+Human
+Papillomavirus
+Vaccine
+(Recombinant)
+m-
+135-
+Musculoskeletal
+101.
+Alendronate
+102.
+Allopurinol
+103.
+Calcium Carbonate
++ Cholecalciferol
+(Vitamin D3)
+104.
+Colchicine
+105.
+Eperisone
+“21 drugs included in PhilHealth YAKAP (formerly Konsulta); covered under PhilHealth YAKAPfor CY2026.
+Page 2 of 2 of Annex A.i
+
+
+[Page 31]
+Annex A.2: GAMOT Fixed Fee Schedule
+Fixed Fee
+Schedule
+Preparation
+Molecule
+No.
+P8.25
+200 mg tablet
+Aciclovir (Acyclovir)
+1
+400 mg tablet
+P12.25
+Aciclovir (Acyclovir)
+2
+800 mg tablet
+P24.00
+3
+Aciclovir (Acyclovir)
+P488.50
+200 mg/s mL suspension in 60 mL
+Aciclovir (Acyclovir)
+4
+P661.75
+200 mg/s mL suspension in 120 mL
+5
+Aciclovir (Acyclovir)
+P198.75
+3% eye ointment in 4.S g tube
+Aciclovir (Acyclovir)
+6
+400 mg chewable tablet
+P9-75
+Albendazole
+7
+10 mg (as sodium salt) tablet
+P51-50
+Alendronate
+8
+P167.00
+70 mg (as sodium salt) tablet
+9
+Alendronate
+100 mg tablet
+P2.S0
+Allopurinol
+10
+300 mg tablet
+Allopurinol
+P4.25
+11
+Aluminum Hydroxide +
+Magnesium Hydroxide
+Aluminum Hydroxide +
+Magnesium Hydroxide
+200 mg + 100 mg tablet
+P8.50
+12
+225 mg + 200 mg/5 mL suspension in 60 mL
+P50.50
+13
+Aluminum Hydroxide +
+Magnesium Hydroxide
+225 mg + 200 mg/5 mL suspension in 120 mL
+P104.00
+14
+5 mg (as besilate/camsylate) tablet
+Amlodipine'
+P4-50
+15
+10 mg (as besilate/camsylate) tablet
+P6.50
+16
+Amlodipine’*
+250 mg (as trihydrate) capsule
+P4-00
+Amoxicillin®
+17
+500 mg (as trihydrate) capsule
+P5-25
+18
+Amoxicillin®
+100 mg/mL (as trihydrate) granules/powder for drops
+in 15 mL
+250 mg/5 mL (as trihydrate) granules/powder for
+suspension in 6o mL
+P58.25
+Amoxicillin®
+19
+Amoxicillin®
+P92.50
+20
+Amoxicillin + Clavulanic
+acid (Co-Amoxiclav)®
+Amoxicillin + Clavulanic
+acid (Co-Amoxiclav)®
+Amoxicillin + Clavulanic
+acid (Co-Amoxiclav)®
+500 mg (as trihydrate) + 125 mg (as potassium
+clavulanate) tablet
+P25-75
+21
+875 mg (as trihydrate) + 125 mg (as potassium
+clavulanate) tablet
+P41-25
+22
+200 mg (as trihydrate) + 28.5 mg (as potassium
+clavulanate) per 5 mL granules/powder for suspension
+in 70 mL
+400 mg (as trihydrate) + 57 mg (as potassium
+clavulanate) per 5 mL granules/powder for suspension
+in 70 mL
+600 mg (as trihydrate) + 42.9 mg (as potassium
+clavulanate) per 5 mL granules/powder for suspension
+P244-50
+23
+Amoxicillin + Clavulanic
+acid (Co-Amoxiclav)®
+P312.00
+24
+Amoxicillin + Clavulanic
+acid (Co-Amoxiclav)®
+P230.00
+25
+26
+r
+Apixaban
+2.S mg film-coated tablet
+P19-75
+S mg film-coated tablet
+Apixaban
+P2S-2S
+27
+80 mg tablet
+Aspirin'
+P2-75
+i th
+100 mg tablet
+Aspirin'
+Pi-75
+Atenolol
+50 mg tablet
+P5-50
+lii
+Atenolol
+100 mg tablet
+Pii.75
+1^2
+§
+Atorvastatin
+10 mg (as calcium) tablet
+Pio.oo
+1
+Atorvastatin
+20 mg (as calcium) tablet
+P12.25
+»3l4
+Atorvastatin
+40 mg (as calcium) tablet
+P17-25
+Atorvastatin
+80 mg (as calcium) tablet
+P25.00
+3’5
+Page 1 of 12 of Annex A.2
+
+
+[Page 32]
+Fixed Fee
+Schedule
+Preparation
+Molecule
+No.
+250 mg (as base/dihydrate) capsule
+P35-00
+Azithromycin
+36
+250 mg (as base/dihydrate/monohydrate) tablet
+Pioo.oo
+Azithromycin
+37
+500 mg (as base/dihydrate/monohydrate) tablet
+P74-25
+Azithromycin
+38
+200 mg/s mL (as base/dihydrate/monohydrate)
+powder for suspension in if; mL
+Azithromycin
+P270.00
+39
+200 mg/5 mL (as base/dihydrate/ monohydrate)
+powder for suspension in 60 mL
+P262.50
+Azithromycin
+40
+0.05% (as dipropionate) cream in 5 g tube
+Betamethasone
+P159-00
+41
+0.05% (as dipropionate) ointment in 5 g tube
+P63.75
+Betamethasone
+42
+0.05% (as dipropionate) cream in 10 g tube
+Betamethasone
+P79-50
+43
+0.05% (as dipropionate) ointment in 10 g tube
+P389-25
+Betamethasone
+44
+0.1% (as valerate) cream in 5 g tube
+P79-50
+Betamethasone
+45
+0.1% (as valerate) ointment in 5 g tube
+P63-75
+Betamethasone
+46
+2 mg (as hydrochloride) tablet
+P14.00
+Biperiden
+47
+Biphasic Isophane
+Human Insulin 70/30
+(Recombinant DNA)
+70% isophane suspension + 30% soluble insulin in: 100
+lU/mL suspension for injection in 5 mL vial
+P929.00
+48
+Biphasic Isophane
+Human Insulin 70/30
+(Recombinant DNA)
+Biphasic Isophane
+Human Insulin 70/30
+(Recombinant DNA)
+70% isophane suspension + 30% soluble insulin in: 100
+lU/mL suspension for injection in 10 mL vial
+P852.75
+49
+70% isophane suspension + 30% soluble insulin in: 100
+lU/mL in 3 mL disposable syringe
+P811.50
+50
+Biphasic Isophane
+Human Insulin 70/30
+(Recombinant DNA)
+Bisoprolol
+70% isophane suspension + 30% soluble insulin in: 100
+lU/mL suspension for injection in 3 mL glass cartridge
+P755-50
+51
+2-5 mg (asfumarate) tablet
+P20.00
+52
+5 mg (asfumarate) tablet
+Bisoprolol
+P24.00
+53
+80 meg + 4.5 meg (as fumarate dihydrate) x 60 doses
+DPI with appropriate accompanying dispenser
+Budesonide + Formoterol
+P853.25
+54
+160 meg + 4.5 meg (as fumarate dihydrate) x 60 doses
+DPI with appropriate accompanying dispenser
+320 meg + 9 meg (as fumarate) x 60 doses DPI with
+appropriate accompanying dispenser
+80 meg + 4.5 meg (as fumarate dihydrate) x 120 doses
+MDI with appropriate accompanying dispenser
+160 meg + 4.5 meg (as fumarate dihydrate) x 120 doses
+MDI with appropriate accompanying dispenser
+Budesonide + Formoterol
+Pi,105.00
+55
+Budesonide + Formoterol
+Pi,533-50
+56
+Budesonide + Formoterol
+P590.50
+57
+Budesonide + Formoterol
+^8
+P719.75
+t"
+f
+50 mg (as citrate) modified release tablet
+Butamirate
+P8.50
+59
+:‘6o
+7-5 mg/5 mL (as citrate) syrup in 120 mL
+Butamirate
+P121.75
+«
+Calcium Carbonate +
+Cholecalciferol (Vitamin
+m
+a
+Equivalent to 500 mg elemental calcium + 400 lU
+vitamin D3
+61
+Ha.
+P8.25
+mg,
+Calcium Carbonate +
+Cholecalciferol (Vitamin
+M
+Captopril
+Equivalent to 600 mg elemental calcium + 400 lU
+vitamin D3
+62
+P7-75
+s,
+25 mg tablet
+'63
+P5.25
+[64
+Captopril
+50 mg tablet
+P28.00
+Carbamazepine
+(Carboxamide
+Derivatives)
+200 mg tablet
+65
+P4.25
+Page 2 of 12 of Annex A. 2
+
+
+[Page 33]
+Fixed Fee
+Schedule
+Preparation
+Molecule
+No.
+Carbamazepine
+(Carboxamide
+Derivatives)
+Carbamazepine
+(Carboxamide
+Derivatives)
+200 mg modified released tablet
+P5.00
+66
+400 mg modified released tablet
+Pll.OO
+67
+P8.50
+6.25 mg tablet
+Carvedilol
+68
+P13.00
+25 mg tablet
+Carvedilol
+69
+P63.00
+200 mg capsule
+Cefixime
+70
+400 mg capsule
+P127.25
+Cefixime
+71
+P298.75
+20 mg/mL granules for suspension (drops) in 10 mL
+Cefixime
+72
+100 mg/5 mL granules for suspension in 60 mL
+P317-50
+Cefixime
+73
+500 mg (as axetil) tablet
+P37-25
+Cefuroxime
+74
+125 mg/5 mL (as axetil) granules for suspension in 70
+P309.00
+Cefuroxime
+75
+mL
+250 mg/5 mL granules for suspension in (50 mL
+content) in 120 mL bottle
+P320.25
+Cefuroxime
+76
+100 mg capsule
+P31.00
+Celecoxib
+77
+200 mg capsule
+Celecoxib
+P21.00
+78
+400 mg capsule
+Celecoxib
+1^39-50
+79
+10 mg (as dihydrochloride) tablet
+Pll.25
+Cetirizine
+80
+2.5 mg/mL (as dihydrochloride) syrup (drops) in 10 mL
+P126.50
+Cetirizine
+81
+10 mg/mL (as dihydrochloride) drops in 10 ml
+PllO.25
+Cetirizine
+82
+1 mg/mL (as dihydrochloride) solution in 30 mL
+Cetirizine
+P91.00
+83
+1 mg/mL (as dihydrochloride) solution in 60 mL
+P119-50
+84
+Cetirizine
+5 mg/5 mL (as dihydrochloride) syrup 30 mL
+85
+Cetirizine
+P122.50
+4 mg (as maleate) tablet
+Chlorphenamine’
+P4.00
+86
+2,5 mg/5 mL (as maleate) syrup in 60 mL
+Chlorphenamine’
+P37-75
+87
+Chlorpromazine
+Chlorpromazine
+100 mg (as hydrochloride) tablet
+88
+P14-50
+200 mg (as hydrochloride) tablet
+89
+P20.50
+250 mg (as hydrochloride) tablet
+Ciprofloxacin”
+Ciprofloxacin”
+P32.00
+90
+500 mg (as hydrochloride) tablet
+P25.00
+91
+250 mg (as base) tablet
+P48.25
+Clarithromycin”
+92
+500 mg (as base) tablet
+Clarithromycin”
+P56.00
+93
+125 mg/5 mL granules/powder for suspension in 50 mL
+250 mg/5 mL granules/powder for suspension in 50
+Clarithromycin”
+P277.00
+94
+Clarithromycin'
+P632.50
+95
+mL
+Clindamycin
+150 mg (as hydrochloride) capsule
+96
+P14-75
+:97
+300 mg (as hydrochloride) capsule
+Clindamycin
+P29.75
+75 nig/5 mL (as palmitate hydrochloride) granules for
+suspension in 60 mL
+0.05% (as propionate) cream in 5 g tube
+m
+Clindamycin
+98
+P568.75
+Q
+Clobetasol
+P255-25
+99
+Clobetasol
+0.05% (as propionate) ointment in 5 g tube
+P277.00
+iOO
+Clobetasol
+0.05% (as propionate) cream in 15 g tube
+P95-50
+101
+O
+Clobetasol
+0.05% (as propionate) ointment in 15 g tube
+P79-50
+102
+Q
+Clobetasol
+0.05% (as propionate) shampoo in 25 mL bottle
+P500.00
+Clonidine
+75 meg (as hydrochloride) tablet
+Pi6.50
+4i2i
+Page 3 of 12 of Annex A.2
+
+
+[Page 34]
+Fixed Fee
+Schedule
+Preparation
+Molecule
+No.
+150 meg (as hydrochloride) tablet
+P21.50
+Clonidine
+105
+P20.25
+75 mg tablet
+Clopidogrel
+106
+1% Cream in 3 g aluminum collapsible tube
+fdS.OO
+Clotrimazole
+107
+1% Cream in 10 g aluminum collapsible tube
+Pii8.25
+Clotrimazole
+108
+1% Cream in 20 g aluminum collapsible tube
+P80.75
+Clotrimazole
+109
+500 mg (as sodium) capsule
+P7-75
+Cloxacillin
+no
+250 mg/5 mL (as sodium) powder for solution in 60
+P74.50
+Cloxacillin
+in
+mL
+P14.00
+25 mg tablet
+Clozapine
+112
+P43-00
+100 mg tablet
+Clozapine
+113
+500 meg tablet
+P3-25
+Colchicine
+114
+25 mg capsule
+P33-00
+Cyclosporine
+115
+Somgeapsuh
+P12.50
+Cyclosporine
+116
+100 mg capsule
+P130-50
+Cyclosporine
+117
+P5,886.25
+100 mg/mL solution in 50 mL
+Cyclosporine
+118
+10 mg film-coated tablet
+^25.75
+Dapagliflozin
+119
+25 mg (as sodium salt) tablet
+Pi-75
+Diclofenac
+120
+25 mg (as potassium salt) tablet
+P16.00
+Diclofenac
+121
+25 mg (as sodium salt) capsule
+P12.25
+Diclofenac
+122
+25 mg (as potassium salt) capsule
+Diclofenac
+P3-50
+123
+50 mg (as sodium salt) tablet
+Diclofenac
+Pi-75
+124
+50 mg (as potassium salt) tablet
+Diclofenac
+Pi-75
+125
+50 mg (as sodium salt) capsule
+Diclofenac
+Pi-75
+126
+50 mg (as potassium salt) capsule
+Diclofenac
+Pl-75
+127
+50 mg (as sodium salt) enteric-coated tablet
+Diclofenac
+Pl-75
+128
+50 mg (as sodium salt) modified released tablet
+Diclofenac
+Pl-75
+129
+100 mg (as sodium salt) modified released tablet
+Diclofenac
+P2-50
+130
+100 mg (as potassium salt) modified released tablet
+Diclofenac
+P2.50
+131
+100 mg (as sodium salt) modified released capsule
+Diclofenac
+P2.50
+132
+Diclofenac
+100 mg (as potassium salt) modified released capsule
+P2.50
+133
+60 mg (as hydrochloride) modified release capsule
+Diltiazem
+P15-75
+134
+120 mg (as hydrochloride) modified release capsule
+Diltiazem
+P96.50
+135
+Diltiazem
+180 mg (as hydrochloride) modified release capsule
+136
+P115-75
+Diltiazem
+60 mg (as hydrochloride) tablet
+P21.00
+-137
+Diltiazem
+120 mg (as hydrochloride) modified release tablet
+P96.50
+Li
+Diltiazem
+180 mg (as hydrochloride) modified release tablet
+P115-75
+S139
+f
+Diphenhydramine
+25 mg (as hydrochloride) capsule
+P14-75
+.140
+Diphenhydramine
+50 mg (as hydrochloride) capsule
+?12.75
+f imi
+Diphenhydramine
+12.5 mg/5mL (as hydrochloride) syrup in 30 mL
+P77-25
+M2
+Diphenhydramine
+12.5 mg/5mL (as hydrochloride) syrup in 60 mL
+P108.00
+I
+Doxycycline
+too mg (as hyclate) capsule
+P23.75
+J45
+5 mg (as maleate) tablet
+Enalapril
+P6.00
+20 mg (as maleate) tablet
+EnalapriP
+Pn.oo
+I
+Enalapril +
+Hydrochlorothiazide
+20 mg + 12.5 mg tablet
+P16.00
+147
+Page 4 of 12 of Annex A.z
+
+
+[Page 35]
+Fixed Fee
+Schedule
+Preparation
+Molecule
+No.
+F287.50
+500 meg tablet
+148
+Entecavir
+500 meg film-coated tablet
+P233.25
+149
+Entecavir
+50 mg (as hydrochloride) tablet
+P21.75
+150
+Eperisone
+500 mg (as stearate) tablet
+Pio.75
+151
+Erythromycin
+200 mg/5 mL (as ethyl succinate) for suspension in 60
+P318.50
+Erythromycin
+152
+mL
+0.5% ophthalmic ointment in 3.5 g tube
+P167.50
+Erythromycin
+153
+0.5% ophthalmic ointment in 5 g tube
+P153-50
+Erythromycin
+154
+10 mg (as oxalate) tablet
+P41-50
+Escitalopram
+155
+100 mg (as hydrochloride) tablet (pediatric)
+P4-25
+156
+Ethambutol
+200 mg (as hydrochloride) tablet
+P4-25
+Ethambutol
+157
+400 mg (as hydrochloride) tablet
+P5-00
+Ethambutol
+158
+30 meg ethinylestradiol +150 meg desogestrel per
+tablet as 21 active tablets or 28-day tablet with 21
+active and 7 inactive pills
+Ethinylestradiol +
+Desogestrel
+P107.50
+159
+30 meg ethinylestradiol +150 meg levonorgestrel per
+tablet as 21 active tablets or 28-day tablet with 21
+active and 7 inactive pills
+35 meg ethinylestradiol + 400 meg norethisterone
+acetate per tablet as 21 active tablets or 28-day tablet
+with 21 active and 7 inactive pills
+'
+Ethinylestradiol +
+Levonorgestrel
+P39-75
+160
+Ethinylestradiol +
+Norethisterone
+P59-75
+161
+5 mg modified released tablet
+Pio.25
+Felodipine
+162
+10 mg modified released tablet
+P25-25
+Felodipine
+163
+200 mg capsule
+P15-75
+Fenofibrate
+164
+160 mg tablet
+P27.25
+Fenofibrate
+165
+P186.75
+50 mg capsule
+166
+Fluconazole
+150 mg capsule
+P375-00
+167
+Fluconazole
+P693.00
+200 mg capsule
+168
+Fluconazole
+50 meg (as propionate) + 25 meg (as xinafoate) x 120
+actuations MDI with dose counter
+P429-25
+169
+Fluticasone + Salmeterol“
+125 meg (as propionate) + 25 meg (as xinafoate) x 120
+actuations MDI with dose counter
+P569-25
+Fluticasone + Salmeterol'
+170
+250 meg (as propionate) + 25 meg (as xinafoate) x 120
+actuations MDI with dose counter
+P737.00
+Fluticasone + Salmeterol®
+171
+100 meg (as propionate) + 50 meg (as xinafoate) x 28
+doses DPI with appropriate accompanying dispenser
+Pi,084.50
+Fluticasone + Salmeterol"
+172
+100 meg (as propionate) + 50 meg (as xinafoate) x 60
+doses DPI with appropriate accompanying dispenser
+Pi,084.50
+Fluticasone + SalmeteroP
+173
+250 meg (as propionate) + 50 meg (as xinafoate) x 28
+doses DPI with appropriate accompanying dispenser
+Fluticasone + SalmeteroP
+Pi,500.75
+250 meg (as propionate) + 50 meg (as xinafoate) x 60
+doses DPI with appropriate accompanying dispenser
+500 meg (as propionate) + 50 meg (as xinafoate) x 28
+doses DPI with appropriate accompanying dispenser
+500 meg (as propionate) + 50 meg (as xinafoate) x 60
+doses DPI with appropriate accompanying dispenser
+Pi,156.25
+Fluticasone + Salmeterol®
+P798.50
+Fluticasone + Salmeterol”
+Ha.
+1
+pi,981.75
+Fluticasone + SalmeteroP
+77
+i
+60 mg (elemental iron) + 400 meg capsule
+P8.75
+Folic Acid + Iron Ferrous
+Ajg
+60 mg (elemental iron) + 400 meg tablet
+P8.75
+Folic Acid + Iron Ferrous
+q4o
+60 mg (elemental iron) + 400 meg film-coated tablet
+P8.75
+Folic Acid + Iron Ferrous
+i-8i
+100 mg capsule
+Gabapentin
+P25-75
+300 mg capsule
+182
+Gabapentin
+P32.50
+Page 5 of 12 of Annex A.2
+
+
+[Page 36]
+Fixed Fee
+Schedule
+Preparation
+Molecule
+No.
+^6.75
+30 mg modified release tablet
+183
+Gliclazide®
+60 mg modified release tablet
+f27.00
+184
+Gliclazide®
+P2.50
+80 mg tablet
+185
+Gliclazide®
+Human Papillomavirus
+(Type 6,11,16,18)
+Vaccine (Recombinant)
+0.5 mL suspension, glass pre-filled syringe
+186
+Human Papillomavirus
+(Type 6,11,16,18)
+Vaccine (Recombinant)
+0.5 mL glass vial
+187
+Human Papillomavirus
+(Type 16 and 18) Vaccine
+(Recombinant, AS04
+Adjuvant)
+0.5 mL suspension in pre-filled syringe (type 1 glass)
+with a plunger stopper (rubber butyl) with sterile
+needle
+188
+Human Papillomavirus
+(Type 16 and 18) Vaccine
+(Recombinant, AS04
+Adjuvant)
+Hydrochlorothiazide’*
+0.5 mL jn 3 mL monodose type 1 glass vial
+189
+P3-50
+12.5 mg tablet
+190
+P4.00
+25 mg tablet
+Hydrochlorothiazide'
+191
+1% cream in 5 g tube
+Png.25
+Hydrocortisone
+192
+P136.75
+1% ointment in 5 g tube
+Hydrocortisone
+193
+1% cream in 10 g tube
+Png.25
+Hydrocortisone
+194
+1% ointment in 10 g tube
+Pigo.75
+Hydrocortisone
+195
+196
+200 mg tablet
+P5-00
+Ibuprofen
+400 mg tablet
+P8.75
+Ibuprofen
+197
+100 mg/5 mL syrup/suspension in 60 mL
+P67.75
+198
+Ibuprofen
+200 mg/5 mL syrup/suspension in 60 mL
+Ibuprofen
+P103.75
+199
+too lU/mL in 10 mL vial
+Pi,623.25
+Insulin Glargine
+200
+too lU/mL in 3 mL pre-filled pen
+Insulin Glargine
+P722.25
+201
+250 mcg/mL (as bromide) respiratory solution in 2 mL
+unit dose (for nebulization)
+Ipratropium
+P29.75
+202
+500 meg (as bromide anhydrous) + 2.5 mg (as base)
+respiratory solution in 2.5 mL unit dose (for
+nebulization)
+Ipratropium + Salbutamol
+P45-25
+203
+20 meg (as bromide) + 100 meg x 200 doses x 10 mL
+MDI
+Pi,083.00
+Ipratropium + Salbutamol
+204
+Irbesartan
+150 mg tablet
+Pn.25
+205
+206
+Irbesartan
+300 mg tablet
+P17-25
+a
+1!
+150 mg irbesartan +12.5 mg hydrochlorothiazide
+tablet
+Irbesartan +
+Hydrochlorothiazide
+P24.50
+w
+Iron (Ferrous Salt)
+Equivalent to 60 mg elemental iron tablet
+Pi.25
+Equivalent to 15 mg elemental iron per 0.6 mL solution
+(drops) in 15 mL
+Equivalent to 15 mg elemental iron per 0.6 mL solution
+(drops) in 30 mL
+Equivalent to 30 mg elemental iron per 5 mL solution
+(syrup) in 60 ml
+m>
+Iron (Ferrous Salt)
+P31-50
+Iron (Ferrous Salt)
+P252.00
+t if
+Iron (Ferrous Salt)
+P259.00
+50 mg isoniazid + 75 mg rifampicin dispersible
+fixed-dose combination tablet (pediatric)
+Isoniazid + Rifampicin
+P7.25
+S211
+*
+Isoniazid + Rifampicin
+75 mg isoniazid +150 mg rifampicin tablet
+P8.25
+213
+Page 6 of 12 of Annex A.2
+
+
+[Page 37]
+Fixed Fee
+Schedule
+Preparation
+Molecule
+No.
+50 mg isoniazid + 75 mg rifampicin +150 mg
+pyrazinamide dispersible fixed-dose combination
+tablets (nediatric]
+Isoniazid + Rifampicin +
+Pyrazinamide
+P8.75
+214
+Isoniazid + Rifampicin +
+Pyrazinamide +
+Ethambutol
+75 mg isoniazid +150 mg rifampicin + 400 mg
+pyrazinamide + 275 mg ethambutol tablet
+P9-75
+215
+Isophane Human
+Insulin/NPH Human
+Insulin (Recombinant
+DMA)
+100 lU/mL suspension for injection in 3 mLpre-filled
+syringe
+216
+P725-25
+Isophane Human
+Insulin/NPH Human
+Insulin (Recombinant
+DNA)
+Isophane Human
+Insulin/NPH Human
+Insulin (Recombinant
+DNA)
+100 lU/mL suspension for injection in 5 mL vial
+P878.00
+217
+100 lU/mL suspension for injection in 10 mL vial
+218
+P970.00
+5 mg (as dinitrate) sublingual tablet
+fiS.oo
+Isosorbide Dinitrate
+219
+10 mg (as dinitrate) tablet
+Isosorbide Dinitrate
+P15-75
+220
+20 mg (as dinitrate) tablet
+Isosorbide Dinitrate
+P4.75
+221
+20 mg (as dinitrate) modified release tablet
+fl8.50
+Isosorbide Dinitrate
+222
+40 mg (as 5-mononitrate) tablet
+P8.25
+Isosorbide Mononitrate
+223
+30 mg (as 5-mononitrate) modified release capsule
+Isosorbide Mononitrate
+P14-50
+224
+60 mg (as 5-mononitrate) modified release capsule
+Isosorbide Mononitrate
+P20.75
+225
+226
+30 mg (as 5-mononitrate) modified release tablet
+Isosorbide Mononitrate
+P17.00
+60 mg (as 5-mononitrate) modified release tablet
+Isosorbide Mononitrate
+P37-50
+227
+228
+2% (20 mg/g) cream in 3.5 g aluminum collapsible tube
+Ketoconazole
+P118.75
+2% (20 mg/g) cream in 15 g aluminum collapsible tube
+Ketoconazole
+P91.50
+229
+Ketoconazole
+2% (20 mg/g) shampoo in 6 mL foil sachet
+P51-75
+230
+2% (20 mg/g) shampoo in 60 mL bottle
+Ketoconazole
+P242.25
+231
+2% (20 mg/g) shampoo in 100 mL bottle
+Ketoconazole
+P433.50
+232
+12.5 meg tablet
+Levothyroxine
+P4.25
+233
+Levothyroxine
+25 meg tablet
+P5-75
+234
+Levothyroxine
+50 meg (as anhydrous sodium) tablet
+P7.25
+235
+236
+100 meg (as anhydrous sodium) tablet
+Levothyroxine
+P13-50
+150 meg (as anhydrous sodium) tablet
+Levothyroxine
+P21.25
+237
+^38
+Loratadine
+10 mg tablet
+P4.25
+Loratadine
+10 mg film-coated tablet
+P4.25
+Loratadine
+5 mg/5 mL syrup in 30 mL
+P208.50
+•'2^1
+50 mg (as potassium) tablet
+Losartan®
+P9.00
+iy>=
+100 mg (as potassium) tablet
+Losartan®
+P12.00
+\2jp2
+1
+Losartan +
+Hydrochlorothiazide
+50 mg + 12.5 mg tablet
+2p
+P9.50
+Lynestrenol
+500 meg tablet
+P156.50
+2144
+§
+,1
+Mebendazole
+100 mg tablet
+P6.00
+2)45
+t9 2]46
+Mebendazole
+100 mg capsule
+P6.00
+Mebendazole
+500 mg tablet
+2147
+P41.50
+248
+Mebendazole
+500 mg chewable tablet
+Pll.25
+Page 7 of 12 of Annex A.2
+
+
+[Page 38]
+Fixed Fee
+Schedule
+Preparation
+Molecule
+No.
+50 mg/mL suspension in 10 mL
+P127.00
+Mebendazole
+249
+100 mg/5 mL suspension in 30 mL
+P305-00
+Mebendazole
+250
+P40.75
+100 mg/s mL suspension in 60 mL
+Mebendazole
+251
+250 mg capsule
+P3.00
+Mefenamic Acid
+252
+500 mg capsule
+P3-50
+Mefenamic Acid
+253
+250 mg tablet
+P3-00
+Mefenamic Acid
+254
+500 mg tablet
+P3-50
+Mefenamic Acid
+255
+500 mg (as hydrochloride) film-coated tablet
+P4.75
+256
+Metformin®
+500 mg (as hydrochloride) tablet
+P4-75
+Metformin®
+257
+850 mg (as hydrochloride) tablet
+P5.25
+258
+Metformin®
+Methimazole
+(Thiamazole)
+Methimazole
+(Thiamazole)
+5 mg tablet
+P6.25
+259
+10 mg tablet
+P15-75
+260
+250 mg tablet
+Pll.OO
+Methyldopa
+Metoclopramide
+261
+10 mg tablet
+P4-25
+262
+5 mg/s mL syrup in 60 mL bottle
+P36.00
+Metoclopramide
+263
+50 mg (as tartrate) tablet
+P2.25
+Metoprolol'
+264
+100 mg (as tartrate) tablet
+P3-50
+265
+Metoprolol'
+266
+250 mg tablet
+Metronidazole
+Pll.OO
+267
+500 mg tablet
+Metronidazole
+P13-25
+125 mg/5 mL (as base) or 200 mg/mL (as benzoate)
+suspension in 60 mL
+268
+P81.50
+Metronidazole
+269
+Montelukast
+4 mg (as sodium) granules in sachet
+P22.00
+4 mg (as sodium) chewable tablet
+Montelukast
+P20.50
+270
+5 mg (as sodium) chewable tablet
+Montelukast
+P15-50
+271
+10 mg (as sodium) tablet
+Montelukast
+P28.75
+272
+275 mg (as sodium) or 250 mg (base) tablet
+Naproxen
+P7-00
+273
+550 mg (as sodium) or 500 mg (base) tablet
+Naproxen
+P12.50
+274
+Nicotine
+Pll.OO
+275
+1 mg gum
+276
+1 mg pastille
+Nicotine
+Pll.OO
+Nicotine
+Pll.OO
+277
+2 mg gum
+278
+Nicotine
+2 mg pastille
+Pll.OO
+Nifedipine
+10 mg capsule
+P4-25
+279
+280 Nifedipine
+30 mg modified released tablet
+P35-50
+f28l
+Nitrofurantoin®
+50 mg (as macrocrystals) capsule
+P35.75
+282
+Nitrofurantoin®
+100 mg (as macrocrystals) capsule
+Piy.oo
+m>
+283
+Olanzapine
+5 mg tablet
+P35-50
+284
+Olanzapine
+10 mg tablet
+P37-00
+<0
+185
+Olanzapine
+10 mg orodispersible tablet (OPT)
+P39-25
+§
+286
+I
+Omeprazole
+20 mg capsule
+P19-00
+^87
+Omeprazole
+40 mg capsule
+P27.50
+Composition (gram per L of water):
+Sodium chloride = 2.6 g
+Trisodium citrate dihydrate = 2.9 g
+Potassium chloride = 1.5 g
+Glucose anhydrous = 13.5 g
+Oral Rehydration Salts
+(ORS 75-replacement)®
+288
+P12.00
+Page 8 of 12 of Annex A.2
+
+
+[Page 39]
+Fixed Fee
+Schedule
+Preparation
+Molecule
+No.
+Total weight = 20.5 g
+Composed of (mmol/L):
+Sodium = 75
+Chloride = 65
+Potassium = 20
+Citrate = 10
+Glucose anhydrous = 75
+Total osmolarity = 24s
+PllO.OO
+75 mg (as phosphate) capsule
+289
+Oseltamivir
+P3.00
+300 mg tablet
+290
+Paracetamol®
+P2.25
+500 mg tablet
+291
+Paracetamol®
+100 mg/mL drops (alcohol-free) in 15 mL
+P49-50
+292
+Paracetamol®
+120 mg/5 mL (125 mg/5 mL) syrup (alcohol-free) in 30
+P95-00
+Paracetamol®
+293
+ml
+120 mg/5 mL (125 mg/5 mL) suspension (alcohol-free)
+in 30 ml
+120 mg/5 mL (125 mg/5 mL) syrup (alcohol-free) in 60
+P95-00
+Paracetamof
+294
+P35-00
+Paracetamol®
+295
+mL
+120 mg/5 mL (125 mg/5 mL) suspension (alcohol-free)
+in 60 mL
+P35-00
+296
+Paracetamol®
+120 mg/5 mL (125 mg/5 mL) syrup (alcohol-free) in
+120 ml
+P138.75
+Paracetamol®
+297
+120 mg/5 mL (125 mg/5 mL) suspension (alcohol-free)
+in 120 ml
+P138.75
+298
+Paracetamol®
+250 mg/5 mL syrup (alcohol-free) in 30 ml
+P77-75
+Paracetamol®
+299
+250 mg/5 mL suspension (alcohol-free) in 30 ml
+P77-75
+Paracetamol®
+300
+250 mg/5 mL syrup (alcohol-free) in 60 mL
+P52.50
+Paracetamol®
+301
+250 mg/5 mL suspension (alcohol-free) in 60 mL
+P52.50
+Paracetamol®
+302
+250 mg/5 mL syrup (alcohol-free) in 120 ml
+P255.00
+Paracetamof
+303
+250 mg/5 mL suspension (alcohol-free) in 120 ml
+P255.00
+Paracetamol®
+304
+P6.75
+125 mg suppository
+Paracetamof
+305
+250 mg suppository
+P29.25
+306
+Paracetamol®
+25 mcg/0.5 mL solution for injection, 0.5 mL pre-filled
+syringe or single dose vial
+Pneumococcal Polyvalent
+Vaccine
+307
+15 mg/5 mL (as sodium phosphate) syrup in 60 mL
+bottle
+308
+P127.25
+Prednisolone
+0.5% (as acetate) eye drops suspension in 5 mL bottle
+P289.25
+Prednisolone
+-309
+T
+»
+1% (as acetate) eye drops suspension in 5 mL bottle
+P167.00
+Prednisolone
+310
+5 mg tablet
+Pi-75
+Prednisone®
+10 mg tablet
+P3-25
+Prednisone®
+312
+S'
+ii3
+iK &L
+\ ^
+20 mg tablet
+P6.50
+Prednisone®
+314
+10 mg/5 mL suspension in 60 mL
+P134-25
+Prednisone®
+315
+Propylthiouracil
+50 mg tablet
+P8.25
+100 lU/mL solution for injection in 3 mL pre-filled
+syringe
+100 lU/mL solution/suspension for injection in 5 mL
+vial
+^ 316
+Regular Insulin
+P928.25
+L
+Regular Insulin
+P874.75
+17
+Ci
+too lU/mL solution/suspension for injection in 10 mL
+vial
+Regular Insulin
+318
+P979-50
+Page 9 of 12 of Annex A. 2
+
+
+[Page 40]
+Fixed Fee
+Schedule
+Preparation
+Molecule
+No.
+1 mg tablet
+P35-00
+Risperidone
+319
+2 mg tablet
+P37-75
+Risperidone
+320
+4 mg tablet
+P102.75
+321
+Risperidone
+2 mg orodispersible tablet (OPT)
+P40.25
+Risperidone
+322
+15 mg film-coated tablet
+P131-50
+Rivaroxaban
+323
+20 mg film-coated tablet
+P131-50
+Rivaroxaban
+324
+P16.25
+10 mg (as calcium) tablet
+Rosuvastatin
+325
+20 mg (as calcium) tablet
+f23.25
+Rosuvastatin
+326
+24.3 mg + 25.7 mg tablet (50 mg)
+P55-75
+Sacubitril + Valsartan
+327
+48.6 mg + 51.4 mg tablet (100 mg)
+P55-75
+Sacubitril + Valsartan
+328
+97.2 mg +102.8 mg tablet (200 mg)
+P55-75
+Sacubitril + Valsartan
+329
+2 mg/5 mL (as sulfate) syrup in 60 mL
+P60.00
+SalbutamoP
+330
+1 mg/mL (as sulfate) respiratory solution in 2.5 mL unit
+dose (for nebulization)
+P18.00
+SalbutamoP
+331
+2 mg/mL (as sulfate) respiratory solution in 2.5 mL
+unit dose (for nebulization)
+P32.00
+Salbutamol®
+332
+200 mcg/dose (as sulfate) DPI with appropriate
+accompanying dispenser
+P7.00
+Salbutamol®
+333
+100 mcg/dose (as sulfate) x 200 actuations MDI
+P195-50
+Salbutamo!
+334
+50 mg (as hydrochloride ) tablet
+Sertraline
+P44-25
+335
+336
+20 mg tablet
+P6.50
+Simvastatin'
+40 mg tablet
+Pio.oo
+Simvastatin®
+337
+25 mg tablet
+338
+Spironolactone
+Pio.50
+50 mg tablet
+Spironolactone
+P23.25
+339
+Spironolactone
+100 mg tablet
+P46.25
+340
+Sulfamethoxazole +
+Trimethoprim
+(Co-trimoxazole)®
+400 mg + 80 mg tablet
+P3.00
+341
+Sulfamethoxazole +
+Trimethoprim
+(Co-trimoxazole)®
+800 mg + 160 mg tablet
+P9.50
+342
+Sulfamethoxazole +
+Trimethoprim
+(Co-trimoxazole)®
+200 mg + 40 mg/s mL suspension in 70 mL
+P56.00
+343
+Sulfamethoxazole +
+Trimethoprim
+(Co-trimoxazole)®
+200 mg + 40 mg/s mL suspension in 120 mL
+P53-2S
+344
+4
+Sulfamethoxazole +
+Trimethoprim
+(Co-trimoxazole)®
+r
+400 mg + 80 mg/s mL suspension in 60 mL
+P139.00
+146
+Tamsulosin
+200 meg (as hydrochloride) capsule
+P47.OO
+Tamsulosin
+200 meg orally disintegrating tablet
+Pio.so
+,3147
+400 meg prolonged release film-coated tablet
+Tamsulosin
+P30.50
+40 mg tablet
+Telmisartan
+Pio.oo
+<0
+3'50
+80 mg tablet
+Telmisartan
+P13-75
+§
+Telmisartan +
+Hydrochlorothiazide
+Tenofovir Alafenamide
+Fumarate
+40 mg + 12.S mg tablet
+Pii.75
+tH-
+25 mg (asfumarate) tablet
+P76.50
+Page 10 of 12 of Annex A.2
+
+
+[Page 41]
+Fixed Fee
+Schedule
+Preparation
+Molecule
+No.
+Tenofovir Disoproxil
+Fumarate
+P46.50
+300 mg tablet
+353
+18 mcg/dose (as bromide) DPI with appropriate
+accompanying dispenser
+P52.50
+354
+Tiotropium
+0.3% ophthalmic drop solution in 5 mL bottle
+P345.00
+355
+Tobramycin
+0.3% ophthalmic ointment in 3.5 g tube
+P519-50
+356
+Tobramycin
+Tobramycin +
+Dexamethasone
+0.3% + 0.1% ophthalmic drop suspension in 5 mL
+bottle
+P164.50
+357
+Tobramycin +
+Dexamethasone
+0.3% + 0.1% ophthalmic ointment in 3.5 g tube
+P491.00
+358
+P29.75
+25 mg tablet
+Topiramate
+359
+50 mg tablet
+P41-50
+360
+Topiramate
+too mg tablet
+P77-75
+361
+Topiramate
+50 mg (as hydrochloride) capsule
+P4-25
+362
+Tramadol
+50 mg (as hydrochloride) dispersible tablet
+P4.25
+363
+Tramadol
+loomg (as hydrochloride) modified released tablet
+P87.50
+364
+Tramadol
+250 mg capsule
+P17.00
+365
+Tranexamic Acid
+P8.25
+500 mg capsule
+366
+Tranexamic Acid
+P8.25
+500 mg tablet
+367
+Tranexamic Acid
+500 mg (as hydrochloride) tablet
+P181.50
+Valaciclovir (Valacylovir)
+368
+250 mg (as divalproex sodium) tablet
+P15.00
+369
+Valproic Acid
+500 mg (as divalproex sodium) tablet
+Valproic Acid
+P27.25
+370
+250 mg (as divalproex sodium) extended release tablet
+500 mg (as divalproex sodium) extended release tablet
+500 mg (333 mg sodium valproate + 145 mg valproic
+acid) controlled release tablet
+Valproic Acid
+P14-50
+371
+Valproic Acid
+P27.25
+372
+Valproic Acid
+P24.00
+373
+250 mg/5 ml (as valproic acid) syrup in 120 mL
+Valproic Acid
+P590-75
+374
+Valsartan
+80 mg tablet
+P14-50
+375
+Valsartan
+160 mg tablet
+376
+P17-50
+80 mg film-coated tablet
+Valsartan
+P14-50
+377
+160 mg film-coated tablet
+378
+Valsartan
+P17-50
+Valsartan +
+Hydrochlorothiazide
+Verapamil
+80 mg + 12.5 mg tablet
+P16.75
+379
+380
+80 mg (as hydrochloride) tablet
+P42.75
+t
+240 mg (as hydrochloride) modified released tablet
+[for maintenance therapy]
+300 mg tablet
+381
+Verapamil
+P72-50
+T 5382
+Vitex Negundo (Lagundi)
+P4.00
+I383
+Vitex Negundo (Lagundi)
+600 mg tablet
+P5-25
+[384
+Vitex Negundo (Lagundi)
+300 mg/5 mL syrup in 60 mL
+P79.00
+385
+Vitex Negundo (Lagundi)
+300 mg/5 mL syrup in 120 mL
+P128.00
+Ly>-
+1386
+Vitex Negundo (Lagundi)
+600 mg/5 mL syrup in 60 mL
+P97.50
+387
+Vitex Negundo (Lagundi)
+600 mg/5 mL syrup in 120 mL
+P139-75
+388
+Warfarin
+1 mg (as sodium salt) tablet
+P19-25
+389
+Warfarin
+2.5 mg (as sodium salt) tablet
+P22.50
+O I390
+5 mg (as sodium salt) tablet
+Warfarin
+P28.75
+Equivalent to 10 mg elemental zinc (as gluconate)
+chewable tablet
+Zinc
+P3.25
+391
+Page 11 of 12 of Annex A.2
+
+
+[Page 42]
+Fixed Fee
+Schedule
+Preparation
+Molecule
+No.
+Equivalent to 30 mg elemental zinc (as gluconate
+trihydrate) tablet
+P5.00
+Zinc
+392
+Equivalent to 10 mg elemental zinc per mL (as sulfate
+monohydrate’) drops in i.q mL
+Equivalent to 20 mg elemental zinc per 5 mL (as sulfate
+monohydratel syrup in 60 mL
+70 mg/s mL (equivalent to 10 mg elemental zinc) (as
+gluconate) syrup in 60 mL
+P51-50
+Zinc
+393
+P85.00
+Zinc
+394
+P93.00
+Zinc
+395
+70 mg/s mL (equivalent to 10 mg elemental zinc) (as
+gluconate) syrup in 120 mL
+P88.SO
+396
+Zinc
+"21 drugs included in PhilHealth YAKAP (formerly Konsulta); covered under PhilHealth YAKAPfor CY2026.
+Fixedfee schedule for vaccines will be provided by PhilHealth in a separate issuance.
+t
+t-
+n
+o.
+o
+Page 12 of 12 of Annex A.2
+
+
+[Page 43]
+Annex A.3: GAMOTMandatory Commitment List
+GAMOT MANDATORY LIST
+Gastrointestinal
+ig.
+Omeprazole
+20.
+Oral Rehydration Salts
+Anti-infectives
+1.
+Amoxicillin
+2.
+Amoxicillin + Clavulanic Acid
+(Co-amoxiclav)
+3.
+Cefuroxime
+4.
+Ciprofloxacin
+5.
+Clarithromycin
+6.
+Nitrofurantoin
+7.
+Sulfamethoxazole + Trimethoprim
+(Co-trimoxazole)
+Musculoskeletal
+21.
+Colchicine
+Pain Relievers
+22.
+Celecoxib
+23.
+Paracetamol
+Resviratoru
+24.
+Cetirizine
+25.
+Chlorphenamine
+26.
+Fluticasone + Salmeterol
+27.
+Loratadine
+28.
+Montelukast
+29.
+Prednisone
+30.
+Salbutamol
+Anti-thrombotics
+8.
+Aspirin
+Anti-huvertensive and Cardioloau
+9.
+Amlodipine
+10.
+Clonidine
+11.
+Enalapril
+12.
+Hydrochlorothiazide
+13.
+Losartan
+14.
+Metoprolol
+Endocrine and Metabolism
+15.
+Atorvastatin
+16.
+Gliclazide
+ly.
+Metformin
+18.
+Simvastatin
+GAMOT Facilities shall commit at least one (1) preparation for each molecule under the Mandatory List.
+QC
+a
+mo
+<0
+o ^
+Q
+Page 1 of 1 Annex A.3
+
+
+[Page 44]
+Annex B: Checklist of Documentary
+Requirements for GAMOT Facility
+Name of Pharmacy:
+Name of Pharmacy Manager/Representative:
+Address:
+Contact Number:
+Date of Submission:
+Instruction: Put a (/ ) in the box if the document/requirement is complied with or (X) if not.
+Pharmacy
+PhilHealth
+Remarks
+Requirements
+1.
+Provider Data Record for Health Facility for
+GAMOT Facility
+2.
+Notarized Performance Commitment for Health
+Facility as a GAMOT Facility
+3.
+Updated copy of FDA/DOH License to Operate.
+Include any Special FDA Licenses for authorized
+additional activities, (e.g. Adult Vaccination,
+Dispense Vaccines and Biologicals, Online
+Ordering and Delivery, etc.)
+4.
+GAMOT Commitment Form
+5.
+Certification of Compliance to IT Requirements
+6.
+Copy ofBIR Certificate of Registration (COR)
+and valid Sales Invoice indicating non-VAT
+Registrationfor non-VATfacilities
+Write NA if not applicable
+7.
+Copy of the latest General Information Sheet
+(GIS) (For facilities owned by partnerships and/or
+Corporations)*
+Write NA if not applicable
+i'
+8.
+Certified true copy of Articles of Incorporation
+(For facilities owned by partnerships and/or
+Corporations)*
+Write NA if not applicable
+15a
+> ’
+'■e
+D
+9.
+Certified True Copy of the Franchise Agreement
+between thefranchisor andfranchisee (For
+facilities owned by partnerships and/or
+Corporations)*
+Write NA if not applicable
+■j
+1:
+110. Payment Receipt of Accreditation Fee for
+standalone drug dispensing facilities**
+* For initial application and change in ownership
+**Waived during the first 3 years of implementation.
+Accomplished hy:
+Received hy:
+(Name and Signature of the Pharmacy
+Head/Representative)
+Date:
+(Name and Signature)
+Date:
+Reviewed hy:
+(Name and Signature of the Member of the Accreditation Evaluation Team)
+Date:
+Page 1 of 1 of Annex B
+
+
+[Page 45]
+Annex C: GAMOT Commitment Form
+[Name of Pharmacy]
+[Address of Pharmacy]
+[Contact Number of Pharmacy]
+This
+certifies that FName of Drug Disnensina Facilitul currently stocks the
+molecules and preparations listed below. Furthermore, [Name of Drug Disyensing
+Facilitul
+commits
+to
+maintaining
+the
+availability
+of these
+specific
+molecules
+and
+preparations at all times, upon engagement with PhilHealth.
+Available
+(Yes or Nol
+Brand(s)
+Preparation
+Molecule
+No.
+200 mg tablet
+Acidovir (Acyclovir)
+1
+Addovir (Acydovir)
+400 mg tablet
+2
+Addovir (Acydovir)
+800 mg tablet
+3
+200 mg/s mL suspension in 60 mL
+Addovir (Acydovir)
+4
+200 mg/s mL suspension in 120 mL
+Addovir (Acydovir)
+5
+3% eye ointment in 4.S g tube
+Addovir (Acyclovir)
+6
+400 mg chewable tablet
+Albendazole
+7
+10 mg (as sodium salt) tablet
+Alendronate
+8
+70 mg (as sodium salt) tablet
+Alendronate
+9
+Allopurinol
+100 mg tablet
+10
+300 mg tablet
+Allopurinol
+11
+Aluminum Hydroxide +
+Magnesium Hydroxide
+Aluminum Hydroxide +
+Magnesium Hydroxide
+Aluminum Hydroxide +
+Magnesium Hydroxide
+Amlodipine'’
+200 mg + too mg tablet
+12
+225 mg + 200 mg/s mL suspension in
+60 mL
+13
+225 mg + 200 mg/s mL suspension in
+120 mL
+14
+S mg (as besilate/camsylate) tablet
+15
+Amlodipine*’
+10 mg (as besilate/camsylate) tablet
+16
+Amoxicillin*’
+2S0 mg (as trihydrate) capsule
+17
+Amoxicillin*’
+SOO mg (as trihydrate) capsule
+18
+too mg/mL (as trihydrate)
+granules/powder for drops in is mL
+2S0 mg/s mL (as trihydrate)
+granules/powder for suspension in 60
+Amoxicillin*’
+19
+Amoxicillin*’
+20
+mL
+Amoxicillin + Clavulanic
+acid (Co-Amoxiclav)*’
+SOO mg (as trihydrate) + 12s mg (as
+potassium clavulanate) tablet
+21
+Amoxicillin + Clavulanic
+acid (Co-Amoxiclav)*’
+87s mg (as trihydrate) + 12s mg (as
+potassium clavulanate) tablet
+200 mg (as trihydrate) + 28.S mg (as
+potassium clavulanate) per s mL
+granules/powder for suspension in 70
+22
+m>
+K!
+Amoxicillin + Clavulanic
+acid (Co-Amoxiclav)*’
+mQ
+23
+<0
+mL
+400 mg (as trihydrate) + 57 mg (as
+Potassium clavulanate) per s mL
+granules/powder for suspension in 70
+Amoxicillin + Clavulanic
+acid (Co-Amoxiclav)*’
+=4
+mL
+600 mg (as trihydrate) + 42.9 mg (as
+Potassium clavulanate) per 5 mL
+granules/powder for suspension
+2.5 mg film-coated tablet
+Amoxicillin + Clavulanic
+acid (Co-Amoxiclav)*’
+25
+Apixaban
+26
+Apixaban
+S mg film-coated tablet
+27
+Page 1 of 13 of Annex C
+
+
+[Page 46]
+Available
+(Yes or No)
+Brand(s)
+Preparation
+Molecule
+No.
+8o mg tablet
+Aspirin*’
+28
+too mg tablet
+Aspirin*’
+29
+50 mg tablet
+Atenolol
+30
+100 mg tablet
+Atenolol
+31
+10 mg (as calcium) tablet
+Atorvastatin*’
+32
+Atorvastatin*’
+20 mg (as calcium) tablet
+33
+40 mg (as calcium) tablet
+Atorvastatin*’
+34
+Atorvastatin*’
+80 mg (as calcium) tablet
+35
+250 mg (as base/dihydrate) capsule
+Azithromycin
+36
+250 mg (as base/dihydrate/
+monohydrate) tablet
+Azithromycin
+37
+500 mg (as base/dihydrate/
+monohydrate) tablet
+Azithromycin
+38
+200 mg/5 mL (as base/dihydrate/
+monohydrate) powder for suspension
+in 15 mL
+Azithromycin
+39
+200 mg/5 mL (as base/dihydrate/
+monohydrate) powder for suspension
+inbomL
+Azithromycin
+40
+0.05% (as dipropionate) cream in 5 g
+tube
+Betamethasone
+41
+0.05% (as dipropionate) ointment in 5
+g tube
+Betamethasone
+42
+o. 05% (as dipropionate) cream in 10 g
+tube
+Betamethasone
+43
+o. 05% (as dipropionate) ointment in
+10 a tube
+Betamethasone
+44
+0.1% (as valerate) cream in 5 g tube
+Betamethasone
+45
+0.1% (as valerate) ointment in 5 g tube
+Betamethasone
+46
+2 mg tablet (as hydrochloride)
+Biperiden
+47
+yo% isophane suspension + 30%
+soluble insulin in: too lU/mL
+suspension for injection in 5 mL vial
+Biphasic Isophane
+Human Insulin 70/30
+(Recombinant DNA)
+Biphasic Isophane
+Human Insulin 70/30
+(Recombinant DNA)
+Biphasic Isophane
+Human Insulin 70/30
+(Recombinant DNA)
+48
+70% isophane suspension + 30%
+soluble insulin in: too lU/mL
+suspension for injection in 10 mL vial
+49
+70% isophane suspension + 30%
+soluble insulin in: too lU/mL in 3 mL
+disposable syringe
+50
+n
+70% isophane suspension + 30%
+soluble insulin in: too lU/mL
+suspension for injection in 3 mL glass
+cartridge
+Biphasic Isophane
+Human Insulin 70/30
+(Recombinant DNA)
+r
+0
+(51
+i
+2.5 mg (asfumarate) tablet
+Bisoprolol
+H&.
+53
+mo
+5 mg (as fumarate) tablet
+Bisoprolol
+<0
+80 meg + 4.5 meg (as fumarate
+dihydrate) x 60 doses DPI with
+appropriate accompanying dispenser
+160 meg + 4.5 meg (as fumarate
+dihydrate) x 60 doses DPI with
+appropriate accompanying dispenser
+Budesonide + Formoterol
+4
+c>
+Budesonide + Formoterol
+35
+I
+320 meg + 9 meg (as fumarate) x 60
+doses DPI with appropriate
+accompanying dispenser
+Budesonide + Formoterol
+56
+80 meg + 4.5 meg (as fumarate
+dihvdrate) x 120 doses MDI with
+Budesonide + Formoterol
+57
+Page 2 of 13 of Annex C
+
+
+[Page 47]
+Available
+(Yes or No)
+Preparation
+Brand(s)
+Molecule
+No.
+appropriate accompanying dispenser
+160 meg + 4.5 meg (as fumarate
+dihydrate) x 120 doses MDI with
+appropriate accompanying dispenser
+Budesonide + Formoterol
+58
+50 mg (as citrate) modified release
+tablet
+Butamirate
+59
+7-5 mg/5 mL (as citrate) syrup in 120
+Butamirate
+60
+mL
+Equivalent to 500 mg elemental
+calcium + 400 lU vitamin D.S
+Calcium Carbonate +
+Cholecalciferol (VitD.‘^)
+61
+Equivalent to 600 mg elemental
+calcium + 400 lU vitamin P.4
+Calcium Carbonate +
+62
+Cholecalciferol (Vit Dn)
+25 mg tablet
+Captopril
+63
+Captopril
+50 mg tablet
+64
+Carbamazepine
+(Carboxamide
+Derivatives)
+200 mg tablet
+65
+Carbamazepine
+(Carboxamide
+Derivatives)
+Carbamazepine
+(Carboxamide
+Derivatives)
+Carvedilol
+200 mg modified released tablet
+66
+400 mg modified released tablet
+67
+6.25 mg tablet
+68
+25 mg tablet
+Carvedilol
+69
+200 mg capsule
+Cefixime
+70
+400 mg capsule
+Cefixime
+71
+20 mg/mL granules for suspension
+(drops) in 10 mL
+Cefixime
+72
+100 mg/5 mL granules for suspension
+in 60 mL
+Cefixime
+73
+Cefuroxime*’
+500 mg (as axetil) tablet
+74
+125 mg/5 mL (as axetil) granules for
+suspension in 70 mL
+250 mg/5 mL granules for suspension
+in (50 mL content) in 120 mL bottle
+Cefuroxime'’
+75
+Cefuroxime'’
+76
+Celecoxib'’
+100 mg capsule
+77
+Celecoxib'’
+200 mg capsule
+78
+Celecoxib'’
+400 mg capsule
+79
+1
+Cetirizine'’
+10 mg (as dihydrochloride) tablet
+80
+h
+2.5 mg/mL (as dihydrochloride) syrup
+(drops) in 10 mL
+Cetirizine'’
+10 mg/mL (as dihydrochloride) drops
+in 10 mL
+Cetirizine'’
+1 mg/mL (as dihydrochloride) solution
+in 30 mL
+Cetirizine'’
+my
+a
+1 mg/mL (as dihydrochloride) solution
+in 60 mL
+Cetirizine'’
+II
+5 mg/5 mL (as dihydrochloride) syrup
+30 mL
+4 mg (as maleate) tablet
+Cetirizine’’
+85
+!86
+Chlorphenamine'’
+2.5 mg/5 mL (as maleate) syrup in 60
+Chlorphenamine'’
+mL
+Chlorpromazine
+100 mg (as hydrochloride) tablet
+88
+Chlorpromazine
+200 mg (as hydrochloride) tablet
+89
+Page 3 of 13 of Annex C
+
+
+[Page 48]
+Available
+(Yes or No)
+Brand(s)
+Preparation
+Molecule
+No.
+250 mg (as hydrochloride) tablet
+Ciprofloxacin*’
+90
+500 mg (as hydrochloride) tablet
+Ciprofloxacin*’
+91
+250 mg (as base) tablet
+Clarithromycin*’
+92
+500 mg (as base) tablet
+Clarithromycin*’
+93
+125 mg/5 mL granules/powder for
+suspension in 50 mL
+Clarithromycin*’
+94
+250 mg/5 mL granules/powder for
+suspension in 50 mL
+Clarithromycin*’
+95
+150 mg (as hydrochloride) capsule
+Clindamycin
+96
+300 mg (as hydrochloride) capsule
+Clindamycin
+97
+75 ing/5 mL (as palmitate
+hydrochloride) granules for suspension
+in 60 mL
+Clindamycin
+98
+0.05% (as propionate) cream in 5 g
+tube
+Clobetasol
+99
+0.05% (as propionate) ointment in 5 g
+tube
+Clobetasol
+too
+0.05% (as propionate) cream in 15 g
+tube
+Clobetasol
+101
+0.05% (as propionate) ointment in 15 g
+tube
+Clobetasol
+102
+0.05% (as propionate) shampoo in 25
+mL bottle
+Clobetasol
+103
+Clonidine*’
+75 meg (as hydrochloride) tablet
+104
+Clonidine*’
+150 meg (as hydrochloride) tablet
+105
+75 mg tablet
+Clopidogrel
+106
+1% cream in 3 g aluminum collapsible
+tube
+Clotrimazole
+107
+1% cream in 10 g aluminum collapsible
+tube
+Clotrimazole
+108
+1% cream in 20 g aluminum collapsible
+tube
+Clotrimazole
+109
+500 mg (as sodium) capsule
+Cloxacillin
+110
+250 mg/5 mL (as sodium) powder for
+solution in 60 mL
+Cloxacillin
+111
+25 mg tablet
+Clozapine
+112
+too mg tablet
+Clozapine
+113
+Colchicine*’
+500 meg tablet
+114
+s
+*
+Cyclosporine
+25 mg capsule
+ns
+^
+i
+Cyclosporine
+50 mg capsule
+116
+too mg capsule
+Cyclosporine
+117
+hi
+El
+Cyclosporine
+too mg/mL solution in 50 mL
+118
+■Cii
+10 mg film-coated tablet
+Dapagliflozin
+119
+i
+25 mg (as sodium salt) tablet
+Diclofenac
+120
+25 mg (as potassium salt) tablet
+Diclofenac
+121
+25 mg (as sodium salt) capsule
+Diclofenac
+122
+C
+25 mg (as potassium salt) capsule
+Diclofenac
+123
+C,
+50 mg (as sodium salt) tablet
+Diclofenac
+.^24
+50 mg (as potassium salt) tablet
+Diclofenac
+125
+50 mg (as sodium salt) capsule
+Diclofenac
+126
+Page 4 of 13 of Annex C
+
+
+[Page 49]
+Available
+(Yes or No)
+Brand(s)
+Preparation
+Molecule
+No.
+50 mg (as potassium salt) capsule
+Diclofenac
+127
+50 mg (as sodium salt) enteric coated
+tablet
+Diclofenac
+128
+50 mg (as sodium salt) modified
+released tablet
+Diclofenac
+I2g
+100 mg (as sodium salt) modified
+released tablet
+Diclofenac
+130
+too mg (as potassium salt) modified
+released tablet
+Diclofenac
+131
+100 mg (as sodium salt) modified
+released capsule
+Diclofenac
+132
+100 mg (as potassium salt) modified
+released capsule
+Diclofenac
+133
+60 mg (as hydrochloride) modified
+release capsule
+Diltiazem
+134
+120 mg (as hydrochloride) modified
+release capsule
+Diltiazem
+135
+180 mg (as hydrochloride) modified
+release capsule
+Diltiazem
+136
+60 mg (as hydrochloride) tablet
+Diltiazem
+137
+120 mg (as hydrochloride) modified
+release tablet
+Diltiazem
+138
+180 mg (as hydrochloride) modified
+release tablet
+Diltiazem
+139
+25 mg (as hydrochloride) capsule
+Diphenhydramine
+140
+50 mg (as hydrochloride) capsule
+Diphenhydramine
+141
+12.5 mg/smL (as hydrochloride) syrup
+in 70 mL
+12.5 mg/smL (as hydrochloride) syrup
+in 60 mL
+Diphenhydramine
+142
+Diphenhydramine
+143
+Doxycycline
+100 mg (as hyclate) capsule
+144
+Enalapril’’
+5 mg (as maleate) tablet
+145
+Enalapril*’
+20 mg (as maleate) tablet
+146
+Enalapril +
+Hydrochlorothiazide
+Entecavir
+20 mg + 12.5 mg tablet
+147
+500 meg tablet
+148
+goo meg film-coated tablet
+Entecavir
+149
+go mg (as hydrochloride) tablet
+Eperisone
+igo
+I-
+Erythromycin
+500 mg (as stearate) tablet
+151
+200 mg/s mL (as ethyl succinate) for
+suspension in 60 mL
+o.s% ophthalmic ointment in 3.S g tube
+Erythromycin
+“I52
+k
+1^53
+Erythromycin
+Erythromycin
+0.s% ophthalmic ointment in s g tube
+Escitalopram
+10 mg (as oxalate) Tablet
+15
+{<
+100 mg (as hydrochloride) tablet
+(pediatric)
+200 mg (as hydrochloride) tablet
+Ethambutol
+i
+Ik?
+Ethambutol
+\k8
+Ethambutol
+400 mg (as hydrochloride) tablet
+30 meg ethinylestradiol + igo meg
+desogestrel per tablet as 21 active
+tablets or 28-day tablet with 21 active
+and 7 inactive pills
+Ethinylestradiol +
+Desogestrel
+LL
+c
+30 meg ethinylestradiol + igo
+micrograms levonorgestrel per tablet
+as 21 active tablets or 28-days tablet
+Ethinylestradiol +
+Levonorgestrel
+160
+Page 5 of 13 of Annex C
+
+
+[Page 50]
+Available
+(Yes or No)
+Brand(s)
+Preparation
+Molecule
+No.
+with 21 and 7 inactive pills
+35 meg ethinylestradiol + 400 meg
+norethisterone aeetate per tablet as 21
+aetive tablets or 28-day tablet with 21
+aetive and 7 inactive pills
+Ethinylestradiol +
+Norethisterone
+161
+5 mg modified released tablet
+Felodipine
+162
+10 mg modified released tablet
+Felodipine
+163
+200 mg capsule
+Fenofibrate
+164
+160 mg tablet
+Fenofibrate
+165
+50 mg capsule
+Fluconazole
+166
+150 mg capsule
+Fluconazole
+167
+200 mg capsule
+Fluconazole
+168
+50 meg (as propionate) + 25 meg (as
+xinafoate) x 120 actuations MDI with
+dose counter
+Fluticasone + Salmeterol’’
+169
+125 meg (as propionate) + 25 meg (as
+xinafoate) x 120 actuations MDI with
+dose counter
+Fluticasone + SalmeteroP
+170
+250 meg (as propionate) + 25 meg (as
+xinafoate) x 120 actuations MDI with
+dose counter
+Fluticasone + Salmeterol'’
+171
+too meg (as propionate) + 50 meg (as
+xinafoate) x 28 doses DPI with
+appropriate accompanying dispenser
+Fluticasone + Salmeterol'’
+172
+too meg (as propionate) + 50 meg (as
+xinafoate) x 60 doses DPI with
+appropriate accompanying dispenser
+Fluticasone + Salmeterol'’
+173
+250 meg (as propionate) + 50 meg (as
+xinafoate) x 28 doses DPI with
+appropriate accompanying dispenser
+Fluticasone + Salmeterol'’
+174
+250 meg (as propionate) + 50 meg (as
+xinafoate) x 60 doses DPI with
+appropriate accompanying dispenser
+500 meg (as propionate) + 50 meg (as
+xinafoate) x 28 doses DPI with
+appropriate accompanying dispenser
+500 meg (as propionate) + 50 meg (as
+xinafoate) x 60 doses DPI with
+appropriate accompanying dispenser
+Fluticasone + Salmeterol'’
+175
+Fluticasone + Salmeterol'’
+176
+Fluticasone + Salmeterol'’
+177
+60 mg (elemental iron) + 400 meg
+capsule
+Folic Acid + Iron Ferrous
+178
+#
+60 mg (elemental iron) + 400 meg
+tablet
+Folic Acid + Iron Ferrous
+179
+60 mg (elemental iron) + 400 meg
+film-coated tablet
+Folic Acid + Iron Ferrous
+180
+(
+i'Y.
+Gabapentin
+Gabapentin
+100 mg capsule
+181
+Ri
+300 mg capsule
+182
+1
+Gliclazide'’
+183
+30 mg modified release tablet
+--si'.
+Gliclazide'’
+60 mg modified release tablet
+184
+Gliclazide'’
+80 mg tablet
+185
+Human Papillomavirus
+(Type 6,11,16,18)
+Vaccine (Recombinant)
+Human Papillomavirus
+(Type 6,11,16,18)
+Vaccine (Recombinant)
+0.5 mL suspension, glass pre-filled
+syringe
+186
+a
+0.5 mL glass vial
+187
+Page 6 of 13 of Annex C
+
+
+[Page 51]
+Available
+(Yes or No)
+Brand(s)
+Preparation
+Molecule
+No.
+Human Papillomavirus
+(Type i6 and l8) Vaccine
+(Recombinant, AS04
+Adjuvant)
+0.5 mL suspension in pre-filled syringe
+(type I glass) with a plunger stopper
+(rubber butyl) with sterile needle
+188
+Human Papillomavirus
+(Type 16 and 18) Vaccine
+(Recombinant, AS04
+Adjuvant)
+0.5 mL in 3 mL monodose type 1 glass
+189
+vial
+Hydrochlorothiazide'^
+12.5 mg tablet
+190
+Hydrochlorothiazide'’
+25 mg tablet
+191
+1% cream in 5 g tube
+Hydrocortisone
+192
+1% ointment in 5 g tube
+Hydrocortisone
+193
+1% cream in 10 g tube
+Hydrocortisone
+194
+1% ointment in 10 g tube
+Hydrocortisone
+195
+200 mg tablet
+Ibuprofen
+196
+400 mg tablet
+Ibuprofen
+197
+100 mg/5 mL syrup/suspension in 60
+Ibuprofen
+198
+mL
+200 mg/5 mL syrup/suspension in 60
+Ibuprofen
+199
+mL
+100 lU/mL in 10 mL vial
+Insulin Glargine
+200
+too lU/mL in 3 mL pre-filled pen
+Insulin Glargine
+201
+250 mcg/mL (as bromide) respiratory
+solution in 2 mL unit dose (for
+nebulization)
+Ipratropium
+202
+500 meg (as bromide anhydrous) + 2.5
+mg (as base) respiratory solution in 2.5
+mL unit dose (for nebulization)
+Ipratropium + Salbutamol
+203
+20 meg (as bromide) + too meg x 200
+doses X10 mL MDI
+Ipratropium + Salbutamol
+204
+150 mg tablet
+Irbesartan
+205
+300 mg tablet
+Irbesartan
+206
+150 mg irbesartan +12.5 mg
+hydrochlorothiazide tablet
+Equivalent to 60 mg elemental iron
+tablet
+Irbesartan +
+Hydrochlorothiazide
+Iron (Ferrous Salt)
+207
+208
+Equivalent to 15 mg elemental iron per
+0.6 mL solution (drops) in 15 mL
+Iron (Ferrous Salt)
+209
+Equivalent to 15 mg elemental iron per
+0.6 mL solution (drops) in 30 mL
+Iron (Ferrous Salt)
+210
+Equivalent to 30 mg elemental iron per
+5 mL solution (syrup) in 60 mL
+Iron (Ferrous Salt)
+211
+50 mg isoniazid + 75 mg rifampicin
+dispersiblefixed-dose combination
+tablet (pediatric)
+Isoniazid + Rifampicin
+212
+75 mg isoniazid + 150 mg rifampicin
+tablet
+C3
+I
+Isoniazid + Rifampicin
+213
+Q
+50 mg isoniazid + 75 mg rifampicin +
+150 mg pyrazinamide dispersible
+fixed-dose combination tablets
+(pediatric)
+75 mg isoniazid + 150 mg rifampicin +
+400 mg pyrazinamide + 275 mg
+ethambutol tablet
+Isoniazid + Rifampicin +
+Pyrazinamide
+[214
+Isoniazid + Rifampicin +
+215
+Pyrazinamide +
+8 ^
+Ethambutol
+"
+Isophane Human
+216
+Insulin/NPH Human
+Insulin (Recombinant
+■
+•
+U
+100 lU/mL suspension for injection, 3
+mL pre-filled syringe
+Page 7 of 13 of Annex C
+
+
+[Page 52]
+Available
+(Yes or No)
+Brand(s)
+Preparation
+Molecule
+No.
+DNA)
+Isophane Human
+Insulin/NPH Human
+Insulin (Recombinant
+DMA)
+Isophane Human
+Insulin/NPH Human
+Insulin (Recombinant
+DMA)
+Isosorbide Dinitrate
+too lU/mL suspension for injection, 5
+mL vial
+217
+100 lU/mL suspension for injection, 10
+mL vial
+218
+5 mg (as dinitrate) sublingual tablet
+219
+10 mg (as dinitrate) tablet
+Isosorbide Dinitrate
+220
+20 mg (as dinitrate) tablet
+Isosorbide Dinitrate
+221
+20 mg (as dinitrate) modified release
+tablet
+Isosorbide Dinitrate
+222
+40 mg (as 5-mononitrate) tablet
+Isosorbide Mononitrate
+223
+30 mg (as 5-mononitrate) modified
+release capsule
+Isosorbide Mononitrate
+224
+60 mg (as 5-mononitrate) modified
+release capsule
+30 mg (as 5-mononitrate) modified
+release tablet
+Isosorbide Mononitrate
+225
+Isosorbide Mononitrate
+226
+60 mg (as 5-mononitrate) modified
+release tablet
+Isosorbide Mononitrate
+227
+2% (20 mg/g) cream in 3.5 g aluminum
+collapsible tube
+2% (20 mg/g) cream in 15 g aluminum
+collapsible tube
+2% (20 mg/g) shampoo in 6 mL foil
+sachet
+Ketoconazole
+228
+Ketoconazole
+229
+Ketoconazole
+230
+2% (20 mg/g) shampoo in 60 mL
+bottle
+Ketoconazole
+231
+2% (20 mg/g) shampoo in 100 mL
+bottle
+Ketoconazole
+232
+Levothyroxine
+12.5 meg tablet
+233
+Levothyroxine
+25 meg tablet
+234
+Levothyroxine
+50 meg (as anhydrous sodium) tablet
+235
+Levothyroxine
+100 meg (as anhydrous sodium) tablet
+236
+Levothyroxine
+150 meg (as anhydrous sodium) tablet
+237
+Loratadine’’
+238
+10 mg tablet
+Loratadine’’
+10 mg film-coated tablet
+239
+Loratadine*’
+5 mg/5 mL syrup in 30 mL
+[240
+Losartan’’
+50 mg (as potassium) tablet
+241
+1;
+Losartan’’
+100 mg (as potassium) tablet
+(242
+•C-?
+Losartan +
+Hydrochlorothiazide
+m
+50 mg + 12.5 mg tablet
+;43
+Q
+5=10=
+I
+Lynestrenol
+goo meg tablet
+?44
+’?45
+Mebendazole
+100 mg tablet
+I
+246
+Mebendazole
+100 mg capsule
+Mebendazole
+500 mg tablet
+247
+Ci
+I
+.248
+Mebendazole
+500 mg chewable tablet
+Mebendazole
+50 mg/mL suspension in 10 mL
+249
+Mebendazole
+100 mg/5 mL suspension in 30 mL
+250
+Page 8 of 13 of Annex C
+
+
+[Page 53]
+Available
+(Yes or No)
+Brand(s)
+Preparation
+Molecule
+No.
+100 mg/5 mL suspension in 6o mL
+Mebendazole
+251
+250 mg capsule
+MefenamicAcid
+252
+500 mg capsule
+Mefenamic Acid
+253
+250 mg tablet
+Mefenamic Acid
+254
+500 mg tablet
+Mefenamic Acid
+255
+500 mg (as hydrochloride) film-coated
+tablet
+Metformin'’
+256
+500 mg (as hydrochloride) tablet
+Metformin'’
+257
+850 mg (as hydrochloride) tablet
+Metformin’’
+258
+5 mg tablet
+Methimazole
+259
+10 mg tablet
+Methimazole
+260
+250 mg tablet
+Methyldopa
+261
+10 mg tablet
+Metoclopramide
+262
+5 rng/5 tnL syrup in 60 mL bottle
+Metoclopramide
+263
+Metoprolol'’
+50 mg (as tartrate) tablet
+264
+100 mg (as tartrate) tablet
+Metoprolol’’
+265
+250 mg tablet
+Metronidazole
+266
+500 mg tablet
+Metronidazole
+267
+125 mg/5 mL (as base) or 200 mg/mL
+(as benzoate) suspension in 60 mL
+Metronidazole
+268
+Montelukast'’
+4 mg (as sodium) granules in sachet
+269
+Montelukast'’
+4 mg (as sodium) chewable tablet
+270
+Montelukast'’
+5 mg (as sodium) chewable tablet
+271
+Montelukast'’
+10 mg (as sodium) tablet
+272
+275 mg (as sodium) or 250 mg (base)
+tablet
+Naproxen
+273
+550 mg (as sodium) or 500 mg (base)
+tablet
+Naproxen
+274
+1 mg pastille
+Nicotine
+225.
+Nicotine
+276
+1 mg gum
+2 mg pastille
+2 mg gum
+Nicotine
+222
+Nicotine
+278
+10 mg capsule
+Nifedipine
+Nifedipine
+Nitrofurantoin*’
+222
+30 mg modified released tablet
+280
+50 mg (as macrocrystals) capsule
+100 mg (as macrocrystals) capsule
+5 mg tablet
+281
+Nitrofurantbin'’
+282
+Olanzapine
+283
+iT
+10 mg tablet
+JO mg orodispersible tablet (OPT)
+20 mg capsule
+284
+Olanzapine
+Olanzapine
+Omeprazole'’
+Omeprazole'’
+282
+286
+40 mg capsule
+Composition (gram per L of water):
+Sodium chloride = 2.6 g
+Trisodium citrate dihydrate = 2.9 g
+Potassium chloride = 1.5 g
+Glucose anhydrous = 13.5 g
+Total weight = 20.5 g
+287
+Q
+mo
+<0
+§
+Oral Rehydration Salts
+(ORS 75+replacement)'’
+288
+O
+Composed of (mmol/L):
+Sodium = 75
+Chloride = 65
+Potassium = 20
+Citrate = 10
+Q
+Page 9 of 13 of Annex C
+
+
+[Page 54]
+Available
+rVes or No)
+Brand(s)
+Preparation
+Molecule
+No.
+Glucose anhydrous = 75
+Total osmolarity = 24s
+75 mg (as phosphate] capsule
+Oseltamivir
+289
+Paracetamol'’
+^00 mg tablet
+2Q0
+Paracetamol’’
+500mg tablet
+291
+100 mg/mL drops (alcohol-free) in 15
+Paracetamol'’
+292
+mL
+120 mg/5 mL (125 mg/5 mL) syrup
+(alcohol-free) in 20 mL
+ParacetamoP
+293
+120 mg/5 mL (125 mg/5 mL)
+suspension (alcohol-free) in 30 mL
+ParacetamoP
+294
+120 mg/5 mL (125 mg/5 mL) syrup
+(alcohol-free) in 60 mL
+ParacetamoP
+295
+120 mg/5 mL (125 mg/5 mL)
+suspension (alcohol-free) in 60 mL
+ParacetamoP
+296
+120 mg/5 mL (125 mg/5 mL) syrup
+(alcohol-free) in 120 mL
+ParacetamoP
+297
+120 mg/5 mL (125 mg/5 mL)
+suspension (alcohol-free) in 120 mL
+ParacetamoP
+298
+250 mg/5 mL syrup (alcohol-free) in
+50 mL
+ParacetamoP
+299
+250 mg/5 mL suspension (alcohol-free)
+in .20 mL
+ParacetamoP
+300
+250 mg/5 mL syrup (alcohol-free) in
+60 mL
+ParacetamoP
+301
+250 mg/5 mL suspension (alcohol-free)
+in 60 mL
+ParacetamoP
+302
+250 mg/5 mL syrup (alcohol-free) in
+120 mL
+ParacetamoP
+303
+250 mg/5 mL suspension (alcohol-free)
+in 120 mL
+ParacetamoP
+304
+ParacetamoP
+125 mg suppository
+250 mg suppository
+ms.
+ParacetamoP
+306
+25 mcg/0.5 mL Solution for injection,
+0.5 mL pre- filled syringe or single
+dose vial
+Pneumococcal Polyvalent
+Vaccine
+307
+15 Tng/5 mL (as sodium phosphate)
+si/rup in 60 mL
+Prednisolone
+308
+0.05% (as acetate) eye drops
+susvension in 5 mL bottle
+1% (as acetate) eye drops suspension
+in 5 mL bottle
+5 mg tablet
+10 mg tablet
+20 mg tablet
+10 mg/5 mL suspension in 60 mL
+50 mg Tablet
+too lU/mL solution for injection in 3
+mL pre-filled suringe
+100 lU/mL solution/suspensionfor
+injection in 5 mL vial
+100 lU/mL solution/suspension for
+injection in 10 mL vial
+1 mg tablet
+2 mg tablet
+Prednisolone
+309
+Prednisolone
+310
+Prednisone'’
+211
+Prednisone^
+312
+Prednisone'’
+1
+Prednisone'’
+21±
+Propylthiouracil
+Regular Insulin
+ri
+316
+Regular Insulin
+317
+49
+Ly>
+Regular Insulin
+\3i8
+fSQ
+Hfiu
+I212.
+Risperidone
+Risperidone
+1.320
+t.32i
+Risperidone
+4 mg tablet
+Risperidone
+Rivaroxaban
+2 mg orodispersible tablet (OPT)
+IS mg film-coated tablet
+.322
+.32.3
+t.324
+Rivaroxaban
+20 mg film-coated tablet
+O
+Rosuvastatin
+10 mg (as calcium) tablet
+20 mg (as calcium) tablet
+Rosuvastatin
+'326
+Sacubitril + Valsartan
+24.3 mp + 2.5-7 mp tablet (soma)
+322.
+Page 10 of 13 of Annex C
+
+
+[Page 55]
+Available
+(Yes or No)
+Brand(s)
+Preparation
+Molecule
+No.
+48.6 mg + .qj.4 mp tablet (loomg)
+Sacubitril + Valsartan
+n28
+Q7.2 mp +102.8 mp tablet (200mq)
+Sacubitril + Valsartan
+2ia.
+SalbutamoP
+2 mg/s mL (as sulfate) syrup in 60 mL
+3.10
+1 mg/mL (as sulfate) respiratory
+solution in 2.5 mL unit dose (for
+nebulization)
+Salbutamol'’
+331
+2 mg/mL (as sulfate) respiratory
+solution in 2.5 mL unit dose (for
+nebulization)
+Salbutamol'’
+332
+200 mcg/dose (as sulfate) DPI with
+appropriate accompanying dispenser
+Salbutamol'’
+333
+too mcg/dose (as sulfate) x 200
+actuations MDI
+Salbutamol'’
+334
+50 mg (as Hydrochloride) tablet
+Sertraline
+225.
+Simvastatin'’
+20 mg tablet
+2,2k
+Simvastatin'’
+40 mg tablet
+25 mg tablet
+Spironolactone
+Spironolactone
+Spironolactone
+22k
+50 mg tablet
+233.
+too mg tablet
+340
+Sulfamethoxazole +
+Trimethoprim
+(Co-trimoxazole)'’
+400 mg + 80 mg tablet
+341
+Sulfamethoxazole +
+Trimethoprim
+(Co-trimoxazole)'*
+800 mg + 160 mg tablet
+342
+Sulfamethoxazole +
+Trimethoprim
+(Co-trimoxazole)'*
+200 mg + 40 mg/5 mL suspension in
+70 mL
+343
+Sulfamethoxazole +
+Trimethoprim
+(Co-trimoxazole)'*
+Sulfamethoxazole +
+Trimethoprim
+(Co-trimoxazole)'*
+Tamsulosin
+200 mg + 40 mg/5 mL suspension in
+120 mL
+344
+400 mg + 80 mg/5 mL suspension in
+60 mL
+345
+200 meg (as hydrochloride) capsule
+Tamsulosin
+200 meg orally disintegrating tablet
+400 meg prolonged release film-coated
+tablet
+MZ
+Tamsulosin
+348
+40 mg tablet
+80 mg tablet
+Telmisartan
+2A3.
+Telmisartan
+Telmisartan +
+Hydrochlorothiazide
+40 mg + 12.5 mg tablet
+351
+Tenofovir Alafenamide
+Fumarate
+25 mg (as fumarate) tablet
+352
+Tenofovir Disoproxil
+Fumarate
+300 mg tablet
+353
+I
+18 mcg/dose (as bromide) DPI with
+appropriate accompanying dispenser
+0.3% ophthalmic drop solution in 5 mL
+bottle
+Tiotropium
+354
+Tobramycin
+355
+0.3% ophthalmic ointment in 3.5 g
+tube
+356
+Tobramycin
+&
+Tobramycin +
+Dexamethasone
+0.3% + 0.1% ophthalmic drop
+suspension in 5 mL bottle
+357
+Q
+Tobramycin +
+Dexamethasone
+0.3% + 0.1% ophthalmic ointment in
+3-5 g tube
+358
+25 mg tablet
+Topiramate
+359
+360
+Topiramate
+50 mg tablet
+o
+Topiramate
+100 mg tablet
+361
+Tramadol
+50 mg (as hydrochloride) capsule
+50 mg (as hydrochloride) dispersible
+tablet
+Tramadol
+363
+Page 11 of 13 of Annex C
+
+
+[Page 56]
+Available
+(Yes or No)
+Brand(s)
+Preparation
+Molecule
+No.
+100 mg (as hydrochloride) modified
+released tablet
+Tramadol
+364
+250 mg capsule
+Tranexamic Acid
+365
+500 mg capsule
+Tranexamic Acid
+366
+500 mg tablet
+Tranexamic Acid
+367
+500 mg (as hydrochloride) tablet
+Valaciclovir (Valacylovir)
+368
+250 mg (as divalproex sodium) tablet
+Valproic Acid
+369
+500 mg (as divalproex sodium) tablet
+Valproic Acid
+370
+250 mg (as divalproex sodium)
+extended release tablet
+Valproic Acid
+371
+500 mg (as divalproex sodium)
+extended release tablet
+Valproic Acid
+372
+500 mg (333 mg sodium valproate +
+145 mg valproic acid) controlled
+release tablet
+Valproic Acid
+373
+250 mg/5 mL (as valproic acid) syrup
+in 120 mL
+Valproic Acid
+374
+80 mg tablet
+Valsartan
+375
+160 mg tablet
+Valsartan
+376
+80 mg film-coated tablet
+Valsartan
+377
+160 mg film-coated tablet
+Valsartan
+378
+Valsartan +
+Hydrochlorothiazide
+Verapamil
+80 mg + 12.5 mg tablet
+379
+80 mg (as hydrochloride) tablet
+380
+240 mg (as hydrochloride) modified
+released tablet [for maintenance
+therapy]
+Verapamil
+381
+300 mg tablet
+Vitex Negundo (Lagundi)
+382
+Vitex Negundo (Lagundi)
+Vitex Negundo (Lagundi)
+600 mg tablet
+383
+300 mg/s mL syrup in 60 mL
+384
+Vitex Negundo (Lagundi)
+300 mg/5 mL syrup in 120 mL
+385
+Vitex Negundo (Lagundi)
+600 mg/5 mL syrup in 60 mL
+386
+Vitex Negundo (Lagundi)
+600 mg/5 mL syrup in 120 mL
+387
+Warfarin
+1 mg (as sodium salt) tablet
+388
+Warfarin
+2.5 mg (as sodium salt) tablet
+389
+5 mg (as sodium salt) tablet
+Warfarin
+390
+Equivalent to 10 mg elemental zinc (as
+gluconate) chewable tablet
+Zinc
+391
+'i.
+Equivalent to 30 mg elemental zinc (as
+gluconate trihydrate) tablet
+Zinc
+Equivalent to 10 mg elemental zinc per
+mL (as sulfate monohydrate) drops in
+15 mL
+Zinc
+i|3?3
+m>
+u
+Equivalent to 20 mg elemental zinc per
+5 mL (as sulfate monohydrate) syrup in
+60 mL
+m
+Zinc
+70 mg/5 mL (equivalent to 10 mg
+elemental zinc) (as gluconate) syrup in
+60 mL
+Zinc
+70 mg/5 mL (equivalent to 10 mg
+elemental zinc) (as gluconate) syrup in
+120 mL
+Me
+Zinc
+'^Required to commit at least one (1) preparation per mandatory molecule.
+Page 12 of 13 of Annex C
+
+
+[Page 57]
+Regular Operating Hours (Day \Time) :
+(e.g., Monday to Sunday, 8:ooAM to 5:00 PM)
+This certificate is being issued to PhilHealth as part of the requirements for accreditation as
+a GAMOT Facility.
+(Name and Signature of the Pharmacy Head / Representative)
+Date:
+B
+Ly>“
+D
+mo
+<0
+dQ
+Page 13 of 13 of Annex C
+
+
+[Page 58]
+Annex D: Information System Requirements
+and Specifications
+A. Laptop or Desktop
+Minimum
+Recommended
+Item
+Windows 10 (64-bit) or higher
+Windows 10 (64-bit)
+Operating System
+Intel Core ig (10th Generation or
+later) or AMD Ryzen 5
+equivalent
+Intel Core ig (12th Generation
+or later) or AMD Ryzen g gooo
+Series or later
+Processor
+The latest release of each of the
+supported versions of:
+Google Chrome
+Microsoft Edge
+Opera
+Google Chrome (at least latest
+version)
+Web Browser
+16GB or higher
+8GB
+Memory (RAM)
+goo GB SSD or higher
+gi2 GB SSD or higher
+Storage
+720P HD webcam
+loSop Full HD webcam
+Camera
+100Mbps or higher
+goMbps
+Internet Connection
+B. Smartphones
+Minimum
+Recommended
+Item
+Android 10 or higher; iOS ig or
+higher
+Android 6.1 (Lollipop) or
+higher, iOS 16 or higher
+Operating System
+The latest release of each of the
+latest two supported major
+versions of:
+Web Browser
+No Recommendation
+Google Chrome
+Microsoft Edge
+Opera
+8GB or higher
+4GB
+Memory
+Internet Connection
+100Mbps or higher
+goMbps
+i.
+C.
+Printer
+Recommended
+Minimum
+Item
+Page size support
+No Recommended
+Standard document printer
+capable ofprinting onA4 (210 x
+297 mm) or Letter (S.g x 11
+inches) paper.
+;
+aij>=
+3
+Standard print
+resolution
+No Recommended
+203 dpi for labels, 300 dpi for
+documents
+mo
+k
+<0
+Miscellaneous
+No Recommended
+•
+Browser compatibility
+(can be accessed via
+standard OS print
+dialog)
+•
+Driver support for
+windows/macOS (no
+■i.
+Page 1 of 3 of Annex D
+
+
+[Page 59]
+proprietary - only
+drivers)
+•
+With USB or network
+connectivity
+D. Finger Biometric Device
+Minimum
+Recommended
+Biometric Imaging System
+•
+Optical fingerprint scanning technology
+•
+Minimum image resolution 0/500 dpi
+•
+Minimum grayscale depth of 8-bit (256
+grayscale levels)
+•
+Minimum scan capture area 0/14.6 mm
+(width) X 18.1 mm (length)
+No Recommended
+Biometric Functions
+•
+ISO/IEC igyg4-4 Fingerprint Image
+Format
+•
+ANSI/INCITS 381 Fingerprint Image
+Format
+•
+Raw (uncompressed)fingerprint image
+format
+•
+WSQ compressedfingerprint image
+format
+Security Features
+•
+Support encryption of biometric data
+transmitted between the device and the
+host system.
+Power Requirements
+•
+USB 2.0 -powered operation
+•
+Operating voltage: 5 VDC supplied
+through USB
+•
+Suspended mode current consumption: 0.5
+mA maximum
+•
+Scanning mode current consumption: 100
+mA maximum
+Compliance
+•
+The device shall comply with applicable
+international standards and
+environmental requirements, including:
+o
+FCC
+o
+CE
+o
+RoHS
+o
+WERE
+o
+USB standards compliance
+System Compatibility
+•
+The device shall be compatible with the
+biometric capture functionality of the
+system and capable of capturing
+fingerprint imagesfor use as an electronic
+acknowledgment, consent, or signature
+equivalent.
+t-
+yy>
+a
+I
+<0
+gQ
+Page 2 of 3 of Annex D
+
+
+[Page 60]
+E. Signature Pad & Pen Digitizer
+. lequired accessory applicable only to aptop or desktop, for electronic signing.
+Minimum
+Recommended
+•
+Must support electronic signature and
+handwriting input through a pen or stylus.
+•
+Must be compatible with standard
+Windows inputfunctionality.
+•
+USB connectivity is required where
+applicable
+•
+Signature pads requiring proprietary
+SDK-based integration are not supported
+unless specifically approved by the
+designated technical team.
+•
+Touchscreen devices with built-in pen
+support or generic HID-compliant
+digitizers are recommended.
+No Recommended
+F.
+Stylus Pen
+Optional accessory applicable only to smartphones, for electronic signing.
+Minimum
+Recommended
+•
+Applicable only to tablets or smartphones
+with touchscreen functionality.
+•
+Must support electronic signing and/or
+handwriting input using a compatible pen.
+•
+Must support standard or generic input
+functionality without requiring
+proprietary SDK integration.
+•
+Generic HID-compliant pen digitizers are
+recommended.
+•
+Vendor-specific or proprietary pen
+systems requiring separate software or
+SDK integration are not supported.
+No Recommended
+SI
+yJ>
+(li
+<o
+Q
+Page 3 of 3 of Annex D
+
+
+[Page 61]
+Annex E: GAMOT User Account Management Form
+(Creation, Updating, Deactivation, and Re-Activation)
+Instruction: Select your user type and type offacility with a check mark (7). Complete all
+required fields for your selected type, and enter "N/A" for any fields that do not apply. For
+PRC-Holding Users, enter your name exactly as it appears on your PRC Identification
+Card.
+Create
+Update
+Type ofRequest
+Deactivate
+Re-Activate
+Physician
+Pharmacy Manager
+User
+Pharmacist
+Delivery Personnel
+Full Name
+Phone Number
+Email Address
+Birthdate
+PhilHealth
+Accreditation Number
+(for PhilHealth
+Accredited Physicians)
+PRC License Number
+(for physicians and
+pharmacists) or
+Driver’s License
+Number (for Delivery
+Personnel)
+PRC Validity
+'4>
+■■
+TB-DOTS
+Facility
+GAMOT
+Facility
+YAKAP
+Clinic
+Q
+Type ofFacility
+eg
+Name of the Facility
+PhilHealth
+.Accreditation Number
+“ of Facility
+Page 1 of 2 of Annex E
+
+
+[Page 62]
+Under penalty of law, I hereby attest that the information provided is true and accurate to
+the best of my knowledge. I agree and authorize PhilHealth for the subsequent validation,
+verification, and other data sharing purpose under the following circumstances:
+•
+As necessary for the proper execution of processes related to the legitimate and
+declared purpose;
+•
+The use or disclosure is reasonably necessary, required or authorized by or under the
+law; and
+•
+Adequate security measures are employed to protect my information.
+Submittedi by:
+Accomplished by:
+(Name and Signature of Owner/Manger ofFacility)
+Date:
+(Name and Signature of the Applicant User)
+Date:
+Processed by:
+Reviewed by:
+(Name and Signature)
+Date:
+(Name and Signature)
+Date:
+«>■
+Q
+Q
+Page 2 of 2 of Annex E
+
+
+[Page 63]
+Annex F: Nomination Formfor Authorized Physicians
+INSTRUCTIONS:
+1.
+Fill out thisform completely and legibly.
+2.
+Ensure all nominated physicians are PhilHealth Accredited and officially affiliated
+with the YAKAP Clinic.
+3.
+Submit thisform to your respective Local Health Insurance Office (LHIO).
+I. FACILITYINFORMATION
+Name ofYAKAP Clinic:
+PhilHealth Accreditation No. (PAN):
+Email Address:
+Contact Number:
+Regional Office:
+II. NOMINATION OF AUTHORIZED PHYSICIANS (Standard Allocation)
+Facilities are entitled to a maximum offour (4) accounts by default.
+PhilHealth
+Accreditation No.
+Name ofPhysician
+(Last Name, First Name,
+Middle Name)
+Signature of
+the Physician
+PRC License
+No.
+No.
+(PAN)
+1
+2
+3
+4
+HI. REQUEST FOR ADDITIONAL ACCOUNTS (Optional)
+Fill out this section ONLY if requesting more than four (4) accounts due to high patient
+volume.
+[ ] YES, we are requesting additional accounts. Justification:
+•
+Declared Beneficiary Limit:
+•
+Current/Projected Patient Load:
+•
+You may attach supporting data as needed,
+dditional Nominees (Subject to Regional Vice PresidentApproval):
+r
+m>
+Q
+Name ofPhysician
+(Last Name, First Name,
+Middle Name)
+PhilHealth
+Accreditation No.
+(PAN)
+mo
+PRC License
+Signature of
+the Physician
+<0
+C5
+No.
+No.
+:!
+6^5
+Q
+6
+7
+8
+*Add more rows as necessary
+Page 1 of 2 of Annex F
+
+
+[Page 64]
+IV. UPDATING OFAUTHORIZED PHYSICIANS
+Fill out this section ONLY to replace an existing physician. This authorizes the untagging of
+the currentAuthorized Physician to grant access to the new nominee.
+Name ofNew
+Physician
+(Last Name,
+First Name,
+Middle Name)
+Name of Current
+Physician
+(Last Name, First
+Name, Middle
+Name)
+PRC
+License
+PRC
+License No.
+PAN
+PAN
+No.
+No.
+1
+2
+3
+4
+V. CERTIFICATION
+I hereby certify that the above-listed physicians are PhilHealth Accredited and officially
+affiliated with this YAKAP Clinic. I understand that:
+1.
+System Access: (i) YAKAP Clinic that has met all the mandatory components of the
+YAKAP Clinic Assessment Readiness Tool as validated by the PhilHealth Regional
+Offices (PRO), and (2) only physicians nominated as an Authorized Physician by the
+YAKAP Clinic will be able to prescribe in the GAMOTApp.
+2.
+Responsibility: The YAKAP Clinic and the Account User assumes responsibility for
+the security of these accounts and will immediately inform PhilHealth of any
+personnel changes.
+Accomplished by:
+(Name and Signature of the Head ofFacility/ Medical Director/ Chief ofHospital)
+Date:
+Approved by:
+(Name and Signature of the Regional Vice President)
+Date:
+.M
+mo
+<0
+ti ^
+o
+Page 2 of 2 of Annex F
+
+
+[Page 65]
+Annex G: GAMOTApp-Generated
+Prescription Template
+Q
+[Authorized Physician’s KPP Affiliation if available]
+[Address of KPP Facility]
+[Contact Number of KPP Facility]
+[Name of Authorized Physician]
+[Contact Number of Authorized Physician]
+PhilHealth
+Your Partner in Health
+PhilHealth GAMOT Prescription
+Date:
+UPSC:
+Sex:
+Age:
+Beneficiary Name:
+Address:
+Diagnosis:
+R
+(Quantity)
+1. (Generic Name), (Dosage Strength), (Dosage Form)
+Sig. (Intake Instructions)
+Example:
+1. Paracetamol 500 mg tablet
+Sig. Take 1 tablet every 4 hours for fever
+#30
+(Quantity)
+2. (Generic Name), (Dosage Strength), (Dosage Form)
+Sig. (Intake Instructions)
+(Quantity)
+3. (Generic Name), (Dosage Strength), (Dosage Form)
+Sig. (Intake Instructions)
+•Nothing Follows-
+(As applicable)
+Follow-up Date:
+SIGNATURE
+(Physician Name)
+(Physician License Number)
+Note:
+This prescription may be claimed at any accredited PhilHealth GAMOT Facility (Maaaring makuha ang
+mga nakaresetang gamot sa alinmang PhilHealth GAMOT Facility).
+Prescribed anti-infectious medicines may only be claimed within 2 days from the date of prescription
+(Ang iniresetang mga gamot kontra impeksyon ay maaari lamang kunin sa loob ng 2 araw mula sa
+pagreseta ng doktor).
+Prescribed medicines other than anti-infectious medicines shall only be claimed within 2 weeks from the
+date of prescription (Ang iniresetang mga gamot maliban sa kontra impeksyon ay maaari lamang kunin
+sa loob ng 2 linggo mula sa pagreseta ng doktor.
+eg
+§
+o 1
+Page 1 of 1 of Annex G
+
+
+[Page 66]
+ANNEX H: List ofGovernment-issued ID Card
+This Annex provides the list ofacceptable identification documents for identity verification,
+validation, and authentication purposes.
+Secondary Identification Card
+Primary Identification Card
+1. National Bureau ofInvestigation (NBI)
+Clearance
+2. Police Clearance/ID
+3. Senior Citizen ID issued by the Office of
+Senior Citizens Affairs (OSCA) and/or
+Local Government Units (LGU)
+4. Overseas Workers Welfare
+Administration (OWWA) ID
+5. Pag-ibig Loyalty Card/ Pag-ibig ID
+6.
+OFWID
+7. Taxpayer Identification Number (TIN)
+1.
+Passport
+2. Driver's License
+3. Professional Regulations Commission
+(PRC) ID
+4. Integrated Bar of the Philippines ID
+5. Postal ID issued by the Philippine
+Postal Corporation (PhlPost)
+6. Voter's ID issued by the Commission on
+Elections (COMELEC)/ Voter
+Certification
+7. Social Security System (SSS) ID
+8. GSIS e-Card/ID
+9. National ID (Physical ID/PhillD,
+ePhillD and digital National ID)
+10. Unified Multi-Purpose ID (UMID)
+11. Seaman’s Book (Seafarer’s Record
+Book)
+12. License to Own or Possess Firearms
+(LTOPF)
+13. Professional Identification Card issued
+by the Maritime Industry Authority
+(MARINA)
+14. Special Resident Retiree’s Visa (SRRV)
+issued by the Philippine Retirement
+Authority (PRA)
+15. Alien Certification of
+Registration/Immigrant Certification
+ofRegistration
+ID
+8. Pantawid Pamilyang Pilipino Program
+(4Ps)ID
+9. Solo Parent’s ID
+10. Eligibility Card issued by the Civil
+Service Commission
+11. Person with Disability (PWD) ID issued
+by the National Council ofDisability
+Affairs (NCDA) or its regional
+counterpart. Office of the Mayor,
+Department ofSocial Welfare and
+Development (DSWD) Office and other
+participating organizations with a
+Memorandum ofAgreement with the
+Department ofHealth (DOH)
+12. Government Office and Government
+Owned & Controlled Corporation
+(GOCC) ID, e.g. AFP ID, HDMFID,
+PhilHealthlD
+13. Company or School IDs issued by
+public and private entities or
+institutions registered with or
+supervised or regulated either by the
+Bangko Sentral ng Pilipinas (BSP),
+Securities and Exchange Commission
+(SEC) or Insurance Commission (IC)
+14. Dependent’s ID issued by the Armed
+Forces of the Philippines (AFP) and
+Philippine National Police (PNP);
+a.
+Retiree’s ID issued by the PNP, AFP
+and Philippine Coast Guard (PCG);
+b.
+Conductor’s License
+issued by
+the
+LTO;
+c.
+Philippine
+Veterans Affairs
+Office
+(PVAO) Pensioner’s ID (Veteran or
+Dependent);
+d.
+Seafarer’s
+Identity
+Document
+(Seaman’s ID);
+1
+0)
+m>
+S3
+r«3
+OQ
+Page 1 of 2 of Annex H
+
+
+[Page 67]
+e.
+Tribal Certificate/lD issued by the
+Tribal
+Affairs
+Office
+under
+the
+Office of the Mayor (if applicable);
+f.
+Certificate of Confirmation issued
+by
+the
+National
+Commission
+on
+Indigenous
+Peoples
+(NCIP)
+or
+Certificate
+of Indigenous Cultural
+Communities
+Peoples
+(IPs) Membership (CIPM)
+issued
+by
+the
+Tribal
+Leader
+of
+ICC/IP; or
+g.
+Certificate
+of
+Tribal\membership
+issued by the National Commission
+on Muslim Filipinos (NCMF).
+15. Other valid government-issued IDs
+and/or documents with picture and
+signature within its validity period.
+(lCCs)/Indigenous
+i-
+■&
+•.w
+64'
+Q
+Page 2 of 2 of Annex H
+
+
+[Page 68]
+Annex I: Deployment Certification Template
+[COMPANYLETTERHEAD]
+[Agency / Employer Name]
+[Business Address]
+[Contact Information / Email / Phone Number]
+[DMWLicense No.]
+CERTIFICATION OF DEPLOYMENT
+Date: [Date of Issuance - DD/MM/YYYY]
+This is to certify that the individual named below is an Overseas Filipino Worker
+(OFW) who was deployed through/under [Agency/Employer Name]:
+Full Name of OFW Member:
+[First Name] [Middle Name] [Last Name]
+OFW Registration/Identification No.: [Registration / ID Number, ifapplicable]
+Vessel/Foreign Employer: [Name of Ship / Company / Work Site]
+DEPLOYMENT DURATION DETAILS:
+Exact Start Date of Deployment: [DD/MM/YYYY]
+Exact End Date of Deployment: [DD/MM/YYYY]
+ATTESTATION & VERIFICATION CLAUSE:
+I hereby attest that all information and deployment details stated in this certification
+are valid, true, and correct based on our official recruitment, employment, and
+deployment records.
+We acknowledge and understand that the Philippine Health Insurance Corporation
+(PhilHealth) reserves the right to randomly verify the authenticity of this issued
+certification and its contents at any time.
+This certification is issued upon the request of the above-named OFW Member to serve
+as mandatory proof of deployment and its duration for prescribing and availment
+under the PhilHealth GAMOTProgram.
+Certified and Attested by:
+[Name and Signature ofAuthorized Personnel]
+O ^Official Designation/Job Title]
+^
+[Agency/Employer Name]
+The information contained in this certification is being provided solely for the purpose of verifying overseas
+deployment status
+in
+relation
+to PhilHealth programs and services. The undersigned expects that any
+personal data collected, processed, or shared in connection herewith shall be handled in accordance with the
+Data Privacy Act of 2012 and other applicable laws,
+rules, and regulations on data protection and
+confidentiality.
+Page 1 of 1 of Annex I
+
+
+[Page 69]
+Annex J: GAMOTAvailment Slip Sample
+Republic of the Philippines
+PHILIPPINE HEALTH INSURANCE CORPORATION
+9 Citystate Centre, 709 Shaw Boulevard, Pasig City
+C (02) 8662-2588 ®www.philhealth.gov.ph
+n PhilHealthOfficial X teamphilhealth
+i
+PhiiHealth
+Your Partner in Health
+BACOMO PHIMMS
+PhiiHealth GAMOT Availment Slip
+GAMOT Facility Name:.
+Accreditation Number:,
+UPSC:
+Patient Name:
+PIN:
+Transaction Number:
+Date:
+Age:
+Sex:
+Contact No.:
+List of medications availed under PhiiHealth GAMOT:
+Quantity
+Dispensed
+Price
+Generic Name, Dosage Strength, Drug
+Formulation
+Unit
+Price
+1
+2
+A
+5
+6
+2
+TOTAL
+Amount Covered by PhiiHealth
+(Halagang binayaran ng PhiiHealth)
+Amount of Out-of-Pocket:
+(Halagang binagaran ng member)
+Remaining Benefit Coverage
+(Natitirang balanse sa beneyisyo)
+I, rPharmacist Full Namel.
+a duly registered pharmacist, have verified the dispensing of
+^ the
+above mentioned
+drugs,
+their dosage
+and
+quantity needed from
+the
+provided
+y prescription for the patient name above. I attest that all information presented is true and
+"^feorrect.
+j
+SIGNATURE
+7^
+(Pharmacist Name)
+(License Number)
+c^O
+'jj
+'i
+:i
+■
+l!
+;
+:i
+1
+<o
+To befilled out by the PhiiHealth member
+(Sasagutin ng PhiiHealth member)
+J
+Bid you pay any out-of-pocket? If yes, how much?
+““(^May binayaran ka ba mula sa sariling bulsa? Rung oo, magkano)
+n No/Wala
+Yes/Meron
+How much? Magkano?
+Page 1 of 2 of Annex J
+
+
+[Page 70]
+Comments/Suggestions/Complaints:
+May komento, suhestiyon, o reklamo ka baPIsulatsa ibaba.
+Under the penalty of law, I attest that I
+Sa Halim ng parusa ng batas, pinatotohanan ko na ako ay
+I
+received
+nakatanggap
+did not receive
+Hindi nakatanggap
+the medications listed above. Further, I agree that I may be contacted by
+ng mga nakalistang gamot. Sumasang-ayon din ako na makipag-ugnayan sa akin ang
+PhilHealth for the purpose of verification of this transaction.
+PhilHealth para sa pagpapatunay ng transaksyong ito.
+Signature over printed name of PhilHealth member or authorized representative
+Pirma sa itaas ng pangalan ng PhilHealth member o kinatawan
+For Delivery Only
+(Para sa delivery lamang)
+I, [Delivery Personnel Full Namel. a duly authorized delivery personnel, attest that the
+above-mentioned drugs were delivered to the patient named above or his/her authorized
+representative at the designated delivery address. I further attest that the drugs and
+quantities delivered correspond to the items indicated in the prescription and were received
+in good condition.
+Pickup Date/Time:_
+Delivery Date/Time:_
+SIGNATURE
+(Delivery Personnel Name)
+B
+«»G
+mo
+<o
+4.
+6^
+Page 2 of 2 of Annex J
+
+
+[Page 71]
+Annex K: Performance Evaluation Form
+PhilHealth GAMOT Auto-Generated Performance Evaluation Form
+GAMOT Facility:
+Date of Form Generation:
+(automated)
+GAMOT Coverage Performance
+No. of Beneficiaries
+No. of Dispensing Instance
+No. of Dispensing Instance with
+Out-of-pocket (OOP)
+GAMOT Drug Performance
+Total Quantity
+Dispensed
+Preparation
+Molecule
+Arrangedfrom highest to lowest
+Compliance to Committed GAMOT List
+Frequency of stock-outs of committed
+GAMOT preparations [Percentage
+frequency = number ofprescription with
+undispensed committed GAMOT
+preparations/number ofprescription with
+committed GAMOT preparations]
+This shall be auto-generated through the GAMOT Application
+&
+5J1J>
+(f
+Q
+Q
+Page 1 of 1 of Annex K

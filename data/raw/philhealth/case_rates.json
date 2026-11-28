@@ -1,0 +1,106 @@
+{
+  "dataset_id": "philhealth_case_rates_persona_relevant",
+  "retrieved_at": "2026-11-29",
+  "currency_note": "Rates are transcribed from the cited official PhilHealth sources. Confirm the live lookup and applicable coding before presenting a rate as current or estimating a member's payable amount.",
+  "records": [
+    {
+      "record_id": "hypertension_i10_9",
+      "persona_ids": ["P22"],
+      "care_setting": "inpatient",
+      "search_type": "ICD-10 diagnosis",
+      "code": "I10.9",
+      "description": "Essential hypertension; malignant hypertension",
+      "case_rate_php": 11700,
+      "health_facility_fee_php": 8190,
+      "professional_fee_php": 3510,
+      "source": {
+        "title": "Annex A - List of Medical Case Rates",
+        "url": "https://www.philhealth.gov.ph/circulars/2024/0001/20240228_AnnexA_List_of_Medical_Case_Rates.pdf",
+        "published": "2024-02-28",
+        "location": "Annex A, ICD-10 I10.9 row"
+      },
+      "limitations": [
+        "This is an inpatient case-rate entry and does not establish coverage for outpatient hypertension visits or medicines.",
+        "The diagnosis and claim must meet PhilHealth coding and admissibility rules.",
+        "The cited schedule is from 2024; verify the live case-rate search for later revisions before use."
+      ]
+    },
+    {
+      "record_id": "cesarean_primary_59513",
+      "persona_ids": ["P20", "P24"],
+      "care_setting": "hospital inpatient",
+      "search_type": "RVS procedure",
+      "code": "59513",
+      "description": "Cesarean section; primary",
+      "case_rate_php": 58000,
+      "source": {
+        "title": "PhilHealth Circular No. 2026-0005: Rationalization of Case Rates for Select Maternal and Gynecologic Services in the Hospital Setting",
+        "url": "https://www.philhealth.gov.ph/circulars/2026/PC2026-0005.pdf",
+        "location": "Section P, Table 1"
+      },
+      "limitations": [
+        "The circular's online copy has inconsistent date metadata: its number and text refer to 2026, while its signature date is shown as 2024-04-28. Confirm the effective/current rate with the live case-rate search.",
+        "A C-section rate does not imply coverage by a private product; the product contract and its maternity exclusions or waiting periods remain controlling.",
+        "The circular states that claims require correct coding and medically indicated procedures."
+      ]
+    },
+    {
+      "record_id": "cesarean_delivery_59514",
+      "persona_ids": ["P20", "P24"],
+      "care_setting": "hospital inpatient",
+      "search_type": "RVS procedure",
+      "code": "59514",
+      "description": "Cesarean delivery",
+      "case_rate_php": 58000,
+      "source": {
+        "title": "PhilHealth Circular No. 2026-0005: Rationalization of Case Rates for Select Maternal and Gynecologic Services in the Hospital Setting",
+        "url": "https://www.philhealth.gov.ph/circulars/2026/PC2026-0005.pdf",
+        "location": "Section P, Table 1"
+      },
+      "limitations": [
+        "The circular's online copy has inconsistent date metadata: its number and text refer to 2026, while its signature date is shown as 2024-04-28. Confirm the effective/current rate with the live case-rate search.",
+        "A C-section rate does not imply coverage by a private product; the product contract and its maternity exclusions or waiting periods remain controlling.",
+        "The circular states that claims require correct coding and medically indicated procedures."
+      ]
+    },
+    {
+      "record_id": "cesarean_after_attempted_vaginal_delivery_59620",
+      "persona_ids": ["P20", "P24"],
+      "care_setting": "hospital inpatient",
+      "search_type": "RVS procedure",
+      "code": "59620",
+      "description": "Cesarean delivery only, following attempted vaginal delivery, after previous cesarean delivery",
+      "case_rate_php": 62000,
+      "source": {
+        "title": "PhilHealth Circular No. 2026-0005: Rationalization of Case Rates for Select Maternal and Gynecologic Services in the Hospital Setting",
+        "url": "https://www.philhealth.gov.ph/circulars/2026/PC2026-0005.pdf",
+        "location": "Section P, Table 1"
+      },
+      "limitations": [
+        "The circular's online copy has inconsistent date metadata: its number and text refer to 2026, while its signature date is shown as 2024-04-28. Confirm the effective/current rate with the live case-rate search.",
+        "A C-section rate does not imply coverage by a private product; the product contract and its maternity exclusions or waiting periods remain controlling.",
+        "The circular states that claims require correct coding and medically indicated procedures."
+      ]
+    }
+  ],
+  "related_but_not_case_rate": [
+    {
+      "record_id": "outpatient_mental_health_package",
+      "persona_ids": ["P21"],
+      "care_setting": "outpatient",
+      "benefit": "Outpatient mental health services",
+      "annual_package_amounts_php": {
+        "general": 9000,
+        "specialty": 16000
+      },
+      "source": {
+        "title": "PhilHealth Benefits - Mental Health",
+        "url": "https://www.philhealth.gov.ph/benefits/"
+      },
+      "limitations": [
+        "These are annual outpatient package amounts, not an inpatient psychiatric case rate.",
+        "The current public benefit page specifies contracted facilities and age criteria; do not use this record to answer inpatient hospitalization coverage."
+      ]
+    }
+  ]
+}

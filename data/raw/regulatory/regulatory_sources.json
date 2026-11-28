@@ -1,0 +1,52 @@
+[
+  {
+    "source_id": "ra_9829_irr",
+    "title": "Implementing Rules and Regulations of R.A. 9829",
+    "document_type": "implementing_rules",
+    "source_file": "ra_9829_pre_need_code_implementing_rules.pdf",
+    "source_origin": "provided_by_user",
+    "scope": "pre_need",
+    "index_by_default": false,
+    "indexing_note": "Use only if a scoped product is confirmed to be a pre-need plan."
+  },
+  {
+    "source_id": "ra_11223_text_copy",
+    "title": "Republic Act No. 11223 (Universal Health Care Act)",
+    "document_type": "statute",
+    "source_file": "ra_11223_uhc_act.pdf",
+    "source_origin": "provided_by_user",
+    "scope": "public_health_coverage",
+    "index_by_default": true,
+    "indexing_note": "Preferred text-based copy. Add current PhilHealth benefit sources for package details."
+  },
+  {
+    "source_id": "ra_11223_alternate_copy",
+    "title": "Republic Act No. 11223 (alternate PDF copy)",
+    "document_type": "statute_duplicate_candidate",
+    "source_file": "ra_11223_uhc_act_alternate.pdf",
+    "source_origin": "provided_by_user",
+    "scope": "public_health_coverage",
+    "index_by_default": false,
+    "indexing_note": "Alternate copy of the same Act; exclude from indexing to avoid duplicate passages unless review identifies unique content."
+  },
+  {
+    "source_id": "ra_11765",
+    "title": "Republic Act No. 11765 (Financial Products and Services Consumer Protection Act)",
+    "document_type": "statute",
+    "source_file": "ra_11765_financial_consumer_protection_act.pdf",
+    "source_origin": "provided_by_user",
+    "scope": "consumer_protection",
+    "index_by_default": true,
+    "indexing_note": "Pair with Insurance Commission implementing rules and amendments for detailed compliance answers."
+  },
+  {
+    "source_id": "ra_10607",
+    "title": "Republic Act No. 10607 (amending the Insurance Code)",
+    "document_type": "statute_amendment",
+    "source_file": "ra_10607_insurance_code_amendment.pdf",
+    "source_origin": "provided_by_user",
+    "scope": "insurance_law",
+    "index_by_default": true,
+    "indexing_note": "General legal context; verify later relevant amendments before answering current-law questions."
+  }
+]

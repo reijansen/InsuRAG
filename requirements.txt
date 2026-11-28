@@ -1,0 +1,22 @@
+# PDF and web document ingestion
+pymupdf
+beautifulsoup4
+
+# Core data and retrieval
+numpy
+pydantic
+rank-bm25
+sentence-transformers
+
+# Hosted language-model generation and local configuration
+openai
+python-dotenv
+
+# Demo interface and evaluation
+streamlit
+pandas
+scikit-learn
+
+# Development quality checks
+pytest
+ruff

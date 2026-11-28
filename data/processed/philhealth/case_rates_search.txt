@@ -1,0 +1,17 @@
+﻿
+Case Rates Search | PhilHealth
+Case Rates Search
+Look up PhilHealth case rates and benefit package information using any available case detail.
+Find a Case Rate
+Enter at least one search detail below. You may search by benefit description, ICD 10 code, or RVS code.
+Description
+ICD 10 Code
+RVS Code
+Search Options
+Use description for benefit or procedure names.
+Use ICD 10 for diagnosis-based searches.
+Use RVS for procedure-based searches.
+Back to Online Services
+Contact Us
+Disclaimer
+Privacy Notice

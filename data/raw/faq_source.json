@@ -1,0 +1,14 @@
+{
+  "source_id": "provided_insurer_faq_page",
+  "source_type": "official_website_faq",
+  "page_path": "/faq",
+  "categories": [
+    "General",
+    "Insurance Terminologies",
+    "Life Insurance Basics",
+    "Health Insurance Basics",
+    "Investment Insurance Basics",
+    "App FAQs"
+  ],
+  "retrieval": "Run scripts/fetch_faqs.py to fetch and extract current FAQ content into data/processed/faqs.json. The importer removes brand-name references from extracted text."
+}

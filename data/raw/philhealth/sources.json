@@ -1,0 +1,46 @@
+{
+  "collected_on": "2026-11-29",
+  "sources": [
+    {
+      "source_id": "philhealth_case_rates_persona_relevant",
+      "title": "PhilHealth case-rate records for scoped personas",
+      "url": "https://www.philhealth.gov.ph/services/acr/",
+      "file": "case_rates.json",
+      "type": "curated_case_rate_extract",
+      "note": "Selected records are transcribed from the linked official case-rate schedule and circular sources documented within the JSON. Verify rates through the live lookup; the maternity circular copy has conflicting date metadata."
+    },
+    {
+      "source_id": "philhealth_benefits_page",
+      "title": "PhilHealth Benefits",
+      "url": "https://www.philhealth.gov.ph/benefits/index.php",
+      "file": "benefits.html",
+      "type": "benefit_index"
+    },
+    {
+      "source_id": "philhealth_case_rate_search",
+      "title": "PhilHealth Case Rates Search",
+      "url": "https://www.philhealth.gov.ph/services/acr/",
+      "file": "case_rates_search.html",
+      "type": "interactive_lookup",
+      "note": "The page is a lookup form; it does not expose a complete case-rate table without search terms."
+    },
+    {
+      "source_id": "philhealth_circular_index_2026",
+      "title": "PhilHealth Circulars, 2026",
+      "url": "https://www.philhealth.gov.ph/circulars/2026/",
+      "file": "circulars_2026.html",
+      "type": "circular_index"
+    }
+  ],
+  "circulars": [
+    {"number": "2026-0022", "title": "Nationwide Implementation of PhilHealth Guaranteed and Accessible Medications for Outpatient Treatment (Revision 1)", "file": "circulars_2026/PC2026-0022.pdf"},
+    {"number": "2026-0020", "title": "Z Benefits Package for Open Heart Surgeries (Revision 1)", "file": "circulars_2026/PC2026-0020.pdf"},
+    {"number": "2026-0019", "title": "Z Benefits Package for Kidney Transplantation (Revision 1)", "file": "circulars_2026/PC2026-0019.pdf"},
+    {"number": "2026-0018", "title": "Guidelines on Expanding Access to Outpatient First-line Anti-TB Drugs through PhilHealth GAMOT", "file": "circulars_2026/PC-2026-0018.pdf"},
+    {"number": "2026-0017", "title": "Coverage of Persons with Disability in the National Health Insurance Program", "file": "circulars_2026/PC-2026-0017.pdf"},
+    {"number": "2026-0016", "title": "Quality Standards on Maternal Health Care", "file": "circulars_2026/PC-2026-0016.pdf"},
+    {"number": "2026-0015", "title": "Coverage of Solo Parents and Their Children or Dependents in the National Health Insurance Program", "file": "circulars_2026/PC2026-0015.pdf"},
+    {"number": "2026-0014", "title": "Z Benefits for Children with Developmental Impairments and Disabilities (Revision 1)", "file": "circulars_2026/PC-2026-0014.pdf"},
+    {"number": "2026-0013", "title": "Coverage for Inpatient Admissions of less than 24 hours", "file": "circulars_2026/PC-2026-0013.pdf"}
+  ]
+}
