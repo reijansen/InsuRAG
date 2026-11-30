@@ -58,6 +58,20 @@ The brief estimates a seven-week semester timeline: source collection in Week 1;
 
 Keep retrieval and generation components modular so the planned baselines can be compared on the same corpus and labels.
 
+### Framework decision for implementation
+
+Start with the current Python libraries and a small, explicit pipeline. Revisit a higher-level framework after the BM25 and dense-retrieval baselines are working. Choose one framework only if it reduces implementation work while preserving source IDs, page citations, and the ability to measure each retrieval stage.
+
+| Candidate | Revisit when | Possible use |
+|---|---|---|
+| [LangChain](https://docs.langchain.com/oss/python/learn) | Connecting model providers, prompts, and retrievers | Reusable integrations and composable RAG steps |
+| [LlamaIndex](https://developers.llamaindex.ai/python/framework/understanding/rag/) | Building document-centered indexing and query flows | Ingestion, indexing, retrieval, and citation workflows |
+| [Haystack](https://docs.haystack.deepset.ai/docs/pipelines) | Comparing transparent indexing and query pipelines | Connecting retrievers, rankers, and generators as inspectable components |
+| [LangGraph](https://docs.langchain.com/oss/python/langgraph/agentic-rag) | Adding branching or stateful conversation logic | Follow-up questions, retrieval retries, and abstention paths |
+| [DSPy](https://dspy.ai/current/tutorials/rag/) | After a reviewed evaluation set exists | Testing and optimizing prompts or RAG program behavior |
+
+These are alternatives for later evaluation, not dependencies to install together. Keep document extraction in the existing PyMuPDF and BeautifulSoup workflow unless a framework demonstrates better extraction while retaining reliable page-level provenance.
+
 ## Evaluation targets
 
 Prepare 100–150 questions with gold supporting passages and 30–50 fictional personas with document-supported eligible-product labels. Supplementary InsuranceQA examples may be used for general question-answering comparisons when their licensing and fit are confirmed.
