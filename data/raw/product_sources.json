@@ -17,7 +17,11 @@
     "document_type": "product_primer",
     "source_file": "products/global_care_product_primer.pdf",
     "source_origin": "provided_by_user",
-    "version": null
+    "title": "Global Care Product Primer",
+    "url": null,
+    "version": "Competitor prices dated August 2026; primer date not printed",
+    "access_date": null,
+    "known_limitations": "Insurer anonymized as Company A, but competitor product names and the abbreviation IGC appear. Primer only; exclusions are selected excerpts, full list is in the policy contract (not in corpus). Death benefit and waiting-period details need checking against the contract."
   },
   {
     "source_id": "wealth_assure_plus_primer",

@@ -25,4 +25,9 @@
 - Version/date: not printed
 
 ## Global Care
-- Not yet reviewed
+- Global Care Policy Contract (full provisions and complete exclusions list): referenced, not in corpus
+- Policy Data Page sample and approved benefit schedule: referenced, not in corpus
+- Application forms: referenced, not in corpus
+- Premium tables: only comparison examples for ages 0-22, 35, 45, 50
+- Pre-authorization and claims forms: not in primer
+- Version/date: not printed
