@@ -1,0 +1,10 @@
+{
+  "source_id": "philhealth_case_rate_search",
+  "source_file": "philhealth/case_rates_search.html",
+  "file_type": "html",
+  "title": "PhilHealth Case Rates Search",
+  "source_url": "https://www.philhealth.gov.ph/services/acr/",
+  "document_type": "interactive_lookup",
+  "text_extracted": true,
+  "text": "﻿\nCase Rates Search | PhilHealth\nDownload Official Logo\nSearch\nSearch\nCase Rates Search\nLook up PhilHealth case rates and benefit package information using any available case detail.\nFind a Case Rate\nEnter at least one search detail below. You may search by benefit description, ICD 10 code, or RVS code.\nDescription\nICD 10 Code\nRVS Code\nSearch Options\nUse description for benefit or procedure names.\nUse ICD 10 for diagnosis-based searches.\nUse RVS for procedure-based searches.\nBack to Online Services\nContact Us\nDisclaimer\nPrivacy Notice"
+}

@@ -52,6 +52,16 @@ The dense retrieval libraries download model weights the first time a model is u
 
 ## Data workflows
 
+### Extract the collected corpus
+
+PyMuPDF extracts PDF text by page. BeautifulSoup extracts readable text from the saved PhilHealth HTML snapshots. Each output record keeps its source ID and source location.
+
+```powershell
+python scripts/extract_corpus.py
+```
+
+Output: `data/processed/corpus/`, with PDF and HTML JSON records plus `extraction_manifest.json`. The extractor records empty-text sources for review; it does not run OCR on scanned pages.
+
 ### Refresh the FAQ dataset
 
 The fetcher retrieves the public FAQ page, extracts six categories, and removes brand-name references from the question and answer text.
