@@ -5,7 +5,11 @@
     "document_type": "product_primer",
     "source_file": "products/abundance_product_primer.pdf",
     "source_origin": "provided_by_user",
-    "version": null
+    "title": "Abundance Product Primer",
+    "url": null,
+    "version": null,
+    "access_date": null,
+    "known_limitations": "Insurer anonymized as Company A. Primer only; full provisions are in the policy contract, not in corpus. Page 4 truncated, page 12 text garbled, page 15 blank. Comparison table conflicts with feature list on riders and payout start."
   },
   {
     "source_id": "global_care_primer",
@@ -21,7 +25,11 @@
     "document_type": "product_primer",
     "source_file": "products/wealth_assure_plus_product_primer.pdf",
     "source_origin": "provided_by_user",
-    "version": null
+    "title": "Wealth Assure Plus Product Primer",
+    "url": null,
+    "version": null,
+    "access_date": null,
+    "known_limitations": "Insurer anonymized as Company A, but comparison table names real competitor products. Primer only; Annexes A-D referenced but not included; full provisions are in the policy contract. Printed page numbers are all '10', so cite PDF page. Issue age differs between comparison table (0-80) and underwriting section (15 days-80)."
   },
   {
     "source_id": "iprotect_primer",
