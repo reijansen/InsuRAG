@@ -119,10 +119,15 @@ def main() -> None:
         output_path = write_record("pdf", source_id, record)
         extracted.append({"source_id": source_id, "output_file": output_path.relative_to(OUTPUT).as_posix(), "pages": record["page_count"], "text_extracted": record["text_extracted"]})
 
+    try:
+        output_directory = OUTPUT.relative_to(ROOT).as_posix()
+    except ValueError:
+        output_directory = str(OUTPUT)
+
     report = {
         "extracted_at": datetime.now(timezone.utc).isoformat(),
         "extractor": {"pdf": f"PyMuPDF {pymupdf.__version__}", "html": "BeautifulSoup html.parser"},
-        "output_directory": str(OUTPUT),
+        "output_directory": output_directory,
         "sources": extracted,
         "structured_sources": [
             "data/processed/faqs.json",

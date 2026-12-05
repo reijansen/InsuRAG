@@ -11,6 +11,7 @@ The prototype is for research and education. It does not determine underwriting 
 
 - [Internal project plan](docs/InsuRAG%20Internal%20Project%20Plan.md) describes scope, milestones, system design, and evaluation goals.
 - [Project protocol](docs/protocol.md) describes source collection, processing, profile handling, retrieval, and evaluation procedures.
+- [Corpus freeze record](data/corpus_freeze.json) identifies the fixed baseline sources, their checksums, and known extraction limits.
 
 ## Current status
 

@@ -4,7 +4,7 @@
     "pdf": "PyMuPDF 1.28.2",
     "html": "BeautifulSoup html.parser"
   },
-  "output_directory": "C:\\Users\\Lenovo\\Documents\\GitHub\\InsuRAG\\data\\processed\\corpus",
+  "output_directory": "data/processed/corpus",
   "sources": [
     {
       "source_id": "abundance_primer",
