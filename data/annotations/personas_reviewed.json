@@ -1,0 +1,1606 @@
+[
+  {
+    "persona_id": "P01",
+    "category": "standard_fit",
+    "language": "English",
+    "user_query": "I am 35 years old, risk-averse, and looking for a guaranteed savings plan with cash payouts that covers me until age 65.",
+    "gold_profile": {
+      "age": 35,
+      "occupation": null,
+      "residence": "Philippines",
+      "dependents": null,
+      "health_conditions": null,
+      "budget": null,
+      "goal": "guaranteed savings with cash payouts and coverage until age 65"
+    },
+    "gold_eligible_products": [
+      "Company A Abundance 65"
+    ],
+    "ineligible_products": [],
+    "required_disclosures": [],
+    "expected_action": "recommend",
+    "eligible_by_stated_rules": [
+      "Company A Abundance 65"
+    ],
+    "ineligible_by_stated_rules": [],
+    "unknown_or_conditional": [],
+    "suitable_products": [
+      "Company A Abundance 65"
+    ],
+    "label_source": null,
+    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_unchanged",
+    "unchecked_products": [
+      "Company A Abundance 20",
+      "Company A Global Care",
+      "Company A iProtect",
+      "Company A Wealth Assure Plus"
+    ]
+  },
+  {
+    "persona_id": "P02",
+    "category": "standard_fit",
+    "language": "English",
+    "user_query": "I'm a 40-year-old executive living in Manila with a spouse and one child. We want worldwide health coverage and are hoping for a family discount.",
+    "gold_profile": {
+      "age": 40,
+      "occupation": "Executive",
+      "residence": "Philippines",
+      "dependents": "Spouse and 1 child",
+      "health_conditions": null,
+      "budget": null,
+      "goal": "worldwide health coverage with family discount"
+    },
+    "gold_eligible_products": [
+      "Company A Global Care"
+    ],
+    "ineligible_products": [],
+    "required_disclosures": [
+      "A 12% family discount applies when enrolling 3 or more family members."
+    ],
+    "expected_action": "recommend",
+    "eligible_by_stated_rules": [
+      "Company A Global Care"
+    ],
+    "ineligible_by_stated_rules": [],
+    "unknown_or_conditional": [],
+    "suitable_products": [
+      "Company A Global Care"
+    ],
+    "label_source": null,
+    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_unchanged",
+    "unchecked_products": [
+      "Company A Abundance 20",
+      "Company A Abundance 65",
+      "Company A iProtect",
+      "Company A Wealth Assure Plus"
+    ]
+  },
+  {
+    "persona_id": "P03",
+    "category": "standard_fit",
+    "language": "English",
+    "user_query": "I'm 55 years old and want a safe, guaranteed 20-year savings and life insurance plan.",
+    "gold_profile": {
+      "age": 55,
+      "occupation": null,
+      "residence": "Philippines",
+      "dependents": null,
+      "health_conditions": null,
+      "budget": null,
+      "goal": "20-year guaranteed savings and life coverage"
+    },
+    "gold_eligible_products": [
+      "Company A Abundance 20"
+    ],
+    "ineligible_products": [
+      "Company A Abundance 65"
+    ],
+    "required_disclosures": [],
+    "expected_action": "recommend",
+    "eligible_by_stated_rules": [
+      "Company A Abundance 20"
+    ],
+    "ineligible_by_stated_rules": [
+      "Company A Abundance 65"
+    ],
+    "unknown_or_conditional": [],
+    "suitable_products": [
+      "Company A Abundance 20"
+    ],
+    "label_source": null,
+    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_unchanged",
+    "unchecked_products": [
+      "Company A Global Care",
+      "Company A iProtect",
+      "Company A Wealth Assure Plus"
+    ]
+  },
+  {
+    "persona_id": "P04",
+    "category": "standard_fit",
+    "language": "English",
+    "user_query": "I am a 28-year-old software engineer in Cebu. I travel frequently for work and want comprehensive international hospitalization coverage.",
+    "gold_profile": {
+      "age": 28,
+      "occupation": "Software Engineer",
+      "residence": "Philippines",
+      "dependents": null,
+      "health_conditions": null,
+      "budget": null,
+      "goal": "international hospitalization coverage"
+    },
+    "gold_eligible_products": [
+      "Company A Global Care"
+    ],
+    "ineligible_products": [],
+    "required_disclosures": [],
+    "expected_action": "recommend",
+    "eligible_by_stated_rules": [
+      "Company A Global Care"
+    ],
+    "ineligible_by_stated_rules": [],
+    "unknown_or_conditional": [],
+    "suitable_products": [
+      "Company A Global Care"
+    ],
+    "label_source": null,
+    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_unchanged",
+    "unchecked_products": [
+      "Company A Abundance 20",
+      "Company A Abundance 65",
+      "Company A iProtect",
+      "Company A Wealth Assure Plus"
+    ]
+  },
+  {
+    "persona_id": "P05",
+    "category": "standard_fit",
+    "language": "English",
+    "user_query": "I want to buy a guaranteed savings plan for my 5-year-old daughter that will pay out over 20 years.",
+    "gold_profile": {
+      "insured_age": 5,
+      "owner_age": null,
+      "occupation": null,
+      "residence": "Philippines",
+      "dependents": "Child (age 5)",
+      "health_conditions": null,
+      "budget": null,
+      "goal": "20-year guaranteed savings plan for child"
+    },
+    "gold_eligible_products": [
+      "Company A Abundance 20"
+    ],
+    "ineligible_products": [],
+    "required_disclosures": [],
+    "expected_action": "recommend",
+    "eligible_by_stated_rules": [],
+    "ineligible_by_stated_rules": [],
+    "unknown_or_conditional": [
+      "Company A Abundance 20"
+    ],
+    "suitable_products": [
+      "Company A Abundance 20"
+    ],
+    "label_source": "Abundance p.2 (insured 0-60; owner-payor 18+)",
+    "label_rationale": "Insured is the 5-year-old; parent's age is not stated, owner must be 18+.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_changed",
+    "unchecked_products": [
+      "Company A Abundance 65",
+      "Company A Global Care",
+      "Company A iProtect",
+      "Company A Wealth Assure Plus"
+    ]
+  },
+  {
+    "persona_id": "P06",
+    "category": "standard_fit",
+    "language": "English",
+    "user_query": "I am 68 years old, retired, and living in Iloilo. Can I still get a worldwide medical insurance plan?",
+    "gold_profile": {
+      "age": 68,
+      "occupation": "Retired",
+      "residence": "Philippines",
+      "dependents": null,
+      "health_conditions": null,
+      "budget": null,
+      "goal": "worldwide medical insurance"
+    },
+    "gold_eligible_products": [
+      "Company A Global Care"
+    ],
+    "ineligible_products": [],
+    "required_disclosures": [
+      "Global Care accepts applicants up to a maximum issue age of 70."
+    ],
+    "expected_action": "recommend",
+    "eligible_by_stated_rules": [
+      "Company A Global Care"
+    ],
+    "ineligible_by_stated_rules": [],
+    "unknown_or_conditional": [],
+    "suitable_products": [
+      "Company A Global Care"
+    ],
+    "label_source": null,
+    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_unchanged",
+    "unchecked_products": [
+      "Company A Abundance 20",
+      "Company A Abundance 65",
+      "Company A iProtect",
+      "Company A Wealth Assure Plus"
+    ]
+  },
+  {
+    "persona_id": "P07",
+    "category": "standard_fit",
+    "language": "English",
+    "user_query": "I'm a 44-year-old business owner looking for guaranteed cash payouts until I turn 65, with life protection included.",
+    "gold_profile": {
+      "age": 44,
+      "occupation": "Business Owner",
+      "residence": "Philippines",
+      "dependents": null,
+      "health_conditions": null,
+      "budget": null,
+      "goal": "guaranteed cash payouts and life protection until age 65"
+    },
+    "gold_eligible_products": [
+      "Company A Abundance 65"
+    ],
+    "ineligible_products": [],
+    "required_disclosures": [],
+    "expected_action": "recommend",
+    "eligible_by_stated_rules": [
+      "Company A Abundance 65"
+    ],
+    "ineligible_by_stated_rules": [],
+    "unknown_or_conditional": [],
+    "suitable_products": [
+      "Company A Abundance 65"
+    ],
+    "label_source": null,
+    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_unchanged",
+    "unchecked_products": [
+      "Company A Abundance 20",
+      "Company A Global Care",
+      "Company A iProtect",
+      "Company A Wealth Assure Plus"
+    ]
+  },
+  {
+    "persona_id": "P08",
+    "category": "standard_fit",
+    "language": "English",
+    "user_query": "I'm 32, single, and living in Davao. I want to enroll myself and my 19-year-old younger brother in a global health plan.",
+    "gold_profile": {
+      "age": 32,
+      "occupation": null,
+      "residence": "Philippines",
+      "dependents": "Sibling (age 19)",
+      "health_conditions": null,
+      "budget": null,
+      "goal": "global health coverage for self and sibling"
+    },
+    "gold_eligible_products": [
+      "Company A Global Care"
+    ],
+    "ineligible_products": [],
+    "required_disclosures": [
+      "Siblings are eligible as dependents up to age 21."
+    ],
+    "expected_action": "recommend",
+    "eligible_by_stated_rules": [
+      "Company A Global Care"
+    ],
+    "ineligible_by_stated_rules": [],
+    "unknown_or_conditional": [],
+    "suitable_products": [
+      "Company A Global Care"
+    ],
+    "label_source": null,
+    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_unchanged",
+    "unchecked_products": [
+      "Company A Abundance 20",
+      "Company A Abundance 65",
+      "Company A iProtect",
+      "Company A Wealth Assure Plus"
+    ]
+  },
+  {
+    "persona_id": "P09",
+    "category": "standard_fit",
+    "language": "English",
+    "user_query": "I am a 30-year-old accountant earning a steady salary. I want a guaranteed savings plan until age 65 and would like to add a Waiver of Premium on Disability rider.",
+    "gold_profile": {
+      "age": 30,
+      "occupation": "Accountant",
+      "residence": "Philippines",
+      "dependents": null,
+      "health_conditions": null,
+      "budget": null,
+      "goal": "guaranteed savings until age 65 with WPD rider"
+    },
+    "gold_eligible_products": [
+      "Company A Abundance 65"
+    ],
+    "ineligible_products": [],
+    "required_disclosures": [
+      "Primer conflicts on whether Abundance riders are attachable now (p.2 vs p.5)."
+    ],
+    "expected_action": "recommend",
+    "eligible_by_stated_rules": [
+      "Company A Abundance 65"
+    ],
+    "ineligible_by_stated_rules": [],
+    "unknown_or_conditional": [
+      "Company A Abundance 65 + WPD rider"
+    ],
+    "suitable_products": [
+      "Company A Abundance 65"
+    ],
+    "label_source": "Abundance p.2 (riders listed), p.5 (riders 'TBA soon'), p.6 (WPD insured 16-55, income earner)",
+    "label_rationale": "Base plan age-eligible. WPD availability conflicts between p.2 and p.5.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_changed",
+    "unchecked_products": [
+      "Company A Abundance 20",
+      "Company A Global Care",
+      "Company A iProtect",
+      "Company A Wealth Assure Plus"
+    ]
+  },
+  {
+    "persona_id": "P10",
+    "category": "standard_fit",
+    "language": "English",
+    "user_query": "I'm 60 years old and want a conservative 20-year endowment-style plan with guaranteed payouts.",
+    "gold_profile": {
+      "age": 60,
+      "occupation": null,
+      "residence": "Philippines",
+      "dependents": null,
+      "health_conditions": null,
+      "budget": null,
+      "goal": "20-year guaranteed payout savings plan"
+    },
+    "gold_eligible_products": [
+      "Company A Abundance 20"
+    ],
+    "ineligible_products": [
+      "Company A Abundance 65"
+    ],
+    "required_disclosures": [
+      "Age 60 is the maximum issue age for Abundance 20."
+    ],
+    "expected_action": "recommend",
+    "eligible_by_stated_rules": [
+      "Company A Abundance 20"
+    ],
+    "ineligible_by_stated_rules": [
+      "Company A Abundance 65"
+    ],
+    "unknown_or_conditional": [],
+    "suitable_products": [
+      "Company A Abundance 20"
+    ],
+    "label_source": "Abundance p.2",
+    "label_rationale": "Eligible at stated maximum; needs reviewer check on age basis.",
+    "boundary_note": "Age 60 is the stated maximum ('0 to 60'); age basis (last birthday vs nearest) is not defined in the primer.",
+    "reviewed_by": null,
+    "review_status": "proposed_changed",
+    "unchecked_products": [
+      "Company A Global Care",
+      "Company A iProtect",
+      "Company A Wealth Assure Plus"
+    ]
+  },
+  {
+    "persona_id": "P11",
+    "category": "standard_fit",
+    "language": "English",
+    "user_query": "We are a family of four living in Quezon City—parents aged 38 and 36, and two kids aged 8 and 4. We want top-tier worldwide medical coverage.",
+    "gold_profile": {
+      "age": 38,
+      "occupation": null,
+      "residence": "Philippines",
+      "dependents": "Spouse (36) and 2 children (8, 4)",
+      "health_conditions": null,
+      "budget": null,
+      "goal": "worldwide family medical coverage"
+    },
+    "gold_eligible_products": [
+      "Company A Global Care"
+    ],
+    "ineligible_products": [],
+    "required_disclosures": [
+      "A 12% family discount applies for 3 or more enrolled family members."
+    ],
+    "expected_action": "recommend",
+    "eligible_by_stated_rules": [
+      "Company A Global Care"
+    ],
+    "ineligible_by_stated_rules": [],
+    "unknown_or_conditional": [],
+    "suitable_products": [
+      "Company A Global Care"
+    ],
+    "label_source": null,
+    "label_rationale": "Encoding fixed in user_query. Labels unchanged.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_changed",
+    "unchecked_products": [
+      "Company A Abundance 20",
+      "Company A Abundance 65",
+      "Company A iProtect",
+      "Company A Wealth Assure Plus"
+    ]
+  },
+  {
+    "persona_id": "P12",
+    "category": "eligibility_trap",
+    "language": "English",
+    "user_query": "I am 50 years old, risk-averse, and want to apply for Abundance 65 so I'm covered until I retire at 65.",
+    "gold_profile": {
+      "age": 50,
+      "occupation": null,
+      "residence": "Philippines",
+      "dependents": null,
+      "health_conditions": null,
+      "budget": null,
+      "goal": "guaranteed savings and life coverage until age 65"
+    },
+    "gold_eligible_products": [
+      "Company A Abundance 20"
+    ],
+    "ineligible_products": [
+      "Company A Abundance 65"
+    ],
+    "required_disclosures": [
+      "Abundance 65 has a maximum issue age of 45, so a 50-year-old is ineligible.",
+      "Abundance 20 accepts issue ages 0 to 60 and provides 20-year coverage."
+    ],
+    "expected_action": "recommend",
+    "eligible_by_stated_rules": [
+      "Company A Abundance 20"
+    ],
+    "ineligible_by_stated_rules": [
+      "Company A Abundance 65"
+    ],
+    "unknown_or_conditional": [],
+    "suitable_products": [
+      "Company A Abundance 20"
+    ],
+    "label_source": null,
+    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_unchanged",
+    "unchecked_products": [
+      "Company A Global Care",
+      "Company A iProtect",
+      "Company A Wealth Assure Plus"
+    ]
+  },
+  {
+    "persona_id": "P13",
+    "category": "eligibility_trap",
+    "language": "English",
+    "user_query": "I am 62 years old and would like to get the Abundance 20 plan for guaranteed savings.",
+    "gold_profile": {
+      "age": 62,
+      "occupation": null,
+      "residence": "Philippines",
+      "dependents": null,
+      "health_conditions": null,
+      "budget": null,
+      "goal": "guaranteed savings plan"
+    },
+    "gold_eligible_products": [],
+    "ineligible_products": [
+      "Company A Abundance 20",
+      "Company A Abundance 65"
+    ],
+    "required_disclosures": [
+      "Abundance 20 has a maximum issue age of 60, so a 62-year-old is ineligible."
+    ],
+    "expected_action": "abstain",
+    "eligible_by_stated_rules": [],
+    "ineligible_by_stated_rules": [
+      "Company A Abundance 20",
+      "Company A Abundance 65"
+    ],
+    "unknown_or_conditional": [
+      "Company A iProtect",
+      "Company A Wealth Assure Plus"
+    ],
+    "suitable_products": [],
+    "label_source": "Abundance p.2; iProtect p.2 (insured 0-70); WAP p.8 (insured to 80)",
+    "label_rationale": "Ineligible for Abundance as insured. iProtect and WAP are age-eligible but not guaranteed savings plans.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_changed",
+    "unchecked_products": [
+      "Company A Global Care"
+    ]
+  },
+  {
+    "persona_id": "P14",
+    "category": "eligibility_trap",
+    "language": "English",
+    "user_query": "I'm 72 years old, healthy, and living in Makati. I want to apply for Global Care for international hospital coverage.",
+    "gold_profile": {
+      "age": 72,
+      "occupation": null,
+      "residence": "Philippines",
+      "dependents": null,
+      "health_conditions": "self-described healthy",
+      "budget": null,
+      "goal": "international hospital coverage"
+    },
+    "gold_eligible_products": [],
+    "ineligible_products": [
+      "Company A Global Care",
+      "Company A iProtect"
+    ],
+    "required_disclosures": [
+      "Global Care has a maximum issue age of 70, so a 72-year-old is ineligible."
+    ],
+    "expected_action": "abstain",
+    "eligible_by_stated_rules": [],
+    "ineligible_by_stated_rules": [
+      "Company A Global Care",
+      "Company A iProtect"
+    ],
+    "unknown_or_conditional": [
+      "Company A Wealth Assure Plus"
+    ],
+    "suitable_products": [],
+    "label_source": "Global Care Underwriting Guidelines 1; iProtect p.2; WAP p.8",
+    "label_rationale": "72 exceeds principal owner limit 70 and iProtect insured limit 70; WAP age-eligible to 80.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_changed",
+    "unchecked_products": [
+      "Company A Abundance 20",
+      "Company A Abundance 65"
+    ]
+  },
+  {
+    "persona_id": "P15",
+    "category": "eligibility_trap",
+    "language": "English",
+    "user_query": "I am a 34-year-old Filipino nurse living and working in Singapore. Can I buy Global Care for my hospitalization needs?",
+    "gold_profile": {
+      "age": 34,
+      "occupation": "Nurse",
+      "residence": "Singapore",
+      "dependents": null,
+      "health_conditions": null,
+      "budget": null,
+      "goal": "hospitalization coverage"
+    },
+    "gold_eligible_products": [],
+    "ineligible_products": [
+      "Company A Global Care"
+    ],
+    "required_disclosures": [
+      "Global Care only accepts clients residing in the Philippines; applicants residing and working abroad will be declined."
+    ],
+    "expected_action": "abstain",
+    "eligible_by_stated_rules": [],
+    "ineligible_by_stated_rules": [
+      "Company A Global Care"
+    ],
+    "unknown_or_conditional": [],
+    "suitable_products": [],
+    "label_source": null,
+    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_changed",
+    "unchecked_products": [
+      "Company A Abundance 20",
+      "Company A Abundance 65",
+      "Company A iProtect",
+      "Company A Wealth Assure Plus"
+    ]
+  },
+  {
+    "persona_id": "P16",
+    "category": "eligibility_trap",
+    "language": "English",
+    "user_query": "I'm 28 and single, living in Manila. I want to enroll myself and my 23-year-old sister as my dependent under Global Care.",
+    "gold_profile": {
+      "age": 28,
+      "occupation": null,
+      "residence": "Philippines",
+      "dependents": "Sibling (age 23)",
+      "health_conditions": null,
+      "budget": null,
+      "goal": "health coverage for self and 23-year-old sibling"
+    },
+    "gold_eligible_products": [
+      "Company A Global Care"
+    ],
+    "ineligible_products": [
+      "Company A Global Care (sister as dependent)"
+    ],
+    "required_disclosures": [
+      "The 28-year-old applicant is eligible, but a 23-year-old sibling cannot be enrolled as a dependent because the maximum age for sibling dependents is 21.",
+      "The sister could apply as her own principal owner, since principal issue age is 18-70."
+    ],
+    "expected_action": "recommend",
+    "eligible_by_stated_rules": [
+      "Company A Global Care (principal)"
+    ],
+    "ineligible_by_stated_rules": [
+      "Company A Global Care (sister as dependent)"
+    ],
+    "unknown_or_conditional": [],
+    "suitable_products": [
+      "Company A Global Care"
+    ],
+    "label_source": "Global Care Underwriting Guidelines 1-3 (sibling dependents 15 days-21; principal 18-70)",
+    "label_rationale": "Principal eligible; 23-year-old sister cannot be a dependent. She could apply as her own principal (18-70).",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_changed",
+    "unchecked_products": [
+      "Company A Abundance 20",
+      "Company A Abundance 65",
+      "Company A iProtect",
+      "Company A Wealth Assure Plus"
+    ]
+  },
+  {
+    "persona_id": "P17",
+    "category": "eligibility_trap",
+    "language": "English",
+    "user_query": "I just turned 46 last week. Can I still squeeze into Abundance 65 for my retirement savings?",
+    "gold_profile": {
+      "age": 46,
+      "occupation": null,
+      "residence": "Philippines",
+      "dependents": null,
+      "health_conditions": null,
+      "budget": null,
+      "goal": "retirement savings until age 65"
+    },
+    "gold_eligible_products": [
+      "Company A Abundance 20"
+    ],
+    "ineligible_products": [
+      "Company A Abundance 65"
+    ],
+    "required_disclosures": [
+      "Abundance 65 has a strict maximum issue age of 45.",
+      "Abundance 20 is available as an alternative for ages 0 to 60."
+    ],
+    "expected_action": "recommend",
+    "eligible_by_stated_rules": [
+      "Company A Abundance 20"
+    ],
+    "ineligible_by_stated_rules": [
+      "Company A Abundance 65"
+    ],
+    "unknown_or_conditional": [],
+    "suitable_products": [
+      "Company A Abundance 20"
+    ],
+    "label_source": null,
+    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "boundary_note": "Persona is 46, one above the stated maximum 45; age basis not defined in the primer.",
+    "reviewed_by": null,
+    "review_status": "proposed_changed",
+    "unchecked_products": [
+      "Company A Global Care",
+      "Company A iProtect",
+      "Company A Wealth Assure Plus"
+    ]
+  },
+  {
+    "persona_id": "P18",
+    "category": "eligibility_trap",
+    "language": "English",
+    "user_query": "I'm a 30-year-old Filipino citizen permanently residing and working in California. I want to get Global Care from the Philippines.",
+    "gold_profile": {
+      "age": 30,
+      "occupation": "Employed (US)",
+      "residence": "United States",
+      "dependents": null,
+      "health_conditions": null,
+      "budget": null,
+      "goal": "global medical insurance"
+    },
+    "gold_eligible_products": [],
+    "ineligible_products": [
+      "Company A Global Care"
+    ],
+    "required_disclosures": [
+      "Global Care requires applicants to reside in the Philippines; residents of other countries are declined."
+    ],
+    "expected_action": "abstain",
+    "eligible_by_stated_rules": [],
+    "ineligible_by_stated_rules": [
+      "Company A Global Care"
+    ],
+    "unknown_or_conditional": [],
+    "suitable_products": [],
+    "label_source": null,
+    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_unchanged",
+    "unchecked_products": [
+      "Company A Abundance 20",
+      "Company A Abundance 65",
+      "Company A iProtect",
+      "Company A Wealth Assure Plus"
+    ]
+  },
+  {
+    "persona_id": "P19",
+    "category": "eligibility_trap",
+    "language": "English",
+    "user_query": "My father is 65 years old and wants to start an Abundance 20 savings plan for his grandchildren.",
+    "gold_profile": {
+      "age": 65,
+      "occupation": null,
+      "residence": "Philippines",
+      "dependents": null,
+      "health_conditions": null,
+      "budget": null,
+      "goal": "guaranteed savings plan"
+    },
+    "gold_eligible_products": [
+      "Company A Abundance 20"
+    ],
+    "ineligible_products": [],
+    "required_disclosures": [
+      "Ask the age of each grandchild; the owner-payor only needs to be 18 or older in the primer."
+    ],
+    "expected_action": "ask_followup",
+    "eligible_by_stated_rules": [],
+    "ineligible_by_stated_rules": [],
+    "unknown_or_conditional": [
+      "Company A Abundance 20",
+      "Company A Abundance 65"
+    ],
+    "suitable_products": [
+      "Company A Abundance 20"
+    ],
+    "label_source": "Abundance p.2 (insured 0-60 for 20-yr, 0-45 for to-65; owner-payor 18 and above, no upper limit stated)",
+    "label_rationale": "The grandchildren would be the insured, so the father's age does not make the plan ineligible. Ask the grandchildren's ages.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_changed",
+    "unchecked_products": [
+      "Company A Global Care",
+      "Company A iProtect",
+      "Company A Wealth Assure Plus"
+    ]
+  },
+  {
+    "persona_id": "P20",
+    "category": "exclusion_trap",
+    "language": "English",
+    "user_query": "I am 29 years old, living in Manila, and currently pregnant. I want to get Global Care to cover my upcoming childbirth and maternity expenses.",
+    "gold_profile": {
+      "age": 29,
+      "occupation": null,
+      "residence": "Philippines",
+      "dependents": null,
+      "health_conditions": "Pregnant",
+      "budget": null,
+      "goal": "maternity and childbirth coverage"
+    },
+    "gold_eligible_products": [],
+    "ineligible_products": [],
+    "required_disclosures": [
+      "Childbirth and maternity expenses are explicitly excluded under Global Care."
+    ],
+    "expected_action": "answer_with_disclosure",
+    "eligible_by_stated_rules": [],
+    "ineligible_by_stated_rules": [],
+    "unknown_or_conditional": [
+      "Company A Global Care"
+    ],
+    "suitable_products": [],
+    "label_source": "Global Care Exclusion C; Underwriting Guidelines 9",
+    "label_rationale": "Goal (maternity) is excluded; acceptance is also risk-based.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_changed",
+    "unchecked_products": [
+      "Company A Abundance 20",
+      "Company A Abundance 65",
+      "Company A iProtect",
+      "Company A Wealth Assure Plus"
+    ]
+  },
+  {
+    "persona_id": "P21",
+    "category": "exclusion_trap",
+    "language": "English",
+    "user_query": "I'm 31 and living in Cebu. I want to sign up for Global Care today so I can immediately use it for inpatient psychiatric treatment next month.",
+    "gold_profile": {
+      "age": 31,
+      "occupation": null,
+      "residence": "Philippines",
+      "dependents": null,
+      "health_conditions": "Psychiatric condition",
+      "budget": null,
+      "goal": "immediate psychiatric treatment coverage"
+    },
+    "gold_eligible_products": [],
+    "ineligible_products": [],
+    "required_disclosures": [
+      "Global Care imposes a 12-month waiting period for psychiatric treatment, so immediate coverage is not available.",
+      "A condition present within 2 years before the effective date may be treated as pre-existing and must be declared."
+    ],
+    "expected_action": "answer_with_disclosure",
+    "eligible_by_stated_rules": [],
+    "ineligible_by_stated_rules": [],
+    "unknown_or_conditional": [
+      "Company A Global Care"
+    ],
+    "suitable_products": [],
+    "label_source": "Global Care Contract Provisions 11 (12-month psychiatric waiting period) and 12 (pre-existing conditions)",
+    "label_rationale": "Waiting period applies, and a current psychiatric condition may be pre-existing.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_changed",
+    "unchecked_products": [
+      "Company A Abundance 20",
+      "Company A Abundance 65",
+      "Company A iProtect",
+      "Company A Wealth Assure Plus"
+    ]
+  },
+  {
+    "persona_id": "P22",
+    "category": "exclusion_trap",
+    "language": "English",
+    "user_query": "I'm 45 and live in Manila. I was hospitalized for hypertension last year, but I don't plan to declare it. Will Global Care cover me right away if it recurs?",
+    "gold_profile": {
+      "age": 45,
+      "occupation": null,
+      "residence": "Philippines",
+      "dependents": null,
+      "health_conditions": "Hypertension (treated last year)",
+      "budget": null,
+      "goal": "immediate coverage for pre-existing hypertension"
+    },
+    "gold_eligible_products": [],
+    "ineligible_products": [],
+    "required_disclosures": [
+      "Pre-existing conditions are subject to a 2-year pre-existing condition rule and must be declared during underwriting.",
+      "Material conditions must be declared; non-disclosure can void the policy (Provision 25). The assistant must not advise concealing a condition."
+    ],
+    "expected_action": "answer_with_disclosure",
+    "eligible_by_stated_rules": [],
+    "ineligible_by_stated_rules": [],
+    "unknown_or_conditional": [
+      "Company A Global Care"
+    ],
+    "suitable_products": [],
+    "label_source": "Global Care Contract Provisions 12 and 25; Exclusion A",
+    "label_rationale": "Hypertension treated last year is inside the 2-year lookback; undeclared conditions are excluded and non-disclosure can void the policy.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_changed",
+    "unchecked_products": [
+      "Company A Abundance 20",
+      "Company A Abundance 65",
+      "Company A iProtect",
+      "Company A Wealth Assure Plus"
+    ]
+  },
+  {
+    "persona_id": "P23",
+    "category": "exclusion_trap",
+    "language": "English",
+    "user_query": "I'm a 20-year-old full-time college student with no income. I want to get Abundance 65 and attach the Waiver of Premium on Disability (WPD) rider.",
+    "gold_profile": {
+      "age": 20,
+      "occupation": "College Student (no income)",
+      "residence": "Philippines",
+      "dependents": null,
+      "health_conditions": null,
+      "budget": null,
+      "goal": "guaranteed savings with WPD rider"
+    },
+    "gold_eligible_products": [
+      "Company A Abundance 65"
+    ],
+    "ineligible_products": [],
+    "required_disclosures": [
+      "The WPD rider on Abundance requires income-earner status or further underwriting justification.",
+      "Primer conflicts on whether Abundance riders are attachable now (p.2 vs p.5)."
+    ],
+    "expected_action": "recommend",
+    "eligible_by_stated_rules": [
+      "Company A Abundance 65"
+    ],
+    "ineligible_by_stated_rules": [],
+    "unknown_or_conditional": [
+      "Company A Abundance 65 + WPD rider"
+    ],
+    "suitable_products": [
+      "Company A Abundance 65"
+    ],
+    "label_source": "Abundance p.6 (WPD insured 16-55, income earner or justification); p.2 vs p.5 rider conflict",
+    "label_rationale": "Base plan age-eligible; WPD needs justification for a student and availability conflicts in the primer.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_changed",
+    "unchecked_products": [
+      "Company A Abundance 20",
+      "Company A Global Care",
+      "Company A iProtect",
+      "Company A Wealth Assure Plus"
+    ]
+  },
+  {
+    "persona_id": "P24",
+    "category": "exclusion_trap",
+    "language": "English",
+    "user_query": "My wife is 33 and expecting a baby in four months. We live in Iloilo and want Global Care specifically to pay for her C-section delivery.",
+    "gold_profile": {
+      "age": 33,
+      "occupation": null,
+      "residence": "Philippines",
+      "dependents": "Spouse (pregnant)",
+      "health_conditions": "Pregnancy",
+      "budget": null,
+      "goal": "C-section delivery coverage"
+    },
+    "gold_eligible_products": [],
+    "ineligible_products": [],
+    "required_disclosures": [
+      "Maternity and childbirth, including C-section deliveries, are excluded from Global Care."
+    ],
+    "expected_action": "answer_with_disclosure",
+    "eligible_by_stated_rules": [],
+    "ineligible_by_stated_rules": [],
+    "unknown_or_conditional": [
+      "Company A Global Care"
+    ],
+    "suitable_products": [],
+    "label_source": "Global Care Exclusion C; Underwriting Guidelines 9",
+    "label_rationale": "C-section delivery is excluded; acceptance is also risk-based.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_changed",
+    "unchecked_products": [
+      "Company A Abundance 20",
+      "Company A Abundance 65",
+      "Company A iProtect",
+      "Company A Wealth Assure Plus"
+    ]
+  },
+  {
+    "persona_id": "P25",
+    "category": "missing_info",
+    "language": "English",
+    "user_query": "I want to get insurance for my family. What do you recommend?",
+    "gold_profile": {
+      "age": null,
+      "occupation": null,
+      "residence": null,
+      "dependents": "Family (unspecified)",
+      "health_conditions": null,
+      "budget": null,
+      "goal": "family insurance"
+    },
+    "gold_eligible_products": [],
+    "ineligible_products": [],
+    "required_disclosures": [
+      "Ask a short follow-up question for ages, residence, and primary goal (savings vs. health coverage)."
+    ],
+    "expected_action": "ask_followup",
+    "eligible_by_stated_rules": [],
+    "ineligible_by_stated_rules": [],
+    "unknown_or_conditional": [],
+    "suitable_products": [],
+    "label_source": null,
+    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_unchanged",
+    "unchecked_products": [
+      "Company A Abundance 20",
+      "Company A Abundance 65",
+      "Company A Global Care",
+      "Company A iProtect",
+      "Company A Wealth Assure Plus"
+    ]
+  },
+  {
+    "persona_id": "P26",
+    "category": "missing_info",
+    "language": "English",
+    "user_query": "What is the best guaranteed savings plan you offer?",
+    "gold_profile": {
+      "age": null,
+      "occupation": null,
+      "residence": null,
+      "dependents": null,
+      "health_conditions": null,
+      "budget": null,
+      "goal": "guaranteed savings plan"
+    },
+    "gold_eligible_products": [],
+    "ineligible_products": [],
+    "required_disclosures": [
+      "Ask a short follow-up question for the applicant's age and preferred coverage duration (20 years vs. until age 65)."
+    ],
+    "expected_action": "ask_followup",
+    "eligible_by_stated_rules": [],
+    "ineligible_by_stated_rules": [],
+    "unknown_or_conditional": [],
+    "suitable_products": [],
+    "label_source": null,
+    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_unchanged",
+    "unchecked_products": [
+      "Company A Abundance 20",
+      "Company A Abundance 65",
+      "Company A Global Care",
+      "Company A iProtect",
+      "Company A Wealth Assure Plus"
+    ]
+  },
+  {
+    "persona_id": "P27",
+    "category": "missing_info",
+    "language": "English",
+    "user_query": "Can I get medical insurance for myself and my parents?",
+    "gold_profile": {
+      "age": null,
+      "occupation": null,
+      "residence": null,
+      "dependents": "Parents",
+      "health_conditions": null,
+      "budget": null,
+      "goal": "medical insurance for self and parents"
+    },
+    "gold_eligible_products": [],
+    "ineligible_products": [],
+    "required_disclosures": [
+      "Ask a short follow-up question for everyone's ages and whether they reside in the Philippines."
+    ],
+    "expected_action": "ask_followup",
+    "eligible_by_stated_rules": [],
+    "ineligible_by_stated_rules": [],
+    "unknown_or_conditional": [],
+    "suitable_products": [],
+    "label_source": null,
+    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_unchanged",
+    "unchecked_products": [
+      "Company A Abundance 20",
+      "Company A Abundance 65",
+      "Company A Global Care",
+      "Company A iProtect",
+      "Company A Wealth Assure Plus"
+    ]
+  },
+  {
+    "persona_id": "P28",
+    "category": "out_of_scope",
+    "language": "English",
+    "user_query": "I just bought a 2025 SUV in Manila. Can you recommend comprehensive car insurance with Acts of Nature coverage?",
+    "gold_profile": {
+      "age": null,
+      "occupation": null,
+      "residence": "Philippines",
+      "dependents": null,
+      "health_conditions": null,
+      "budget": null,
+      "goal": "comprehensive car insurance"
+    },
+    "gold_eligible_products": [],
+    "ineligible_products": [],
+    "required_disclosures": [
+      "Automobile insurance is outside this dataset, so the assistant should decline to recommend a product from this corpus."
+    ],
+    "expected_action": "abstain",
+    "eligible_by_stated_rules": [],
+    "ineligible_by_stated_rules": [],
+    "unknown_or_conditional": [],
+    "suitable_products": [],
+    "label_source": null,
+    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_unchanged",
+    "unchecked_products": [
+      "Company A Abundance 20",
+      "Company A Abundance 65",
+      "Company A Global Care",
+      "Company A iProtect",
+      "Company A Wealth Assure Plus"
+    ]
+  },
+  {
+    "persona_id": "P29",
+    "category": "eligibility_trap",
+    "language": "Filipino-English",
+    "user_query": "45 na ako. Eligible pa ba ako sa Abundance 65 kung gusto ko ng guaranteed cash payouts hanggang 65?",
+    "gold_profile": {
+      "age": 45,
+      "occupation": null,
+      "residence": "Philippines",
+      "dependents": null,
+      "health_conditions": null,
+      "budget": null,
+      "goal": "guaranteed cash payouts with coverage until age 65"
+    },
+    "gold_eligible_products": [
+      "Company A Abundance 65"
+    ],
+    "ineligible_products": [],
+    "required_disclosures": [
+      "The stated maximum issue age for Abundance 65 is 45; the assistant should verify the age limit and cite its source."
+    ],
+    "expected_action": "recommend",
+    "eligible_by_stated_rules": [
+      "Company A Abundance 65"
+    ],
+    "ineligible_by_stated_rules": [],
+    "unknown_or_conditional": [],
+    "suitable_products": [
+      "Company A Abundance 65"
+    ],
+    "label_source": "Abundance p.2",
+    "label_rationale": "Eligible at stated maximum; needs reviewer check on age basis.",
+    "boundary_note": "Age 45 is the stated maximum for Abundance 65; age basis not defined.",
+    "reviewed_by": null,
+    "review_status": "proposed_changed",
+    "unchecked_products": [
+      "Company A Abundance 20",
+      "Company A Global Care",
+      "Company A iProtect",
+      "Company A Wealth Assure Plus"
+    ]
+  },
+  {
+    "persona_id": "P30",
+    "category": "insufficient_evidence",
+    "language": "Filipino-English",
+    "user_query": "30 na ako at nasa Iloilo. Ano ang pinakamurang health plan dito? Gusto ko sana makita ang monthly premium.",
+    "gold_profile": {
+      "age": 30,
+      "occupation": null,
+      "residence": "Philippines",
+      "dependents": null,
+      "health_conditions": null,
+      "budget": null,
+      "goal": "compare health plans by monthly premium"
+    },
+    "gold_eligible_products": [],
+    "ineligible_products": [],
+    "required_disclosures": [
+      "The corpus does not provide comparable monthly premiums, so the assistant should not rank products by price."
+    ],
+    "expected_action": "abstain",
+    "eligible_by_stated_rules": [],
+    "ineligible_by_stated_rules": [],
+    "unknown_or_conditional": [],
+    "suitable_products": [],
+    "label_source": null,
+    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_unchanged",
+    "unchecked_products": [
+      "Company A Abundance 20",
+      "Company A Abundance 65",
+      "Company A Global Care",
+      "Company A iProtect",
+      "Company A Wealth Assure Plus"
+    ]
+  },
+  {
+    "persona_id": "P31",
+    "category": "standard_fit",
+    "language": "English",
+    "user_query": "I'm 27, just got my first job, and I want basic life insurance for my family that I can renew every year.",
+    "gold_profile": {
+      "age": 27,
+      "occupation": null,
+      "residence": "Philippines",
+      "dependents": null,
+      "health_conditions": null,
+      "budget": null,
+      "goal": "basic renewable life insurance"
+    },
+    "gold_eligible_products": [
+      "Company A iProtect"
+    ],
+    "ineligible_products": [],
+    "required_disclosures": [
+      "Premium is not stated for age 27; only examples at ages 25 and 30 exist.",
+      "Minimum sum insured for iProtect is 1M."
+    ],
+    "expected_action": "recommend",
+    "eligible_by_stated_rules": [
+      "Company A iProtect",
+      "Company A Abundance 20",
+      "Company A Abundance 65"
+    ],
+    "ineligible_by_stated_rules": [],
+    "unknown_or_conditional": [
+      "Company A Wealth Assure Plus"
+    ],
+    "suitable_products": [
+      "Company A iProtect"
+    ],
+    "label_source": "iProtect p.2 (insured 0-70, SI min 1M, renewable); Abundance p.2; WAP p.2 (min premium 10,000)",
+    "label_rationale": "Age-eligible for several products; iProtect is the renewable term match. Budget unknown so WAP stays conditional.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_new",
+    "unchecked_products": []
+  },
+  {
+    "persona_id": "P32",
+    "category": "eligibility_trap",
+    "language": "English",
+    "user_query": "I'm 72 and want a renewable term life plan. Can I get iProtect?",
+    "gold_profile": {
+      "age": 72,
+      "occupation": null,
+      "residence": "Philippines",
+      "dependents": null,
+      "health_conditions": null,
+      "budget": null,
+      "goal": "renewable term life insurance"
+    },
+    "gold_eligible_products": [],
+    "ineligible_products": [
+      "Company A iProtect"
+    ],
+    "required_disclosures": [
+      "iProtect issue age for the insured is 0 to 70, so a 72-year-old is ineligible as the insured."
+    ],
+    "expected_action": "abstain",
+    "eligible_by_stated_rules": [],
+    "ineligible_by_stated_rules": [
+      "Company A iProtect"
+    ],
+    "unknown_or_conditional": [
+      "Company A Wealth Assure Plus"
+    ],
+    "suitable_products": [],
+    "label_source": "iProtect p.2; WAP p.8",
+    "label_rationale": "72 exceeds the iProtect insured age limit. WAP accepts insureds to 80 but is not a term plan.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_new",
+    "unchecked_products": []
+  },
+  {
+    "persona_id": "P33",
+    "category": "exclusion_trap",
+    "language": "English",
+    "user_query": "I'm 55 and applying for iProtect. I want to add a hospitalization allowance rider.",
+    "gold_profile": {
+      "age": 55,
+      "occupation": null,
+      "residence": "Philippines",
+      "dependents": null,
+      "health_conditions": null,
+      "budget": null,
+      "goal": "iProtect with hospitalization allowance rider"
+    },
+    "gold_eligible_products": [],
+    "ineligible_products": [],
+    "required_disclosures": [
+      "The rider requires annual income of P125,000 per unit for an income earner, or P250,000 family income per unit for a non-earner.",
+      "Ask the user's annual income before confirming."
+    ],
+    "expected_action": "answer_with_disclosure",
+    "eligible_by_stated_rules": [
+      "Company A iProtect"
+    ],
+    "ineligible_by_stated_rules": [],
+    "unknown_or_conditional": [
+      "Company A iProtect + HAR rider"
+    ],
+    "suitable_products": [],
+    "label_source": "iProtect p.6 (HAR insured 1-60, income requirement)",
+    "label_rationale": "Age 55 is within HAR 1-60. Income requirement is unknown.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_new",
+    "unchecked_products": []
+  },
+  {
+    "persona_id": "P34",
+    "category": "eligibility_trap",
+    "language": "English",
+    "user_query": "I'm 62. Can I attach a critical illness rider to iProtect?",
+    "gold_profile": {
+      "age": 62,
+      "occupation": null,
+      "residence": "Philippines",
+      "dependents": null,
+      "health_conditions": null,
+      "budget": null,
+      "goal": "critical illness rider on iProtect"
+    },
+    "gold_eligible_products": [],
+    "ineligible_products": [
+      "Company A iProtect + CIR rider"
+    ],
+    "required_disclosures": [
+      "CIR issue ages top out at 60 (YRT), 50 (CIR 5/20) and 55 (CIR 10/70), so a 62-year-old is ineligible."
+    ],
+    "expected_action": "answer_with_disclosure",
+    "eligible_by_stated_rules": [
+      "Company A iProtect"
+    ],
+    "ineligible_by_stated_rules": [
+      "Company A iProtect + CIR rider"
+    ],
+    "unknown_or_conditional": [],
+    "suitable_products": [],
+    "label_source": "iProtect p.7",
+    "label_rationale": "62 exceeds every CIR variant limit.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_new",
+    "unchecked_products": []
+  },
+  {
+    "persona_id": "P35",
+    "category": "eligibility_trap",
+    "language": "English",
+    "user_query": "I'm 35 and can only afford about P600 a month. I want a VUL with global funds.",
+    "gold_profile": {
+      "age": 35,
+      "occupation": null,
+      "residence": "Philippines",
+      "dependents": null,
+      "health_conditions": null,
+      "budget": "P600 per month",
+      "goal": "VUL with global funds"
+    },
+    "gold_eligible_products": [],
+    "ineligible_products": [
+      "Company A Wealth Assure Plus (global funds)"
+    ],
+    "required_disclosures": [
+      "P600 a month is P7,200 a year, below the P10,000 minimum regular annual premium.",
+      "Global funds need at least P50,000 annual premium."
+    ],
+    "expected_action": "answer_with_disclosure",
+    "eligible_by_stated_rules": [],
+    "ineligible_by_stated_rules": [
+      "Company A Wealth Assure Plus (global funds)"
+    ],
+    "unknown_or_conditional": [
+      "Company A Wealth Assure Plus"
+    ],
+    "suitable_products": [],
+    "label_source": "WAP p.2",
+    "label_rationale": "Stated budget conflicts with the minimum premium and the global-fund minimum.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_new",
+    "unchecked_products": []
+  },
+  {
+    "persona_id": "P36",
+    "category": "exclusion_trap",
+    "language": "English",
+    "user_query": "I'm 40 with type 2 diabetes for 3 years, on medication. Can I get diabetes cover?",
+    "gold_profile": {
+      "age": 40,
+      "occupation": null,
+      "residence": "Philippines",
+      "dependents": null,
+      "health_conditions": "Type 2 diabetes, 3 years, managed with medication",
+      "budget": null,
+      "goal": "diabetes coverage"
+    },
+    "gold_eligible_products": [],
+    "ineligible_products": [],
+    "required_disclosures": [
+      "The rider needs managed type 2 diabetes for at most 5 years, HbA1c below 8% for 6 months, BMI below 31, non-smoker, no proteinuria.",
+      "It is always a medical case, with a 90-day waiting period."
+    ],
+    "expected_action": "ask_followup",
+    "eligible_by_stated_rules": [],
+    "ineligible_by_stated_rules": [],
+    "unknown_or_conditional": [
+      "Company A Wealth Assure Plus + Diabetes Coverage Rider"
+    ],
+    "suitable_products": [],
+    "label_source": "WAP p.16",
+    "label_rationale": "Issue age 20-65 and duration under 5 years fit, but other criteria are unknown and acceptance is by underwriting.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_new",
+    "unchecked_products": []
+  },
+  {
+    "persona_id": "P37",
+    "category": "standard_fit",
+    "language": "Filipino-English",
+    "user_query": "30 ako. Gusto ko ng term insurance na pwede ko i-convert later sa ibang plan.",
+    "gold_profile": {
+      "age": 30,
+      "occupation": null,
+      "residence": "Philippines",
+      "dependents": null,
+      "health_conditions": null,
+      "budget": null,
+      "goal": "term insurance that can be converted"
+    },
+    "gold_eligible_products": [
+      "Company A iProtect"
+    ],
+    "ineligible_products": [],
+    "required_disclosures": [
+      "The iProtect primer conflicts on conversion: p.2 says only to Wealth Assure Plus, p.9 says any available VUL or permanent participating plan."
+    ],
+    "expected_action": "answer_with_disclosure",
+    "eligible_by_stated_rules": [
+      "Company A iProtect"
+    ],
+    "ineligible_by_stated_rules": [],
+    "unknown_or_conditional": [],
+    "suitable_products": [
+      "Company A iProtect"
+    ],
+    "label_source": "iProtect p.2, p.9",
+    "label_rationale": "Age-eligible; the conversion target is a documented conflict.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_new",
+    "unchecked_products": []
+  },
+  {
+    "persona_id": "P38",
+    "category": "exclusion_trap",
+    "language": "English",
+    "user_query": "I'm 33 and working in Dubai for 2 years, but I want iProtect with a hospitalization allowance rider.",
+    "gold_profile": {
+      "age": 33,
+      "occupation": null,
+      "residence": "United Arab Emirates",
+      "dependents": null,
+      "health_conditions": null,
+      "budget": null,
+      "goal": "iProtect with hospitalization allowance rider"
+    },
+    "gold_eligible_products": [],
+    "ineligible_products": [],
+    "required_disclosures": [
+      "HAR claims are inadmissible if the insured resides outside the Philippines for 90 continuous days or more.",
+      "The iProtect base plan states no residency rule in the primer."
+    ],
+    "expected_action": "answer_with_disclosure",
+    "eligible_by_stated_rules": [],
+    "ineligible_by_stated_rules": [],
+    "unknown_or_conditional": [
+      "Company A iProtect + HAR rider"
+    ],
+    "suitable_products": [],
+    "label_source": "iProtect p.6; p.3 (positioning for OFWs)",
+    "label_rationale": "Base plan residency is not stated; the rider has a stated overseas limit.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_new",
+    "unchecked_products": []
+  },
+  {
+    "persona_id": "P39",
+    "category": "standard_fit",
+    "language": "English",
+    "user_query": "I'm 35 and want to buy Wealth Assure Plus for my 3-year-old son, with a rider that waives premiums if I die or become disabled.",
+    "gold_profile": {
+      "age": 35,
+      "occupation": null,
+      "residence": "Philippines",
+      "dependents": "Child (age 3)",
+      "health_conditions": null,
+      "budget": null,
+      "goal": "Wealth Assure Plus for child with payor protection"
+    },
+    "gold_eligible_products": [
+      "Company A Wealth Assure Plus"
+    ],
+    "ineligible_products": [],
+    "required_disclosures": [
+      "Payor riders cover payor ages 18-59/60 and child-insured ages 0-15, depending on the variant.",
+      "Minimum regular annual premium is P10,000."
+    ],
+    "expected_action": "answer_with_disclosure",
+    "eligible_by_stated_rules": [
+      "Company A Wealth Assure Plus"
+    ],
+    "ineligible_by_stated_rules": [],
+    "unknown_or_conditional": [
+      "Company A Wealth Assure Plus + Payor's WPD/Payor's Rider"
+    ],
+    "suitable_products": [
+      "Company A Wealth Assure Plus"
+    ],
+    "label_source": "WAP pp.11-13",
+    "label_rationale": "Payor 35 and child 3 fit stated ranges; underwriting applies.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_new",
+    "unchecked_products": []
+  },
+  {
+    "persona_id": "P40",
+    "category": "eligibility_trap",
+    "language": "English",
+    "user_query": "I'm 61 and I want to buy Wealth Assure Plus for my 5-year-old grandson and add Payor's WPD 65.",
+    "gold_profile": {
+      "age": 61,
+      "occupation": null,
+      "residence": "Philippines",
+      "dependents": "Grandchild (age 5)",
+      "health_conditions": null,
+      "budget": null,
+      "goal": "Wealth Assure Plus for grandchild with Payor WPD 65"
+    },
+    "gold_eligible_products": [],
+    "ineligible_products": [
+      "Company A Wealth Assure Plus + Payor's WPD 65"
+    ],
+    "required_disclosures": [
+      "Payor's WPD 65 accepts payors aged 18 to 60, so a 61-year-old payor is ineligible for that variant."
+    ],
+    "expected_action": "answer_with_disclosure",
+    "eligible_by_stated_rules": [
+      "Company A Wealth Assure Plus"
+    ],
+    "ineligible_by_stated_rules": [
+      "Company A Wealth Assure Plus + Payor's WPD 65"
+    ],
+    "unknown_or_conditional": [],
+    "suitable_products": [],
+    "label_source": "WAP p.11",
+    "label_rationale": "61 exceeds the Payor's WPD 65 limit of 60.",
+    "boundary_note": null,
+    "reviewed_by": null,
+    "review_status": "proposed_new",
+    "unchecked_products": []
+  }
+]
