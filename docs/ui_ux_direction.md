@@ -122,19 +122,68 @@ Design the full response lifecycle, not only a successful answer.
 - Model-provider failover is handled by the generation layer. Keep its user-facing status consistent with the provider design in [next steps](next_steps.md).
 - The app answers from the frozen project corpus. It should not perform live web search or imply that the corpus contains complete contracts or current internal records.
 
-## Initial implementation scope
+## Streamlit development checklist
 
-The first demo should include:
+Work through these phases in order. The UI can be built in parallel with ingestion, retrieval, screening, and generation as long as the agreed chunk and citation fields remain the shared interface. Check an item only after the behavior is present in the app and reviewed.
 
-- Question-first entry and example prompts.
-- Follow-up questions within a session.
-- Optional profile context for explicitly requested exploration.
-- Grounded answers with expandable, location-aware citations.
-- Conditional and abstention states.
-- Primary-to-backup model fallback status and all-providers-failed handling.
-- Clear-session action and an informational scope/limitations area.
+### Phase 1: App skeleton
 
-Defer accounts, saved chat history, database persistence, elaborate dashboards, custom animations, and any purchase-oriented flow until a demonstrated project need changes the scope.
+- [x] Create the Streamlit entry point under `app/`.
+- [x] Add a small navigation choice with the question flow as the primary view.
+- [x] Show the project scope and limitations.
+- [x] Add example questions for a product detail, an insurance term, and profile exploration.
+- [x] Add a collapsed context area that explains profile inputs are not collected yet.
+- [x] Show a clearly labeled placeholder instead of a fabricated answer or citation.
+- [x] Keep the submitted question in the current Streamlit session and provide a clear-session control.
+- [x] Document the launch command in `app/README.md` and define the light teal theme.
+- [ ] Launch the app in the target environment and confirm the screen renders without errors.
+
+### Phase 2: Core question flow
+
+- [ ] Display a conversation with multiple user questions and answers in order.
+- [ ] Preserve the current conversation during Streamlit reruns and clear it on request.
+- [ ] Add clear empty, submission, loading, and recoverable error states without simulated progress.
+- [ ] Keep the user's question visible when retrieval or generation fails.
+
+### Phase 3: Retrieval baseline
+
+- [ ] Confirm the chunk and citation fields with ingestion before wiring retrieval.
+- [ ] Connect the app to Jansen's retrieval baseline, starting with sample chunks if Julia's corpus index is not ready.
+- [ ] Show retrieved passages with source title and page, section, or FAQ locator.
+- [ ] Let users inspect the evidence used for a response.
+- [ ] Display a no-evidence state when retrieval returns no useful passages.
+
+### Phase 4: Profile and product exploration
+
+- [ ] Add optional profile fields only for an explicitly requested exploration flow.
+- [ ] Let users skip fields or mark them unknown; do not infer missing details.
+- [ ] Show documented product options without ranking them or calling them recommendations.
+- [ ] Explain why each option surfaced, cite its evidence, and identify unresolved conditions.
+- [ ] Keep profile details in session state only and clear them with the session.
+
+### Phase 5: Grounded answer presentation
+
+- [ ] Connect Junel's grounded answer generation interface.
+- [ ] Place citations beside material claims and open the exact retrieved passage from validated metadata.
+- [ ] Distinguish documented facts, conditions, missing details, and conflicting evidence.
+- [ ] Abstain when the corpus does not support an answer; do not fill gaps with model knowledge.
+- [ ] Present provider fallback or all-providers-unavailable states without exposing technical traces.
+
+### Phase 6: Integration
+
+- [ ] Connect ingestion, retrieval, profile screening, generation, and the Streamlit interface through agreed interfaces.
+- [ ] Confirm citation source locations survive the complete request flow.
+- [ ] Review representative factual, unsupported, conditional, and profile-exploration questions.
+- [ ] Confirm errors and empty results do not produce unsupported answers or product claims.
+
+### Phase 7: Demo polish and review
+
+- [ ] Check keyboard navigation, labels, focus visibility, contrast, and narrow-screen layout.
+- [ ] Review empty, loading, error, no-evidence, citation, and clear-session states.
+- [ ] Have all three developers review the end-to-end demo against this document and the corpus scope.
+- [ ] Record remaining limitations before presenting or deploying the demo.
+
+Defer accounts, saved chat history, database persistence, elaborate dashboards, custom animations, and purchase-oriented flows until a demonstrated project need changes the scope.
 
 ## Review checklist
 
