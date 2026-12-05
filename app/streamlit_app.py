@@ -7,6 +7,10 @@ import streamlit as st
 
 LOGO_PATH = Path(__file__).parent / "assets" / "insurag_logo.png"
 FAVICON_PATH = Path(__file__).parent / "assets" / "insurag_favicon.png"
+PLACEHOLDER_RESPONSE = (
+    "Retrieval and grounded answer generation are not connected yet. "
+    "No verified insurance answer or source citation has been produced."
+)
 
 st.set_page_config(
     page_title="InsuRAG | PH Insurance Chatbot",
@@ -46,7 +50,7 @@ with st.sidebar:
     )
     st.divider()
     st.caption("Chats and context stay in this session. They are not saved.")
-    st.caption("Course prototype | CMSC 197")
+    st.caption("Natural Language Processing | CMSC 197")
 
 
 if selected_view == "About this demo":
@@ -91,12 +95,14 @@ else:
     )
 
     if not st.session_state.messages:
+        st.caption("Choose an example or enter a question below to get started.")
         suggestions = [
             "Where does a product primer describe its benefits?",
             "What does premium mean in insurance?",
             "Help me explore documented features for my priorities.",
         ]
-        selected_suggestion = st.pills(
+        suggestions_placeholder = st.empty()
+        selected_suggestion = suggestions_placeholder.pills(
             "Try a question",
             suggestions,
             key="suggested_prompt",
@@ -104,6 +110,7 @@ else:
             width="stretch",
         )
     else:
+        suggestions_placeholder = None
         selected_suggestion = None
 
     with st.expander("Add context", icon=":material/tune:"):
@@ -119,8 +126,8 @@ else:
             help="Avoid names, contact details, policy numbers, or detailed health information.",
         )
         st.caption(
-            "Context stays in this session. The current skeleton does not send "
-            "it to an answer model."
+            "Context stays in this session. No answer model is connected, so "
+            "context is not used to generate responses yet."
         )
 
     for message in st.session_state.messages:
@@ -128,24 +135,31 @@ else:
             if message["role"] == "assistant":
                 st.info(
                     message["content"],
-                    title="Answer generation not connected",
+                    title="Demo placeholder — not a generated answer",
                 )
             else:
                 st.write(message["content"])
 
-    prompt = st.chat_input("Ask a question about the project materials")
-    prompt = prompt or selected_suggestion
+    typed_question = st.chat_input(
+        "Ask a question about the collected project materials"
+    )
+    submitted_question = (
+        typed_question
+        if typed_question is not None
+        else selected_suggestion
+    )
 
-    if prompt:
-        st.session_state.messages.append({"role": "user", "content": prompt})
+    if isinstance(submitted_question, str) and submitted_question.strip():
+        question = submitted_question.strip()
+        if suggestions_placeholder is not None:
+            suggestions_placeholder.empty()
+        st.session_state.messages.append(
+            {"role": "user", "content": question}
+        )
         st.session_state.messages.append(
             {
                 "role": "assistant",
-                "content": (
-                    "This is a demo placeholder. Retrieval and grounded answer "
-                    "generation are not connected yet, so no insurance answer "
-                    "or citation has been produced."
-                ),
+                "content": PLACEHOLDER_RESPONSE,
             }
         )
         st.rerun()

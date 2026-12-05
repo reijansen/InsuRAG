@@ -83,7 +83,7 @@ Use the clarity of an annotated public reference guide: readable, calm, and prec
 ### Hierarchy, color, and type
 
 - Use a light reading surface and dark, high-contrast text for sustained reading.
-- Use a restrained teal for interactive evidence links, selected citations, and active navigation.
+- Use a restrained blue for interactive evidence links, selected citations, and active navigation in both appearance modes.
 - Use amber for conditions or unresolved details. Reserve red for actual errors, not for ordinary uncertainty.
 - Use a clear sans-serif body face with a deliberate heading scale. Give answer, qualification, source title, and passage text visibly different roles.
 - Use spacing and thin dividers to separate answer, conditions, and evidence. Keep decoration subordinate to source content.
@@ -139,15 +139,17 @@ Work through these phases in order. The UI can be built in parallel with ingesti
 - [x] Add optional, non-sensitive chat context without creating a saved profile.
 - [x] Show a clearly labeled placeholder instead of a fabricated answer or citation.
 - [x] Keep conversation messages and context in the current session and clear them with **New chat**.
-- [x] Document the launch command in `app/README.md` and define the light teal theme.
-- [ ] Launch the app in the target environment and confirm the screen renders without errors.
+- [x] Document the launch command in `app/README.md` and configure the light/dark themes and Poppins font.
+- [x] Launch the app in the target environment and confirm the screen renders without errors.
 
 ### Phase 2: Core question flow
 
-- [x] Display a conversation with multiple user questions and placeholder responses in order.
+- [x] Show an initial empty state with example prompts and a labeled question input.
+- [x] Route typed questions and example prompts through the same submission flow; ignore blank or whitespace-only submissions.
+- [x] Display multiple user questions and clearly labeled, ungenerated placeholder responses in chronological order.
 - [x] Preserve the current conversation during Streamlit reruns and clear it with **New chat**.
-- [ ] Add clear empty, submission, loading, and recoverable error states without simulated progress.
-- [ ] Keep the user's question visible when retrieval or generation fails.
+- [ ] Add a real loading state when retrieval or generation is connected; do not simulate progress.
+- [ ] Preserve the user's question and show a recoverable error if retrieval or generation fails.
 
 ### Phase 3: Retrieval baseline
 
