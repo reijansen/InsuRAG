@@ -1,30 +1,51 @@
-"""Phase 1 interface shell for the InsuRAG Streamlit demo."""
+"""Phase 1 conversational shell for the InsuRAG Streamlit demo."""
+
+from pathlib import Path
 
 import streamlit as st
 
 
+LOGO_PATH = Path(__file__).parent / "assets" / "insurag_logo.png"
+FAVICON_PATH = Path(__file__).parent / "assets" / "insurag_favicon.png"
+
 st.set_page_config(
-    page_title="InsuRAG | Insurance information",
+    page_title="InsuRAG | PH Insurance Chatbot",
+    page_icon=str(FAVICON_PATH),
     layout="centered",
     initial_sidebar_state="expanded",
 )
 
 
-def clear_session() -> None:
-    """Clear this browser session's demo state."""
-    st.session_state.pop("submitted_question", None)
-    st.session_state.question_input = ""
+def start_new_chat() -> None:
+    """Clear conversation and optional context for this session."""
+    st.session_state.messages = []
+    st.session_state.chat_context = ""
+    st.session_state.suggested_prompt = None
 
+
+st.session_state.setdefault("messages", [])
+st.session_state.setdefault("chat_context", "")
 
 with st.sidebar:
-    st.title("InsuRAG")
-    st.caption("Insurance information, grounded in collected documents")
+    st.image(
+        str(LOGO_PATH),
+        width=235,
+    )
+    st.caption("Philippine Insurance Information")
+    st.button(
+        "New chat",
+        icon=":material/add:",
+        type="primary",
+        on_click=start_new_chat,
+        width="stretch",
+    )
     selected_view = st.radio(
         "Navigate",
         ["Ask a question", "About this demo"],
         label_visibility="collapsed",
     )
     st.divider()
+    st.caption("Chats and context stay in this session. They are not saved.")
     st.caption("Course prototype | CMSC 197")
 
 
@@ -48,63 +69,6 @@ if selected_view == "About this demo":
         "identified rather than inferred.",
         title="Information only",
     )
-else:
-    st.title("Ask about insurance")
-    st.write(
-        "Ask a question about the materials collected for this project. "
-        "Answers and source evidence will be connected in a later phase."
-    )
-
-    with st.container(border=True):
-        st.markdown("#### Example questions")
-        st.markdown(
-            "- What does the product primer say about its benefits?\n"
-            "- What does **premium** mean in insurance?\n"
-            "- Which documented product features might relate to my priorities?"
-        )
-
-    with st.expander("Add context", icon=":material/tune:"):
-        st.caption(
-            "Optional profile context will be added in a later phase. "
-            "This demo shell does not collect profile details."
-        )
-
-    with st.form("question_form", clear_on_submit=False):
-        question = st.text_area(
-            "Your question",
-            key="question_input",
-            placeholder="Type a question about the project materials",
-            height=100,
-        )
-        submitted = st.form_submit_button(
-            "Submit question",
-            type="primary",
-            icon=":material/arrow_forward:",
-        )
-
-    if submitted:
-        if question.strip():
-            st.session_state.submitted_question = question.strip()
-        else:
-            st.warning("Enter a question to continue.", title="Question needed")
-
-    if "submitted_question" in st.session_state:
-        st.divider()
-        st.subheader("Demo conversation")
-        with st.chat_message("user"):
-            st.write(st.session_state.submitted_question)
-        with st.chat_message("assistant"):
-            st.info(
-                "This is a placeholder. Retrieval and grounded answer "
-                "generation have not been connected yet.",
-                title="No answer generated",
-            )
-        st.button(
-            "Clear session",
-            icon=":material/delete_sweep:",
-            on_click=clear_session,
-        )
-
     with st.expander("Corpus scope and limitations"):
         st.caption(
             "The demo is intended to answer from the project's collected "
@@ -112,3 +76,76 @@ else:
             "and detail. The prototype does not determine coverage, approval, "
             "eligibility, or suitability."
         )
+    st.subheader("Temporary chat")
+    st.write(
+        "Each browser session has its own conversation. The app keeps messages "
+        "and optional context in session memory only. Starting a new chat clears "
+        "them, and ending the session discards them. The app does not create a "
+        "saved profile or persistent chat history."
+    )
+else:
+    st.title("What would you like to understand?")
+    st.write(
+        "Ask about the materials collected for this project. Answers and source "
+        "evidence will be connected in a later phase."
+    )
+
+    if not st.session_state.messages:
+        suggestions = [
+            "Where does a product primer describe its benefits?",
+            "What does premium mean in insurance?",
+            "Help me explore documented features for my priorities.",
+        ]
+        selected_suggestion = st.pills(
+            "Try a question",
+            suggestions,
+            key="suggested_prompt",
+            label_visibility="collapsed",
+            width="stretch",
+        )
+    else:
+        selected_suggestion = None
+
+    with st.expander("Add context", icon=":material/tune:"):
+        st.write(
+            "Add a non-sensitive detail to focus this chat, such as what you "
+            "want to compare or clarify. This is temporary context, not a "
+            "saved profile."
+        )
+        st.text_area(
+            "Context for this chat (optional)",
+            key="chat_context",
+            placeholder="For example: Focus on how the documents describe health benefits.",
+            help="Avoid names, contact details, policy numbers, or detailed health information.",
+        )
+        st.caption(
+            "Context stays in this session. The current skeleton does not send "
+            "it to an answer model."
+        )
+
+    for message in st.session_state.messages:
+        with st.chat_message(message["role"]):
+            if message["role"] == "assistant":
+                st.info(
+                    message["content"],
+                    title="Answer generation not connected",
+                )
+            else:
+                st.write(message["content"])
+
+    prompt = st.chat_input("Ask a question about the project materials")
+    prompt = prompt or selected_suggestion
+
+    if prompt:
+        st.session_state.messages.append({"role": "user", "content": prompt})
+        st.session_state.messages.append(
+            {
+                "role": "assistant",
+                "content": (
+                    "This is a demo placeholder. Retrieval and grounded answer "
+                    "generation are not connected yet, so no insurance answer "
+                    "or citation has been produced."
+                ),
+            }
+        )
+        st.rerun()
