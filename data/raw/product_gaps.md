@@ -1,5 +1,7 @@
 # Product document gaps
 
+This file records limits of the primers in the current corpus. These items are not required acquisitions or blockers, and the project does not assume access to internal documents. The assistant should disclose a gap and abstain when an answer depends on missing material.
+
 ## iProtect
 - iPROTECT Policy Contract (full provisions): referenced on p.8, not in corpus
 - Policy Data Page sample: referenced, not in corpus

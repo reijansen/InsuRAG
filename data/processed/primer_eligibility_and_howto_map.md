@@ -1,5 +1,7 @@
 # Primer eligibility and how-to map (working note)
 
+This map documents what the current primers do and do not establish. Missing items below are scope limitations, not required internal documents. The assistant must disclose them and avoid inferring contract terms.
+
 Built from the four primers only. Not a gold label. Verify against the PDFs before using any value in the evaluation set. Page numbers are PDF pages; Global Care is cited by section name.
 
 ## Item 3: Eligibility details
@@ -38,5 +40,5 @@ Built from the four primers only. Not a gold label. Verify against the PDFs befo
 - Wealth Assure Plus: issue age 0-80 (p.7) vs 15 days-80 (p.8).
 - Global Care: exclusions labelled "Section 15" but sit in Section 31.
 
-## Still needed from source
-Full policy contracts, rider contracts, claims how-to guides, premium tables for several ages, a document checklist per application type.
+## Assistant handling of missing items
+For questions that depend on a missing contract, rider, claims guide, premium table, or checklist, state that the current corpus does not establish the answer. Do not estimate or imply that unavailable material was reviewed.

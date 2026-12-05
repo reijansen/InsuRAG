@@ -2,95 +2,97 @@
 
 ## Project summary
 
-InsuRAG is a prototype assistant for explaining and comparing publicly documented insurance products available in the Philippines. It uses a user-provided profile to retrieve relevant passages, screen stated eligibility rules, and produce plain-language answers with citations.
+InsuRAG is an academic RAG prototype that answers questions using the materials already collected in this repository: four product primers, a six-category FAQ dataset, selected Philippine insurance and health laws, and selected PhilHealth materials. The scope is intentionally limited to this corpus. The project does not depend on access to unpublished internal documents.
 
-The prototype provides research information. It does not determine underwriting outcomes, calculate quotes, or replace advice from a licensed professional or the insurer.
+The assistant may use a fictional or user-provided profile to explain which documented product facts appear relevant and which products may be worth exploring. It must describe this as an evidence-based starting point, not a personalized financial recommendation, coverage determination, underwriting decision, or guarantee of eligibility.
 
 ## Goals
 
-- Help non-experts understand insurance terms and product documents.
-- Retrieve evidence from official product, regulatory, and public-program documents.
-- Use relevant profile details to surface stated eligibility requirements and potential conflicts.
-- Cite the source and location for material product claims.
-- Abstain or ask a follow-up when the available evidence cannot support an answer.
-- Evaluate retrieval, answer grounding, recommendation quality, and eligibility errors against labeled examples.
+- Explain general insurance concepts represented in the FAQ corpus.
+- Answer product-specific questions from the four primers with citations to page or section.
+- Surface stated eligibility rules, waiting periods, exclusions, premium examples, and application or claims details when the corpus contains them.
+- Use profile facts only to find relevant passages and identify apparent matches or conflicts with explicit rules.
+- Present potentially relevant products as options to explore, explain the evidence and uncertainty, and leave the choice to the user.
+- Explain selected public-law and PhilHealth material within the limits of the collected sources.
+- Abstain from unsupported conclusions and disclose missing, conflicting, incomplete, or time-sensitive evidence.
+- Evaluate retrieval, grounded answers, profile screening, and safe abstention using reviewed examples.
 
-## Scope for the prototype
+## Corpus boundary
 
-The initial corpus will cover a selected set of Philippine products in health/HMO, life, critical illness, accident, and education categories, along with relevant Insurance Commission and PhilHealth materials. The proposed corpus size is 40–80 documents, subject to source availability and the project schedule.
+The corpus is limited to files currently in `data/raw/` and `data/processed/`, together with the related annotations. It includes:
 
-The system will report premiums only when a source states them. It will not estimate premiums, perform actuarial calculations, collect real people's health profiles, or provide live quotes. Fictional personas will be used for evaluation.
+- Product primers for iProtect, Abundance, Wealth Assure Plus, and Global Care.
+- The collected six-category FAQ dataset.
+- Collected Philippine insurance and health legislation.
+- PhilHealth benefit and circular material, plus selected case-rate records for specific scenarios.
+- Fictional personas and draft evaluation examples.
+
+The corpus does not contain complete policy contracts and all referenced annexes, riders, schedules, application forms, internal underwriting manuals, full premium tables, or a complete PhilHealth case-rate database. These omissions define answer boundaries; obtaining internal documents is not a project prerequisite. Do not infer missing terms. If a question needs unavailable evidence, say so and direct the user to the current authoritative document or qualified representative.
+
+## Supported user experience
+
+The planned assistant can answer direct factual questions and can use profile details to organize relevant evidence. It may say that a product's documented age range appears to include a stated age, or that a stated goal aligns with a described benefit. It should show the supporting evidence and any conditions that remain unresolved.
+
+It must not tell a user that they should buy a policy, that a product is definitively suitable, that they are approved or covered, or that a claim will be paid. It must not estimate an unlisted premium or fill gaps using general industry knowledge. A question about an absent term should receive an explicit “not established by the materials available here” response.
 
 ## System flow
 
-1. Receive a question and any profile details the user chooses to provide.
-2. Extract supported profile fields, preserving unknown values as unknown.
-3. Ask one concise follow-up if a missing field materially affects the requested eligibility screen.
-4. Rewrite the request into retrieval queries without adding facts to the profile.
-5. Retrieve with BM25 and multilingual dense search; apply only evidence-backed metadata filters.
-6. Combine candidate lists and rerank the strongest passages.
-7. Generate a plain-language response using retrieved evidence, with citations attached to claims.
-8. State uncertainty or abstain when the corpus does not answer the question.
+1. Receive a question and only the profile details the user chooses to provide.
+2. Extract relevant fields while preserving unknown values as unknown.
+3. Retrieve from the current, versioned corpus; do not search outside it during answer generation.
+4. Apply only explicit, source-backed filters, and treat unresolved underwriting or missing terms as conditional.
+5. Generate a plain-language response with citations for material claims.
+6. If discussing potentially relevant products, explain why each surfaced and what the evidence does not establish.
+7. State uncertainty or abstain when available evidence is missing, conflicting, incomplete, or out of date.
 
 ## Work plan
 
 | Phase | Work | Deliverable / exit condition |
 |---|---|---|
-| 1. Scope and source inventory | Confirm supported product categories; identify official public sources; define source and access-date records. | Corpus inventory with provenance fields and a manageable initial document set. |
-| 2. Document ingestion | Parse PDFs and web pages; preserve headings, tables where feasible, and page or section locations; clean repeated headers and footers. | Normalized source text that can be traced back to a document location. |
-| 3. Chunking and metadata | Split text into roughly 300–500-token passages with overlap; retain section context; attach verified product metadata. | Versioned chunks and a documented metadata schema. |
-| 4. Retrieval baseline | Build BM25 and multilingual dense indexes; measure retrieval against labeled questions. | Repeatable BM25, dense, and hybrid retrieval runs. |
-| 5. Profile-aware screening | Extract age, dependents, health conditions, budget, and goal when provided; define missing-field follow-up behavior; filter only on verified rules. | Profile schema and explicit screening behavior for supported fields. |
-| 6. Reranking and answer generation | Rerank candidates; generate cited explanations; include eligibility, waiting periods, and exclusions when supported. | Demo responses with inspectable citations and controlled abstention. |
-| 7. Evaluation | Build question and persona sets; run planned ablations; inspect high-risk errors manually. | Metrics, error analysis, and documented evaluation procedure. |
-| 8. Demo and report | Package the interface, setup notes, corpus provenance, limitations, and results. | Reproducible demonstration and final project report. |
-
-The brief estimates a seven-week semester timeline: source collection in Week 1; preprocessing in Weeks 1–2; indexing in Week 2; profile handling in Week 3; retrieval and reranking in Weeks 3–4; grounded generation in Week 4; evaluation in Weeks 5–6; and demo/report work in Weeks 6–7. Adjust this sequence to the course calendar and team capacity.
+| 1. Corpus inventory | Record current sources, provenance, limitations, and supported question types. | Reviewed manifest and corpus coverage note. |
+| 2. Ingestion | Extract text from collected PDFs and web snapshots while retaining page or section locations; inspect extraction quality. | Traceable normalized text. |
+| 3. Chunking and metadata | Create context-preserving chunks and attach verified source metadata. | Versioned chunk set. |
+| 4. Retrieval baseline | Build BM25 and multilingual dense retrieval over the same current corpus. | Repeatable retrieval runs. |
+| 5. Profile screening | Use only volunteered facts and explicit documented rules; represent unresolved cases as conditional. | Documented screening behavior. |
+| 6. Answer generation | Generate cited explanations, limited product discovery, and safe abstentions. | Demo responses with inspectable evidence. |
+| 7. Evaluation | Review answerable, conflicting, profile-based, and unsupported questions against collected evidence. | Metrics and error analysis. |
+| 8. Demo and report | Document actual corpus coverage, limitations, setup, and results. | Reproducible demonstration and report. |
 
 ## Technical direction
 
-- **Document parsing:** PyMuPDF or pdfplumber for PDFs; BeautifulSoup for permitted web pages.
-- **Chunk retrieval:** multilingual BGE-M3 embeddings plus BM25; FAISS or Chroma for vector search.
-- **Reranking:** a Hugging Face cross-encoder selected after checking language coverage and hardware needs.
-- **Generation:** an instruction-tuned model, local or hosted, selected based on available compute and privacy constraints.
+- **Document parsing:** PyMuPDF or pdfplumber for PDFs; BeautifulSoup for permitted web snapshots.
+- **Retrieval:** compare BM25 and multilingual dense retrieval, then hybrid retrieval.
+- **Reranking:** use a cross-encoder only if supported by language coverage and available hardware.
+- **Generation:** select an instruction-tuned model based on compute and privacy constraints.
 - **Interface:** Streamlit or Gradio.
-- **Evaluation:** scikit-learn and pandas; RAGAs may supplement, but not replace, manual review.
+- **Evaluation:** scikit-learn and pandas; automated RAG metrics may supplement manual review.
 
-Keep retrieval and generation components modular so the planned baselines can be compared on the same corpus and labels.
+Keep retrieval and generation modular so baselines use the same corpus and labels. Do not expand the corpus implicitly through model knowledge or live web search.
 
-## Evaluation targets
+## Evaluation
 
-Prepare 100–150 questions with gold supporting passages and 30–50 fictional personas with document-supported eligible-product labels. Supplementary InsuranceQA examples may be used for general question-answering comparisons when their licensing and fit are confirmed.
+Build a manageable, reviewed question set from the actual corpus. Include direct facts, product comparisons that the source supports, profile scenarios, source conflicts, time-sensitive facts, and questions the corpus cannot answer. Label supporting passages and locations for answerable questions; explicitly mark abstention cases. Persona labels are evaluation targets, not endorsements or purchase advice. Keep “eligible by stated rules,” “ineligible by stated rules,” and “unknown or conditional” distinct from suitability.
 
-Compare:
-
-1. LLM only, without retrieval.
-2. BM25 plus generation.
-3. Dense retrieval plus generation.
-4. Hybrid retrieval with metadata filters plus generation.
-5. Hybrid retrieval, metadata filters, reranking, and generation.
-
-Report Recall@k, MRR, and nDCG@k for retrieval; faithfulness and answer relevancy measures for generation; precision@3 and recall@3 for recommendations; correct refusal rate for unsupported questions; and eligibility error rate. Treat any recommendation of a product that conflicts with a clearly stated eligibility rule as a high-priority error. Manually inspect judge-based and automated evaluation outputs.
+Compare LLM-only, BM25, dense, hybrid, and hybrid-plus-reranking approaches where feasible. Report retrieval metrics, grounding and citation review, correct abstention, and errors that contradict explicit eligibility rules. Do not report recommendation precision as if it measured financial suitability.
 
 ## Risks and responses
 
 | Risk | Response |
 |---|---|
-| Source documents are unavailable, outdated, or inconsistent. | Record versions and access dates; prefer current official sources; surface conflicts and uncertainty. |
-| Tables or PDF layouts parse incorrectly. | Keep page references; inspect extracted text for key tables and rules; do not infer missing values. |
-| Metadata errors cause false eligibility filtering. | Record the supporting source location for each eligibility value and review it before indexing. |
-| Retrieved passages omit exceptions or context. | Preserve section headings, retrieve multiple passages, rerank, and test exclusion-focused questions. |
-| Generation makes unsupported claims. | Require citations for material claims, check claims against context, and abstain when evidence is inadequate. |
-| Evaluation labels encode subjective suitability. | Separate hard eligibility rules from suitability judgments; document label rationale and disagreements. |
+| Primers omit contract terms or contain conflicting statements. | Cite the primer, disclose the gap or conflict, and abstain from a definitive answer. |
+| Sources may be stale or have unclear dates. | Preserve provenance and dates; flag time-sensitive values for confirmation. |
+| PDF tables or layouts parse incorrectly. | Inspect extracted text and cite source locations; exclude unreliable passages. |
+| Profile matching is mistaken for approval or advice. | Use conditional language, show evidence, and avoid definitive suitability or coverage claims. |
+| Retrieved passages omit exceptions. | Retrieve contextual passages and review exclusion-focused examples. |
+| Model knowledge fills corpus gaps. | Require evidence-backed claims and abstain when the corpus is silent. |
 
 ## Team operating notes
 
-- Assign an owner to each document source and evaluation artifact.
-- Keep corpus provenance and annotation decisions in version control.
-- Review eligibility-related changes before updating metadata or labels.
-- Use fictional profiles and avoid collecting identifiable personal or medical information.
-- Update this plan when scope, timeline, or model constraints change.
+- Keep source provenance and annotation decisions in version control.
+- Use fictional profiles in stored evaluation data; do not add identifiable customer or medical information.
+- Treat any new data as a deliberate corpus change and document its provenance and scope.
+- Update this plan when the corpus or project boundaries change.
 
 ## Related document
 
-See [protocol.md](protocol.md) for the repeatable procedures for source collection, document processing, retrieval, response grounding, and evaluation.
+See [protocol.md](protocol.md) for source handling, processing, retrieval, response, and evaluation procedures.

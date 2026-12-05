@@ -1,6 +1,6 @@
 # InsuRAG
 
-InsuRAG is a course project exploring a retrieval-augmented assistant for explaining selected Philippine insurance products and related public benefits. The planned system retrieves source passages, screens only explicitly documented eligibility rules, and cites evidence in its answers.
+InsuRAG is a course project exploring a retrieval-augmented assistant for explaining the insurance products and public-benefit materials currently collected in this repository. The planned system retrieves source passages, screens only explicitly documented eligibility rules, and cites evidence in its answers. Its corpus is intentionally limited to the current data; unpublished internal documents are not a project dependency.
 
 The prototype is for research and education. It does not determine underwriting decisions, confirm coverage, calculate premiums, or replace advice from a licensed professional.
 
@@ -14,9 +14,9 @@ The prototype is for research and education. It does not determine underwriting 
 
 ## Current status
 
-The repository contains the project structure, initial source corpus, FAQ and PhilHealth processing scripts, and fictional personas. The reusable retrieval pipeline, index builder, evaluation runner, and demo application have not been implemented yet.
+The repository contains the current source corpus, FAQ and PhilHealth processing scripts, fictional personas, and draft evaluation materials. The reusable retrieval pipeline, index builder, evaluation runner, and demo application have not been implemented yet.
 
-The four product PDFs are primers. The corpus still needs complete policy wording and supporting product materials before it can support reliable product comparisons or eligibility screening.
+The four product PDFs are primers, not complete contracts. The future assistant may answer only what its indexed sources support. It can surface products whose documented features or stated rules appear relevant to a user-provided profile, with citations and qualifications; it must not tell users what to buy or claim definitive suitability, coverage, approval, or eligibility. Missing contract terms and other gaps should lead to a clear limitation or abstention, not an inferred answer.
 
 ## Repository map
 
@@ -95,9 +95,10 @@ See the [project protocol](docs/protocol.md) for the intended procedure and eval
 
 Use public source documents and fictional personas. Do not add identifiable customer information or real medical profiles. Record each source's title, URL, version or publication date, access date, local filename, and known limitations. Check redistribution terms before committing source documents.
 
-## Known limits
+## Current scope and limits
 
-- Product primers do not replace full policy contracts, benefit schedules, or underwriting guides.
-- The selected PhilHealth case-rate records cover only a few persona scenarios. Confirm rates against current official sources before relying on them.
-- Product eligibility may depend on underwriting and conditions not represented in the current data.
+- The answer corpus is limited to the four product primers, collected FAQ dataset, selected Philippine laws, and selected PhilHealth material listed under `data/`. It does not include full product contracts or every referenced schedule, rider, annex, form, premium table, or underwriting guide.
+- The selected PhilHealth case-rate records cover only specific scenarios; they are not a complete case-rate database. State their source dates and limitations.
+- Product eligibility may depend on underwriting and contract conditions not represented in the corpus. A profile match is informational and does not establish approval, coverage, or suitability.
+- If a detail is absent, conflicting, incomplete, or time-sensitive, the assistant should say what the corpus does and does not establish and abstain from unsupported conclusions.
 - There is no runnable assistant or Streamlit entry point yet.

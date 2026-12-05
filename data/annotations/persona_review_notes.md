@@ -3,7 +3,7 @@
 Checked personas.json (30 personas) against the four primers and docs/protocol.md section 8. Do not edit personas.json until a second team member agrees. Page numbers are PDF pages.
 
 ## Structural issues
-1. Eligibility and suitability are mixed. Example: P01 lists only Abundance 65, but iProtect (insured 0-70, p.2), Wealth Assure Plus (15 days-80, p.8) and Global Care (owner 18-70) also accept a 35-year-old by stated age rules. Proposed: keep eligible_by_stated_rules for rule checks and add suitable_products for the recommendation target.
+1. Eligibility and suitability are mixed. Example: P01 lists only Abundance 65, but iProtect (insured 0-70, p.2), Wealth Assure Plus (15 days-80, p.8) and Global Care (owner 18-70) also include a 35-year-old within stated age ranges. Keep `eligible_by_stated_rules` for rule checks and, if retaining a product-discovery label, use it only to evaluate evidence-based options to explore. Do not treat it as purchase advice or suitability.
 2. Only Abundance and Global Care appear. iProtect and Wealth Assure Plus have no personas.
 3. Schema lacks: unknown_or_conditional list, source location, rationale, reviewer.
 4. personas.json has a UTF-8 BOM and mojibake in P11. Re-save as UTF-8 without BOM.
@@ -37,4 +37,4 @@ eligible_by_stated_rules, ineligible_by_stated_rules, unknown_or_conditional, su
 ## Gaps to fill
 - Personas for iProtect (term life, riders, conversion) and Wealth Assure Plus (minimum premium, funds, riders).
 - At least one persona per waiting period (hospice, HIV/AIDS) and the diabetes rider rules.
-- 30 is the protocol minimum; the target is 30-50. Only P29 and P30 are Filipino-English; none is Hiligaynon.
+- Persona count and language coverage can be adjusted to the current corpus and project schedule; no larger target is required by the revised protocol.

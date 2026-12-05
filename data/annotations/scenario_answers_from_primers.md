@@ -1,6 +1,6 @@
 # Common scenarios with answers grounded in the primers
 
-Each answer says only what the primers state. "Not stated" means the assistant should abstain or point to the full policy contract. Page numbers are PDF pages; Global Care is cited by provision number in its Contract Provisions section. Status: DRAFT, needs second review.
+Each answer says only what the primers state. "Not stated" means the assistant should abstain and explain that the current corpus does not establish the answer; it may suggest checking current authoritative terms. Page numbers are PDF pages; Global Care is cited by provision number in its Contract Provisions section. Status: DRAFT, needs second review.
 
 ## 1. Missed premium
 | Product | What the primer says | Source |
