@@ -1,0 +1,156 @@
+# InsuRAG UI/UX Direction
+
+## Purpose
+
+InsuRAG is an evidence-first information assistant for people asking questions about the materials in the project's frozen corpus. The interface should help users understand an answer, inspect its supporting source passages, and see where the available documents leave uncertainty.
+
+The first version is a single-page Streamlit application. Its main experience is question answering; profile-based product exploration is an optional path that users request. The system may surface products whose documented features or stated rules appear relevant, but it does not tell users what to buy or establish suitability, approval, coverage, or eligibility.
+
+## Audience and success
+
+The primary audience is a person exploring insurance information who may not know the terminology or the limits of a product primer. The screen should make it easy to:
+
+1. Ask a question in everyday language.
+2. Read a concise answer and understand its qualifications.
+3. Open the exact source passage supporting a material claim.
+4. Request profile-based exploration without supplying more information than needed.
+5. Recognize when evidence is missing, conditional, conflicting, incomplete, or potentially outdated.
+
+The prototype succeeds when users can trace claims to the current corpus and distinguish documented facts from unresolved questions. It does not measure success by the number of products shown or by conversion to a purchase.
+
+## Experience model
+
+### Primary flow
+
+1. The user starts on a question-first screen and enters a question or selects an example prompt.
+2. The user can optionally open **Add context** when profile details would help with the request. Fields are optional and can remain unknown.
+3. The app retrieves evidence and presents a short answer, qualifications, and source references.
+4. The user opens a citation to inspect the matching passage and source location.
+5. The user can ask a follow-up, clear the current session, or explicitly request product exploration.
+
+Do not automatically turn every factual question into product discovery. Offer product exploration when requested by the user or when the user explicitly asks to explore options from a profile.
+
+### Initial screen
+
+- Use one clear page title and a brief statement that answers are based on the collected project documents.
+- Place the question input at the top of the working area.
+- Show three example prompts covering product details, an insurance term, and profile-based exploration. Phrase them as questions, without implying that the corpus can answer every possible question.
+- Keep **Add context** collapsed until the user opens it.
+- Keep the corpus scope and source-date information accessible in a compact help or scope area.
+
+### Answer screen
+
+Present results in this order:
+
+1. **Answer:** a direct, plain-language response.
+2. **Conditions and limits:** qualifications, exceptions, unresolved underwriting details, source conflicts, and time sensitivity that materially affect the answer.
+3. **Sources:** citations beside the claims they support, with an option to inspect each passage.
+4. **Next step, when useful:** a neutral suggestion to check the current authoritative source or ask a qualified representative when the corpus cannot settle the question.
+
+For profile-based exploration, show each surfaced product as an unranked option. Each option should include:
+
+- **Why it surfaced:** the user-provided fact and the documented feature or explicit rule that relate.
+- **What the source says:** supporting facts and citations.
+- **What remains unknown:** missing terms or conditions that prevent a definitive conclusion.
+
+Avoid overall scores, “best match” rankings, purchase calls to action, and language that turns an apparent match into confirmed eligibility or suitability.
+
+## Layout and signature interaction
+
+Use a standard, single-page Streamlit layout. On a wide screen, give the answer the larger column and use the adjacent column for inspected evidence. On a narrow screen, stack the evidence directly after the answer or claim it supports. Keep form controls and conversation navigation in familiar locations.
+
+The signature interaction is an **evidence chain**: every material claim has a source marker, and selecting the marker opens and highlights the exact retrieved passage. The source panel should show the source title, page/section or FAQ locator, and the relevant passage. The panel must not create citation text independently of chunk metadata.
+
+Use the shared chunk and citation fields defined in [the ingestion documentation](../src/insurag/ingestion/README.md). The interface should receive the validated source references from the answer pipeline and display them consistently.
+
+## Profile and privacy behavior
+
+- Collect profile details only when the user chooses profile-based exploration.
+- Ask only for fields relevant to the requested comparison or explicit source rules.
+- Allow fields to be skipped or marked unknown; do not infer missing values.
+- Keep user-entered details in the current Streamlit session only. Provide a clear-session control.
+- Do not save real user profiles, health details, or conversation history in files, logs, or a database for this prototype.
+- Use fictional personas for stored demonstrations and evaluation.
+
+## Visual direction
+
+### Direction statement
+
+Use the clarity of an annotated public reference guide: readable, calm, and precise. The interface should feel designed for careful reading and source checking, with the evidence itself as the most distinctive visual element.
+
+### Hierarchy, color, and type
+
+- Use a light reading surface and dark, high-contrast text for sustained reading.
+- Use a restrained teal for interactive evidence links, selected citations, and active navigation.
+- Use amber for conditions or unresolved details. Reserve red for actual errors, not for ordinary uncertainty.
+- Use a clear sans-serif body face with a deliberate heading scale. Give answer, qualification, source title, and passage text visibly different roles.
+- Use spacing and thin dividers to separate answer, conditions, and evidence. Keep decoration subordinate to source content.
+- Ensure meaning does not depend on color alone; pair every status color with a text label or icon whose meaning is clear.
+
+Use motion only for useful feedback such as opening a citation panel or revealing a response. Keep transitions short and respect reduced-motion preferences if custom animation is added.
+
+## States and interface copy
+
+Design the full response lifecycle, not only a successful answer.
+
+| State | Behavior and copy direction |
+|---|---|
+| Initial / no question | Keep the prompt examples visible and make the next action clear. |
+| Retrieving / generating | Show that the app is finding source passages and preparing an answer. Avoid simulated progress percentages. |
+| Answer with evidence | Show the answer and its source markers; let users expand passages. |
+| No supporting evidence | Say the current materials do not establish the requested detail. Do not fill the gap from model knowledge. |
+| Conflicting or incomplete evidence | Identify the conflict or missing detail and cite the relevant passages. Use “unknown or conditional” where appropriate. |
+| Profile result | Explain the stated rule match or conflict and what remains unresolved. Do not imply approval or suitability. |
+| Primary provider fallback | If the primary model is unavailable and the backup is being tried, show a brief status when it affects waiting. If the backup answers, include a quiet “Backup model used” note in response details. |
+| All providers unavailable | Preserve the question and show a clear temporary-unavailable message with a retry action. Do not display a partial or fabricated answer. |
+| Input or application error | Explain the action the user can take. Keep technical details in logs rather than exposing stack traces. |
+
+## Responsive and accessibility requirements
+
+- Keep the main question, answer, evidence, and clear-session action usable on narrow screens without horizontal scrolling.
+- Use semantic headings in order and descriptive labels for all inputs and controls.
+- Ensure keyboard users can reach and operate prompt examples, profile fields, source controls, and retry actions.
+- Provide visible focus states and adequate spacing for touch controls.
+- Meet WCAG AA contrast for text and controls; do not use color as the sole signal for result status.
+- Keep source text selectable and readable at browser zoom.
+
+## Technical boundaries
+
+- Streamlit is the interface framework for the prototype.
+- Keep conversation state and optional profile context in Streamlit session state; do not add accounts or persisted conversations in the first version.
+- Render citations from validated chunk/source metadata. Never accept model-written URLs, page numbers, or source names as authoritative without checking them against retrieved records.
+- Model-provider failover is handled by the generation layer. Keep its user-facing status consistent with the provider design in [next steps](next_steps.md).
+- The app answers from the frozen project corpus. It should not perform live web search or imply that the corpus contains complete contracts or current internal records.
+
+## Initial implementation scope
+
+The first demo should include:
+
+- Question-first entry and example prompts.
+- Follow-up questions within a session.
+- Optional profile context for explicitly requested exploration.
+- Grounded answers with expandable, location-aware citations.
+- Conditional and abstention states.
+- Primary-to-backup model fallback status and all-providers-failed handling.
+- Clear-session action and an informational scope/limitations area.
+
+Defer accounts, saved chat history, database persistence, elaborate dashboards, custom animations, and any purchase-oriented flow until a demonstrated project need changes the scope.
+
+## Review checklist
+
+Before presenting the demo, review it with representative questions and fictional personas:
+
+- Can a user tell how to ask a direct factual question and how to request profile-based exploration?
+- Does every material claim open to a passage that supports it?
+- Are unknown, conditional, conflicting, and unsupported answers visibly distinct?
+- Are surfaced product options unranked and explained with evidence and gaps?
+- Can the user skip profile fields and clear the current session?
+- Do loading, provider fallback, all-provider failure, and no-evidence states preserve the user's question and avoid fabricating an answer?
+- Does the layout remain usable by keyboard and on a narrow screen?
+
+## Ownership
+
+- **Jansen:** Streamlit layout, question and profile flow, response/evidence presentation, responsive states, and provider-fallback status.
+- **Junel:** grounded response structure, citation validation, profile-screening labels, and answer-state behavior.
+- **Julia:** chunk/source locations used by citation display and evaluation of evidence traceability.
+- **All three:** review accessibility, factual behavior, uncertainty, and the full interaction against the agreed scope.

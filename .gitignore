@@ -1,0 +1,38 @@
+# Python environments and bytecode
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.streamlit/credentials.toml
+
+# Test, lint, and build artifacts
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Local logs and editor/OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Generated retrieval indexes and model caches
+indexes/build/
+indexes/cache/
+indexes/**/*.npy
+indexes/**/*.npz
+indexes/**/*.faiss
+indexes/**/*.index
+indexes/**/*.pt
+indexes/**/*.pkl
+.cache/
