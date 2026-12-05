@@ -10,6 +10,7 @@ The prototype is for research and education. It does not determine underwriting 
 ## Project documents
 
 - [Internal project plan](docs/InsuRAG%20Internal%20Project%20Plan.md) describes scope, milestones, system design, and evaluation goals.
+- [Next steps and task ownership](docs/next_steps.md) lists the agreed developer assignments, deliverables, libraries, and deployment direction.
 - [Project protocol](docs/protocol.md) describes source collection, processing, profile handling, retrieval, and evaluation procedures.
 - [Corpus freeze record](data/corpus_freeze.json) identifies the fixed baseline sources, their checksums, and known extraction limits.
 
