@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 
 from insurag.ingestion.faq import build_faq_chunks, category_slug, clean, load_freeze_id, write_jsonl
+from insurag.ingestion.primer import build_primer_chunks
 from insurag.ingestion.validate import check_chunk, validate_file
 
 FREEZE = "insurag-current-corpus-v1-2026-12-05"   
@@ -88,3 +89,47 @@ def test_freeze_id_loader(tmp_path):
 def test_category_slug():
     assert category_slug("Life Insurance Basics") == "LIFE"
     assert category_slug("New Category!") == "NEWCATEGORY"
+
+
+def test_primer_chunks_preserve_pages_and_metadata(tmp_path):
+    p = tmp_path / "iprotect.json"
+    p.write_text(json.dumps({
+        "source_id": "iprotect_primer",
+        "source_file": "products/iprotect_product_primer.pdf",
+        "title": "iProtect",
+        "product": "iProtect",
+        "version": None,
+        "pages": [
+            {"page": 1, "text": "iProtect\n  PRODUCT  PRIMER"},
+            {"page": 2, "text": "Renewability"},
+        ],
+    }), encoding="utf-8")
+    chunks = build_primer_chunks(p, FREEZE)
+    assert len(chunks) == 2
+    assert chunks[0]["chunk_id"] == "iprotect_primer-p001-c000"
+    assert chunks[1]["chunk_id"] == "iprotect_primer-p002-c001"
+    assert chunks[0]["location"] == {"page_start": 1, "page_end": 1}
+    assert chunks[0]["text"] == "iProtect PRODUCT PRIMER"
+    assert chunks[0]["metadata"]["product_name"] == "iProtect"
+
+
+def test_primer_chunks_skip_blank_pages(tmp_path):
+    p = tmp_path / "abundance.json"
+    p.write_text(json.dumps({
+        "source_id": "abundance_primer", "title": "Abundance", "product": "Abundance",
+        "version": None, "pages": [{"page": 14, "text": "Content"}, {"page": 15, "text": "   "}],
+    }), encoding="utf-8")
+    chunks = build_primer_chunks(p, FREEZE)
+    assert len(chunks) == 1
+    assert chunks[0]["chunk_index"] == 0
+
+
+def test_primer_known_extraction_problem_is_flagged(tmp_path):
+    p = tmp_path / "abundance.json"
+    p.write_text(json.dumps({
+        "source_id": "abundance_primer", "title": "Abundance", "product": "Abundance",
+        "version": None, "pages": [{"page": 12, "text": "garbled extracted text"}],
+    }), encoding="utf-8")
+    chunk = build_primer_chunks(p, FREEZE)[0]
+    assert chunk["metadata"]["extraction_status"] == "known_extraction_problem"
+    assert "garbled" in chunk["metadata"]["extraction_finding"]

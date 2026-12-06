@@ -19,7 +19,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from insurag.ingestion.faq import build_faq_chunks, load_freeze_id, write_jsonl  # noqa: E402
+from insurag.ingestion.faq import build_faq_chunks, load_freeze_id, write_jsonl as write_faq_jsonl  # noqa: E402
+from insurag.ingestion.primer import build_primer_chunks, write_jsonl as write_primer_jsonl  # noqa: E402
 from insurag.ingestion.validate import validate_file  # noqa: E402
 
 SKIP_DIRS = {".git", ".venv", "venv", "env", "node_modules", "__pycache__"}
@@ -62,13 +63,35 @@ def step_faq(root: Path, freeze_id: str, out_dir: Path, freeze_path: Path, skip_
         print("  " + check_frozen_input(freeze_path, faqs, root))
     chunks = build_faq_chunks(faqs, freeze_id)
     out = out_dir / "faq_chunks.jsonl"
-    write_jsonl(chunks, out)
+    write_faq_jsonl(chunks, out)
     print(f"  wrote {len(chunks)} FAQ chunks to {out.relative_to(root).as_posix()}")
     return out
 
 
-# Add new steps here, for example ("primers", step_primers). Each returns the path of the file it wrote.
-STEPS = [("FAQ", step_faq)]
+def step_primers(root: Path, freeze_id: str, out_dir: Path, freeze_path: Path, skip_hash: bool) -> list[Path]:
+    primer_names = (
+        "abundance_primer",
+        "global_care_primer",
+        "iprotect_primer",
+        "wealth_assure_plus_primer",
+    )
+    outputs = []
+    for source_id in primer_names:
+        primer = root / "data" / "processed" / "corpus" / "pdf" / f"{source_id}.json"
+        if not primer.is_file():
+            raise FileNotFoundError(f"{primer} not found")
+        if not skip_hash:
+            print("  " + check_frozen_input(freeze_path, primer, root))
+        chunks = build_primer_chunks(primer, freeze_id)
+        out = out_dir / f"{source_id}_chunks.jsonl"
+        write_primer_jsonl(chunks, out)
+        print(f"  wrote {len(chunks)} {source_id} chunks to {out.relative_to(root).as_posix()}")
+        outputs.append(out)
+    return outputs
+
+
+# Add new steps here as other source types are implemented.
+STEPS = [("FAQ", step_faq), ("PRIMERS", step_primers)]
 
 
 def main(argv=None) -> int:
@@ -84,16 +107,35 @@ def main(argv=None) -> int:
     print(f"freeze file: {freeze_path}\nfreeze id:   {freeze_id}")
 
     status = 0
+    build_outputs = []
     for name, step in STEPS:
         print(f"[{name}]")
-        out = step(ROOT, freeze_id, args.out_dir, freeze_path, args.skip_hash_check)
-        rep = validate_file(out, expected_freeze_id=freeze_id)
-        print(f"  validate: {rep['n']} chunks, {len(rep['errors'])} error(s), {len(rep['warnings'])} warning(s)")
-        for ln, cid, msg in rep["errors"][:20]:
-            print(f"    ERROR line {ln} {cid or ''}: {msg}")
-        for ln, cid, msg in rep["warnings"][:20]:
-            print(f"    warn  line {ln} {cid or ''}: {msg}")
-        status |= 1 if rep["errors"] else 0
+        result = step(ROOT, freeze_id, args.out_dir, freeze_path, args.skip_hash_check)
+        outputs = result if isinstance(result, list) else [result]
+        build_outputs.extend(outputs)
+        for out in outputs:
+            rep = validate_file(out, expected_freeze_id=freeze_id)
+            print(f"  validate {out.name}: {rep['n']} chunks, {len(rep['errors'])} error(s), {len(rep['warnings'])} warning(s)")
+            for ln, cid, msg in rep["errors"][:20]:
+                print(f"    ERROR line {ln} {cid or ''}: {msg}")
+            for ln, cid, msg in rep["warnings"][:20]:
+                print(f"    warn  line {ln} {cid or ''}: {msg}")
+            status |= 1 if rep["errors"] else 0
+
+    combined = args.out_dir / "corpus_chunks.jsonl"
+    with combined.open("w", encoding="utf-8") as destination:
+        for out in build_outputs:
+            for line in out.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    destination.write(line + "\n")
+    combined_rep = validate_file(combined, expected_freeze_id=freeze_id)
+    print(f"  combined: {combined_rep['n']} chunks at {combined.relative_to(ROOT).as_posix()}, "
+          f"{len(combined_rep['errors'])} error(s), {len(combined_rep['warnings'])} warning(s)")
+    for ln, cid, msg in combined_rep["errors"][:20]:
+        print(f"    ERROR line {ln} {cid or ''}: {msg}")
+    for ln, cid, msg in combined_rep["warnings"][:20]:
+        print(f"    warn  line {ln} {cid or ''}: {msg}")
+    status |= 1 if combined_rep["errors"] else 0
 
     if args.test:
         print("[tests]")
