@@ -21,6 +21,8 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from insurag.ingestion.faq import build_faq_chunks, load_freeze_id, write_jsonl as write_faq_jsonl  # noqa: E402
 from insurag.ingestion.primer import build_primer_chunks, write_jsonl as write_primer_jsonl  # noqa: E402
+from insurag.ingestion.law import build_law_chunks, build_pdf_page_chunks, write_jsonl as write_law_jsonl  # noqa: E402
+from insurag.ingestion.philhealth import build_case_rate_chunks, build_benefit_chunks, write_jsonl as write_philhealth_jsonl  # noqa: E402
 from insurag.ingestion.validate import validate_file  # noqa: E402
 
 SKIP_DIRS = {".git", ".venv", "venv", "env", "node_modules", "__pycache__"}
@@ -90,8 +92,66 @@ def step_primers(root: Path, freeze_id: str, out_dir: Path, freeze_path: Path, s
     return outputs
 
 
+def step_laws(root: Path, freeze_id: str, out_dir: Path, freeze_path: Path, skip_hash: bool) -> list[Path]:
+    law_names = ("ra_10607", "ra_11223_text_copy", "ra_11765")
+    outputs = []
+    for source_id in law_names:
+        record = root / "data" / "processed" / "corpus" / "pdf" / f"{source_id}.json"
+        if not record.is_file():
+            raise FileNotFoundError(f"{record} not found")
+        if not skip_hash:
+            print("  " + check_frozen_input(freeze_path, record, root))
+        chunks = build_law_chunks(record, freeze_id)
+        out = out_dir / f"{source_id}_chunks.jsonl"
+        write_law_jsonl(chunks, out)
+        print(f"  wrote {len(chunks)} {source_id} chunks to {out.relative_to(root).as_posix()}")
+        outputs.append(out)
+    return outputs
+
+
+def step_philhealth(root: Path, freeze_id: str, out_dir: Path, freeze_path: Path, skip_hash: bool) -> list[Path]:
+    outputs = []
+
+    case_record = root / "data" / "raw" / "philhealth" / "case_rates.json"
+    if not case_record.is_file():
+        raise FileNotFoundError(f"{case_record} not found")
+    if not skip_hash:
+        print("  " + check_frozen_input(freeze_path, case_record, root))
+    case_chunks = build_case_rate_chunks(case_record, freeze_id)
+    case_out = out_dir / "philhealth_case_rates_chunks.jsonl"
+    write_philhealth_jsonl(case_chunks, case_out)
+    print(f"  wrote {len(case_chunks)} PhilHealth case-rate chunks to {case_out.relative_to(root).as_posix()}")
+    outputs.append(case_out)
+
+    benefit_record = root / "data" / "processed" / "corpus" / "html" / "philhealth_benefits_page.json"
+    if not benefit_record.is_file():
+        raise FileNotFoundError(f"{benefit_record} not found")
+    if not skip_hash:
+        print("  " + check_frozen_input(freeze_path, benefit_record, root))
+    benefit_chunks = build_benefit_chunks(benefit_record, freeze_id)
+    benefit_out = out_dir / "philhealth_benefits_chunks.jsonl"
+    write_philhealth_jsonl(benefit_chunks, benefit_out)
+    print(f"  wrote {len(benefit_chunks)} PhilHealth benefit chunks to {benefit_out.relative_to(root).as_posix()}")
+    outputs.append(benefit_out)
+
+    for number in ("0013", "0014", "0015", "0016", "0017", "0018", "0019", "0020", "0022"):
+        source_id = f"philhealth_circular_2026_{number}"
+        circular = root / "data" / "processed" / "corpus" / "pdf" / f"{source_id}.json"
+        if not circular.is_file():
+            raise FileNotFoundError(f"{circular} not found")
+        if not skip_hash:
+            print("  " + check_frozen_input(freeze_path, circular, root))
+        chunks = build_pdf_page_chunks(circular, freeze_id, "philhealth_benefit")
+        out = out_dir / f"{source_id}_chunks.jsonl"
+        write_law_jsonl(chunks, out)
+        print(f"  wrote {len(chunks)} {source_id} chunks to {out.relative_to(root).as_posix()}")
+        outputs.append(out)
+
+    return outputs
+
+
 # Add new steps here as other source types are implemented.
-STEPS = [("FAQ", step_faq), ("PRIMERS", step_primers)]
+STEPS = [("FAQ", step_faq), ("PRIMERS", step_primers), ("LAWS", step_laws), ("PHILHEALTH", step_philhealth)]
 
 
 def main(argv=None) -> int:

@@ -16,6 +16,18 @@ Generated from the frozen corpus in `data/corpus_freeze.json`.
 - FAQ entries are chunked one entry per chunk.
 - Stable IDs are based on category and 1-based entry position. Reordering or editing `faqs.json` creates a new chunk version and must be noted in the freeze/process record.
 
+## Laws
+
+- RA 10607, the preferred RA 11223 text copy, and RA 11765 are chunked one page per record.
+- The alternate RA 11223 copy and RA 9829 IRR remain excluded from the default index according to the corpus freeze policy.
+
+## PhilHealth
+
+- The four selected case-rate records are chunked one record per chunk, including fee splits and source limitations.
+- The PhilHealth benefits page uses approximately 350 words per chunk with 50-word overlap.
+- The nine default 2026 circular PDFs are chunked one extracted page per chunk.
+- Circular date metadata and selected-circumstance limitations must remain visible in retrieval and answer generation.
+
 ## Validation
 
 The build script verifies frozen input checksums, required fields, page ranges, duplicate IDs, chunk index continuity, freeze IDs, and duplicate text within each JSONL file.

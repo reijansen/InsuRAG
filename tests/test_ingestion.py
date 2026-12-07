@@ -5,6 +5,8 @@ import pytest
 
 from insurag.ingestion.faq import build_faq_chunks, category_slug, clean, load_freeze_id, write_jsonl
 from insurag.ingestion.primer import build_primer_chunks
+from insurag.ingestion.law import build_law_chunks
+from insurag.ingestion.philhealth import build_case_rate_chunks, build_benefit_chunks
 from insurag.ingestion.validate import check_chunk, validate_file
 
 FREEZE = "insurag-current-corpus-v1-2026-12-05"   
@@ -133,3 +135,61 @@ def test_primer_known_extraction_problem_is_flagged(tmp_path):
     chunk = build_primer_chunks(p, FREEZE)[0]
     assert chunk["metadata"]["extraction_status"] == "known_extraction_problem"
     assert "garbled" in chunk["metadata"]["extraction_finding"]
+
+
+def test_law_chunks_preserve_pages_and_source_type(tmp_path):
+    p = tmp_path / "ra_11765.json"
+    p.write_text(json.dumps({
+        "source_id": "ra_11765",
+        "source_file": "regulatory/ra_11765_financial_consumer_protection_act.pdf",
+        "title": "Republic Act No. 11765",
+        "version": None,
+        "pages": [{"page": 1, "text": "Section 1. Short Title."}, {"page": 2, "text": "  "}],
+    }), encoding="utf-8")
+    chunks = build_law_chunks(p, FREEZE)
+    assert len(chunks) == 1
+    assert chunks[0]["chunk_id"] == "ra_11765-p001-c000"
+    assert chunks[0]["source_type"] == "law"
+    assert chunks[0]["location"] == {"page_start": 1, "page_end": 1}
+    assert chunks[0]["text"] == "Section 1. Short Title."
+
+
+def test_case_rate_chunks_preserve_record_locator(tmp_path):
+    p = tmp_path / "case_rates.json"
+    p.write_text(json.dumps({
+        "dataset_id": "philhealth_case_rates_persona_relevant",
+        "retrieved_at": "2026-11-29",
+        "records": [{
+            "record_id": "hypertension_i10_9",
+            "care_setting": "inpatient",
+            "search_type": "ICD-10 diagnosis",
+            "code": "I10.9",
+            "description": "Essential hypertension",
+            "case_rate_php": 11700,
+            "health_facility_fee_php": 8190,
+            "professional_fee_php": 3510,
+            "source": {"title": "Annex A", "published": "2024-02-28", "location": "Annex A row"},
+            "limitations": ["Inpatient only."],
+        }],
+    }), encoding="utf-8")
+    chunks = build_case_rate_chunks(p, FREEZE)
+    assert len(chunks) == 1
+    assert chunks[0]["chunk_id"] == "philhealth_case_rates_persona_relevant-hypertension_i10_9-c000"
+    assert chunks[0]["source_type"] == "philhealth_case_rate"
+    assert chunks[0]["location"]["record_id"] == "hypertension_i10_9"
+    assert "PHP 11700" in chunks[0]["text"]
+
+
+def test_benefit_chunks_use_word_overlap_and_keep_source_type(tmp_path):
+    p = tmp_path / "benefits.json"
+    p.write_text(json.dumps({
+        "source_id": "philhealth_benefits_page",
+        "title": "PhilHealth Benefits",
+        "source_url": "https://example.test/benefits",
+        "text": " ".join([f"word{i}" for i in range(420)]),
+    }), encoding="utf-8")
+    chunks = build_benefit_chunks(p, FREEZE)
+    assert len(chunks) == 2
+    assert chunks[0]["source_type"] == "philhealth_benefit"
+    assert chunks[0]["location"] == {"section": "Text segment 1"}
+    assert chunks[1]["text"] .split()[0] == "word300"

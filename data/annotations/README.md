@@ -6,7 +6,7 @@ Keep `expected_options_to_explore` and eligibility labels separate from suitabil
 
 ## Evaluation question set
 
-`eval_set.json` is a structured draft of the 28 questions in `eval_questions_draft.md`. It contains `answerable`, `ambiguous`, and `unanswerable` labels plus supporting chunk IDs where the evidence has already been ingested. Law and PhilHealth evidence remains marked `evidence_status: not_ingested` until those source chunkers are implemented.
+`eval_set.json` is a structured draft of the 28 questions in `eval_questions_draft.md`. It contains `answerable`, `ambiguous`, and `unanswerable` labels plus supporting chunk IDs where evidence has been ingested. Law, selected PhilHealth case records, and public benefit text now have chunk references. Questions with no matching record remain explicit abstentions rather than inferred evidence.
 
 The set is still `draft_unreviewed`. Two reviewers should independently verify each question, expected behavior, and evidence location. Do not change `review_status` or add a reviewer value until that verification is complete.
 
