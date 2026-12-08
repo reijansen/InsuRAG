@@ -769,13 +769,14 @@
     "language": "English",
     "user_query": "My father is 65 years old and wants to start an Abundance 20 savings plan for his grandchildren.",
     "gold_profile": {
-      "age": 65,
       "occupation": null,
       "residence": "Philippines",
       "dependents": null,
       "health_conditions": null,
       "budget": null,
-      "goal": "guaranteed savings plan"
+      "goal": "guaranteed savings plan",
+      "owner_age": 65,
+      "insured_age": null
     },
     "gold_eligible_products": [
       "Company A Abundance 20"
