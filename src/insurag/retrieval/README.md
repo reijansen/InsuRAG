@@ -34,7 +34,39 @@ The positional query may be quoted as one string, or supplied as multiple words.
 
 The BM25 implementation uses `rank-bm25`, which is already listed in `requirements.txt`. No dependency installation is performed by this module. Retrieval results retain their source locations for later citation rendering; the module does not generate answers or formatted citations.
 
-See [the ingestion README](../ingestion/README.md) for the chunk schema and citation contract. Dense retrieval, hybrid candidate combination, and reranking remain future retrieval components. Record index settings and corpus freeze IDs with evaluation results so runs are reproducible.
+## Multilingual dense baseline
+
+`dense.py` provides an independent dense retriever over the same frozen JSONL chunk schema. Its default model is [`intfloat/multilingual-e5-small`](https://huggingface.co/intfloat/multilingual-e5-small), pinned to revision [`614241f622f53c4eeff9890bdc4f31cfecc418b3`](https://huggingface.co/intfloat/multilingual-e5-small/tree/614241f622f53c4eeff9890bdc4f31cfecc418b3). The model card documents multilingual support and retrieval prefixes. Model input is encoded as `passage: ...` for chunks and `query: ...` for searches.
+
+```python
+from insurag.retrieval.dense import DenseRetriever
+
+retriever = DenseRetriever.from_files()
+results = retriever.search("What is the waiting period for psychiatric treatment?", top_k=5)
+```
+
+`from_files()` uses the existing `load_chunks()` validation against `data/corpus_freeze.json`. Constructor options allow a different `model_name`, `revision` (the pinned revision is the default), `batch_size` (default `32`), `device`, `cache_folder`, `local_files_only`, or a shorter `max_seq_length`. For example, set `local_files_only=True` to require an already cached model. If loading fails, the error identifies the model and explains how to use a cached/local copy or permit the initial download. Model files use the Hugging Face cache by default; they are not written into the repository.
+
+The model L2-normalizes embeddings, and retrieval ranks by their dot product, which is cosine similarity. Equal scores retain original corpus order. Results contain the same citation fields as BM25 (`chunk_id`, `source_id`, `source_title`, `location`, `text`, and `corpus_freeze_id`) plus a floating-point similarity `score` and one-based `rank`. Blank queries return an empty list. Search scores are similarity values, not probabilities.
+
+The loaded model and all normalized corpus embeddings are held in memory for the lifetime of a `DenseRetriever` instance. Create one instance and reuse it across searches to avoid re-encoding the corpus. The default E5 model has a 512-token input limit; longer chunks are truncated by the model, so this baseline can miss evidence near the end of the current page-level chunks. The configured `max_seq_length` is recorded on the instance, but increasing it beyond the model's supported limit does not extend the model. A future persisted index would need to store embeddings together with chunk IDs, model/revision, normalization, input-prefix, tokenizer/sequence-length, and corpus-freeze metadata.
+
+### Default comparison configuration
+
+| Setting | Default |
+|---|---|
+| Corpus freeze | `insurag-current-corpus-v2-2026-12-08` |
+| Model and revision | `intfloat/multilingual-e5-small` @ `614241f622f53c4eeff9890bdc4f31cfecc418b3` |
+| Encoding batch size | `32` |
+| Maximum sequence length | Model-configured limit (512 tokens for the pinned revision) |
+| Document/query prefixes | `passage: ` / `query: ` |
+| Embedding normalization | L2 normalized |
+| Similarity | Cosine similarity via normalized dot product |
+| Default top-k | `5` |
+
+Reproducibility settings exposed on the instance are `model_name`, `model_revision`, `batch_size`, `max_seq_length`, `query_prefix`, `document_prefix`, `normalize_embeddings`, and `similarity_method`. Dense retrieval remains a separate baseline; do not compare or combine its scores directly with BM25 scores. The `sentence-transformers` package is already listed in `requirements.txt`; the model itself must be downloaded once or supplied from a local path before offline use.
+
+See [the ingestion README](../ingestion/README.md) for the chunk schema and citation contract. Hybrid candidate combination and reranking remain future retrieval components. Record index settings and corpus freeze IDs with evaluation results so runs are reproducible.
 
 ## Provisional BM25 evaluation
 
