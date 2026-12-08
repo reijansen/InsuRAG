@@ -1,0 +1,72 @@
+# Initial BM25 Retrieval Baseline Findings
+
+## Run configuration
+
+| Setting | Value |
+|---|---|
+| Corpus freeze | `insurag-current-corpus-v2-2026-12-08` |
+| Evaluation set | `insurag_eval_v1_draft` |
+| Evaluation review status | `draft_unreviewed` |
+| Corpus | `data/processed/chunks/corpus_chunks.jsonl` (606 chunks) |
+| Retrieval | `rank-bm25` `BM25Okapi`; `k1=1.5`, `b=0.75`; top-k = 5 |
+| Query/document tokenization | Unicode NFKC, case-folding, alphanumeric tokens retaining internal punctuation; no stemming |
+
+Run from the repository root with `python scripts/evaluate_retrieval.py --top-k 5`. The values below are provisional and measure exact supporting chunk ID retrieval against the current draft labels.
+
+## Metrics
+
+Recall@5 is calculated for each eligible question as the fraction of its supporting chunk IDs appearing in the top five, then macro-averaged. MRR is the average reciprocal rank of the first retrieved supporting chunk; misses contribute zero. The overall metrics macro-average all eligible answerable and ambiguous questions.
+
+| Label group | Eligible questions | Provisional Recall@5 | Provisional MRR |
+|---|---:|---:|---:|
+| Answerable | 17 | 0.716 | 0.507 |
+| Ambiguous | 3 | 0.333 | 0.400 |
+| Overall | 20 | 0.658 | 0.491 |
+
+The eight unanswerable questions were excluded from these metrics. Questions without supporting IDs were also excluded; in this set those are Q18, Q26, and Q28. Unanswerable questions with IDs remain excluded even when their expected supporting passages appear in retrieval results.
+
+## Misses and partial retrieval
+
+| Question | Observed top-five result | Recommended follow-up |
+|---|---|---|
+| Q02 (answerable) | Exact-ID Recall@5 is 0. The top result is a different FAQ entry, `FAQ-GENERAL-018`, titled “What are riders?”; it discusses rider costs, add-on benefits, and policy availability. | Have reviewers confirm whether this retrieved FAQ passage supports the expected answer. If so, add it as an alternate supporting ID in a reviewed evaluation version; keep the current result scored as a draft-label miss. |
+| Q14 (answerable) | Neither expected iProtect chunk (`p001`, `p002`) appears. Results are broader family/coverage and product passages, including Global Care p10 and Wealth Assure Plus p1. | Review lexical query formulation for “renewable term life” and the relevance of product-specific terminology. Check retrieval after section-aware chunking. |
+| Q15 (answerable) | None of the three expected Global Care chunks appear. The top five include unrelated benefit-circular pages (including a satisfaction questionnaire), an iProtect policy-settlement page, and general product/FAQ passages. | Review why broad terms such as family, dependents, and coverage pull unrelated passages. Consider a query expansion or field strategy only after recording this baseline. |
+| Q16 (answerable) | None of the three expected dependent-rule chunks appear. The top five include circular questionnaire/member-education pages and a general Global Care page, but not the stated dependent-age passages. | Check whether the query needs stronger product and dependent-type terms; inspect the long dependent-rule pages when revising the chunk boundaries. |
+| Q17 (ambiguous) | Neither expected Abundance chunk (p2 or p6) appears. The top five are generic FAQ passages and an unrelated PhilHealth circular. | Review terms that distinguish the child’s insured age from the father’s owner/payor age; verify the evaluation labels and expected follow-up against the source pages. |
+| Q10 (answerable, partial) | Two of three expected Global Care passages are retrieved (p14 rank 1 and p26 rank 3); p30 is absent. Recall@5 = 0.667, MRR = 1.000. | Confirm whether the three passages are all necessary evidence or whether one passage is sufficient for the waiting-period answer. |
+| Q11 (ambiguous, partial) | The p5 underwriting passage is retrieved at rank 1, but the p4 value-proposition passage is absent. Recall@5 = 0.500. | Preserve both sides of the draft conflict during human review; a single retrieved statement would not show the stated disagreement. |
+| Q12 (ambiguous, partial) | The p9 conversion passage appears at rank 5; the p2 passage is absent. Recall@5 = 0.500. | Review whether both statements are needed to represent the draft conflict and investigate why the p2 passage ranks below the cutoff. |
+| Q21 (answerable, partial) | One of two expected Wealth Assure Plus passages appears (p7 rank 3); p2 is absent. Recall@5 = 0.500, MRR = 0.333. | Check whether the retrieved comparison table contains both requested minimums and whether both labeled support IDs are necessary. |
+
+## Unanswerable and unsupported questions for manual review
+
+These are observations from the ranked chunk records, not answer-quality judgments. They did not contribute to Recall@5 or MRR.
+
+| Question | Retrieved evidence that may mislead | Recommended follow-up |
+|---|---|---|
+| Q13 | The expected iProtect p4 chunk appears at rank 5. That page contains a premium example for a different age, sex, and coverage amount than the question asks for; Global Care p9 is rank 1. | Confirm that the response abstains from extrapolating the example into the requested quote. Review whether the draft label should distinguish a useful limitation passage from a direct answer. |
+| Q18 | Generic FAQ definitions about investment-linked and health insurance and general product-introduction text appear in the top five. | Confirm the assistant asks the user’s goal instead of treating generic passages as grounds to select or rank a product. |
+| Q19 | Global Care p25 appears at rank 5, but the draft supporting passages p22, p26, and p36 do not. The retrieved passage is not labeled evidence for asthma-specific coverage. | Have reviewers inspect p25 alongside the stated pre-existing-condition passages; do not turn a general exclusion passage into an asthma-specific coverage decision. |
+| Q20 | PhilHealth benefits segment 15 appears at rank 4 and discusses preterm-pregnancy benefits. No expected Global Care p25 or p36 passage appears in the top five. | Check that public benefits are not presented as evidence of private product coverage; review retrieval for the product-specific exclusions excerpt. |
+| Q22 | Wealth Assure Plus p7 appears at rank 1 and contains product-comparison/minimum-premium material; other retrieved passages concern underwriting and riders. No individualized age-35 quote is established by these results. | Ensure the assistant does not convert minimums or comparison-table values into an age-based monthly quote. |
+| Q25 | The selected hypertension record ranks first and explicitly says it does not establish outpatient visits or medicines. A PhilHealth benefits segment on outpatient mental-health services ranks second; it is not a hypertension outpatient rate. | This is a useful limitation retrieval, but reviewers should ensure the separate mental-health benefit is not mistaken for the requested hypertension benefit. |
+| Q26 | The top five include generic inpatient-admission rules, benefits text, and unrelated insurance passages; no selected diagnosis record supplies a rate for the unspecified diagnosis. | Confirm the response states that there is no matching selected record and does not infer a rate from unrelated case-rate or benefits text. |
+| Q28 | Global Care’s family-discount passage ranks first, followed by general investment-insurance benefits, a premium-holiday definition, and other benefit text. These passages do not provide comparable complete monthly premium schedules. | Confirm the assistant declines to rank products by total family cost based on discounts or isolated premium references. |
+
+## Interpretation and next steps
+
+- The metrics use exact supporting IDs. Q02 is a clear example of how draft support labels can undercount retrieval: a different FAQ chunk on riders ranks first and appears to discuss the requested definition and qualifications. This should be resolved by human annotation review, not by silently changing the metric.
+- Questions that need multiple passages show incomplete top-five evidence: Q10 retrieves two of three IDs; Q11 and Q12 retrieve only one side of each draft conflict; Q21 retrieves one of two IDs. Reviewers should confirm whether every labeled passage is needed for the expected behavior.
+- Query wording and source vocabulary appear misaligned in several misses. The profile questions Q14–Q17 contain product, family, age, dependent, and owner/payor details, but their expected product-rule chunks do not enter the top five. Inspect query formulation and retrieval behavior before adding more complex ranking methods.
+- The chunk corpus is not uniform in size. FAQ records are one entry each, while many primer and law records are whole pages. For example, `ra_10607-p040-c039` has 1,127 whitespace-separated words and `ra_10607-p041-c040` has 1,048. Whole-page chunks can mix several topics and make lexical matches less specific; the relevance impact should be measured after a separately versioned, section-aware chunk build.
+- Several unanswerable queries retrieve related but insufficient material, including a mismatched premium example (Q13), public pregnancy benefits (Q20), and outpatient mental-health benefits for a hypertension question (Q25). These are useful cases for later grounded-answer abstention review.
+
+Recommended next steps:
+
+1. Have two reviewers check the draft answerability labels, expected behavior, and supporting chunk IDs, particularly Q02, Q10–Q12, and Q21.
+2. Inspect the exact source passages for the missed profile questions and decide whether the expected evidence IDs and wording are correct.
+3. Consider section-aware chunking for long pages, keeping citations and qualifiers intact; create a new chunk build and rerun this evaluation as a separately identified run.
+4. Compare later retrieval changes against this recorded BM25 run. Keep unanswerable-question inspection separate from answerable/ambiguous retrieval metrics.
+
+All question labels remain `draft_unreviewed`. These results are provisional and are not gold-standard performance measurements.
