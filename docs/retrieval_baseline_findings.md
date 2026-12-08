@@ -54,6 +54,31 @@ These are observations from the ranked chunk records, not answer-quality judgmen
 | Q26 | The top five include generic inpatient-admission rules, benefits text, and unrelated insurance passages; no selected diagnosis record supplies a rate for the unspecified diagnosis. | Confirm the response states that there is no matching selected record and does not infer a rate from unrelated case-rate or benefits text. |
 | Q28 | Global Care’s family-discount passage ranks first, followed by general investment-insurance benefits, a premium-holiday definition, and other benefit text. These passages do not provide comparable complete monthly premium schedules. | Confirm the assistant declines to rank products by total family cost based on discounts or isolated premium references. |
 
+## Human review of retrieved evidence
+
+Jansen reviewed the retrieval observations and agreed with the following evidence-sufficiency judgments. This review assesses whether the retrieved passages support the question as asked; it does not certify policy interpretation or suitability. The evaluation annotations remain `draft_unreviewed` because the answerability labels and supporting chunk IDs have not been comprehensively re-annotated in the evaluation set.
+
+| Question | Human assessment | Review note |
+|---|---|---|
+| Q02 | Partly supports | The retrieved rider FAQ gives a useful definition, but may not cover all requested qualifications. Review whether it should be an alternate supporting chunk. |
+| Q10 | Partly supports | Two of three labeled passages were retrieved; the evidence is not confirmed sufficient for the complete waiting-period answer. |
+| Q11 | Partly supports | One of two passages was retrieved; the result does not establish both sides of the documented conflict. |
+| Q12 | Partly supports | One of two passages was retrieved; the result does not establish both sides of the documented conflict. |
+| Q13 | Does not support | The example differs in age, sex, and coverage amount; it cannot establish the requested premium. |
+| Q14 | Does not support | No retrieved passage established the requested product details. |
+| Q15 | Does not support | No retrieved passage established the requested product details. |
+| Q16 | Does not support | No retrieved passage established the requested dependent rule. |
+| Q17 | Does not support | The retrieved evidence did not establish the distinctions needed to answer safely. |
+| Q18 | Does not support yet | Generic descriptions do not identify a best product; ask the user what they want to protect or learn before exploring options. |
+| Q19 | Does not support | Related product text does not establish asthma-specific coverage; more specific evidence is required. |
+| Q20 | Does not support the product question | The retrieved public-benefit passage is not evidence of the product's pregnancy coverage. |
+| Q22 | Does not support | A minimum premium does not answer an individualized premium question for age 35. |
+| Q25 | Does not support | The retrieved passages do not establish hypertension-related outpatient visits or medicine coverage; abstain pending relevant evidence. |
+| Q26 | Does not support | General case-rate material does not establish a rate for a diagnosis absent from the selected records. |
+| Q28 | Partly supports | A family-discount passage may establish that a discount exists, but not a complete comparison of family premiums. |
+
+These judgments apply to the retrieved evidence described above. They do not change answerability labels or supporting chunk IDs; those should be revised only after review of each full source passage and the intended annotation rules.
+
 ## Interpretation and next steps
 
 - The metrics use exact supporting IDs. Q02 is a clear example of how draft support labels can undercount retrieval: a different FAQ chunk on riders ranks first and appears to discuss the requested definition and qualifications. This should be resolved by human annotation review, not by silently changing the metric.
