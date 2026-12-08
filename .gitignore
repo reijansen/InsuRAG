@@ -18,6 +18,8 @@ htmlcov/
 .env
 .env.*
 !.env.example
+__pycache__/
+outputs/generation_log.jsonl
 
 # Build and package outputs
 build/
