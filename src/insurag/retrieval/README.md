@@ -1,5 +1,27 @@
 # Retrieval
 
-Add BM25, dense retrieval, hybrid candidate combination, and reranking components here. Record retrieval settings so evaluation runs can be reproduced.
+## BM25 baseline
 
-Consume the JSONL chunk contract in [the ingestion README](../ingestion/README.md). Each retrieval result must preserve at least `chunk_id`, `source_id`, `source_title`, `location`, `text`, and its retrieval score. Return these fields to answer generation and the Streamlit UI so citations can be validated and rendered from source metadata.
+`bm25.py` provides a JSONL loader and a deterministic lexical retriever over the frozen corpus. The loader checks the required result fields, non-empty text, unique chunk IDs, a non-empty location object, and agreement with the `freeze_id` in `data/corpus_freeze.json`. It raises a path and line/chunk-specific error for invalid input.
+
+Tokenization applies Unicode NFKC normalization and case folding, then extracts letter and number sequences while retaining internal periods, apostrophes, hyphens, and slashes. It does not stem words or discard numbers, policy codes, or negation.
+
+```python
+from insurag.retrieval.bm25 import BM25Retriever
+
+retriever = BM25Retriever.from_files()
+results = retriever.search("What is the waiting period for psychiatric treatment?", top_k=5)
+```
+
+Each result preserves `chunk_id`, `source_id`, `source_title`, `location`, `text`, and `corpus_freeze_id`, with an added numeric `score` and one-based `rank`. Blank or punctuation-only queries return an empty list. Non-matching queries also return no results instead of arbitrary zero-match chunks.
+
+Run a small command-line query from the repository root in PowerShell:
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m insurag.retrieval.bm25 --top-k 5 "What is the waiting period for psychiatric treatment?"
+```
+
+The BM25 implementation uses `rank-bm25`, which is already listed in `requirements.txt`. No dependency installation is performed by this module. Retrieval results retain their source locations for later citation rendering; the module does not generate answers or formatted citations.
+
+See [the ingestion README](../ingestion/README.md) for the chunk schema and citation contract. Dense retrieval, hybrid candidate combination, and reranking remain future retrieval components. Record index settings and corpus freeze IDs with evaluation results so runs are reproducible.
