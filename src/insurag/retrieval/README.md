@@ -117,4 +117,18 @@ The script accepts `--questions PATH`, `--corpus PATH`, and `--freeze PATH` to s
 
 For answerable and ambiguous questions that have supporting chunk IDs, **Recall@k** is computed per question as the fraction of its supporting IDs present in the top-k results, then macro-averaged across eligible questions. **MRR** is the reciprocal rank of the first supporting chunk, averaged across eligible questions; a question with no supporting result contributes zero. The report shows separate answerable and ambiguous metrics and an overall macro-average over both groups.
 
-Unanswerable questions and questions without supporting IDs are excluded from both metrics. Their top-k results are printed with source, location, score, and passage previews for manual inspection of potentially misleading evidence. The question-level labels remain `draft_unreviewed`; the evaluation set records a partial source review for Q02, Q10, Q11, Q12, and Q21, pending an independent second review. All metrics are provisional and must not be treated as gold-standard retrieval quality until human review is complete.
+Unanswerable questions and questions without supporting IDs are excluded from both metrics. Their top-k results are printed with source, location, score, and passage previews for manual inspection of potentially misleading evidence. The historical metrics predate the full Jansen source review recorded below and must not be treated as results for the revised annotation set. Question-level labels remain `draft_unreviewed` pending an independent second review. All metrics are provisional and must not be treated as gold-standard retrieval quality until human review is complete.
+
+## Source review of the evaluation questions
+
+The current annotations are in `data/annotations/eval_set.json`. Jansen's source-based review of all 28 questions is recorded in `data/annotations/eval_set_review_record.json`, including before/after values, source pages inspected, required versus corroborating/context passages, rationale, and remaining uncertainty. The dataset remains `partially_reviewed`; individual `review_status` values remain `draft_unreviewed` and `reviewer` remains null until an independent second review is complete.
+
+In the review record, `supporting_chunk_ids` are the required evidence IDs used by the current exact-ID evaluation. A passage marked `corroborating_or_context_only` adds context or repeats a fact but is not an independent sufficient alternative and is not counted as a hit. `related_but_insufficient` records a tempting passage inspected and rejected as support. The review did not introduce alternate IDs that should count as equivalent relevance; a future annotation with truly equivalent alternatives would need an explicit relevance-group schema and matching evaluator support before its metrics could count those alternatives.
+
+The source review clarified that Q12 asks for both explicit conversion statements and is answerable as a report of the difference; Q17 remains ambiguous because the child's age is absent; Q20 is phrased to ask what the exclusion excerpt states with its policy-document caveat; and Q25 is answerable because the selected record explicitly says it does not establish outpatient payments or medicines. Historical BM25 and BM25/dense results were not rerun or rewritten after these annotation decisions. See each record's `unresolved_uncertainty` for matters such as pending independent review and the iProtect p.2 extraction mismatch.
+
+Validate the annotations and full review record from the repository root in PowerShell:
+
+```powershell
+python scripts/validate_eval_set.py --review-record data/annotations/eval_set_review_record.json
+```
