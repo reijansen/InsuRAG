@@ -15,12 +15,22 @@ results = retriever.search("What is the waiting period for psychiatric treatment
 
 Each result preserves `chunk_id`, `source_id`, `source_title`, `location`, `text`, and `corpus_freeze_id`, with an added numeric `score` and one-based `rank`. Blank or punctuation-only queries return an empty list. Non-matching queries also return no results instead of arbitrary zero-match chunks.
 
-Run a small command-line query from the repository root in PowerShell:
+Run a command-line query from the repository root in PowerShell:
 
 ```powershell
 $env:PYTHONPATH = "src"
 python -m insurag.retrieval.bm25 --top-k 5 "What is the waiting period for psychiatric treatment?"
 ```
+
+The CLI accepts these options:
+
+| Option | Default | Purpose |
+|---|---|---|
+| `--top-k N` | `5` | Maximum number of ranked chunks to print. |
+| `--corpus PATH` | `data/processed/chunks/corpus_chunks.jsonl` | Use another JSONL chunk corpus. |
+| `--freeze PATH` | `data/corpus_freeze.json` | Use the freeze metadata that corresponds to the selected corpus. |
+
+The positional query may be quoted as one string, or supplied as multiple words. Each result prints its rank, BM25 score, source title, source ID, location, chunk ID, and a passage preview shortened to 320 characters. Blank queries and queries with no matches produce an explanatory message. Invalid options, missing files, malformed corpus records, or freeze mismatches report an error and exit with a nonzero status.
 
 The BM25 implementation uses `rank-bm25`, which is already listed in `requirements.txt`. No dependency installation is performed by this module. Retrieval results retain their source locations for later citation rendering; the module does not generate answers or formatted citations.
 

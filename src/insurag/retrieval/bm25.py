@@ -28,12 +28,38 @@ RESULT_FIELDS = (
 )
 REQUIRED_FIELDS = RESULT_FIELDS
 TOKEN_PATTERN = re.compile(r"[^\W_]+(?:[.'’/-][^\W_]+)*", re.UNICODE)
+PREVIEW_MAX_CHARS = 320
 
 
 def tokenize(text: str) -> list[str]:
     """Case-fold and tokenize while retaining numbers, codes, negation, and compounds."""
     normalized = unicodedata.normalize("NFKC", text).casefold()
     return TOKEN_PATTERN.findall(normalized)
+
+
+def _passage_preview(text: str, max_chars: int = PREVIEW_MAX_CHARS) -> str:
+    """Return a one-line preview without changing the indexed passage."""
+    normalized = " ".join(text.split())
+    if len(normalized) <= max_chars:
+        return normalized
+    return normalized[: max_chars - 1].rstrip() + "…"
+
+
+def _print_results(results: list[dict[str, Any]], query: str) -> None:
+    """Print ranked result metadata and concise passage previews."""
+    if not query.strip():
+        print("The query is blank. Enter a question or search phrase.")
+        return
+    if not results:
+        print("No chunks matched the query.")
+        return
+
+    for result in results:
+        print(f"[{result['rank']}] score={result['score']:.4f}  {result['source_title']}")
+        print(f"    source_id: {result['source_id']}")
+        print(f"    location: {json.dumps(result['location'], ensure_ascii=False, sort_keys=True)}")
+        print(f"    chunk_id: {result['chunk_id']}")
+        print(f"    passage: {_passage_preview(result['text'])}")
 
 
 def _load_expected_freeze_id(freeze_path: Path) -> str:
@@ -174,19 +200,20 @@ class BM25Retriever:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("query", nargs="+", help="question or search phrase")
+    parser.add_argument("query", nargs="+", help="question or search phrase; quote it if it contains spaces")
     parser.add_argument("--top-k", type=int, default=5, help="maximum number of results (default: 5)")
     parser.add_argument("--corpus", type=Path, default=DEFAULT_CORPUS_PATH, help="JSONL chunk corpus path")
     parser.add_argument("--freeze", type=Path, default=DEFAULT_FREEZE_PATH, help="corpus_freeze.json path")
     args = parser.parse_args(argv)
 
+    query = " ".join(args.query)
     try:
         retriever = BM25Retriever.from_files(args.corpus, args.freeze)
-        results = retriever.search(" ".join(args.query), top_k=args.top_k)
+        results = retriever.search(query, top_k=args.top_k)
     except (ImportError, ValueError, TypeError) as exc:
         parser.error(str(exc))
 
-    print(json.dumps(results, ensure_ascii=False, indent=2))
+    _print_results(results, query)
     return 0
 
 
