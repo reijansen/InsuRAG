@@ -74,12 +74,12 @@ For dense retrieval, the model and normalized chunk embeddings are held in memor
 | Run | Dataset / review status | Corpus | Settings actually recorded | Metrics / run metadata |
 |---|---|---|---|---|
 | BM25 partial-review rerun | `insurag_eval_v1_partial_review` / `partially_reviewed` | `insurag-current-corpus-v2-2026-12-08` | `BM25Okapi`; tokenizer as above; `k1=1.5`; `b=0.75`; `top_k=5`; exact supporting chunk-ID relevance | Answerable: Recall@5 `0.778`, MRR `0.534` (`n=18`); ambiguous: `0.250`, `0.125` (`n=2`); overall: `0.725`, `0.493` (`n=20`). Run date/time was not recorded. See [retrieval baseline findings](../../../docs/retrieval_baseline_findings.md). |
-| Dense baseline | — | — | No completed run recorded | No metrics recorded. |
-| BM25/dense comparison | `insurag_eval_v1_partial_review` / `partially_reviewed` is the current default dataset | Selected freeze defaults to `insurag-current-corpus-v2-2026-12-08` | Defaults above; comparison execution has not been completed | No comparison metrics or run timestamp recorded. |
+| Dense standalone run | — | — | No separate standalone evaluation run recorded | Dense metrics are available in the completed three-way comparison below. |
+| Three-way comparison | `insurag_eval_v1_partial_review` / `partially_reviewed` | `insurag-current-corpus-v2-2026-12-08` | `top_k=5`; BM25 `k1=1.5`, `b=0.75`; dense `intfloat/multilingual-e5-small` @ `614241f622f53c4eeff9890bdc4f31cfecc418b3`, batch size `32`, model default max sequence length, E5 prefixes, normalized embeddings/cosine similarity; hybrid RRF `c=60`, candidate depth `5`; exact chunk-ID relevance; local-only model load; device auto-selected | Run date `2026-12-08` (exact UTC time not saved). Metrics by method are recorded below. |
 
 The comparison script uses the evaluation set's `corpus_freeze_id` and validates all supporting IDs. When annotation and selected corpus freezes match, relevance uses exact chunk IDs. If they differ, it only permits the documented lineage-based page mapping: a supporting baseline chunk maps to its `(source_id, page)`, and any retrieved child chunk from that page counts as retrieved. It verifies the annotation ID in the annotation corpus and the page in the selected corpus; unmappable support fails instead of being guessed. The recorded BM25 run above used exact IDs, with no page mapping.
 
-Successful comparisons report Recall@k and MRR for answerable, ambiguous, and overall eligible questions. Unanswerable and unsupported questions are excluded from metrics and displayed for manual inspection. `generated_at_utc` is recorded by the script on each successful run. The run records model ID/revision, batch size, sequence length, prefixes, normalization, similarity method, BM25 tokenizer, `k1`, and `b`; an unspecified dense device is recorded as `null` (not recorded). BM25 and dense raw scores have different scales and must not be compared directly.
+Successful comparisons report Recall@k and MRR for answerable, ambiguous, and overall eligible questions. Unanswerable and unsupported questions are excluded from metrics and displayed for manual inspection. The report includes `generated_at_utc`, but it is persisted only when `--output` is supplied. The run records model ID/revision, batch size, sequence length, prefixes, normalization, similarity method, BM25 tokenizer, `k1`, and `b`; an unspecified dense device is recorded as `null` (not recorded). BM25, dense, and RRF scores have different scales and must not be compared directly.
 
 To reproduce the default comparison from the repository root in PowerShell:
 
@@ -91,17 +91,17 @@ The pinned dense model must already be cached for `--local-files-only`. Omit tha
 
 See [the ingestion README](../ingestion/README.md) for the chunk schema and citation contract. Learned reranking remains a future retrieval component. Record index settings and corpus freeze IDs with evaluation results so runs are reproducible.
 
-## BM25 and dense comparison
+## BM25, dense, and hybrid comparison
 
-Run both baselines against the same question set and frozen corpus from the repository root:
+Run all three retrievers against the same question set and frozen corpus from the repository root:
 
 ```powershell
-python scripts/compare_retrieval.py --top-k 5 --local-files-only
+python scripts/compare_retrieval.py --top-k 5 --hybrid-rrf-c 60 --local-files-only
 ```
 
 Omit `--local-files-only` for the first run if the pinned model is not cached and the machine can access Hugging Face. Model files are cached outside the repository by Sentence Transformers. The script accepts `--questions`, `--corpus`, `--freeze`, `--annotation-corpus`, `--annotation-freeze`, `--top-k`, `--bm25-k1`, `--bm25-b`, `--model-name`, `--model-revision`, `--batch-size`, `--max-seq-length`, `--device`, `--local-files-only`, and `--output`. The annotation corpus/freeze options identify the corpus version against which the question IDs were authored; they are used only when the selected corpus freeze differs. The dense model/revision defaults match the configuration above. `--output PATH` explicitly writes a JSON report; without it, no report or query log is saved.
 
-Both retrievers receive identical query text and the same loaded chunk records. The script validates the selected corpus against its freeze and the question set against its annotation freeze. If the annotation and selected freeze IDs match, support is matched by exact chunk ID. If they differ, page-level mapping is allowed only when the selected freeze's `scope_change_from` directly names the annotation freeze. The script then loads the annotation corpus/freeze, verifies every supporting ID exists there, maps page-level supporting chunks to `(source_id, page)`, and verifies that each page exists in the selected corpus. A retrieved child chunk counts as retrieval of its annotated page; non-page support IDs must remain unchanged. Missing source pages or unresolvable IDs stop the run with an error. This mapping does not edit the evaluation set and deduplicates multiple annotations that point to the same source page.
+All three retrievers receive identical query text and the same loaded chunk records. The script validates the selected corpus against its freeze and the question set against its annotation freeze. If the annotation and selected freeze IDs match, support is matched by exact chunk ID. If they differ, page-level mapping is allowed only when the selected freeze's `scope_change_from` directly names the annotation freeze. The script then loads the annotation corpus/freeze, verifies every supporting ID exists there, maps page-level supporting chunks to `(source_id, page)`, and verifies that each page exists in the selected corpus. A retrieved child chunk counts as retrieval of its annotated page; non-page support IDs must remain unchanged. Missing source pages or unresolvable IDs stop the run with an error. This mapping does not edit the evaluation set and deduplicates multiple annotations that point to the same source page.
 
 Recall@k and MRR are computed for answerable and ambiguous questions with support, plus their overall macro-average. Unanswerable and unsupported questions are excluded from metrics and their top-k passages are printed for manual inspection. The report records the UTC run time, corpus freeze, dataset/review status, top-k, BM25 tokenizer and `k1`/`b`, and dense model revision and encoding settings. BM25 scores and dense similarity scores have different scales; compare ranking metrics and inspect passages rather than comparing their raw scores. Labels remain partially reviewed, so the metrics are provisional.
 
@@ -125,7 +125,7 @@ The current annotations are in `data/annotations/eval_set.json`. Jansen's source
 
 In the review record, `supporting_chunk_ids` are the required evidence IDs used by the current exact-ID evaluation. A passage marked `corroborating_or_context_only` adds context or repeats a fact but is not an independent sufficient alternative and is not counted as a hit. `related_but_insufficient` records a tempting passage inspected and rejected as support. The review did not introduce alternate IDs that should count as equivalent relevance; a future annotation with truly equivalent alternatives would need an explicit relevance-group schema and matching evaluator support before its metrics could count those alternatives.
 
-The source review clarified that Q12 asks for both explicit conversion statements and is answerable as a report of the difference; Q17 remains ambiguous because the child's age is absent; Q20 is phrased to ask what the exclusion excerpt states with its policy-document caveat; and Q25 is answerable because the selected record explicitly says it does not establish outpatient payments or medicines. Historical BM25 and BM25/dense results were not rerun or rewritten after these annotation decisions. See each record's `unresolved_uncertainty` for matters such as pending independent review and the iProtect p.2 extraction mismatch.
+The source review clarified that Q12 asks for both explicit conversion statements and is answerable as a report of the difference; Q17 remains ambiguous because the child's age is absent; Q20 is phrased to ask what the exclusion excerpt states with its policy-document caveat; and Q25 is answerable because the selected record explicitly says it does not establish outpatient payments or medicines. Previously recorded BM25 and BM25/dense runs remain unchanged; the later three-way evaluation against the revised annotations is recorded above. See each review entry's `unresolved_uncertainty` for matters such as pending independent review and the iProtect p.2 extraction mismatch.
 
 Validate the annotations and full review record from the repository root in PowerShell:
 
@@ -169,13 +169,25 @@ The command retains its existing corpus, freeze, annotation mapping, dense model
 
 | Setting | Configured default | Completed hybrid evaluation |
 |---|---|---|
-| Corpus freeze | `insurag-current-corpus-v2-2026-12-08` | No run recorded for hybrid |
-| Dense model | `intfloat/multilingual-e5-small` @ `614241f622f53c4eeff9890bdc4f31cfecc418b3` | Not run |
-| `top_k` / component candidate depth | `5` | Not run |
-| RRF constant `c` | `60` | Not run |
-| Fusion | `sum(1 / (c + rank))` across BM25 and dense results | Not run |
-| Tie-breaking | Fused score descending, best component rank ascending, then BM25-first deterministic encounter order | Not run |
-| Evaluation dataset | `insurag_eval_v1_partial_review`; `partially_reviewed` | Not run; labels require independent review |
-| Relevance | Exact chunk IDs for matching freeze; documented source-page mapping when lineage permits | Not run |
+| Setting | Configured default | Completed run: 2026-12-08 |
+|---|---|---|
+| Corpus freeze | `insurag-current-corpus-v2-2026-12-08` | `insurag-current-corpus-v2-2026-12-08` (606 chunks) |
+| Dense model | `intfloat/multilingual-e5-small` @ `614241f622f53c4eeff9890bdc4f31cfecc418b3` | Same pinned model/revision; loaded from local cache with `--local-files-only` |
+| Dense encoding | Batch size `32`; model-configured sequence length; E5 `query:` / `passage:` prefixes; L2-normalized embeddings; cosine similarity | Defaults used; device auto-selected (`--device` not supplied) |
+| BM25 | `k1=1.5`, `b=0.75`; tokenizer described above | Defaults used |
+| `top_k` / component candidate depth | `5` | `5` |
+| RRF constant `c` | `60` | `60` |
+| Fusion / tie-breaking | `sum(1 / (c + rank))`; fused score descending, best component rank ascending, then BM25-first deterministic encounter order | Same |
+| Evaluation dataset | `insurag_eval_v1_partial_review`; `partially_reviewed` | Same; 22 eligible questions (21 answerable, 1 ambiguous); unanswerable/unsupported excluded |
+| Relevance | Exact chunk IDs for matching freeze; documented source-page mapping when lineage permits | Exact supporting chunk IDs |
+| Timestamp | `generated_at_utc` included in optional JSON output | Run date `2026-12-08`; exact UTC timestamp not saved (console-only run) |
 
-No hybrid metrics are recorded yet. The comparison command records `generated_at_utc` and effective BM25, dense, and hybrid settings when it completes. Historical BM25 metrics above predate the current source review; do not treat them as comparison results for the revised annotations. Do not claim a hybrid improvement until a three-way run has completed and its retrieved passages have been inspected.
+#### Recorded metrics
+
+| Retriever | Answerable (n=21) Recall@5 / MRR | Ambiguous (n=1) Recall@5 / MRR | Overall (n=22) Recall@5 / MRR |
+|---|---:|---:|---:|
+| BM25 | `0.738` / `0.548` | `0.000` / `0.000` | `0.705` / `0.523` |
+| Dense | `0.929` / `0.672` | `1.000` / `0.500` | `0.932` / `0.664` |
+| Hybrid (RRF) | `0.762` / `0.640` | `1.000` / `0.250` | `0.773` / `0.623` |
+
+This run's hybrid metrics exceeded BM25's overall metrics but were below dense retrieval's overall Recall@5 and MRR. This is an observation on the current partially reviewed set, not evidence of a general improvement. Exact-ID scoring and one ambiguous example limit interpretation. Inspect per-question results and passages from a fresh run before drawing conclusions. These metrics reflect the revised annotations and supersede the historical pre-review results for this corpus/evaluation combination. The comparison command records `generated_at_utc` in its JSON output when `--output` is supplied; the completed run above was console-only, so its exact UTC timestamp was not retained.
