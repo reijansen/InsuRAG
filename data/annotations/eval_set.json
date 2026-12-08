@@ -9,7 +9,6 @@
     "unanswerable"
   ],
   "questions": [
-    {"id":"Q01","type":"FACT","question":"What is a policy owner or payor?","answerability":"answerable","expected_behavior":"Give the FAQ definition in plain language; do not add contract-specific rights beyond the definition.","supporting_chunk_ids":["provided_insurer_faq_page-FAQ-TERMS-002-c020"],"evidence_locations":["FAQ, Insurance Terminologies: Policy Owner / Payor"],"review_status":"draft_unreviewed","reviewer":null},
     {
       "id": "Q01",
       "type": "FACT",
