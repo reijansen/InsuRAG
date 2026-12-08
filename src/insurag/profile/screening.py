@@ -24,6 +24,9 @@ RULES = [
      "source_id": "global_care_primer", "location": "Underwriting Guidelines 7, residency"},
 ]
 
+PH_HINTS = {"philippines"}
+NON_PH_HINTS = {"singapore", "dubai", "uae", "united arab emirates", "usa", "united states",
+                "california", "canada", "japan", "hong kong", "saudi", "qatar", "australia"}
 
 class Finding(BaseModel):
     field: str
@@ -46,9 +49,14 @@ def _check(rule: dict, profile: Profile) -> Finding:
     if value is None:
         return Finding(**base, result="unknown", detail=f"{rule['field']} not provided")
     if "allowed" in rule:
-        ok = str(value).strip().lower() == rule["allowed"]
-        return Finding(**base, result="ok" if ok else "conflict",
-                       detail=f"{rule['field']}={value}; rule requires {rule['allowed']}")
+        v = str(value).strip().lower()
+        base_detail = f"{rule['field']}={value}; rule requires {rule['allowed']}"
+        if v == "ph" or any(h in v for h in PH_HINTS):
+            return Finding(**base, result="ok", detail=base_detail)
+        if any(h in v for h in NON_PH_HINTS):
+            return Finding(**base, result="conflict", detail=base_detail)
+        return Finding(**base, result="unknown",
+                       detail=f"{base_detail}; place not recognized as a country, confirm residence")
     ok = rule["min"] <= value <= rule["max"]
     return Finding(**base, result="ok" if ok else "conflict",
                    detail=f"age {value}; stated range {rule['min']}-{rule['max']}")
@@ -69,3 +77,12 @@ def screen(profile: Profile, product: str) -> ScreenResult:
 def screen_all(profile: Profile) -> list[ScreenResult]:
     products = sorted({r["product"] for r in RULES})
     return [screen(profile, p) for p in products]
+
+def format_screening_notes(results: list[ScreenResult]) -> str:
+    lines = []
+    for r in results:
+        lines.append(f"{r.product}: {r.status}")
+        for f in r.findings:
+            lines.append(f"  - {f.field}: {f.result} ({f.detail}; {f.source_id}, {f.location})")
+    lines.append("These are rule checks only, not approval or coverage.")
+    return "\n".join(lines)

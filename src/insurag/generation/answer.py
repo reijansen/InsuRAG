@@ -58,7 +58,10 @@ def generate_answer(question: str, passages: list[Passage],
         return Answer(text=ABSTAIN_TEXT, cited_tags=[], invalid_tags=[],
                       abstained=True, model=model, prompt_version=PROMPT_VERSION)
 
-    client = client or _make_client()
+    if client is None:
+        if model == "unset":
+            raise RuntimeError("Set OPENAI_MODEL in .env before calling the model.")
+        client = _make_client()
     user = f"Passages:\n{build_context(passages)}\n\nQuestion: {question}"
     if screening_notes:
         user += f"\n\nScreening notes (rule checks, not approval):\n{screening_notes}"
