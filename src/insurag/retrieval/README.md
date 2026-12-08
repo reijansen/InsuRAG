@@ -51,20 +51,43 @@ The model L2-normalizes embeddings, and retrieval ranks by their dot product, wh
 
 The loaded model and all normalized corpus embeddings are held in memory for the lifetime of a `DenseRetriever` instance. Create one instance and reuse it across searches to avoid re-encoding the corpus. The default E5 model has a 512-token input limit; longer chunks are truncated by the model, so this baseline can miss evidence near the end of the current page-level chunks. The configured `max_seq_length` is recorded on the instance, but increasing it beyond the model's supported limit does not extend the model. A future persisted index would need to store embeddings together with chunk IDs, model/revision, normalization, input-prefix, tokenizer/sequence-length, and corpus-freeze metadata.
 
-### Default comparison configuration
+### Retrieval settings record
 
-| Setting | Default |
-|---|---|
-| Corpus freeze | `insurag-current-corpus-v2-2026-12-08` |
-| Model and revision | `intfloat/multilingual-e5-small` @ `614241f622f53c4eeff9890bdc4f31cfecc418b3` |
-| Encoding batch size | `32` |
-| Maximum sequence length | Model-configured limit (512 tokens for the pinned revision) |
-| Document/query prefixes | `passage: ` / `query: ` |
-| Embedding normalization | L2 normalized |
-| Similarity | Cosine similarity via normalized dot product |
-| Default top-k | `5` |
+This section separates code defaults from settings verified in completed runs. The comparison script prints and optionally saves its effective settings for every successful run; use that record alongside any metrics you report.
 
-Reproducibility settings exposed on the instance are `model_name`, `model_revision`, `batch_size`, `max_seq_length`, `query_prefix`, `document_prefix`, `normalize_embeddings`, and `similarity_method`. Dense retrieval remains a separate baseline; do not compare or combine its scores directly with BM25 scores. The `sentence-transformers` package is already listed in `requirements.txt`; the model itself must be downloaded once or supplied from a local path before offline use.
+#### Configured defaults
+
+| Setting | BM25 | Dense |
+|---|---|---|
+| Corpus freeze | `insurag-current-corpus-v2-2026-12-08` | `insurag-current-corpus-v2-2026-12-08` |
+| Tokenization / input | Unicode NFKC, case-folding, letter/number tokens preserving internal `.`, apostrophe, hyphen, and `/`; no stemming | E5 prefixes: `passage: ` for chunks and `query: ` for questions |
+| Model | `rank-bm25` `BM25Okapi` | `intfloat/multilingual-e5-small` @ pinned revision `614241f622f53c4eeff9890bdc4f31cfecc418b3` |
+| Main parameters | `k1=1.5`, `b=0.75` | batch size `32`; L2-normalized embeddings; cosine similarity via normalized dot product |
+| Sequence length | Not applicable | Model limit is 512 tokens; no explicit override by default. Longer inputs are truncated. |
+| `top_k` | Retriever default `5`; evaluation default `5` | Retriever default `5`; evaluation default `5` |
+| Device | Not applicable | Not specified by default (`device=None`; selected by Sentence Transformers/runtime) |
+
+For dense retrieval, the model and normalized chunk embeddings are held in memory by the retriever instance. The model files are expected in the external Hugging Face cache or a supplied local path; they are not stored in the repository. `max_seq_length` is the model-configured value unless a shorter override is explicitly supplied. Increasing it cannot exceed the model's supported limit.
+
+#### Completed run record
+
+| Run | Dataset / review status | Corpus | Settings actually recorded | Metrics / run metadata |
+|---|---|---|---|---|
+| BM25 partial-review rerun | `insurag_eval_v1_partial_review` / `partially_reviewed` | `insurag-current-corpus-v2-2026-12-08` | `BM25Okapi`; tokenizer as above; `k1=1.5`; `b=0.75`; `top_k=5`; exact supporting chunk-ID relevance | Answerable: Recall@5 `0.778`, MRR `0.534` (`n=18`); ambiguous: `0.250`, `0.125` (`n=2`); overall: `0.725`, `0.493` (`n=20`). Run date/time was not recorded. See [retrieval baseline findings](../../../docs/retrieval_baseline_findings.md). |
+| Dense baseline | — | — | No completed run recorded | No metrics recorded. |
+| BM25/dense comparison | `insurag_eval_v1_partial_review` / `partially_reviewed` is the current default dataset | Selected freeze defaults to `insurag-current-corpus-v2-2026-12-08` | Defaults above; comparison execution has not been completed | No comparison metrics or run timestamp recorded. |
+
+The comparison script uses the evaluation set's `corpus_freeze_id` and validates all supporting IDs. When annotation and selected corpus freezes match, relevance uses exact chunk IDs. If they differ, it only permits the documented lineage-based page mapping: a supporting baseline chunk maps to its `(source_id, page)`, and any retrieved child chunk from that page counts as retrieved. It verifies the annotation ID in the annotation corpus and the page in the selected corpus; unmappable support fails instead of being guessed. The recorded BM25 run above used exact IDs, with no page mapping.
+
+Successful comparisons report Recall@k and MRR for answerable, ambiguous, and overall eligible questions. Unanswerable and unsupported questions are excluded from metrics and displayed for manual inspection. `generated_at_utc` is recorded by the script on each successful run. The run records model ID/revision, batch size, sequence length, prefixes, normalization, similarity method, BM25 tokenizer, `k1`, and `b`; an unspecified dense device is recorded as `null` (not recorded). BM25 and dense raw scores have different scales and must not be compared directly.
+
+To reproduce the default comparison from the repository root in PowerShell:
+
+```powershell
+python scripts/compare_retrieval.py --top-k 5 --local-files-only
+```
+
+The pinned dense model must already be cached for `--local-files-only`. Omit that flag only when network access to the model host is available and downloading to the external model cache is acceptable. Supply `--output PATH` to write a machine-readable report; no report or query log is saved by default. The `sentence-transformers`, `numpy`, and `rank-bm25` packages are already listed in `requirements.txt`.
 
 See [the ingestion README](../ingestion/README.md) for the chunk schema and citation contract. Hybrid candidate combination and reranking remain future retrieval components. Record index settings and corpus freeze IDs with evaluation results so runs are reproducible.
 
