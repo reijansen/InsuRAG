@@ -89,7 +89,7 @@ python scripts/compare_retrieval.py --top-k 5 --local-files-only
 
 The pinned dense model must already be cached for `--local-files-only`. Omit that flag only when network access to the model host is available and downloading to the external model cache is acceptable. Supply `--output PATH` to write a machine-readable report; no report or query log is saved by default. The `sentence-transformers`, `numpy`, and `rank-bm25` packages are already listed in `requirements.txt`.
 
-See [the ingestion README](../ingestion/README.md) for the chunk schema and citation contract. Hybrid candidate combination and reranking remain future retrieval components. Record index settings and corpus freeze IDs with evaluation results so runs are reproducible.
+See [the ingestion README](../ingestion/README.md) for the chunk schema and citation contract. Learned reranking remains a future retrieval component. Record index settings and corpus freeze IDs with evaluation results so runs are reproducible.
 
 ## BM25 and dense comparison
 
@@ -132,3 +132,50 @@ Validate the annotations and full review record from the repository root in Powe
 ```powershell
 python scripts/validate_eval_set.py --review-record data/annotations/eval_set_review_record.json
 ```
+
+## Hybrid retrieval with Reciprocal Rank Fusion
+
+`hybrid.py` combines the existing BM25 and multilingual dense retrievers. It builds no separate index and does not change either baseline. The components use the same validated chunk records and are retained in memory for repeated searches.
+
+```python
+from insurag.retrieval.hybrid import HybridRetriever
+
+retriever = HybridRetriever.from_files(local_files_only=True)
+results = retriever.search("What is the waiting period for psychiatric treatment?", top_k=5)
+```
+
+The default RRF constant is `c=60`. For each component result at one-based rank `r`, the fused score adds `1 / (c + r)`. Fusion uses each component's top `top_k` candidates; a chunk returned by one component contributes only that component's term. Results sort by fused score descending, then best component rank ascending, then deterministic encounter order (BM25 results followed by dense-only candidates). Blank queries return no results. Each result retains the standard citation fields and exposes fused `score`/`rank`, plus `bm25_rank`, `bm25_score`, `dense_rank`, and `dense_score` when that component returned the chunk. The fused score is a ranking value, not a probability; it is not comparable to BM25 or cosine-similarity scores.
+
+Run a hybrid query in PowerShell from the repository root:
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m insurag.retrieval.hybrid --top-k 5 --rrf-c 60 --local-files-only "What is the waiting period for psychiatric treatment?"
+```
+
+The CLI accepts `--corpus`, `--freeze`, `--model-name`, `--model-revision`, `--batch-size`, `--max-seq-length`, `--device`, and `--local-files-only` in addition to `--top-k` and `--rrf-c`. The default multilingual E5 model must be cached for local-only use; without it, allow access to the model host for initial download. Model files remain in the external Hugging Face cache.
+
+### Three-way evaluation
+
+`scripts/compare_retrieval.py` now evaluates BM25, dense, and hybrid retrieval against the same questions, selected chunk records, relevance mapping, and `top_k`:
+
+```powershell
+python scripts/compare_retrieval.py --top-k 5 --hybrid-rrf-c 60 --local-files-only
+```
+
+The command retains its existing corpus, freeze, annotation mapping, dense model/revision, device, and optional JSON output arguments. `--hybrid-rrf-c` controls the RRF constant. The report gives Recall@k and MRR for answerable, ambiguous, and overall eligible questions, per-question component results, and retrieved passages for unanswerable or unsupported questions. Its settings record states the RRF method, `c`, candidate depth, and deterministic tie rule. Results remain provisional while question labels are pending independent review.
+
+### Hybrid settings and run record
+
+| Setting | Configured default | Completed hybrid evaluation |
+|---|---|---|
+| Corpus freeze | `insurag-current-corpus-v2-2026-12-08` | No run recorded for hybrid |
+| Dense model | `intfloat/multilingual-e5-small` @ `614241f622f53c4eeff9890bdc4f31cfecc418b3` | Not run |
+| `top_k` / component candidate depth | `5` | Not run |
+| RRF constant `c` | `60` | Not run |
+| Fusion | `sum(1 / (c + rank))` across BM25 and dense results | Not run |
+| Tie-breaking | Fused score descending, best component rank ascending, then BM25-first deterministic encounter order | Not run |
+| Evaluation dataset | `insurag_eval_v1_partial_review`; `partially_reviewed` | Not run; labels require independent review |
+| Relevance | Exact chunk IDs for matching freeze; documented source-page mapping when lineage permits | Not run |
+
+No hybrid metrics are recorded yet. The comparison command records `generated_at_utc` and effective BM25, dense, and hybrid settings when it completes. Historical BM25 metrics above predate the current source review; do not treat them as comparison results for the revised annotations. Do not claim a hybrid improvement until a three-way run has completed and its retrieved passages have been inspected.

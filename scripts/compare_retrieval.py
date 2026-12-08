@@ -1,4 +1,4 @@
-"""Compare BM25 and multilingual dense retrieval on one frozen corpus."""
+"""Compare BM25, multilingual dense, and hybrid retrieval on one frozen corpus."""
 from __future__ import annotations
 
 import argparse
@@ -25,6 +25,7 @@ from insurag.retrieval.dense import (
     DEFAULT_MODEL_REVISION,
     DenseRetriever,
 )
+from insurag.retrieval.hybrid import DEFAULT_RRF_C, HybridRetriever
 
 DEFAULT_QUESTIONS_PATH = ROOT / "data" / "annotations" / "eval_set.json"
 SCORED_LABELS = {"answerable", "ambiguous"}
@@ -241,26 +242,29 @@ def print_report(
     questions: list[dict[str, Any]],
     bm25_reports: list[dict[str, Any]],
     dense_reports: list[dict[str, Any]],
+    hybrid_reports: list[dict[str, Any]],
     settings: dict[str, Any],
     relevance_method: str,
     top_k: int,
 ) -> dict[str, Any]:
     bm25_metrics = summarize(bm25_reports, top_k)
     dense_metrics = summarize(dense_reports, top_k)
-    print("PROVISIONAL BM25 vs DENSE RETRIEVAL COMPARISON")
+    hybrid_metrics = summarize(hybrid_reports, top_k)
+    print("PROVISIONAL BM25, DENSE, AND HYBRID RETRIEVAL COMPARISON")
     print(
         f"Corpus freeze: {settings['corpus_freeze_id']} | Dataset: {dataset.get('dataset_id')} "
         f"({dataset.get('review_status')}) | top_k={top_k}"
     )
     print(f"Relevance: {relevance_method}")
-    print("BM25 and dense similarity scores use different scales; compare ranking metrics, not raw scores.")
+    print("BM25, cosine similarity, and RRF scores use different scales; compare ranking metrics, not raw scores.")
     _display_summary("BM25", bm25_metrics, top_k)
     _display_summary("Dense", dense_metrics, top_k)
+    _display_summary("Hybrid (RRF)", hybrid_metrics, top_k)
 
     print("\nPer-question comparison:")
-    for question, bm25, dense in zip(questions, bm25_reports, dense_reports):
+    for question, bm25, dense, hybrid in zip(questions, bm25_reports, dense_reports, hybrid_reports):
         print(f"  {question['id']} | {question['answerability']} | supporting IDs={question['supporting_chunk_ids'] or '[]'}")
-        for name, report in (("BM25", bm25), ("Dense", dense)):
+        for name, report in (("BM25", bm25), ("Dense", dense), ("Hybrid", hybrid)):
             recall = "n/a" if report["recall"] is None else f"{report['recall']:.3f}"
             rr = "n/a" if report["reciprocal_rank"] is None else f"{report['reciprocal_rank']:.3f}"
             print(
@@ -269,11 +273,11 @@ def print_report(
             )
 
     print("\nManual inspection only (unanswerable or unsupported questions; excluded from metrics):")
-    for question, bm25, dense in zip(questions, bm25_reports, dense_reports):
+    for question, bm25, dense, hybrid in zip(questions, bm25_reports, dense_reports, hybrid_reports):
         if bm25["scored"]:
             continue
         print(f"  {question['id']} | {question['answerability']} | {question['question']}")
-        for name, report in (("BM25", bm25), ("Dense", dense)):
+        for name, report in (("BM25", bm25), ("Dense", dense), ("Hybrid", hybrid)):
             print(f"    {name}:")
             if not report["ranked"]:
                 print("      No results.")
@@ -294,8 +298,8 @@ def print_report(
         },
         "settings": settings,
         "relevance_method": relevance_method,
-        "score_scale_note": "BM25 and dense similarity scores are not directly comparable.",
-        "metrics": {"bm25": bm25_metrics, "dense": dense_metrics},
+        "score_scale_note": "BM25, dense similarity, and RRF fused scores are not directly comparable.",
+        "metrics": {"bm25": bm25_metrics, "dense": dense_metrics, "hybrid": hybrid_metrics},
         "questions": [
             {
                 "question_id": q["id"],
@@ -305,8 +309,9 @@ def print_report(
                 "relevant_keys": bm["relevant_keys"],
                 "bm25": _machine_result(bm),
                 "dense": _machine_result(de),
+                "hybrid": _machine_result(hy),
             }
-            for q, bm, de in zip(questions, bm25_reports, dense_reports)
+            for q, bm, de, hy in zip(questions, bm25_reports, dense_reports, hybrid_reports)
         ],
     }
 
@@ -319,9 +324,14 @@ def _machine_result(report: dict[str, Any]) -> dict[str, Any]:
         "retrieved_ids": report["retrieved_ids"],
         "results": [
             {
-                **{field: item[field] for field in RESULT_FIELDS if field != "text"},
-                "score": item["score"],
-                "rank": item["rank"],
+                **{field: item[field] for field in RESULT_FIELDS},
+                **{
+                    key: item[key]
+                    for key in (
+                        "score", "rank", "bm25_rank", "bm25_score", "dense_rank", "dense_score"
+                    )
+                    if key in item
+                },
             }
             for item in report["ranked"]
         ],
@@ -350,6 +360,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--bm25-b", type=float, default=0.75, help="BM25 b setting (default: 0.75)")
     parser.add_argument("--model-name", default=DEFAULT_MODEL_NAME, help="Sentence Transformers model ID or path")
     parser.add_argument("--model-revision", default=DEFAULT_MODEL_REVISION, help="model revision (default: pinned revision)")
+    parser.add_argument("--hybrid-rrf-c", type=int, default=DEFAULT_RRF_C, help="RRF rank constant (default: 60)")
     parser.add_argument("--batch-size", type=int, default=DEFAULT_BATCH_SIZE, help="dense embedding batch size")
     parser.add_argument("--max-seq-length", type=int, help="optional dense model sequence-length override")
     parser.add_argument("--device", help="Sentence Transformers device, such as cpu or cuda")
@@ -367,6 +378,8 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--batch-size must be at least 1.")
     if args.max_seq_length is not None and args.max_seq_length < 1:
         parser.error("--max-seq-length must be at least 1.")
+    if args.hybrid_rrf_c < 0:
+        parser.error("--hybrid-rrf-c must be non-negative.")
 
     try:
         freeze = read_json_object(args.freeze, "Corpus freeze")
@@ -388,8 +401,10 @@ def main(argv: list[str] | None = None) -> int:
             device=args.device,
             local_files_only=args.local_files_only,
         )
+        hybrid = HybridRetriever(bm25, dense, rrf_c=args.hybrid_rrf_c)
         bm25_reports = score_results(questions, bm25, args.top_k)
         dense_reports = score_results(questions, dense, args.top_k)
+        hybrid_reports = score_results(questions, hybrid, args.top_k)
     except (ImportError, OSError, RuntimeError, ValueError, TypeError) as exc:
         parser.error(str(exc))
 
@@ -413,6 +428,14 @@ def main(argv: list[str] | None = None) -> int:
             "document_prefix": dense.document_prefix,
             "normalize_embeddings": dense.normalize_embeddings,
             "similarity_method": dense.similarity_method,
+            "requested_device": args.device,
+        },
+        "hybrid": {
+            "method": "Reciprocal Rank Fusion",
+            "rrf_c": hybrid.rrf_c,
+            "formula": "sum(1 / (rrf_c + rank)) across component retrievers",
+            "component_candidate_depth": args.top_k,
+            "tie_breaking": "fused score descending, best component rank ascending, then BM25-first deterministic encounter order",
         },
     }
     report = print_report(
@@ -420,6 +443,7 @@ def main(argv: list[str] | None = None) -> int:
         questions,
         bm25_reports,
         dense_reports,
+        hybrid_reports,
         settings,
         relevance_method,
         args.top_k,
