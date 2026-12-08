@@ -35,3 +35,17 @@ The positional query may be quoted as one string, or supplied as multiple words.
 The BM25 implementation uses `rank-bm25`, which is already listed in `requirements.txt`. No dependency installation is performed by this module. Retrieval results retain their source locations for later citation rendering; the module does not generate answers or formatted citations.
 
 See [the ingestion README](../ingestion/README.md) for the chunk schema and citation contract. Dense retrieval, hybrid candidate combination, and reranking remain future retrieval components. Record index settings and corpus freeze IDs with evaluation results so runs are reproducible.
+
+## Provisional BM25 evaluation
+
+Run the draft question set from the repository root in PowerShell:
+
+```powershell
+python scripts/evaluate_retrieval.py --top-k 5
+```
+
+The script accepts `--questions PATH`, `--corpus PATH`, and `--freeze PATH` to select alternate inputs. It verifies that the question-set freeze ID matches the selected freeze and that every referenced supporting chunk ID exists in the selected corpus. It prints a console report and does not write result files.
+
+For answerable and ambiguous questions that have supporting chunk IDs, **Recall@k** is computed per question as the fraction of its supporting IDs present in the top-k results, then macro-averaged across eligible questions. **MRR** is the reciprocal rank of the first supporting chunk, averaged across eligible questions; a question with no supporting result contributes zero. The report shows separate answerable and ambiguous metrics and an overall macro-average over both groups.
+
+Unanswerable questions and questions without supporting IDs are excluded from both metrics. Their top-k results are printed with source, location, score, and passage previews for manual inspection of potentially misleading evidence. The current labels are `draft_unreviewed`; all metrics are provisional and must not be treated as gold-standard retrieval quality until human review is complete.
