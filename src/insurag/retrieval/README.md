@@ -68,6 +68,20 @@ Reproducibility settings exposed on the instance are `model_name`, `model_revisi
 
 See [the ingestion README](../ingestion/README.md) for the chunk schema and citation contract. Hybrid candidate combination and reranking remain future retrieval components. Record index settings and corpus freeze IDs with evaluation results so runs are reproducible.
 
+## BM25 and dense comparison
+
+Run both baselines against the same question set and frozen corpus from the repository root:
+
+```powershell
+python scripts/compare_retrieval.py --top-k 5 --local-files-only
+```
+
+Omit `--local-files-only` for the first run if the pinned model is not cached and the machine can access Hugging Face. Model files are cached outside the repository by Sentence Transformers. The script accepts `--questions`, `--corpus`, `--freeze`, `--annotation-corpus`, `--annotation-freeze`, `--top-k`, `--bm25-k1`, `--bm25-b`, `--model-name`, `--model-revision`, `--batch-size`, `--max-seq-length`, `--device`, `--local-files-only`, and `--output`. The annotation corpus/freeze options identify the corpus version against which the question IDs were authored; they are used only when the selected corpus freeze differs. The dense model/revision defaults match the configuration above. `--output PATH` explicitly writes a JSON report; without it, no report or query log is saved.
+
+Both retrievers receive identical query text and the same loaded chunk records. The script validates the selected corpus against its freeze and the question set against its annotation freeze. If the annotation and selected freeze IDs match, support is matched by exact chunk ID. If they differ, page-level mapping is allowed only when the selected freeze's `scope_change_from` directly names the annotation freeze. The script then loads the annotation corpus/freeze, verifies every supporting ID exists there, maps page-level supporting chunks to `(source_id, page)`, and verifies that each page exists in the selected corpus. A retrieved child chunk counts as retrieval of its annotated page; non-page support IDs must remain unchanged. Missing source pages or unresolvable IDs stop the run with an error. This mapping does not edit the evaluation set and deduplicates multiple annotations that point to the same source page.
+
+Recall@k and MRR are computed for answerable and ambiguous questions with support, plus their overall macro-average. Unanswerable and unsupported questions are excluded from metrics and their top-k passages are printed for manual inspection. The report records the UTC run time, corpus freeze, dataset/review status, top-k, BM25 tokenizer and `k1`/`b`, and dense model revision and encoding settings. BM25 scores and dense similarity scores have different scales; compare ranking metrics and inspect passages rather than comparing their raw scores. Labels remain partially reviewed, so the metrics are provisional.
+
 ## Provisional BM25 evaluation
 
 Run the draft question set from the repository root in PowerShell:
