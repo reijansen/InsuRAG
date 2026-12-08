@@ -4,6 +4,15 @@ venv/
 env/
 __pycache__/
 *.py[cod]
+*$py.class
+
+# Tooling and test caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
 
 # Local configuration and secrets
 .env
@@ -12,19 +21,11 @@ __pycache__/
 .streamlit/secrets.toml
 .streamlit/credentials.toml
 
-# Test, lint, and build artifacts
-.pytest_cache/
-.ruff_cache/
-.coverage
-htmlcov/
+# Build and package outputs
 build/
 dist/
 *.egg-info/
-
-# Local logs and editor/OS files
-*.log
-.DS_Store
-Thumbs.db
+.eggs/
 
 # Generated retrieval indexes and model caches
 indexes/build/
@@ -36,3 +37,16 @@ indexes/**/*.index
 indexes/**/*.pt
 indexes/**/*.pkl
 .cache/
+/outputs/*
+!/outputs/README.md
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local logs and editor/OS files
+*.log
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
