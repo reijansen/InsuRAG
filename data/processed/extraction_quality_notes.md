@@ -23,7 +23,7 @@ Generated from the frozen corpus in `data/corpus_freeze.json`.
 
 ## PhilHealth
 
-- The four selected case-rate records are chunked one record per chunk, including fee splits and source limitations.
+- The four selected case-rate records are chunked one record per chunk, including fee splits and source limitations. The related outpatient mental-health benefits record is also included as a separate record; it is not a case rate.
 - The PhilHealth benefits page uses approximately 350 words per chunk with 50-word overlap.
 - The nine default 2026 circular PDFs are chunked one extracted page per chunk.
 - Circular date metadata and selected-circumstance limitations must remain visible in retrieval and answer generation.

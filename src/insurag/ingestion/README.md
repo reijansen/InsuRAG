@@ -13,7 +13,7 @@ Write one JSON object per line to `data/processed/chunks/corpus_chunks.jsonl`. E
   "source_title": "iProtect Product Primer",
   "source_type": "product_primer",
   "document_version": null,
-  "corpus_freeze_id": "insurag-current-corpus-v1-2026-12-05",
+  "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08",
   "location": {
     "page_start": 4,
     "page_end": 4,

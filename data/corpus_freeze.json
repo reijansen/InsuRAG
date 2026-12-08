@@ -1,6 +1,8 @@
 {
-  "freeze_id": "insurag-current-corpus-v1-2026-12-05",
-  "frozen_on": "2026-12-05",
+  "freeze_id": "insurag-current-corpus-v2-2026-12-08",
+  "frozen_on": "2026-12-08",
+  "scope_change_from": "insurag-current-corpus-v1-2026-12-05",
+  "scope_change_note": "Expanded the indexed PhilHealth dataset scope to include its related outpatient mental-health benefits record. Raw sources and extraction outputs are unchanged.",
   "status": "frozen_for_initial_retrieval_baseline",
   "change_policy": "Do not silently replace or refresh a frozen source. A deliberate change requires a new freeze_id, updated provenance/checksums, regenerated extraction where needed, and rerunning affected question/persona review.",
   "scope": {
@@ -56,7 +58,11 @@
         "cesarean_after_attempted_vaginal_delivery_59620"
       ],
       "case_rate_record_count": 4,
-      "note": "Targeted records only; not a complete case-rate database."
+      "related_benefit_record_ids": [
+        "outpatient_mental_health_package"
+      ],
+      "related_benefit_record_count": 1,
+      "note": "Four targeted inpatient case-rate records plus one related outpatient mental-health benefits record; this is not a complete case-rate database."
     },
     "not_a_prerequisite": "Unpublished internal documents are outside the frozen baseline and are not required."
   },

@@ -1,6 +1,6 @@
 {
   "dataset_id": "insurag_eval_v1_draft",
-  "corpus_freeze_id": "insurag-current-corpus-v1-2026-12-05",
+  "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08",
   "review_status": "draft_unreviewed",
   "answerability_values": ["answerable", "ambiguous", "unanswerable"],
   "questions": [
