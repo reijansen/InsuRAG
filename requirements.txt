@@ -10,6 +10,7 @@ sentence-transformers
 
 # Hosted language-model generation and local configuration
 openai
+google-genai
 python-dotenv
 
 # Demo interface and evaluation

@@ -1,12 +1,12 @@
-# Python environments
+# Python environments and bytecode
 .venv/
 venv/
 env/
-
-# Python bytecode and tooling caches
 __pycache__/
 *.py[cod]
 *$py.class
+
+# Tooling and test caches
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
@@ -14,12 +14,12 @@ __pycache__/
 coverage.xml
 htmlcov/
 
-# Environment variables and secrets
+# Local configuration and secrets
 .env
 .env.*
 !.env.example
-__pycache__/
-outputs/generation_log.jsonl
+.streamlit/secrets.toml
+.streamlit/credentials.toml
 
 # Build and package outputs
 build/
@@ -27,14 +27,22 @@ dist/
 *.egg-info/
 .eggs/
 
-# Generated RAG artifacts
-/indexes/*
-!/indexes/README.md
+# Generated retrieval indexes and model caches
+indexes/build/
+indexes/cache/
+indexes/**/*.npy
+indexes/**/*.npz
+indexes/**/*.faiss
+indexes/**/*.index
+indexes/**/*.pt
+indexes/**/*.pkl
+.cache/
 /outputs/*
 !/outputs/README.md
+outputs/generation_log.jsonl
 
-# Streamlit
-.streamlit/secrets.toml
+# Local logs
+*.log
 
 # Jupyter
 .ipynb_checkpoints/

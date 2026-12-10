@@ -1,0 +1,254 @@
+"""Validate the retrieval-evaluation annotations and optional human review record."""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+ANSWERABILITY = {"answerable", "ambiguous", "unanswerable"}
+QUESTION_TYPES = {"FACT", "PROFILE", "CONFLICT", "FOLLOWUP", "ABSTAIN", "LAW", "PHILHEALTH"}
+REQUIRED_FIELDS = {
+    "id", "type", "question", "answerability", "expected_behavior",
+    "supporting_chunk_ids", "evidence_locations", "review_status", "reviewer",
+}
+REVIEW_FIELDS = {
+    "question", "answerability", "expected_behavior", "supporting_chunk_ids", "evidence_locations",
+}
+
+
+def _read_json(path: Path, description: str, errors: list[str]) -> dict[str, Any] | None:
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        errors.append(f"cannot read {description} {path}: {exc}")
+        return None
+    if not isinstance(value, dict):
+        errors.append(f"{description} {path} must contain a JSON object")
+        return None
+    return value
+
+
+def _same_projection(question: dict[str, Any], projection: Any) -> bool:
+    return (
+        isinstance(projection, dict)
+        and REVIEW_FIELDS.issubset(projection)
+        and all(question.get(field) == projection.get(field) for field in REVIEW_FIELDS)
+    )
+
+
+def _validate_review_record(
+    record_path: Path,
+    labels: dict[str, Any],
+    questions: list[dict[str, Any]],
+    chunks: dict[str, dict[str, Any]],
+    errors: list[str],
+) -> bool:
+    record = _read_json(record_path, "review record", errors)
+    if record is None:
+        return False
+
+    if record.get("schema_version") != 1:
+        errors.append("review record schema_version must be 1")
+    if record.get("dataset_id") != labels.get("dataset_id"):
+        errors.append("review record dataset_id does not match the evaluation set")
+    if record.get("corpus_freeze_id") != labels.get("corpus_freeze_id"):
+        errors.append("review record corpus_freeze_id does not match the evaluation set")
+    if record.get("review_status") != "reviewed_pending_independent":
+        errors.append("review record must remain reviewed_pending_independent")
+    if record.get("reviewer") != "Jansen":
+        errors.append("review record reviewer must be Jansen")
+    if record.get("independent_review_status") != "pending":
+        errors.append("independent_review_status must remain pending")
+    if labels.get("review_status") != "partially_reviewed":
+        errors.append("evaluation set review_status must remain partially_reviewed pending independent review")
+
+    entries = record.get("entries")
+    if not isinstance(entries, list):
+        errors.append("review record entries must be a list")
+        return False
+
+    annotation_by_id = {question.get("id"): question for question in questions}
+    entry_by_id: dict[str, dict[str, Any]] = {}
+    for index, entry in enumerate(entries):
+        prefix = f"review entries[{index}]"
+        if not isinstance(entry, dict):
+            errors.append(f"{prefix} must be an object")
+            continue
+        question_id = entry.get("question_id")
+        if not isinstance(question_id, str) or question_id not in annotation_by_id:
+            errors.append(f"{prefix} has unknown question_id: {question_id!r}")
+            continue
+        if question_id in entry_by_id:
+            errors.append(f"review record has duplicate question_id: {question_id}")
+        entry_by_id[question_id] = entry
+        if entry.get("reviewer") != "Jansen":
+            errors.append(f"{prefix} reviewer must be Jansen")
+        if entry.get("review_status") != "reviewed_pending_independent":
+            errors.append(f"{prefix} must remain reviewed_pending_independent")
+        if entry.get("decision") not in {"retained", "revised"}:
+            errors.append(f"{prefix} decision must be retained or revised")
+        for field in ("rationale", "unresolved_uncertainty"):
+            if not isinstance(entry.get(field), str) or not entry[field].strip():
+                errors.append(f"{prefix} must include a non-empty {field}")
+
+        annotation = annotation_by_id[question_id]
+        if not _same_projection(annotation, entry.get("revised")):
+            errors.append(f"{prefix} revised values do not match the current annotation")
+        prior = entry.get("prior")
+        if not isinstance(prior, dict) or not REVIEW_FIELDS.issubset(prior):
+            errors.append(f"{prefix} prior snapshot must include {sorted(REVIEW_FIELDS)}")
+        elif entry.get("decision") == "retained" and any(
+            prior.get(field) != annotation.get(field) for field in REVIEW_FIELDS
+        ):
+            errors.append(f"{prefix} is marked retained but prior values differ from current annotation")
+
+        refs = entry.get("source_passages_inspected")
+        if not isinstance(refs, list) or not refs:
+            errors.append(f"{prefix} must list inspected source passages or chunks")
+            refs = []
+        ref_ids: set[str] = set()
+        required_ids: set[str] = set()
+        for ref_index, ref in enumerate(refs):
+            ref_prefix = f"{prefix} source_passages_inspected[{ref_index}]"
+            if not isinstance(ref, dict):
+                errors.append(f"{ref_prefix} must be an object")
+                continue
+            chunk_id = ref.get("chunk_id")
+            if chunk_id not in chunks:
+                errors.append(f"{ref_prefix} references unknown chunk: {chunk_id!r}")
+                continue
+            ref_ids.add(chunk_id)
+            chunk = chunks[chunk_id]
+            if ref.get("source_id") != chunk.get("source_id"):
+                errors.append(f"{ref_prefix} source_id does not match the corpus record")
+            if ref.get("location") != chunk.get("location"):
+                errors.append(f"{ref_prefix} location does not match the corpus record")
+            role = ref.get("role")
+            if role not in {"required", "corroborating_or_context_only", "related_but_insufficient"}:
+                errors.append(f"{ref_prefix} has invalid role: {role!r}")
+            if role == "required":
+                required_ids.add(chunk_id)
+        annotated_ids = annotation.get("supporting_chunk_ids", [])
+        if not isinstance(annotated_ids, list):
+            annotated_ids = []
+        if set(annotated_ids) != required_ids:
+            errors.append(f"{prefix} required passage roles do not match supporting_chunk_ids")
+        if not set(annotated_ids).issubset(ref_ids):
+            errors.append(f"{prefix} supporting chunks must be among inspected source passages")
+
+        files = entry.get("source_files_inspected")
+        if not isinstance(files, list) or not files:
+            errors.append(f"{prefix} must list source files inspected")
+            files = []
+        for file_index, source_file in enumerate(files):
+            file_prefix = f"{prefix} source_files_inspected[{file_index}]"
+            if not isinstance(source_file, dict) or not isinstance(source_file.get("path"), str):
+                errors.append(f"{file_prefix} must include a path")
+                continue
+            paths = [source_file["path"], *source_file.get("additional_paths", [])]
+            for source_path in paths:
+                if not (ROOT / source_path).is_file():
+                    errors.append(f"{file_prefix} source file does not exist: {source_path}")
+
+    missing_entries = set(annotation_by_id) - set(entry_by_id)
+    if missing_entries:
+        errors.append(f"review record is missing question entries: {sorted(missing_entries)}")
+    return True
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--labels", type=Path, default=ROOT / "data" / "annotations" / "eval_set.json")
+    parser.add_argument("--chunks", type=Path, default=ROOT / "data" / "processed" / "chunks" / "corpus_chunks.jsonl")
+    parser.add_argument("--freeze", type=Path, default=ROOT / "data" / "corpus_freeze.json")
+    parser.add_argument("--review-record", type=Path, help="optional Jansen review record JSON to validate")
+    args = parser.parse_args(argv)
+
+    errors: list[str] = []
+    labels = _read_json(args.labels, "evaluation set", errors)
+    freeze = _read_json(args.freeze, "corpus freeze", errors)
+    chunks: dict[str, dict[str, Any]] = {}
+    try:
+        for line_number, line in enumerate(args.chunks.read_text(encoding="utf-8").splitlines(), start=1):
+            if not line.strip():
+                continue
+            try:
+                chunk = json.loads(line)
+            except json.JSONDecodeError as exc:
+                errors.append(f"{args.chunks}: line {line_number}: invalid JSON: {exc.msg}")
+                continue
+            if not isinstance(chunk, dict) or not isinstance(chunk.get("chunk_id"), str):
+                errors.append(f"{args.chunks}: line {line_number}: chunk must contain a string chunk_id")
+                continue
+            if chunk["chunk_id"] in chunks:
+                errors.append(f"{args.chunks}: duplicate chunk_id {chunk['chunk_id']!r}")
+            chunks[chunk["chunk_id"]] = chunk
+    except OSError as exc:
+        errors.append(f"cannot read chunk corpus {args.chunks}: {exc}")
+
+    if labels is None or freeze is None:
+        for error in errors:
+            print(f"ERROR: {error}")
+        return 1
+    if labels.get("corpus_freeze_id") != freeze.get("freeze_id"):
+        errors.append("corpus_freeze_id does not match data/corpus_freeze.json")
+
+    questions = labels.get("questions")
+    if not isinstance(questions, list):
+        errors.append("questions must be a list")
+        questions = []
+
+    seen_ids: set[str] = set()
+    for index, question in enumerate(questions):
+        prefix = f"questions[{index}]"
+        if not isinstance(question, dict):
+            errors.append(f"{prefix} must be an object")
+            continue
+        missing = REQUIRED_FIELDS - set(question)
+        if missing:
+            errors.append(f"{prefix} missing fields: {sorted(missing)}")
+        question_id = question.get("id")
+        if question_id in seen_ids:
+            errors.append(f"duplicate question id: {question_id}")
+        if isinstance(question_id, str):
+            seen_ids.add(question_id)
+        if question.get("type") not in QUESTION_TYPES:
+            errors.append(f"{prefix} has unknown type: {question.get('type')}")
+        if question.get("answerability") not in ANSWERABILITY:
+            errors.append(f"{prefix} has unknown answerability: {question.get('answerability')}")
+        if not isinstance(question.get("supporting_chunk_ids"), list):
+            errors.append(f"{prefix} supporting_chunk_ids must be a list")
+        else:
+            if len(question["supporting_chunk_ids"]) != len(set(question["supporting_chunk_ids"])):
+                errors.append(f"{prefix} supporting_chunk_ids contains duplicates")
+            for chunk_id in question["supporting_chunk_ids"]:
+                if chunk_id not in chunks:
+                    errors.append(f"{prefix} references unknown chunk: {chunk_id}")
+        if question.get("review_status") != "draft_unreviewed":
+            errors.append(f"{prefix} must remain draft_unreviewed until independent second review")
+        if question.get("reviewer") is not None:
+            errors.append(f"{prefix} reviewer must remain null until independent second review")
+
+    if args.review_record and labels is not None:
+        _validate_review_record(args.review_record, labels, questions, chunks, errors)
+
+    if errors:
+        for error in errors:
+            print(f"ERROR: {error}")
+        return 1
+
+    counts = {value: 0 for value in ANSWERABILITY}
+    for question in questions:
+        counts[question["answerability"]] += 1
+    print(f"validated {len(questions)} evaluation questions")
+    print("answerability:", ", ".join(f"{key}={value}" for key, value in counts.items()))
+    if args.review_record:
+        print("review record: Jansen reviewed; independent second review pending")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

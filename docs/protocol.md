@@ -24,6 +24,8 @@ Do not silently replace an older source. Keep versions distinguishable and flag 
 
 ## 3. Document processing
 
+Use the shared [chunk JSONL schema and citation contract](../src/insurag/ingestion/README.md) for implementation. The initial chunking baseline is approximately 350 tokens with 50 tokens of overlap; record settings in the build manifest and evaluate them. Store output at `data/processed/chunks/corpus_chunks.jsonl`. Retrieval and answer generation must preserve the chunk ID, source ID, and location so the UI can render citations from source metadata.
+
 1. Assign a source ID before extraction.
 2. Extract PDF or web snapshot text while retaining page numbers, section headings, and table context where possible.
 3. Review for missing pages, broken reading order, garbled symbols, and table extraction errors.

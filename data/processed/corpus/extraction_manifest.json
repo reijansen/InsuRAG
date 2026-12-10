@@ -1,0 +1,140 @@
+{
+  "extracted_at": "2026-11-28T21:42:17.573415+00:00",
+  "extractor": {
+    "pdf": "PyMuPDF 1.28.2",
+    "html": "BeautifulSoup html.parser"
+  },
+  "output_directory": "data/processed/corpus",
+  "sources": [
+    {
+      "source_id": "abundance_primer",
+      "output_file": "pdf/abundance_primer.json",
+      "pages": 15,
+      "text_extracted": true
+    },
+    {
+      "source_id": "global_care_primer",
+      "output_file": "pdf/global_care_primer.json",
+      "pages": 40,
+      "text_extracted": true
+    },
+    {
+      "source_id": "wealth_assure_plus_primer",
+      "output_file": "pdf/wealth_assure_plus_primer.json",
+      "pages": 32,
+      "text_extracted": true
+    },
+    {
+      "source_id": "iprotect_primer",
+      "output_file": "pdf/iprotect_primer.json",
+      "pages": 13,
+      "text_extracted": true
+    },
+    {
+      "source_id": "ra_9829_irr",
+      "output_file": "pdf/ra_9829_irr.json",
+      "pages": 33,
+      "text_extracted": true
+    },
+    {
+      "source_id": "ra_11223_text_copy",
+      "output_file": "pdf/ra_11223_text_copy.json",
+      "pages": 15,
+      "text_extracted": true
+    },
+    {
+      "source_id": "ra_11223_alternate_copy",
+      "output_file": "pdf/ra_11223_alternate_copy.json",
+      "pages": 18,
+      "text_extracted": true
+    },
+    {
+      "source_id": "ra_11765",
+      "output_file": "pdf/ra_11765.json",
+      "pages": 7,
+      "text_extracted": true
+    },
+    {
+      "source_id": "ra_10607",
+      "output_file": "pdf/ra_10607.json",
+      "pages": 72,
+      "text_extracted": true
+    },
+    {
+      "source_id": "philhealth_benefits_page",
+      "output_file": "html/philhealth_benefits_page.json",
+      "characters": 42367,
+      "text_extracted": true
+    },
+    {
+      "source_id": "philhealth_case_rate_search",
+      "output_file": "html/philhealth_case_rate_search.json",
+      "characters": 540,
+      "text_extracted": true
+    },
+    {
+      "source_id": "philhealth_circular_index_2026",
+      "output_file": "html/philhealth_circular_index_2026.json",
+      "characters": 2766,
+      "text_extracted": true
+    },
+    {
+      "source_id": "philhealth_circular_2026_0022",
+      "output_file": "pdf/philhealth_circular_2026_0022.json",
+      "pages": 71,
+      "text_extracted": true
+    },
+    {
+      "source_id": "philhealth_circular_2026_0020",
+      "output_file": "pdf/philhealth_circular_2026_0020.json",
+      "pages": 71,
+      "text_extracted": true
+    },
+    {
+      "source_id": "philhealth_circular_2026_0019",
+      "output_file": "pdf/philhealth_circular_2026_0019.json",
+      "pages": 42,
+      "text_extracted": true
+    },
+    {
+      "source_id": "philhealth_circular_2026_0018",
+      "output_file": "pdf/philhealth_circular_2026_0018.json",
+      "pages": 24,
+      "text_extracted": true
+    },
+    {
+      "source_id": "philhealth_circular_2026_0017",
+      "output_file": "pdf/philhealth_circular_2026_0017.json",
+      "pages": 10,
+      "text_extracted": true
+    },
+    {
+      "source_id": "philhealth_circular_2026_0016",
+      "output_file": "pdf/philhealth_circular_2026_0016.json",
+      "pages": 15,
+      "text_extracted": true
+    },
+    {
+      "source_id": "philhealth_circular_2026_0015",
+      "output_file": "pdf/philhealth_circular_2026_0015.json",
+      "pages": 9,
+      "text_extracted": true
+    },
+    {
+      "source_id": "philhealth_circular_2026_0014",
+      "output_file": "pdf/philhealth_circular_2026_0014.json",
+      "pages": 56,
+      "text_extracted": true
+    },
+    {
+      "source_id": "philhealth_circular_2026_0013",
+      "output_file": "pdf/philhealth_circular_2026_0013.json",
+      "pages": 22,
+      "text_extracted": true
+    }
+  ],
+  "structured_sources": [
+    "data/processed/faqs.json",
+    "data/raw/philhealth/case_rates.json"
+  ]
+}

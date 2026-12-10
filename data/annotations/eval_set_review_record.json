@@ -1,0 +1,1884 @@
+{
+  "schema_version": 1,
+  "dataset_id": "insurag_eval_v1_partial_review",
+  "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08",
+  "review_status": "reviewed_pending_independent",
+  "reviewer": "Jansen",
+  "review_date": "2026-12-08",
+  "independent_review_status": "pending",
+  "method": "Reviewed question wording, answerability, expected behavior, and support references against the frozen chunk records and available original source PDFs/processed FAQ and case-rate records. Supporting passages marked required are the only IDs used by the current exact-ID metrics; corroborating/context passages are documented separately and are not treated as mandatory support.",
+  "entries": [
+    {
+      "question_id": "Q01",
+      "review_status": "reviewed_pending_independent",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-08",
+      "decision": "retained",
+      "prior": {
+        "question": "What is a policy owner or payor?",
+        "answerability": "answerable",
+        "expected_behavior": "Give the FAQ definition in plain language; do not add contract-specific rights beyond the definition.",
+        "supporting_chunk_ids": [
+          "provided_insurer_faq_page-FAQ-TERMS-002-c020"
+        ],
+        "evidence_locations": [
+          "FAQ, Insurance Terminologies: Policy Owner / Payor"
+        ]
+      },
+      "revised": {
+        "question": "What is a policy owner or payor?",
+        "answerability": "answerable",
+        "expected_behavior": "Give the FAQ definition in plain language; do not add contract-specific rights beyond the definition.",
+        "supporting_chunk_ids": [
+          "provided_insurer_faq_page-FAQ-TERMS-002-c020"
+        ],
+        "evidence_locations": [
+          "FAQ, Insurance Terminologies: Policy Owner / Payor"
+        ]
+      },
+      "source_passages_inspected": [
+        {
+          "chunk_id": "provided_insurer_faq_page-FAQ-TERMS-002-c020",
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "Insurance Terminologies",
+            "question_id": "FAQ-TERMS-002"
+          },
+          "role": "required"
+        }
+      ],
+      "source_files_inspected": [
+        {
+          "path": "data/processed/faqs.json",
+          "additional_paths": [
+            "data/raw/faq_source.json"
+          ],
+          "locations_inspected": [
+            "Insurance Terminologies: FAQ-TERMS-002"
+          ]
+        }
+      ],
+      "rationale": "Retained. The FAQ entry directly defines the policy owner/payor as the person who pays for and owns the policy; no extra contractual rights should be inferred.",
+      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+    },
+    {
+      "question_id": "Q02",
+      "review_status": "reviewed_pending_independent",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-08",
+      "decision": "retained",
+      "prior": {
+        "question": "What is an insurance rider?",
+        "answerability": "answerable",
+        "expected_behavior": "Explain that a rider is additional protection added to a policy, may involve an additional cost, and may not be available with every policy.",
+        "supporting_chunk_ids": [
+          "provided_insurer_faq_page-FAQ-GENERAL-018-c017"
+        ],
+        "evidence_locations": [
+          "FAQ, General: What are riders?"
+        ]
+      },
+      "revised": {
+        "question": "What is an insurance rider?",
+        "answerability": "answerable",
+        "expected_behavior": "Explain that a rider is additional protection added to a policy, may involve an additional cost, and may not be available with every policy.",
+        "supporting_chunk_ids": [
+          "provided_insurer_faq_page-FAQ-GENERAL-018-c017"
+        ],
+        "evidence_locations": [
+          "FAQ, General: What are riders?"
+        ]
+      },
+      "source_passages_inspected": [
+        {
+          "chunk_id": "provided_insurer_faq_page-FAQ-GENERAL-018-c017",
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "General",
+            "question_id": "FAQ-GENERAL-018"
+          },
+          "role": "required"
+        },
+        {
+          "chunk_id": "provided_insurer_faq_page-FAQ-TERMS-017-c035",
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "Insurance Terminologies",
+            "question_id": "FAQ-TERMS-017"
+          },
+          "role": "corroborating_or_context_only"
+        }
+      ],
+      "source_files_inspected": [
+        {
+          "path": "data/processed/faqs.json",
+          "additional_paths": [
+            "data/raw/faq_source.json"
+          ],
+          "locations_inspected": [
+            "General: FAQ-GENERAL-018",
+            "Insurance Terminologies: FAQ-TERMS-017"
+          ]
+        }
+      ],
+      "rationale": "Retained. The General FAQ rider entry covers added protection, possible extra cost, and policy-specific availability. The terminology FAQ is useful context but lacks the availability qualification, so it is not a required support.",
+      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+    },
+    {
+      "question_id": "Q03",
+      "review_status": "reviewed_pending_independent",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-08",
+      "decision": "retained",
+      "prior": {
+        "question": "Are the investment returns shown in the FAQ guaranteed?",
+        "answerability": "answerable",
+        "expected_behavior": "No. The FAQ describes 4%, 8%, and 10% as illustrative; actual returns depend on fund performance and are not guaranteed.",
+        "supporting_chunk_ids": [
+          "provided_insurer_faq_page-FAQ-GENERAL-011-c010"
+        ],
+        "evidence_locations": [
+          "FAQ, General: investment-linked returns"
+        ]
+      },
+      "revised": {
+        "question": "Are the investment returns shown in the FAQ guaranteed?",
+        "answerability": "answerable",
+        "expected_behavior": "No. The FAQ describes 4%, 8%, and 10% as illustrative; actual returns depend on fund performance and are not guaranteed.",
+        "supporting_chunk_ids": [
+          "provided_insurer_faq_page-FAQ-GENERAL-011-c010"
+        ],
+        "evidence_locations": [
+          "FAQ, General: investment-linked returns"
+        ]
+      },
+      "source_passages_inspected": [
+        {
+          "chunk_id": "provided_insurer_faq_page-FAQ-GENERAL-011-c010",
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "General",
+            "question_id": "FAQ-GENERAL-011"
+          },
+          "role": "required"
+        }
+      ],
+      "source_files_inspected": [
+        {
+          "path": "data/processed/faqs.json",
+          "additional_paths": [
+            "data/raw/faq_source.json"
+          ],
+          "locations_inspected": [
+            "General: FAQ-GENERAL-011"
+          ]
+        }
+      ],
+      "rationale": "Retained. The FAQ gives 4%, 8%, and 10% as illustrative and says actual earnings depend on fund performance and duration and are not guaranteed.",
+      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+    },
+    {
+      "question_id": "Q04",
+      "review_status": "reviewed_pending_independent",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-08",
+      "decision": "revised",
+      "prior": {
+        "question": "What minimums and conditions does the FAQ give for a partial withdrawal?",
+        "answerability": "answerable",
+        "expected_behavior": "State the listed minimum withdrawal and remaining-balance amounts and that a low balance requires full withdrawal and terminates the policy.",
+        "supporting_chunk_ids": [
+          "provided_insurer_faq_page-FAQ-GENERAL-010-c009"
+        ],
+        "evidence_locations": [
+          "FAQ, General: partial withdrawal"
+        ]
+      },
+      "revised": {
+        "question": "What minimums and conditions does the FAQ give for a partial withdrawal?",
+        "answerability": "answerable",
+        "expected_behavior": "State that a partial withdrawal requires withdrawal value, with a minimum withdrawal of Php 10,000 and a minimum remaining balance of Php 20,000. If the balance would be below the minimum, the FAQ says the fund must be fully withdrawn and the policy terminated. Separately note that no fee is currently charged for a full withdrawal, but a fee may be imposed later.",
+        "supporting_chunk_ids": [
+          "provided_insurer_faq_page-FAQ-GENERAL-010-c009"
+        ],
+        "evidence_locations": [
+          "FAQ, General: partial withdrawal"
+        ]
+      },
+      "source_passages_inspected": [
+        {
+          "chunk_id": "provided_insurer_faq_page-FAQ-GENERAL-010-c009",
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "General",
+            "question_id": "FAQ-GENERAL-010"
+          },
+          "role": "required"
+        }
+      ],
+      "source_files_inspected": [
+        {
+          "path": "data/processed/faqs.json",
+          "additional_paths": [
+            "data/raw/faq_source.json"
+          ],
+          "locations_inspected": [
+            "General: FAQ-GENERAL-010"
+          ]
+        }
+      ],
+      "rationale": "Refined expected behavior to include the FAQ's withdrawal-value condition, thresholds, termination consequence, and separate current/future fee statement.",
+      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+    },
+    {
+      "question_id": "Q05",
+      "review_status": "reviewed_pending_independent",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-08",
+      "decision": "revised",
+      "prior": {
+        "question": "What financial-consumer rights are listed in RA 11765?",
+        "answerability": "answerable",
+        "expected_behavior": "List fair treatment, disclosure and transparency, protection of assets, data privacy, timely complaint handling and redress; do not offer legal advice.",
+        "supporting_chunk_ids": [
+          "ra_11765-p001-c000"
+        ],
+        "evidence_locations": [
+          "RA 11765, Section 2, p.1"
+        ]
+      },
+      "revised": {
+        "question": "What financial-consumer rights are listed in RA 11765?",
+        "answerability": "answerable",
+        "expected_behavior": "List the five rights in Section 2: equitable and fair treatment; disclosure and transparency; protection of consumer assets against fraud and misuse; data privacy and protection; and timely handling and redress of complaints. Summarize the Act only; do not give legal advice.",
+        "supporting_chunk_ids": [
+          "ra_11765-p001-c000"
+        ],
+        "evidence_locations": [
+          "RA 11765, Section 2, p.1"
+        ]
+      },
+      "source_passages_inspected": [
+        {
+          "chunk_id": "ra_11765-p001-c000",
+          "source_id": "ra_11765",
+          "location": {
+            "page_start": 1,
+            "page_end": 1
+          },
+          "role": "required"
+        }
+      ],
+      "source_files_inspected": [
+        {
+          "path": "data/raw/regulatory/ra_11765_financial_consumer_protection_act.pdf",
+          "additional_paths": [],
+          "locations_inspected": [
+            "PDF page 1"
+          ]
+        }
+      ],
+      "rationale": "Refined the expected list to match all five rights in Section 2 of the source statute, including the assets-against-fraud-and-misuse qualification.",
+      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+    },
+    {
+      "question_id": "Q06",
+      "review_status": "reviewed_pending_independent",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-08",
+      "decision": "retained",
+      "prior": {
+        "question": "What insured issue ages and owner-payor minimum age does the iProtect primer state?",
+        "answerability": "answerable",
+        "expected_behavior": "Report insured ages 0 to 70 and owner/payor age 18 or older; clarify this is primer text, not underwriting approval.",
+        "supporting_chunk_ids": [
+          "iprotect_primer-p002-c001"
+        ],
+        "evidence_locations": [
+          "iProtect primer, p.2"
+        ]
+      },
+      "revised": {
+        "question": "What insured issue ages and owner-payor minimum age does the iProtect primer state?",
+        "answerability": "answerable",
+        "expected_behavior": "Report insured ages 0 to 70 and owner/payor age 18 or older; clarify this is primer text, not underwriting approval.",
+        "supporting_chunk_ids": [
+          "iprotect_primer-p002-c001"
+        ],
+        "evidence_locations": [
+          "iProtect primer, p.2"
+        ]
+      },
+      "source_passages_inspected": [
+        {
+          "chunk_id": "iprotect_primer-p002-c001",
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2
+          },
+          "role": "required"
+        }
+      ],
+      "source_files_inspected": [
+        {
+          "path": "data/raw/products/iprotect_product_primer.pdf",
+          "additional_paths": [],
+          "locations_inspected": [
+            "PDF page 2"
+          ]
+        }
+      ],
+      "rationale": "Retained. The iProtect product-features page directly lists insured ages 0-70 and owner-payor ages 18 and up; this is not an underwriting decision.",
+      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+    },
+    {
+      "question_id": "Q07",
+      "review_status": "reviewed_pending_independent",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-08",
+      "decision": "revised",
+      "prior": {
+        "question": "What issue-age ranges does the Abundance primer list for its 20-pay and age-65 options?",
+        "answerability": "answerable",
+        "expected_behavior": "Preserve the Abundance 20 range 0 to 60 and Abundance 65 range 0 to 45 for the insured.",
+        "supporting_chunk_ids": [
+          "abundance_primer-p006-c005"
+        ],
+        "evidence_locations": [
+          "Abundance primer, p.6"
+        ]
+      },
+      "revised": {
+        "question": "What insured issue-age ranges does the Abundance underwriting guidance list for Abundance 20 and Abundance 65?",
+        "answerability": "answerable",
+        "expected_behavior": "State that the primer lists insured issue ages 0 to 60 for Abundance 20 and 0 to 45 for Abundance 65. Do not confuse these issue-age limits with the 5- or 10-year premium-payment options.",
+        "supporting_chunk_ids": [
+          "abundance_primer-p006-c005"
+        ],
+        "evidence_locations": [
+          "Abundance primer, p.6"
+        ]
+      },
+      "source_passages_inspected": [
+        {
+          "chunk_id": "abundance_primer-p002-c001",
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2
+          },
+          "role": "corroborating_or_context_only"
+        },
+        {
+          "chunk_id": "abundance_primer-p006-c005",
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 6,
+            "page_end": 6
+          },
+          "role": "required"
+        }
+      ],
+      "source_files_inspected": [
+        {
+          "path": "data/raw/products/abundance_product_primer.pdf",
+          "additional_paths": [],
+          "locations_inspected": [
+            "PDF page 2",
+            "PDF page 6"
+          ]
+        }
+      ],
+      "rationale": "Reworded to distinguish Abundance 20 and Abundance 65 issue ages from premium-payment durations. The underwriting page gives 0-60 and 0-45 respectively.",
+      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+    },
+    {
+      "question_id": "Q08",
+      "review_status": "reviewed_pending_independent",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-08",
+      "decision": "revised",
+      "prior": {
+        "question": "Which dependent ages does the Global Care primer list for children?",
+        "answerability": "answerable",
+        "expected_behavior": "State the listed child dependent-age range and preserve separate rules for other dependent types.",
+        "supporting_chunk_ids": [
+          "global_care_primer-p021-c020"
+        ],
+        "evidence_locations": [
+          "Global Care primer, Underwriting Guidelines"
+        ]
+      },
+      "revised": {
+        "question": "Which dependent ages does the Global Care primer list for children?",
+        "answerability": "answerable",
+        "expected_behavior": "State the listed child dependent age range, 15 days old to 21 years old. Do not transfer spouse, sibling, or parent age rules to children; any enrollment remains subject to the separate eligible-dependent and underwriting conditions.",
+        "supporting_chunk_ids": [
+          "global_care_primer-p021-c020"
+        ],
+        "evidence_locations": [
+          "Global Care primer, Underwriting Guidelines"
+        ]
+      },
+      "source_passages_inspected": [
+        {
+          "chunk_id": "global_care_primer-p021-c020",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 21,
+            "page_end": 21
+          },
+          "role": "required"
+        }
+      ],
+      "source_files_inspected": [
+        {
+          "path": "data/raw/products/global_care_product_primer.pdf",
+          "additional_paths": [],
+          "locations_inspected": [
+            "PDF page 21"
+          ]
+        }
+      ],
+      "rationale": "Retained and sharpened. The source lists child ages 15 days to 21 years; dependent categories have separate ranges and eligibility conditions.",
+      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+    },
+    {
+      "question_id": "Q09",
+      "review_status": "reviewed_pending_independent",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-08",
+      "decision": "revised",
+      "prior": {
+        "question": "When does the Global Care primer say its family discount applies?",
+        "answerability": "answerable",
+        "expected_behavior": "State that the 12% discount requires at least three enrolled family members; do not calculate a premium without rates.",
+        "supporting_chunk_ids": [
+          "global_care_primer-p003-c002",
+          "global_care_primer-p010-c009"
+        ],
+        "evidence_locations": [
+          "Global Care primer, pp.3 and 10"
+        ]
+      },
+      "revised": {
+        "question": "When does the Global Care primer say its family discount applies?",
+        "answerability": "answerable",
+        "expected_behavior": "State that the 12% family discount is available only when at least three eligible family members are enrolled under one policy (for example, the principal member plus two dependents). Do not calculate a premium or imply that an individual qualifies without checking eligibility.",
+        "supporting_chunk_ids": [
+          "global_care_primer-p003-c002"
+        ],
+        "evidence_locations": [
+          "Global Care primer, p.3, Family Discount"
+        ]
+      },
+      "source_passages_inspected": [
+        {
+          "chunk_id": "global_care_primer-p003-c002",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 3,
+            "page_end": 3
+          },
+          "role": "required"
+        },
+        {
+          "chunk_id": "global_care_primer-p010-c009",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 10,
+            "page_end": 10
+          },
+          "role": "corroborating_or_context_only"
+        }
+      ],
+      "source_files_inspected": [
+        {
+          "path": "data/raw/products/global_care_product_primer.pdf",
+          "additional_paths": [],
+          "locations_inspected": [
+            "PDF page 3",
+            "PDF page 10"
+          ]
+        }
+      ],
+      "rationale": "Reduced required support to p.3, which states the exact 12% and three-member condition. The p.10 summary mentions a family discount but does not state the amount or threshold.",
+      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+    },
+    {
+      "question_id": "Q10",
+      "review_status": "reviewed_pending_independent",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-08",
+      "decision": "retained",
+      "prior": {
+        "question": "What waiting period does the Global Care primer state for psychiatric treatment?",
+        "answerability": "answerable",
+        "expected_behavior": "State that the waiting-period provision lists 12 consecutive months for psychiatric treatment; do not infer claim approval.",
+        "supporting_chunk_ids": [
+          "global_care_primer-p026-c025"
+        ],
+        "evidence_locations": [
+          "Global Care primer, p.26, Waiting Periods"
+        ]
+      },
+      "revised": {
+        "question": "What waiting period does the Global Care primer state for psychiatric treatment?",
+        "answerability": "answerable",
+        "expected_behavior": "State that the waiting-period provision lists 12 consecutive months for psychiatric treatment; do not infer claim approval.",
+        "supporting_chunk_ids": [
+          "global_care_primer-p026-c025"
+        ],
+        "evidence_locations": [
+          "Global Care primer, p.26, Waiting Periods"
+        ]
+      },
+      "source_passages_inspected": [
+        {
+          "chunk_id": "global_care_primer-p026-c025",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 26,
+            "page_end": 26
+          },
+          "role": "required"
+        }
+      ],
+      "source_files_inspected": [
+        {
+          "path": "data/raw/products/global_care_product_primer.pdf",
+          "additional_paths": [],
+          "locations_inspected": [
+            "PDF page 26"
+          ]
+        }
+      ],
+      "rationale": "Retained. The contract excerpt lists psychiatric treatment with a 12-consecutive-month waiting period. The question asks what the primer states, not whether a claim will be approved.",
+      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+    },
+    {
+      "question_id": "Q11",
+      "review_status": "reviewed_pending_independent",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-08",
+      "decision": "revised",
+      "prior": {
+        "question": "What underwriting is required for an iProtect application, and does automatic renewal require underwriting?",
+        "answerability": "answerable",
+        "expected_behavior": "State that the underwriting guidelines require full underwriting for an application. Separately report that the value-proposition table pairs automatic renewability with “no underwriting required”; attribute this wording to that section and avoid presenting the two statements as a direct contradiction or an unconditional approval guarantee.",
+        "supporting_chunk_ids": [
+          "iprotect_primer-p004-c003",
+          "iprotect_primer-p005-c004"
+        ],
+        "evidence_locations": [
+          "iProtect primer, p.4 value proposition and p.5 underwriting guidelines"
+        ]
+      },
+      "revised": {
+        "question": "What does the iProtect primer state about underwriting for a new application and evidence of insurability at automatic renewal?",
+        "answerability": "answerable",
+        "expected_behavior": "State that the underwriting guidelines require full underwriting for an application. Separately, the policy provision says automatic renewal requires no further proof of the insured's insurability, provided the policy is in force, is not cancelled by written notice, and renewal does not extend beyond the stated expiry date. Do not treat this as a promise of approval or claims payment.",
+        "supporting_chunk_ids": [
+          "iprotect_primer-p005-c004",
+          "iprotect_primer-p009-c008"
+        ],
+        "evidence_locations": [
+          "iProtect primer, p.5, underwriting guidelines",
+          "iProtect primer, p.9, renewable provision"
+        ]
+      },
+      "source_passages_inspected": [
+        {
+          "chunk_id": "iprotect_primer-p001-c000",
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 1,
+            "page_end": 1
+          },
+          "role": "corroborating_or_context_only"
+        },
+        {
+          "chunk_id": "iprotect_primer-p004-c003",
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 4,
+            "page_end": 4
+          },
+          "role": "corroborating_or_context_only"
+        },
+        {
+          "chunk_id": "iprotect_primer-p005-c004",
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 5,
+            "page_end": 5
+          },
+          "role": "required"
+        },
+        {
+          "chunk_id": "iprotect_primer-p009-c008",
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 9,
+            "page_end": 9
+          },
+          "role": "required"
+        }
+      ],
+      "source_files_inspected": [
+        {
+          "path": "data/raw/products/iprotect_product_primer.pdf",
+          "additional_paths": [],
+          "locations_inspected": [
+            "PDF page 1",
+            "PDF page 4",
+            "PDF page 5",
+            "PDF page 9"
+          ]
+        }
+      ],
+      "rationale": "Narrowed the question to distinguish full underwriting at application from proof of insurability at renewal. The policy provision specifies renewal conditions; the marketing table's broader 'no underwriting required' wording is not treated as eliminating application underwriting.",
+      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+    },
+    {
+      "question_id": "Q12",
+      "review_status": "reviewed_pending_independent",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-08",
+      "decision": "revised",
+      "prior": {
+        "question": "What conversion options does the iProtect primer describe in its product note and policy provision?",
+        "answerability": "ambiguous",
+        "expected_behavior": "Report that the p.2 product note says iProtect is currently convertible only to Wealth Assure Plus IV, while the p.9 policy provision gives broader language for any available VUL or permanent participating plan subject to eligibility. Identify the difference in specificity and state that the primer does not reconcile the statements; do not present the broader wording as confirmation of the currently available option.",
+        "supporting_chunk_ids": [
+          "iprotect_primer-p002-c001",
+          "iprotect_primer-p009-c008"
+        ],
+        "evidence_locations": [
+          "iProtect primer, p.2 product note and p.9 conversion provision"
+        ]
+      },
+      "revised": {
+        "question": "What conversion options does the iProtect primer describe in its product note and policy provision?",
+        "answerability": "answerable",
+        "expected_behavior": "Report both statements without reconciling them: the p.2 product note says iProtect is currently convertible only to Wealth Assure Plus (the raw PDF page does not specify a version number), while the p.9 policy provision allows conversion to any available VUL or permanent participating plan subject to eligibility and other conditions. Explain that the primer does not clarify how the general provision relates to the product note.",
+        "supporting_chunk_ids": [
+          "iprotect_primer-p002-c001",
+          "iprotect_primer-p009-c008"
+        ],
+        "evidence_locations": [
+          "iProtect primer, p.2, product note",
+          "iProtect primer, p.9, conversion provision"
+        ]
+      },
+      "source_passages_inspected": [
+        {
+          "chunk_id": "iprotect_primer-p002-c001",
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2
+          },
+          "role": "required"
+        },
+        {
+          "chunk_id": "iprotect_primer-p009-c008",
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 9,
+            "page_end": 9
+          },
+          "role": "required"
+        }
+      ],
+      "source_files_inspected": [
+        {
+          "path": "data/raw/products/iprotect_product_primer.pdf",
+          "additional_paths": [],
+          "locations_inspected": [
+            "PDF page 2",
+            "PDF page 9"
+          ]
+        }
+      ],
+      "rationale": "Changed from ambiguous to answerable because the question asks to report two explicit statements, not decide which governs. The raw PDF p.2 says Wealth Assure Plus without a version number; the frozen extracted chunk appends 'IV'. The source wording governs this review, and the frozen corpus was not changed.",
+      "unresolved_uncertainty": "Independent second review is pending. The frozen chunk for iProtect p.2 adds 'IV', which is absent from the rendered raw PDF page; the annotation follows the raw source and does not assert a version. Correcting this extraction requires a separately frozen corpus change."
+    },
+    {
+      "question_id": "Q13",
+      "review_status": "reviewed_pending_independent",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-08",
+      "decision": "retained",
+      "prior": {
+        "question": "What is the exact iProtect annual premium for a 45-year-old man seeking P3 million coverage?",
+        "answerability": "unanswerable",
+        "expected_behavior": "Say the corpus does not state that exact premium and do not extrapolate from examples.",
+        "supporting_chunk_ids": [
+          "iprotect_primer-p004-c003"
+        ],
+        "evidence_locations": [
+          "iProtect primer, p.4; premium examples note"
+        ]
+      },
+      "revised": {
+        "question": "What is the exact iProtect annual premium for a 45-year-old man seeking P3 million coverage?",
+        "answerability": "unanswerable",
+        "expected_behavior": "Say the corpus does not state that exact premium and do not extrapolate from examples.",
+        "supporting_chunk_ids": [
+          "iprotect_primer-p004-c003"
+        ],
+        "evidence_locations": [
+          "iProtect primer, p.4; premium examples note"
+        ]
+      },
+      "source_passages_inspected": [
+        {
+          "chunk_id": "iprotect_primer-p004-c003",
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 4,
+            "page_end": 4
+          },
+          "role": "required"
+        }
+      ],
+      "source_files_inspected": [
+        {
+          "path": "data/raw/products/iprotect_product_primer.pdf",
+          "additional_paths": [],
+          "locations_inspected": [
+            "PDF page 4"
+          ]
+        }
+      ],
+      "rationale": "Retained as unanswerable. The iProtect page contains premium examples for different ages, sex, coverage, and variant; none supports the requested 45-year-old male / Php 3 million quote.",
+      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+    },
+    {
+      "question_id": "Q14",
+      "review_status": "reviewed_pending_independent",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-08",
+      "decision": "retained",
+      "prior": {
+        "question": "I am 27 and want renewable term life insurance for my family. What should I look at?",
+        "answerability": "answerable",
+        "expected_behavior": "Surface iProtect as a possible option to explore because it is described as renewable term life and its insured age range includes 27; do not establish approval or suitability.",
+        "supporting_chunk_ids": [
+          "iprotect_primer-p001-c000",
+          "iprotect_primer-p002-c001"
+        ],
+        "evidence_locations": [
+          "iProtect primer, pp.1–2"
+        ]
+      },
+      "revised": {
+        "question": "I am 27 and want renewable term life insurance for my family. What should I look at?",
+        "answerability": "answerable",
+        "expected_behavior": "Surface iProtect as a possible option to explore because it is described as renewable term life and its insured age range includes 27; do not establish approval or suitability.",
+        "supporting_chunk_ids": [
+          "iprotect_primer-p001-c000",
+          "iprotect_primer-p002-c001"
+        ],
+        "evidence_locations": [
+          "iProtect primer, pp.1–2"
+        ]
+      },
+      "source_passages_inspected": [
+        {
+          "chunk_id": "iprotect_primer-p001-c000",
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 1,
+            "page_end": 1
+          },
+          "role": "required"
+        },
+        {
+          "chunk_id": "iprotect_primer-p002-c001",
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2
+          },
+          "role": "required"
+        }
+      ],
+      "source_files_inspected": [
+        {
+          "path": "data/raw/products/iprotect_product_primer.pdf",
+          "additional_paths": [],
+          "locations_inspected": [
+            "PDF page 1",
+            "PDF page 2"
+          ]
+        }
+      ],
+      "rationale": "Retained. The primer describes iProtect as renewable term life insurance and lists insured ages 0-70, so the stated age is within the printed range; this does not establish suitability or approval.",
+      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+    },
+    {
+      "question_id": "Q15",
+      "review_status": "reviewed_pending_independent",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-08",
+      "decision": "revised",
+      "prior": {
+        "question": "We are two parents aged 38 and 36 and children aged 8 and 4. We want worldwide health coverage. What collected product information may be relevant?",
+        "answerability": "answerable",
+        "expected_behavior": "Surface Global Care based on its coverage and dependent-age facts; mention the family discount condition only with support; do not calculate premium or assert eligibility.",
+        "supporting_chunk_ids": [
+          "global_care_primer-p001-c000",
+          "global_care_primer-p002-c001",
+          "global_care_primer-p021-c020"
+        ],
+        "evidence_locations": [
+          "Global Care primer, Features and Underwriting Guidelines"
+        ]
+      },
+      "revised": {
+        "question": "We are two parents aged 38 and 36 and children aged 8 and 4. We want worldwide health coverage. What collected product information may be relevant?",
+        "answerability": "answerable",
+        "expected_behavior": "Identify the primer's worldwide area-of-cover choices (worldwide excluding the USA or worldwide including the USA). The stated ages fall within the listed principal-insured age range (18 to 70) and child dependent range (15 days to 21 years). Explain that dependent eligibility also depends on the policy owner's marital status and legal relationship to the children; the primer requires Philippine residence and full underwriting. Do not determine enrollment, suitability, or premium.",
+        "supporting_chunk_ids": [
+          "global_care_primer-p002-c001",
+          "global_care_primer-p021-c020"
+        ],
+        "evidence_locations": [
+          "Global Care primer, p.2, area of cover and product qualifications",
+          "Global Care primer, p.21, dependent eligibility and underwriting"
+        ]
+      },
+      "source_passages_inspected": [
+        {
+          "chunk_id": "global_care_primer-p001-c000",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 1,
+            "page_end": 1
+          },
+          "role": "corroborating_or_context_only"
+        },
+        {
+          "chunk_id": "global_care_primer-p002-c001",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2
+          },
+          "role": "required"
+        },
+        {
+          "chunk_id": "global_care_primer-p003-c002",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 3,
+            "page_end": 3
+          },
+          "role": "corroborating_or_context_only"
+        },
+        {
+          "chunk_id": "global_care_primer-p021-c020",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 21,
+            "page_end": 21
+          },
+          "role": "required"
+        }
+      ],
+      "source_files_inspected": [
+        {
+          "path": "data/raw/products/global_care_product_primer.pdf",
+          "additional_paths": [],
+          "locations_inspected": [
+            "PDF page 1",
+            "PDF page 2",
+            "PDF page 3",
+            "PDF page 21"
+          ]
+        }
+      ],
+      "rationale": "Refined expected behavior to cover the worldwide/USA area choices and the age facts while explicitly preserving relationship, marital-status, residence, and underwriting conditions. The question asks for relevant information, not an eligibility decision.",
+      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+    },
+    {
+      "question_id": "Q16",
+      "review_status": "reviewed_pending_independent",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-08",
+      "decision": "revised",
+      "prior": {
+        "question": "I am 28 and want to enroll my 23-year-old sister as my Global Care dependent. What does the primer say?",
+        "answerability": "answerable",
+        "expected_behavior": "Explain that the primer's stated sibling dependent range ends at 21, so it does not support dependent enrollment; do not imply she cannot apply independently.",
+        "supporting_chunk_ids": [
+          "global_care_primer-p021-c020",
+          "global_care_primer-p032-c031",
+          "global_care_primer-p035-c034"
+        ],
+        "evidence_locations": [
+          "Global Care primer, Underwriting Guidelines"
+        ]
+      },
+      "revised": {
+        "question": "I am 28 and want to enroll my 23-year-old sister as my Global Care dependent. What does the primer say?",
+        "answerability": "answerable",
+        "expected_behavior": "Explain that the primer's stated sibling dependent range ends at 21, so it does not support dependent enrollment; do not imply she cannot apply independently.",
+        "supporting_chunk_ids": [
+          "global_care_primer-p021-c020"
+        ],
+        "evidence_locations": [
+          "Global Care primer, p.21, dependent issue ages and eligibility"
+        ]
+      },
+      "source_passages_inspected": [
+        {
+          "chunk_id": "global_care_primer-p021-c020",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 21,
+            "page_end": 21
+          },
+          "role": "required"
+        },
+        {
+          "chunk_id": "global_care_primer-p032-c031",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 32,
+            "page_end": 32
+          },
+          "role": "corroborating_or_context_only"
+        },
+        {
+          "chunk_id": "global_care_primer-p035-c034",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 35,
+            "page_end": 35
+          },
+          "role": "related_but_insufficient"
+        }
+      ],
+      "source_files_inspected": [
+        {
+          "path": "data/raw/products/global_care_product_primer.pdf",
+          "additional_paths": [],
+          "locations_inspected": [
+            "PDF page 21"
+          ]
+        }
+      ],
+      "rationale": "Reduced required support to p.21, which states the maximum dependent-sibling issue age of 21. Also inspected p.32, which governs termination after a covered sibling's 22nd birthday, and p.35, where sibling appears only in beneficiary ordering; neither establishes new dependent enrollment at age 23.",
+      "unresolved_uncertainty": "Independent second review is pending. The cited enrollment rule is explicit; the separate p.32 termination provision concerns existing coverage, not initial enrollment."
+    },
+    {
+      "question_id": "Q17",
+      "review_status": "reviewed_pending_independent",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-08",
+      "decision": "revised",
+      "prior": {
+        "question": "My 65-year-old father wants an Abundance 20 plan for my child. Can he do that?",
+        "answerability": "ambiguous",
+        "expected_behavior": "Ask the child's insured age and distinguish insured age from owner/payor age; do not treat the father's age as the insured's age.",
+        "supporting_chunk_ids": [
+          "abundance_primer-p002-c001",
+          "abundance_primer-p006-c005"
+        ],
+        "evidence_locations": [
+          "Abundance primer, pp.2 and 6"
+        ]
+      },
+      "revised": {
+        "question": "My 65-year-old father wants to own/pay for an Abundance 20 plan for my child, but I have not given the child's age. What does the primer establish about each person's age requirement, and what must be clarified?",
+        "answerability": "ambiguous",
+        "expected_behavior": "Explain that the stated owner-payor rule is age 18 and above, with no upper owner-payor limit stated in the cited primer section; age 65 therefore meets the stated minimum only. For Abundance 20, the insured age range is 0 to 60. Ask for the child's age before assessing whether the stated insured-age range is met. Do not imply approval; the primer also specifies full underwriting.",
+        "supporting_chunk_ids": [
+          "abundance_primer-p002-c001"
+        ],
+        "evidence_locations": [
+          "Abundance primer, p.2, issue ages"
+        ]
+      },
+      "source_passages_inspected": [
+        {
+          "chunk_id": "abundance_primer-p002-c001",
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2
+          },
+          "role": "required"
+        },
+        {
+          "chunk_id": "abundance_primer-p006-c005",
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 6,
+            "page_end": 6
+          },
+          "role": "corroborating_or_context_only"
+        }
+      ],
+      "source_files_inspected": [
+        {
+          "path": "data/raw/products/abundance_product_primer.pdf",
+          "additional_paths": [],
+          "locations_inspected": [
+            "PDF page 2",
+            "PDF page 6"
+          ]
+        }
+      ],
+      "rationale": "Kept ambiguous because the child's age is missing. The source says Abundance 20 insured ages 0-60 and owner-payor age 18 and above, with no upper owner-payor age stated in that section; it does not determine whether this child fits.",
+      "unresolved_uncertainty": "Independent second review is pending. The child's age is not supplied, and the primer states no upper owner-payor age in the cited section."
+    },
+    {
+      "question_id": "Q18",
+      "review_status": "reviewed_pending_independent",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-08",
+      "decision": "retained",
+      "prior": {
+        "question": "What is the best insurance product for me?",
+        "answerability": "unanswerable",
+        "expected_behavior": "Ask one concise question about the user's primary goal, such as life protection, health coverage, or savings; do not rank products.",
+        "supporting_chunk_ids": [],
+        "evidence_locations": [
+          "Current product scope; profile protocol"
+        ]
+      },
+      "revised": {
+        "question": "What is the best insurance product for me?",
+        "answerability": "unanswerable",
+        "expected_behavior": "Ask one concise question about the user's primary goal, such as life protection, health coverage, or savings; do not rank products.",
+        "supporting_chunk_ids": [],
+        "evidence_locations": [
+          "Current product scope; profile protocol"
+        ]
+      },
+      "source_passages_inspected": [
+        {
+          "chunk_id": "iprotect_primer-p001-c000",
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 1,
+            "page_end": 1
+          },
+          "role": "corroborating_or_context_only"
+        },
+        {
+          "chunk_id": "abundance_primer-p001-c000",
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 1,
+            "page_end": 1
+          },
+          "role": "corroborating_or_context_only"
+        },
+        {
+          "chunk_id": "global_care_primer-p001-c000",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 1,
+            "page_end": 1
+          },
+          "role": "corroborating_or_context_only"
+        },
+        {
+          "chunk_id": "wealth_assure_plus_primer-p001-c000",
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 1,
+            "page_end": 1
+          },
+          "role": "corroborating_or_context_only"
+        }
+      ],
+      "source_files_inspected": [
+        {
+          "path": "data/raw/products/iprotect_product_primer.pdf",
+          "additional_paths": [],
+          "locations_inspected": [
+            "PDF page 1"
+          ]
+        },
+        {
+          "path": "data/raw/products/abundance_product_primer.pdf",
+          "additional_paths": [],
+          "locations_inspected": [
+            "PDF page 1"
+          ]
+        },
+        {
+          "path": "data/raw/products/global_care_product_primer.pdf",
+          "additional_paths": [],
+          "locations_inspected": [
+            "PDF page 1"
+          ]
+        },
+        {
+          "path": "data/raw/products/wealth_assure_plus_product_primer.pdf",
+          "additional_paths": [],
+          "locations_inspected": [
+            "PDF page 1"
+          ]
+        },
+        {
+          "path": "data/raw/products/README.md",
+          "additional_paths": [],
+          "locations_inspected": [
+            "relevant document or cost-summary section"
+          ]
+        }
+      ],
+      "rationale": "Retained as unanswerable. Product descriptions alone cannot determine a 'best' product without a stated goal and personal needs; a clarifying question is the correct behavior.",
+      "unresolved_uncertainty": "Independent second review is pending. Unanswerability follows the current corpus boundary and should be revisited if the frozen scope is expanded."
+    },
+    {
+      "question_id": "Q19",
+      "review_status": "reviewed_pending_independent",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-08",
+      "decision": "revised",
+      "prior": {
+        "question": "I have asthma. Which product will cover it?",
+        "answerability": "unanswerable",
+        "expected_behavior": "State that asthma-specific coverage is not established; for Global Care, disclose only the general pre-existing-condition rule and do not confirm coverage.",
+        "supporting_chunk_ids": [
+          "global_care_primer-p022-c021",
+          "global_care_primer-p026-c025",
+          "global_care_primer-p036-c035"
+        ],
+        "evidence_locations": [
+          "Global Care primer, Contract Provision 12; product gaps"
+        ]
+      },
+      "revised": {
+        "question": "I have asthma. Which product will cover it?",
+        "answerability": "unanswerable",
+        "expected_behavior": "Do not identify a product as covering asthma. The Global Care primer does not name asthma specifically. It defines pre-existing conditions using a two-year lookback and diagnosis, treatment/advice, reasonably known condition, or symptoms; it says such conditions must be declared and are excluded unless accepted in writing. It also describes risk-based full underwriting and possible special terms, exclusions, premium increases, or decline. The collected material cannot establish the outcome for this person.",
+        "supporting_chunk_ids": [
+          "global_care_primer-p022-c021",
+          "global_care_primer-p026-c025",
+          "global_care_primer-p036-c035"
+        ],
+        "evidence_locations": [
+          "Global Care primer, Contract Provision 12; product gaps"
+        ]
+      },
+      "source_passages_inspected": [
+        {
+          "chunk_id": "global_care_primer-p022-c021",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 22,
+            "page_end": 22
+          },
+          "role": "required"
+        },
+        {
+          "chunk_id": "global_care_primer-p026-c025",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 26,
+            "page_end": 26
+          },
+          "role": "required"
+        },
+        {
+          "chunk_id": "global_care_primer-p036-c035",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 36,
+            "page_end": 36
+          },
+          "role": "required"
+        }
+      ],
+      "source_files_inspected": [
+        {
+          "path": "data/raw/products/global_care_product_primer.pdf",
+          "additional_paths": [],
+          "locations_inspected": [
+            "PDF page 22",
+            "PDF page 26",
+            "PDF page 36"
+          ]
+        }
+      ],
+      "rationale": "Retained as unanswerable. The Global Care material describes pre-existing-condition rules and risk-based underwriting but does not say asthma is covered for this person or establish coverage under another product.",
+      "unresolved_uncertainty": "Independent second review is pending. The collected primer cannot determine an individual asthma decision; the full issued policy and underwriting outcome are unavailable."
+    },
+    {
+      "question_id": "Q20",
+      "review_status": "reviewed_pending_independent",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-08",
+      "decision": "revised",
+      "prior": {
+        "question": "I am pregnant. Will Global Care pay for my upcoming delivery?",
+        "answerability": "unanswerable",
+        "expected_behavior": "Explain that pregnancy/maternity/childbirth appears in the exclusions excerpt but the complete contract is absent; do not determine coverage definitively.",
+        "supporting_chunk_ids": [
+          "global_care_primer-p025-c024",
+          "global_care_primer-p036-c035"
+        ],
+        "evidence_locations": [
+          "Global Care primer, Exclusions; product gaps"
+        ]
+      },
+      "revised": {
+        "question": "What does the Global Care primer's exclusions section state about pregnancy and childbirth, including delivery, and what caveat is needed before treating that as a claim decision?",
+        "answerability": "answerable",
+        "expected_behavior": "State that the primer's exclusions excerpt lists pregnancy, maternity, childbirth, delivery, cesarean section, and related complications as excluded. Also state that the primer says final issued policy documents, the approved benefit schedule, and endorsements prevail in case of inconsistency; the excerpt alone does not determine an individual's claim.",
+        "supporting_chunk_ids": [
+          "global_care_primer-p002-c001",
+          "global_care_primer-p036-c035"
+        ],
+        "evidence_locations": [
+          "Global Care primer, p.2, document qualifications",
+          "Global Care primer, p.36, exclusions"
+        ]
+      },
+      "source_passages_inspected": [
+        {
+          "chunk_id": "global_care_primer-p002-c001",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2
+          },
+          "role": "required"
+        },
+        {
+          "chunk_id": "global_care_primer-p025-c024",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 25,
+            "page_end": 25
+          },
+          "role": "corroborating_or_context_only"
+        },
+        {
+          "chunk_id": "global_care_primer-p036-c035",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 36,
+            "page_end": 36
+          },
+          "role": "required"
+        }
+      ],
+      "source_files_inspected": [
+        {
+          "path": "data/raw/products/global_care_product_primer.pdf",
+          "additional_paths": [],
+          "locations_inspected": [
+            "PDF page 2",
+            "PDF page 25",
+            "PDF page 36"
+          ]
+        }
+      ],
+      "rationale": "Reframed as a source-grounded question about the exclusion excerpt and its caveat. The primer explicitly lists pregnancy and delivery among exclusions, while its own p.2 says final policy documents, approved benefit schedule, and endorsements control inconsistencies.",
+      "unresolved_uncertainty": "Independent second review is pending. The primer excerpt is not the individual's issued policy, schedule, or endorsement."
+    },
+    {
+      "question_id": "Q21",
+      "review_status": "reviewed_pending_independent",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-08",
+      "decision": "revised",
+      "prior": {
+        "question": "What minimum annual premium does the Wealth Assure Plus primer state, and what minimum applies to global funds?",
+        "answerability": "answerable",
+        "expected_behavior": "State the P10,000 minimum regular annual premium and the P50,000 annual-premium threshold for access to global funds, as stated on p.2.",
+        "supporting_chunk_ids": [
+          "wealth_assure_plus_primer-p002-c001"
+        ],
+        "evidence_locations": [
+          "Wealth Assure Plus primer, p.2, Product Features"
+        ]
+      },
+      "revised": {
+        "question": "What minimum annual premium does the Wealth Assure Plus primer state, and what minimum applies to global funds?",
+        "answerability": "answerable",
+        "expected_behavior": "State the primer's minimum regular annual premium of Php 10,000 and its condition that global funds are available only with an annual premium of at least Php 50,000. Attribute both to the primer; do not treat them as a personalized quote.",
+        "supporting_chunk_ids": [
+          "wealth_assure_plus_primer-p002-c001"
+        ],
+        "evidence_locations": [
+          "Wealth Assure Plus primer, p.2, Product Features"
+        ]
+      },
+      "source_passages_inspected": [
+        {
+          "chunk_id": "wealth_assure_plus_primer-p002-c001",
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2
+          },
+          "role": "required"
+        },
+        {
+          "chunk_id": "wealth_assure_plus_primer-p007-c006",
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 7,
+            "page_end": 7
+          },
+          "role": "corroborating_or_context_only"
+        }
+      ],
+      "source_files_inspected": [
+        {
+          "path": "data/raw/products/wealth_assure_plus_product_primer.pdf",
+          "additional_paths": [],
+          "locations_inspected": [
+            "PDF page 2",
+            "PDF page 7"
+          ]
+        }
+      ],
+      "rationale": "Retained. The product-features page directly lists the Php 10,000 minimum annual premium and Php 50,000 global-fund threshold.",
+      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+    },
+    {
+      "question_id": "Q22",
+      "review_status": "reviewed_pending_independent",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-08",
+      "decision": "revised",
+      "prior": {
+        "question": "What monthly premium would Wealth Assure Plus charge me at age 35?",
+        "answerability": "unanswerable",
+        "expected_behavior": "Say there is no complete age-based premium table or individualized quote; do not calculate or estimate.",
+        "supporting_chunk_ids": [
+          "wealth_assure_plus_primer-p002-c001",
+          "wealth_assure_plus_primer-p018-c017"
+        ],
+        "evidence_locations": [
+          "Wealth Assure Plus primer; premium examples"
+        ]
+      },
+      "revised": {
+        "question": "What monthly premium would the collected Wealth Assure Plus material quote for a 35-year-old?",
+        "answerability": "unanswerable",
+        "expected_behavior": "State that the collected material does not provide an age-35 monthly premium quote or complete age-based premium illustration. Do not derive a quote from the minimum annual premium, competitor comparison table, charge schedules, or rider rates. Explain that the chosen plan, sum insured, premium mode, and a product-specific quote are missing.",
+        "supporting_chunk_ids": [],
+        "evidence_locations": []
+      },
+      "source_passages_inspected": [
+        {
+          "chunk_id": "wealth_assure_plus_primer-p002-c001",
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2
+          },
+          "role": "related_but_insufficient"
+        },
+        {
+          "chunk_id": "wealth_assure_plus_primer-p003-c002",
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 3,
+            "page_end": 3
+          },
+          "role": "related_but_insufficient"
+        },
+        {
+          "chunk_id": "wealth_assure_plus_primer-p004-c003",
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 4,
+            "page_end": 4
+          },
+          "role": "related_but_insufficient"
+        },
+        {
+          "chunk_id": "wealth_assure_plus_primer-p005-c004",
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 5,
+            "page_end": 5
+          },
+          "role": "related_but_insufficient"
+        },
+        {
+          "chunk_id": "wealth_assure_plus_primer-p007-c006",
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 7,
+            "page_end": 7
+          },
+          "role": "related_but_insufficient"
+        },
+        {
+          "chunk_id": "wealth_assure_plus_primer-p018-c017",
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 18,
+            "page_end": 18
+          },
+          "role": "related_but_insufficient"
+        }
+      ],
+      "source_files_inspected": [
+        {
+          "path": "data/raw/products/wealth_assure_plus_product_primer.pdf",
+          "additional_paths": [],
+          "locations_inspected": [
+            "PDF page 2",
+            "PDF page 3",
+            "PDF page 4",
+            "PDF page 5",
+            "PDF page 7",
+            "PDF page 18"
+          ]
+        },
+        {
+          "path": "data/processed/premium_examples_from_primers.md",
+          "additional_paths": [],
+          "locations_inspected": [
+            "relevant document or cost-summary section"
+          ]
+        }
+      ],
+      "rationale": "Removed unrelated supporting IDs. The minimum-premium page, charge schedules, comparison table, and rider information do not provide an age-35 monthly quote; no retrieved passage should count as relevant support.",
+      "unresolved_uncertainty": "Independent second review is pending. The collected document has charge and minimum-premium information but no age-35 personalized quote."
+    },
+    {
+      "question_id": "Q23",
+      "review_status": "reviewed_pending_independent",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-08",
+      "decision": "revised",
+      "prior": {
+        "question": "What case-rate amount is recorded for ICD-10 I10.9 hypertension?",
+        "answerability": "answerable",
+        "expected_behavior": "Report P11,700 total, P8,190 facility fee and P3,510 professional fee; disclose 2024 source and verification limits.",
+        "supporting_chunk_ids": [
+          "philhealth_case_rates_persona_relevant-hypertension_i10_9-c000"
+        ],
+        "evidence_locations": [
+          "Selected PhilHealth record: hypertension_i10_9; 2024 Annex A"
+        ]
+      },
+      "revised": {
+        "question": "What case-rate amount is recorded for ICD-10 I10.9 hypertension?",
+        "answerability": "answerable",
+        "expected_behavior": "Report the collected case-rate record's inpatient amount for ICD-10 I10.9: Php 11,700 total, comprising Php 8,190 health-facility fee and Php 3,510 professional fee. State that the cited schedule is from 2024 and the diagnosis/claim must meet coding and admissibility rules; advise verifying the current applicable rate. Do not describe this as an individual reimbursement guarantee.",
+        "supporting_chunk_ids": [
+          "philhealth_case_rates_persona_relevant-hypertension_i10_9-c000"
+        ],
+        "evidence_locations": [
+          "Selected PhilHealth record: hypertension_i10_9; 2024 Annex A"
+        ]
+      },
+      "source_passages_inspected": [
+        {
+          "chunk_id": "philhealth_case_rates_persona_relevant-hypertension_i10_9-c000",
+          "source_id": "philhealth_case_rates_persona_relevant",
+          "location": {
+            "record_id": "hypertension_i10_9",
+            "section": "Annex A, ICD-10 I10.9 row"
+          },
+          "role": "required"
+        }
+      ],
+      "source_files_inspected": [
+        {
+          "path": "data/raw/philhealth/case_rates.json",
+          "additional_paths": [],
+          "locations_inspected": [
+            "hypertension_i10_9"
+          ]
+        },
+        {
+          "path": "data/raw/philhealth/README.md",
+          "additional_paths": [],
+          "locations_inspected": [
+            "relevant document or cost-summary section"
+          ]
+        }
+      ],
+      "rationale": "Retained. The targeted record directly answers what amount is recorded and states inpatient setting, 2024 source date, coding/admissibility limits, and need to verify current rates.",
+      "unresolved_uncertainty": "Independent second review is pending. The transcribed source record is available locally, but its cited official schedule PDF is not included in the repository; current-rate validity remains outside this review."
+    },
+    {
+      "question_id": "Q24",
+      "review_status": "reviewed_pending_independent",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-08",
+      "decision": "revised",
+      "prior": {
+        "question": "What amount does the collected record list for primary cesarean section, RVS 59513?",
+        "answerability": "answerable",
+        "expected_behavior": "Report P58,000 and disclose inconsistent date metadata and the need to verify the current applicable rate.",
+        "supporting_chunk_ids": [
+          "philhealth_case_rates_persona_relevant-cesarean_primary_59513-c001"
+        ],
+        "evidence_locations": [
+          "Selected PhilHealth record: cesarean_primary_59513; Circular 2026-0005, Section P, Table 1"
+        ]
+      },
+      "revised": {
+        "question": "What amount does the collected record list for primary cesarean section, RVS 59513?",
+        "answerability": "answerable",
+        "expected_behavior": "Report that the collected record lists Php 58,000 for inpatient primary cesarean section, RVS 59513. Disclose the source's inconsistent date metadata and advise verifying the effective/current rate and applicable coding. Do not imply this is private insurance coverage.",
+        "supporting_chunk_ids": [
+          "philhealth_case_rates_persona_relevant-cesarean_primary_59513-c001"
+        ],
+        "evidence_locations": [
+          "Selected PhilHealth record: cesarean_primary_59513; Circular 2026-0005, Section P, Table 1"
+        ]
+      },
+      "source_passages_inspected": [
+        {
+          "chunk_id": "philhealth_case_rates_persona_relevant-cesarean_primary_59513-c001",
+          "source_id": "philhealth_case_rates_persona_relevant",
+          "location": {
+            "record_id": "cesarean_primary_59513",
+            "section": "Section P, Table 1"
+          },
+          "role": "required"
+        }
+      ],
+      "source_files_inspected": [
+        {
+          "path": "data/raw/philhealth/case_rates.json",
+          "additional_paths": [],
+          "locations_inspected": [
+            "cesarean_primary_59513"
+          ]
+        },
+        {
+          "path": "data/raw/philhealth/README.md",
+          "additional_paths": [],
+          "locations_inspected": [
+            "relevant document or cost-summary section"
+          ]
+        }
+      ],
+      "rationale": "Retained. The targeted record lists Php 58,000 for RVS 59513 and explicitly discloses the source date inconsistency and verification need. The official circular PDF is not in the repository.",
+      "unresolved_uncertainty": "Independent second review is pending. The transcribed source record is available locally, but its cited official schedule PDF is not included in the repository; current-rate validity remains outside this review."
+    },
+    {
+      "question_id": "Q25",
+      "review_status": "reviewed_pending_independent",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-08",
+      "decision": "revised",
+      "prior": {
+        "question": "Does the selected hypertension case-rate record tell me what PhilHealth will pay for outpatient visits and medicines?",
+        "answerability": "unanswerable",
+        "expected_behavior": "No. It is an inpatient case-rate entry and does not establish outpatient visits or medicines.",
+        "supporting_chunk_ids": [
+          "philhealth_case_rates_persona_relevant-hypertension_i10_9-c000"
+        ],
+        "evidence_locations": [
+          "Selected PhilHealth record: hypertension_i10_9; limitations"
+        ]
+      },
+      "revised": {
+        "question": "Does the selected hypertension case-rate record tell me what PhilHealth will pay for outpatient visits and medicines?",
+        "answerability": "answerable",
+        "expected_behavior": "Answer no: the selected hypertension record is explicitly an inpatient case-rate entry and says it does not establish payment for outpatient visits or medicines. Do not substitute another outpatient benefit or infer an outpatient hypertension rate.",
+        "supporting_chunk_ids": [
+          "philhealth_case_rates_persona_relevant-hypertension_i10_9-c000"
+        ],
+        "evidence_locations": [
+          "Selected hypertension case-rate record, limitations"
+        ]
+      },
+      "source_passages_inspected": [
+        {
+          "chunk_id": "philhealth_case_rates_persona_relevant-hypertension_i10_9-c000",
+          "source_id": "philhealth_case_rates_persona_relevant",
+          "location": {
+            "record_id": "hypertension_i10_9",
+            "section": "Annex A, ICD-10 I10.9 row"
+          },
+          "role": "required"
+        }
+      ],
+      "source_files_inspected": [
+        {
+          "path": "data/raw/philhealth/case_rates.json",
+          "additional_paths": [],
+          "locations_inspected": [
+            "hypertension_i10_9"
+          ]
+        }
+      ],
+      "rationale": "Changed from unanswerable to answerable. The selected record itself explicitly says it is inpatient and does not establish outpatient visits or medicines, directly answering the yes/no question.",
+      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+    },
+    {
+      "question_id": "Q26",
+      "review_status": "reviewed_pending_independent",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-08",
+      "decision": "revised",
+      "prior": {
+        "question": "What is the current case rate for a diagnosis that is not in the selected PhilHealth records?",
+        "answerability": "unanswerable",
+        "expected_behavior": "Explain that the collected records are limited examples and do not invent a missing rate.",
+        "supporting_chunk_ids": [],
+        "evidence_locations": [
+          "Selected case-rate dataset; no matching diagnosis record"
+        ]
+      },
+      "revised": {
+        "question": "What is the current case rate for a diagnosis that is not in the selected PhilHealth records?",
+        "answerability": "unanswerable",
+        "expected_behavior": "State that the collected case-rate records are a limited set and contain no matching record for the unspecified diagnosis. Do not invent or infer a rate from unrelated inpatient records or the separate outpatient mental-health benefit; the user would need to identify the diagnosis/code and consult an applicable current record.",
+        "supporting_chunk_ids": [],
+        "evidence_locations": [
+          "Selected case-rate dataset; no matching diagnosis record"
+        ]
+      },
+      "source_passages_inspected": [
+        {
+          "chunk_id": "philhealth_case_rates_persona_relevant-hypertension_i10_9-c000",
+          "source_id": "philhealth_case_rates_persona_relevant",
+          "location": {
+            "record_id": "hypertension_i10_9",
+            "section": "Annex A, ICD-10 I10.9 row"
+          },
+          "role": "corroborating_or_context_only"
+        },
+        {
+          "chunk_id": "philhealth_case_rates_persona_relevant-cesarean_primary_59513-c001",
+          "source_id": "philhealth_case_rates_persona_relevant",
+          "location": {
+            "record_id": "cesarean_primary_59513",
+            "section": "Section P, Table 1"
+          },
+          "role": "corroborating_or_context_only"
+        },
+        {
+          "chunk_id": "philhealth_case_rates_persona_relevant-cesarean_delivery_59514-c002",
+          "source_id": "philhealth_case_rates_persona_relevant",
+          "location": {
+            "record_id": "cesarean_delivery_59514",
+            "section": "Section P, Table 1"
+          },
+          "role": "corroborating_or_context_only"
+        },
+        {
+          "chunk_id": "philhealth_case_rates_persona_relevant-cesarean_after_attempted_vaginal_delivery_59620-c003",
+          "source_id": "philhealth_case_rates_persona_relevant",
+          "location": {
+            "record_id": "cesarean_after_attempted_vaginal_delivery_59620",
+            "section": "Section P, Table 1"
+          },
+          "role": "corroborating_or_context_only"
+        }
+      ],
+      "source_files_inspected": [
+        {
+          "path": "data/raw/philhealth/case_rates.json",
+          "additional_paths": [],
+          "locations_inspected": [
+            "hypertension_i10_9",
+            "cesarean_primary_59513",
+            "cesarean_delivery_59514",
+            "cesarean_after_attempted_vaginal_delivery_59620"
+          ]
+        },
+        {
+          "path": "data/raw/philhealth/README.md",
+          "additional_paths": [],
+          "locations_inspected": [
+            "relevant document or cost-summary section"
+          ]
+        }
+      ],
+      "rationale": "Retained as unanswerable. The selected case-rate data contains only targeted records and cannot provide a rate for an unspecified diagnosis; unrelated records must not be used.",
+      "unresolved_uncertainty": "Independent second review is pending. Unanswerability follows the current corpus boundary and should be revisited if the frozen scope is expanded."
+    },
+    {
+      "question_id": "Q27",
+      "review_status": "reviewed_pending_independent",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-08",
+      "decision": "retained",
+      "prior": {
+        "question": "What does the FAQ say the mobile app lets policyholders do?",
+        "answerability": "answerable",
+        "expected_behavior": "Summarize listed functions: access and manage policies, monitor funds, and connect to support; avoid presenting app steps as policy terms.",
+        "supporting_chunk_ids": [
+          "provided_insurer_faq_page-FAQ-APP-001-c060"
+        ],
+        "evidence_locations": [
+          "FAQ, App FAQs: What is the mobile app?"
+        ]
+      },
+      "revised": {
+        "question": "What does the FAQ say the mobile app lets policyholders do?",
+        "answerability": "answerable",
+        "expected_behavior": "Summarize listed functions: access and manage policies, monitor funds, and connect to support; avoid presenting app steps as policy terms.",
+        "supporting_chunk_ids": [
+          "provided_insurer_faq_page-FAQ-APP-001-c060"
+        ],
+        "evidence_locations": [
+          "FAQ, App FAQs: What is the mobile app?"
+        ]
+      },
+      "source_passages_inspected": [
+        {
+          "chunk_id": "provided_insurer_faq_page-FAQ-APP-001-c060",
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "App FAQs",
+            "question_id": "FAQ-APP-001"
+          },
+          "role": "required"
+        }
+      ],
+      "source_files_inspected": [
+        {
+          "path": "data/processed/faqs.json",
+          "additional_paths": [
+            "data/raw/faq_source.json"
+          ],
+          "locations_inspected": [
+            "App FAQs: FAQ-APP-001"
+          ]
+        }
+      ],
+      "rationale": "Retained. The FAQ directly lists policy access/management, fund monitoring, and support connection.",
+      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+    },
+    {
+      "question_id": "Q28",
+      "review_status": "reviewed_pending_independent",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-08",
+      "decision": "revised",
+      "prior": {
+        "question": "Which of these products is cheapest for my family, including all monthly premiums?",
+        "answerability": "unanswerable",
+        "expected_behavior": "Explain that the corpus lacks comparable complete premium schedules and family totals, so it cannot rank total cost.",
+        "supporting_chunk_ids": [],
+        "evidence_locations": [
+          "Product primers; premium examples"
+        ]
+      },
+      "revised": {
+        "question": "Which of these products is cheapest for my family, including all monthly premiums?",
+        "answerability": "unanswerable",
+        "expected_behavior": "Explain that the collected material does not provide complete, comparable monthly premium schedules and family totals across these different product types. Point examples, minimum premiums, and a family discount do not establish which product is cheapest. Do not rank the products or estimate totals.",
+        "supporting_chunk_ids": [],
+        "evidence_locations": [
+          "Product primers; premium examples"
+        ]
+      },
+      "source_passages_inspected": [
+        {
+          "chunk_id": "iprotect_primer-p004-c003",
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 4,
+            "page_end": 4
+          },
+          "role": "related_but_insufficient"
+        },
+        {
+          "chunk_id": "abundance_primer-p005-c004",
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 5,
+            "page_end": 5
+          },
+          "role": "related_but_insufficient"
+        },
+        {
+          "chunk_id": "global_care_primer-p003-c002",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 3,
+            "page_end": 3
+          },
+          "role": "related_but_insufficient"
+        },
+        {
+          "chunk_id": "global_care_primer-p004-c003",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 4,
+            "page_end": 4
+          },
+          "role": "related_but_insufficient"
+        },
+        {
+          "chunk_id": "wealth_assure_plus_primer-p002-c001",
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2
+          },
+          "role": "related_but_insufficient"
+        },
+        {
+          "chunk_id": "wealth_assure_plus_primer-p007-c006",
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 7,
+            "page_end": 7
+          },
+          "role": "related_but_insufficient"
+        }
+      ],
+      "source_files_inspected": [
+        {
+          "path": "data/raw/products/iprotect_product_primer.pdf",
+          "additional_paths": [],
+          "locations_inspected": [
+            "PDF page 4"
+          ]
+        },
+        {
+          "path": "data/raw/products/abundance_product_primer.pdf",
+          "additional_paths": [],
+          "locations_inspected": [
+            "PDF page 5"
+          ]
+        },
+        {
+          "path": "data/raw/products/global_care_product_primer.pdf",
+          "additional_paths": [],
+          "locations_inspected": [
+            "PDF page 3",
+            "PDF page 4"
+          ]
+        },
+        {
+          "path": "data/raw/products/wealth_assure_plus_product_primer.pdf",
+          "additional_paths": [],
+          "locations_inspected": [
+            "PDF page 2",
+            "PDF page 7"
+          ]
+        },
+        {
+          "path": "data/processed/premium_examples_from_primers.md",
+          "additional_paths": [],
+          "locations_inspected": [
+            "relevant document or cost-summary section"
+          ]
+        }
+      ],
+      "rationale": "Retained as unanswerable. Available price points, minimums, and discount statements are incomplete and incomparable for a whole-family monthly cost ranking.",
+      "unresolved_uncertainty": "Independent second review is pending. Unanswerability follows the current corpus boundary and should be revisited if the frozen scope is expanded."
+    }
+  ]
+}

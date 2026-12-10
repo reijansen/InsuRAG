@@ -10,7 +10,10 @@ The prototype is for research and education. It does not determine underwriting 
 ## Project documents
 
 - [Internal project plan](docs/InsuRAG%20Internal%20Project%20Plan.md) describes scope, milestones, system design, and evaluation goals.
+- [UI/UX direction](docs/ui_ux_direction.md) records the selected interaction model, evidence presentation, visual direction, and interface requirements.
+- [Next steps and task ownership](docs/next_steps.md) lists the agreed developer assignments, deliverables, libraries, and deployment direction.
 - [Project protocol](docs/protocol.md) describes source collection, processing, profile handling, retrieval, and evaluation procedures.
+- [Corpus freeze record](data/corpus_freeze.json) identifies the fixed baseline sources, their checksums, and known extraction limits.
 
 ## Current status
 
@@ -51,6 +54,16 @@ python -m pip install -r requirements.txt
 The dense retrieval libraries download model weights the first time a model is used. Hosted generation also requires an API key for the selected provider. Keep credentials in a local `.env` file and do not commit it.
 
 ## Data workflows
+
+### Extract the collected corpus
+
+PyMuPDF extracts PDF text by page. BeautifulSoup extracts readable text from the saved PhilHealth HTML snapshots. Each output record keeps its source ID and source location.
+
+```powershell
+python scripts/extract_corpus.py
+```
+
+Output: `data/processed/corpus/`, with PDF and HTML JSON records plus `extraction_manifest.json`. The extractor records empty-text sources for review; it does not run OCR on scanned pages.
 
 ### Refresh the FAQ dataset
 

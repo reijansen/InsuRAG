@@ -1,0 +1,441 @@
+{
+  "freeze_id": "insurag-current-corpus-v2-2026-12-08",
+  "frozen_on": "2026-12-08",
+  "scope_change_from": "insurag-current-corpus-v1-2026-12-05",
+  "scope_change_note": "Expanded the indexed PhilHealth dataset scope to include its related outpatient mental-health benefits record. Raw sources and extraction outputs are unchanged.",
+  "status": "frozen_for_initial_retrieval_baseline",
+  "change_policy": "Do not silently replace or refresh a frozen source. A deliberate change requires a new freeze_id, updated provenance/checksums, regenerated extraction where needed, and rerunning affected question/persona review.",
+  "scope": {
+    "products": [
+      "iProtect",
+      "Abundance",
+      "Wealth Assure Plus",
+      "Global Care"
+    ],
+    "faq_snapshot": {
+      "source_id": "provided_insurer_faq_page",
+      "retrieved_at": "2026-11-28T21:03:25.348008+00:00",
+      "categories": [
+        {
+          "name": "General",
+          "items": 19
+        },
+        {
+          "name": "Insurance Terminologies",
+          "items": 20
+        },
+        {
+          "name": "Life Insurance Basics",
+          "items": 10
+        },
+        {
+          "name": "Health Insurance Basics",
+          "items": 5
+        },
+        {
+          "name": "Investment Insurance Basics",
+          "items": 6
+        },
+        {
+          "name": "App FAQs",
+          "items": 6
+        }
+      ],
+      "total_items": 66,
+      "note": "Frozen normalized Q&A snapshot; it is not a live FAQ feed."
+    },
+    "philippine_law": [
+      "RA 10607",
+      "RA 11223 (preferred text copy)",
+      "RA 11765"
+    ],
+    "philhealth": {
+      "public_materials": "Benefits snapshot and nine collected 2026 circular PDFs.",
+      "case_rate_record_ids": [
+        "hypertension_i10_9",
+        "cesarean_primary_59513",
+        "cesarean_delivery_59514",
+        "cesarean_after_attempted_vaginal_delivery_59620"
+      ],
+      "case_rate_record_count": 4,
+      "related_benefit_record_ids": [
+        "outpatient_mental_health_package"
+      ],
+      "related_benefit_record_count": 1,
+      "note": "Four targeted inpatient case-rate records plus one related outpatient mental-health benefits record; this is not a complete case-rate database."
+    },
+    "not_a_prerequisite": "Unpublished internal documents are outside the frozen baseline and are not required."
+  },
+  "default_index_policy": {
+    "include_source_ids": [
+      "abundance_primer",
+      "global_care_primer",
+      "wealth_assure_plus_primer",
+      "iprotect_primer",
+      "ra_10607",
+      "ra_11223_text_copy",
+      "ra_11765",
+      "philhealth_benefits_page",
+      "philhealth_circular_2026_0013",
+      "philhealth_circular_2026_0014",
+      "philhealth_circular_2026_0015",
+      "philhealth_circular_2026_0016",
+      "philhealth_circular_2026_0017",
+      "philhealth_circular_2026_0018",
+      "philhealth_circular_2026_0019",
+      "philhealth_circular_2026_0020",
+      "philhealth_circular_2026_0022",
+      "provided_insurer_faq_page",
+      "philhealth_case_rates_persona_relevant"
+    ],
+    "reference_only": [
+      "philhealth_case_rate_search",
+      "philhealth_circular_index_2026"
+    ],
+    "exclude_or_conditional": [
+      {
+        "source_id": "ra_11223_alternate_copy",
+        "reason": "Alternate copy of the same Act; retain for provenance but exclude from default indexing to avoid duplicate/noisy passages."
+      },
+      {
+        "source_id": "ra_9829_irr",
+        "reason": "Pre-Need rules; not applicable unless a scoped product is confirmed to be a pre-need plan."
+      }
+    ],
+    "derived_duplicate_warning": "Use data/processed/corpus as the canonical page-level extraction. data/processed/philhealth contains secondary text derived from overlapping source files; do not index both representations together."
+  },
+  "audit": {
+    "extraction_manifest": "data/processed/corpus/extraction_manifest.json",
+    "extraction_time": "2026-11-28T21:42:17.573415+00:00",
+    "extracted_pdf_html_source_count": 21,
+    "manifest_text_extracted_false_count": 0,
+    "known_extraction_findings": [
+      "The Abundance primer has one empty extracted page (PDF page 15); page 4 is clipped and page 12 is garbled, as recorded in data/raw/product_gaps.md.",
+      "The extractor uses text extraction only and does not run OCR on scanned pages.",
+      "The RA 11223 alternate PDF has the same Act title but noisier extraction; only the preferred text copy is in the default index.",
+      "The PhilHealth case-rate search HTML is an interactive lookup form, not a complete rate table.",
+      "The 2026 maternity circular cited by selected cesarean records has inconsistent date metadata; verify the applicable current rate before presenting it as current.",
+      "FAQ, product primers, and some public snapshots have dates or source versions that are incomplete; display their frozen provenance and avoid implying a live update."
+    ],
+    "faq_category_check": "Six expected categories are present; 66 items total.",
+    "provenance_check": "Hash inventory records the frozen source and derived data files listed below."
+  },
+  "extractor": {
+    "script": "scripts/extract_corpus.py",
+    "script_sha256": "612d6d08e08f7c7e0a91c52a85ef08d8b9eae32d3f7838d26466304d373b8f41",
+    "pdf": "PyMuPDF 1.28.2",
+    "html": "BeautifulSoup html.parser"
+  },
+  "file_inventory": [
+    {
+      "path": "data/processed/corpus/extraction_manifest.json",
+      "bytes": 3927,
+      "sha256": "1d071cfbc872a6e1ddb46e22b25a85744ffba86474efd862c3a897118f76e124"
+    },
+    {
+      "path": "data/processed/corpus/html/philhealth_benefits_page.json",
+      "bytes": 43854,
+      "sha256": "36557d91722253545d3f075fc6980e93be3628a8842debe8011506d650dee8fd"
+    },
+    {
+      "path": "data/processed/corpus/html/philhealth_case_rate_search.json",
+      "bytes": 884,
+      "sha256": "4c83b0430ccfc8b3b281103d286d5ac1b5cadb24649e447b858afceca77c6c2f"
+    },
+    {
+      "path": "data/processed/corpus/html/philhealth_circular_index_2026.json",
+      "bytes": 3182,
+      "sha256": "e368c6b8532bb7049b43f04e836f037f0b9da4ca1e37d865a73802283e2a6e83"
+    },
+    {
+      "path": "data/processed/corpus/pdf/abundance_primer.json",
+      "bytes": 32007,
+      "sha256": "9926f10884ba7f9359f4fb1036b05b356ec1ec81b971fb225aeca4b3c52afcb7"
+    },
+    {
+      "path": "data/processed/corpus/pdf/global_care_primer.json",
+      "bytes": 127604,
+      "sha256": "f0f9b562ad3aae6842f42df2b873e2d5673f082cfe316df1570c283dd6eea928"
+    },
+    {
+      "path": "data/processed/corpus/pdf/iprotect_primer.json",
+      "bytes": 28709,
+      "sha256": "b8d7fe285768599bfa050d7cbcdd1f44d23582c2f298432ffe6a0228f70c9223"
+    },
+    {
+      "path": "data/processed/corpus/pdf/philhealth_circular_2026_0013.json",
+      "bytes": 67030,
+      "sha256": "954c9c0f1b3dd96bf156cbd72512ea015eea7e6dd073904bfcaaf17fa184bc8b"
+    },
+    {
+      "path": "data/processed/corpus/pdf/philhealth_circular_2026_0014.json",
+      "bytes": 197461,
+      "sha256": "48bfe3877b795455e11d022bc1cf81652295dbf0eecafedb3957441e06b3242a"
+    },
+    {
+      "path": "data/processed/corpus/pdf/philhealth_circular_2026_0015.json",
+      "bytes": 30546,
+      "sha256": "7f0a31cf77b4e0b71ffaa103783cd5f553e35ccb2b3f253c8199b4a52187d458"
+    },
+    {
+      "path": "data/processed/corpus/pdf/philhealth_circular_2026_0016.json",
+      "bytes": 50590,
+      "sha256": "83abe00b163dc6d6a534fc960190ab357b821b868edbff6ea74f19952cafab69"
+    },
+    {
+      "path": "data/processed/corpus/pdf/philhealth_circular_2026_0017.json",
+      "bytes": 35442,
+      "sha256": "f2eda5a60f566d1bb5e45e6411a2d747eaf16226ad41f04c1188d0125fab0bec"
+    },
+    {
+      "path": "data/processed/corpus/pdf/philhealth_circular_2026_0018.json",
+      "bytes": 106626,
+      "sha256": "b414623643aad0663e8beafaebcd4f82b55e8135c162595057294dab8233b488"
+    },
+    {
+      "path": "data/processed/corpus/pdf/philhealth_circular_2026_0019.json",
+      "bytes": 151659,
+      "sha256": "43b3f09dbf67ec8011ec7cccd675830afd6b4c9ddcb3c898e221f8211d05d2e1"
+    },
+    {
+      "path": "data/processed/corpus/pdf/philhealth_circular_2026_0020.json",
+      "bytes": 217195,
+      "sha256": "91ce285d36a3bbaff9dd45309afe31a1fad42a908a1d5a59890a0292851618e9"
+    },
+    {
+      "path": "data/processed/corpus/pdf/philhealth_circular_2026_0022.json",
+      "bytes": 256921,
+      "sha256": "1c5ba3ac4e64e6eeadc83ed713c415e03269bdd2e4f5ed36cc8c783fd6b15718"
+    },
+    {
+      "path": "data/processed/corpus/pdf/ra_10607.json",
+      "bytes": 366369,
+      "sha256": "44e50b7e8d6fea938604c656795d3a370c256ec50d519071b3e9b919e8473122"
+    },
+    {
+      "path": "data/processed/corpus/pdf/ra_11223_alternate_copy.json",
+      "bytes": 109720,
+      "sha256": "c2e22267b216b22b0866d892a6ff7b2831466757dccb208b501322c175d065bc"
+    },
+    {
+      "path": "data/processed/corpus/pdf/ra_11223_text_copy.json",
+      "bytes": 70263,
+      "sha256": "41e41336eee8c08c2d608be3ddcc8de5eaf16c8aea97d49e4fc531d62795a37b"
+    },
+    {
+      "path": "data/processed/corpus/pdf/ra_11765.json",
+      "bytes": 33446,
+      "sha256": "7a99cc1f301d1d89772ed02c53fc9fe88187a4e337c092c5aa68572439586293"
+    },
+    {
+      "path": "data/processed/corpus/pdf/ra_9829_irr.json",
+      "bytes": 103109,
+      "sha256": "d9008a576a1a401f12e2606aca10e95a051910ac74ff5cd4a555fa12d973bf87"
+    },
+    {
+      "path": "data/processed/corpus/pdf/wealth_assure_plus_primer.json",
+      "bytes": 75369,
+      "sha256": "1643b3882c64d97ba19f291a6c6770bf8be1403eca57ab2aa77cdd52e26709b9"
+    },
+    {
+      "path": "data/processed/faqs.json",
+      "bytes": 35815,
+      "sha256": "7d2e8ac5f0aee3521352a28ae2088c49854a3f68e9bd3f800f24145b9be7955a"
+    },
+    {
+      "path": "data/processed/philhealth/benefits.txt",
+      "bytes": 43939,
+      "sha256": "1759a06f55fdb46dcdd19cc5c169d781409f2d341fc6931f15c4cdf2fc32802f"
+    },
+    {
+      "path": "data/processed/philhealth/case_rates_search.txt",
+      "bytes": 523,
+      "sha256": "1c03dcd99055230ffa5a84d7e0c6a71f926d4b5004d32cd3d544783a15815dde"
+    },
+    {
+      "path": "data/processed/philhealth/circulars_2026.txt",
+      "bytes": 2855,
+      "sha256": "67ed235d51d226d0426fb3f9cfbd45d8c252ed5a51fdbe9408076311f473e71f"
+    },
+    {
+      "path": "data/processed/philhealth/circulars_2026/PC-2026-0013.txt",
+      "bytes": 48264,
+      "sha256": "86d487945d04451fcf5c0e42b9e8b85ae59d76f33523859e9f967eb0d381c842"
+    },
+    {
+      "path": "data/processed/philhealth/circulars_2026/PC-2026-0014.txt",
+      "bytes": 107966,
+      "sha256": "8d5741649d3105b1413bb97c323b65b5083a9a05fb543482cf557997c73b4372"
+    },
+    {
+      "path": "data/processed/philhealth/circulars_2026/PC-2026-0016.txt",
+      "bytes": 27541,
+      "sha256": "25c1a594a32527783287f8f822f731cd932a0a8c7d5f663da1ae5cc0b1af801c"
+    },
+    {
+      "path": "data/processed/philhealth/circulars_2026/PC-2026-0017.txt",
+      "bytes": 24277,
+      "sha256": "639afb2ba2d07995dabf1d04eada71b583d684093ea005ed204f46b907cca080"
+    },
+    {
+      "path": "data/processed/philhealth/circulars_2026/PC-2026-0018.txt",
+      "bytes": 55300,
+      "sha256": "cd02dd4525939128ce83a11794a3d94027c4f2585e8efeb8f05789ecec868415"
+    },
+    {
+      "path": "data/processed/philhealth/circulars_2026/PC2026-0015.txt",
+      "bytes": 22684,
+      "sha256": "b15d938845edf05ec65f03289f3eee0cbd1a92852037243d161e9cd1f45ce4ca"
+    },
+    {
+      "path": "data/processed/philhealth/circulars_2026/PC2026-0019.txt",
+      "bytes": 92054,
+      "sha256": "55f9fd26f5d449b7743486d14162a87f40597c63c144c93d117c10c5a3cebde8"
+    },
+    {
+      "path": "data/processed/philhealth/circulars_2026/PC2026-0020.txt",
+      "bytes": 123432,
+      "sha256": "e7c48ab8f070a0f87625d9b66fbfdb2cb0dd9b77f7989f65ff88859b45c740e8"
+    },
+    {
+      "path": "data/processed/philhealth/circulars_2026/PC2026-0022.txt",
+      "bytes": 146769,
+      "sha256": "e38f14dc65e0f49caa6b7f81f8081f4c18d97b1b9045fec79b062eef0304020f"
+    },
+    {
+      "path": "data/processed/philhealth/processing_manifest.json",
+      "bytes": 2427,
+      "sha256": "74e7ff8ebc7a345bf235b2657660d316e3f6bbf90dd107b40328e3f4306fdcc8"
+    },
+    {
+      "path": "data/raw/faq_source.json",
+      "bytes": 470,
+      "sha256": "18a30c9b36a15994abed6455c30029b0c20f12a54256c1b69659776ef8a9900d"
+    },
+    {
+      "path": "data/raw/philhealth/benefits.html",
+      "bytes": 79012,
+      "sha256": "2405bf0f6d6bb5d69acd7454ae768073113087b1c0ec865ca1bf294041726aee"
+    },
+    {
+      "path": "data/raw/philhealth/case_rates.json",
+      "bytes": 5450,
+      "sha256": "c7d1fc86c0887a8e8dd02110ee065651af98e949ae2ffd08093a65f0fd4124d0"
+    },
+    {
+      "path": "data/raw/philhealth/case_rates_search.html",
+      "bytes": 6870,
+      "sha256": "6f8519ef82e81d1cab110305591b12131a63a0c0ca77585dcc39dfe0c8f711f9"
+    },
+    {
+      "path": "data/raw/philhealth/circulars_2026.html",
+      "bytes": 10079,
+      "sha256": "927fb216b602b9826efa46c1046a02a8aa65d23a8125b6f3e308f3b1a56ced44"
+    },
+    {
+      "path": "data/raw/philhealth/circulars_2026/PC-2026-0013.pdf",
+      "bytes": 1397452,
+      "sha256": "e4c3adf6b0596a8e5a7972136f6268d9d537a4a05b6a02283d33b48ef84746e3"
+    },
+    {
+      "path": "data/raw/philhealth/circulars_2026/PC-2026-0014.pdf",
+      "bytes": 7181233,
+      "sha256": "2a26f94fd391271d4fd1a012693a77efbcb9f955ec72f34cabaf771b0a0850de"
+    },
+    {
+      "path": "data/raw/philhealth/circulars_2026/PC-2026-0016.pdf",
+      "bytes": 768518,
+      "sha256": "a145f5c76eb4d6415f540886f14ab2583530ef559ce0a620c8748caf2a91e759"
+    },
+    {
+      "path": "data/raw/philhealth/circulars_2026/PC-2026-0017.pdf",
+      "bytes": 667715,
+      "sha256": "1dc50a8a2d27c23b0124a9bc28d25b648f9f7184939d0fb2ae9862ce1e714f59"
+    },
+    {
+      "path": "data/raw/philhealth/circulars_2026/PC-2026-0018.pdf",
+      "bytes": 1388325,
+      "sha256": "f78f5d59c244bcc5b7b737884c5fabfa1048b64601e7aaa5cb941465fe0d1d86"
+    },
+    {
+      "path": "data/raw/philhealth/circulars_2026/PC2026-0015.pdf",
+      "bytes": 619764,
+      "sha256": "0f6e1043b91456865676bb1f7de59c37f5563e3422601764188db1105c012799"
+    },
+    {
+      "path": "data/raw/philhealth/circulars_2026/PC2026-0019.pdf",
+      "bytes": 5513867,
+      "sha256": "01cdb5bfcf51dfef4598d6d113ee049206635b90abdb820b38af7f0766517289"
+    },
+    {
+      "path": "data/raw/philhealth/circulars_2026/PC2026-0020.pdf",
+      "bytes": 8951615,
+      "sha256": "9eef46f96e2fd8d510b3eee2e4b8eeaaeb6211bb1d8aabfc1596269c9479940a"
+    },
+    {
+      "path": "data/raw/philhealth/circulars_2026/PC2026-0022.pdf",
+      "bytes": 3844115,
+      "sha256": "af06274b1c965e24edabe27d7671a180a4cd96284dc1e047440016702a232368"
+    },
+    {
+      "path": "data/raw/philhealth/sources.json",
+      "bytes": 2851,
+      "sha256": "af829053759da0afb41a9e69952526cd522621d9a86b08161e1bfb2d921cf352"
+    },
+    {
+      "path": "data/raw/product_sources.json",
+      "bytes": 2639,
+      "sha256": "e0876c1b105d106f782e424f213ecf64f78ce8b9f11398a6a9597171f3b99674"
+    },
+    {
+      "path": "data/raw/products/abundance_product_primer.pdf",
+      "bytes": 267431,
+      "sha256": "306f61c259731840a44a25c1471b2fca5353e1ea8774ff3a8d40c18168e890cd"
+    },
+    {
+      "path": "data/raw/products/global_care_product_primer.pdf",
+      "bytes": 791601,
+      "sha256": "f888c5eced64806c0617d175adceb066e005e4a828f8046ae584c18834d3f7de"
+    },
+    {
+      "path": "data/raw/products/iprotect_product_primer.pdf",
+      "bytes": 530849,
+      "sha256": "1d823846a634b02fed9f39dc7ac9635158d68017cd0f1613de90d9856d6cb27c"
+    },
+    {
+      "path": "data/raw/products/wealth_assure_plus_product_primer.pdf",
+      "bytes": 557135,
+      "sha256": "3447841b9ce339dee116d1371be412cc4dad1602a6ceeccbf6222310cc0654d7"
+    },
+    {
+      "path": "data/raw/regulatory/ra_10607_insurance_code_amendment.pdf",
+      "bytes": 978369,
+      "sha256": "8e9765ac4919709d8181cd61d7ae5696693d53edd6b04f340562416ee29f43c5"
+    },
+    {
+      "path": "data/raw/regulatory/ra_11223_uhc_act.pdf",
+      "bytes": 357948,
+      "sha256": "2e3952b375d5bf77cc24cbcc4382b0fa525512c346366673eba389508faca8a3"
+    },
+    {
+      "path": "data/raw/regulatory/ra_11223_uhc_act_alternate.pdf",
+      "bytes": 3708284,
+      "sha256": "c231a594469203f25357ba8dfa9eeb29e8f2fe77f3ce5f8c60fc8e3386d5cf66"
+    },
+    {
+      "path": "data/raw/regulatory/ra_11765_financial_consumer_protection_act.pdf",
+      "bytes": 242797,
+      "sha256": "5830214f3e4cda820edcabde9a411e63fdfacbf11ac62c7c49fe7f4bb5640b15"
+    },
+    {
+      "path": "data/raw/regulatory/ra_9829_pre_need_code_implementing_rules.pdf",
+      "bytes": 417843,
+      "sha256": "3dec6cc5358b9e702d8bb9ccb7e2992803bfb8b39431a6426a0a8de733c5b787"
+    },
+    {
+      "path": "data/raw/regulatory/regulatory_sources.json",
+      "bytes": 2181,
+      "sha256": "86707d0b998e6514102e84889a8526b095e7d232bd895118435ffc9ea1eae3a2"
+    }
+  ]
+}

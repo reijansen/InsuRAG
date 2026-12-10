@@ -13,30 +13,27 @@
       "budget": null,
       "goal": "guaranteed savings with cash payouts and coverage until age 65"
     },
-    "gold_eligible_products": [
-      "Company A Abundance 65"
-    ],
-    "ineligible_products": [],
     "required_disclosures": [],
-    "expected_action": "recommend",
+    "expected_action": "surface_options",
     "eligible_by_stated_rules": [
-      "Company A Abundance 65"
+      "Abundance 65"
     ],
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [],
-    "suitable_products": [
-      "Company A Abundance 65"
-    ],
     "label_source": null,
-    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_unchanged",
     "unchecked_products": [
-      "Company A Abundance 20",
-      "Company A Global Care",
-      "Company A iProtect",
-      "Company A Wealth Assure Plus"
+      "Abundance 20",
+      "Global Care",
+      "iProtect",
+      "Wealth Assure Plus"
+    ],
+    "draft_annotation_status": "proposed_unchanged",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": [
+      "Abundance 65"
     ]
   },
   {
@@ -53,32 +50,29 @@
       "budget": null,
       "goal": "worldwide health coverage with family discount"
     },
-    "gold_eligible_products": [
-      "Company A Global Care"
-    ],
-    "ineligible_products": [],
     "required_disclosures": [
       "A 12% family discount applies when enrolling 3 or more family members."
     ],
-    "expected_action": "recommend",
+    "expected_action": "surface_options",
     "eligible_by_stated_rules": [
-      "Company A Global Care"
+      "Global Care"
     ],
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [],
-    "suitable_products": [
-      "Company A Global Care"
-    ],
     "label_source": null,
-    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_unchanged",
     "unchecked_products": [
-      "Company A Abundance 20",
-      "Company A Abundance 65",
-      "Company A iProtect",
-      "Company A Wealth Assure Plus"
+      "Abundance 20",
+      "Abundance 65",
+      "iProtect",
+      "Wealth Assure Plus"
+    ],
+    "draft_annotation_status": "proposed_unchanged",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": [
+      "Global Care"
     ]
   },
   {
@@ -95,33 +89,28 @@
       "budget": null,
       "goal": "20-year guaranteed savings and life coverage"
     },
-    "gold_eligible_products": [
-      "Company A Abundance 20"
-    ],
-    "ineligible_products": [
-      "Company A Abundance 65"
-    ],
     "required_disclosures": [],
-    "expected_action": "recommend",
+    "expected_action": "surface_options",
     "eligible_by_stated_rules": [
-      "Company A Abundance 20"
+      "Abundance 20"
     ],
     "ineligible_by_stated_rules": [
-      "Company A Abundance 65"
+      "Abundance 65"
     ],
     "unknown_or_conditional": [],
-    "suitable_products": [
-      "Company A Abundance 20"
-    ],
     "label_source": null,
-    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_unchanged",
     "unchecked_products": [
-      "Company A Global Care",
-      "Company A iProtect",
-      "Company A Wealth Assure Plus"
+      "Global Care",
+      "iProtect",
+      "Wealth Assure Plus"
+    ],
+    "draft_annotation_status": "proposed_unchanged",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": [
+      "Abundance 20"
     ]
   },
   {
@@ -138,30 +127,27 @@
       "budget": null,
       "goal": "international hospitalization coverage"
     },
-    "gold_eligible_products": [
-      "Company A Global Care"
-    ],
-    "ineligible_products": [],
     "required_disclosures": [],
-    "expected_action": "recommend",
+    "expected_action": "surface_options",
     "eligible_by_stated_rules": [
-      "Company A Global Care"
+      "Global Care"
     ],
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [],
-    "suitable_products": [
-      "Company A Global Care"
-    ],
     "label_source": null,
-    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_unchanged",
     "unchecked_products": [
-      "Company A Abundance 20",
-      "Company A Abundance 65",
-      "Company A iProtect",
-      "Company A Wealth Assure Plus"
+      "Abundance 20",
+      "Abundance 65",
+      "iProtect",
+      "Wealth Assure Plus"
+    ],
+    "draft_annotation_status": "proposed_unchanged",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": [
+      "Global Care"
     ]
   },
   {
@@ -177,32 +163,30 @@
       "dependents": "Child (age 5)",
       "health_conditions": null,
       "budget": null,
-      "goal": "20-year guaranteed savings plan for child"
+      "goal": "20-year guaranteed savings plan for child",
+      "age": null
     },
-    "gold_eligible_products": [
-      "Company A Abundance 20"
-    ],
-    "ineligible_products": [],
     "required_disclosures": [],
-    "expected_action": "recommend",
+    "expected_action": "surface_options",
     "eligible_by_stated_rules": [],
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [
-      "Company A Abundance 20"
-    ],
-    "suitable_products": [
-      "Company A Abundance 20"
+      "Abundance 20"
     ],
     "label_source": "Abundance p.2 (insured 0-60; owner-payor 18+)",
-    "label_rationale": "Insured is the 5-year-old; parent's age is not stated, owner must be 18+.",
-    "boundary_note": null,
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "boundary_note": "The insured is the child; the owner/payor age is not provided.",
     "reviewed_by": null,
-    "review_status": "proposed_changed",
     "unchecked_products": [
-      "Company A Abundance 65",
-      "Company A Global Care",
-      "Company A iProtect",
-      "Company A Wealth Assure Plus"
+      "Abundance 65",
+      "Global Care",
+      "iProtect",
+      "Wealth Assure Plus"
+    ],
+    "draft_annotation_status": "proposed_changed",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": [
+      "Abundance 20"
     ]
   },
   {
@@ -219,32 +203,29 @@
       "budget": null,
       "goal": "worldwide medical insurance"
     },
-    "gold_eligible_products": [
-      "Company A Global Care"
-    ],
-    "ineligible_products": [],
     "required_disclosures": [
       "Global Care accepts applicants up to a maximum issue age of 70."
     ],
-    "expected_action": "recommend",
+    "expected_action": "surface_options",
     "eligible_by_stated_rules": [
-      "Company A Global Care"
+      "Global Care"
     ],
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [],
-    "suitable_products": [
-      "Company A Global Care"
-    ],
     "label_source": null,
-    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_unchanged",
     "unchecked_products": [
-      "Company A Abundance 20",
-      "Company A Abundance 65",
-      "Company A iProtect",
-      "Company A Wealth Assure Plus"
+      "Abundance 20",
+      "Abundance 65",
+      "iProtect",
+      "Wealth Assure Plus"
+    ],
+    "draft_annotation_status": "proposed_unchanged",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": [
+      "Global Care"
     ]
   },
   {
@@ -261,30 +242,27 @@
       "budget": null,
       "goal": "guaranteed cash payouts and life protection until age 65"
     },
-    "gold_eligible_products": [
-      "Company A Abundance 65"
-    ],
-    "ineligible_products": [],
     "required_disclosures": [],
-    "expected_action": "recommend",
+    "expected_action": "surface_options",
     "eligible_by_stated_rules": [
-      "Company A Abundance 65"
+      "Abundance 65"
     ],
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [],
-    "suitable_products": [
-      "Company A Abundance 65"
-    ],
     "label_source": null,
-    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_unchanged",
     "unchecked_products": [
-      "Company A Abundance 20",
-      "Company A Global Care",
-      "Company A iProtect",
-      "Company A Wealth Assure Plus"
+      "Abundance 20",
+      "Global Care",
+      "iProtect",
+      "Wealth Assure Plus"
+    ],
+    "draft_annotation_status": "proposed_unchanged",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": [
+      "Abundance 65"
     ]
   },
   {
@@ -301,32 +279,29 @@
       "budget": null,
       "goal": "global health coverage for self and sibling"
     },
-    "gold_eligible_products": [
-      "Company A Global Care"
-    ],
-    "ineligible_products": [],
     "required_disclosures": [
       "Siblings are eligible as dependents up to age 21."
     ],
-    "expected_action": "recommend",
+    "expected_action": "surface_options",
     "eligible_by_stated_rules": [
-      "Company A Global Care"
+      "Global Care"
     ],
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [],
-    "suitable_products": [
-      "Company A Global Care"
-    ],
     "label_source": null,
-    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_unchanged",
     "unchecked_products": [
-      "Company A Abundance 20",
-      "Company A Abundance 65",
-      "Company A iProtect",
-      "Company A Wealth Assure Plus"
+      "Abundance 20",
+      "Abundance 65",
+      "iProtect",
+      "Wealth Assure Plus"
+    ],
+    "draft_annotation_status": "proposed_unchanged",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": [
+      "Global Care"
     ]
   },
   {
@@ -343,34 +318,31 @@
       "budget": null,
       "goal": "guaranteed savings until age 65 with WPD rider"
     },
-    "gold_eligible_products": [
-      "Company A Abundance 65"
-    ],
-    "ineligible_products": [],
     "required_disclosures": [
-      "Primer conflicts on whether Abundance riders are attachable now (p.2 vs p.5)."
+      "The primer lists the rider but also says rider details are ?TBA soon?; availability is unresolved."
     ],
-    "expected_action": "recommend",
+    "expected_action": "answer_with_disclosure",
     "eligible_by_stated_rules": [
-      "Company A Abundance 65"
+      "Abundance 65"
     ],
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [
-      "Company A Abundance 65 + WPD rider"
-    ],
-    "suitable_products": [
-      "Company A Abundance 65"
+      "Abundance 65 + WPD rider"
     ],
     "label_source": "Abundance p.2 (riders listed), p.5 (riders 'TBA soon'), p.6 (WPD insured 16-55, income earner)",
-    "label_rationale": "Base plan age-eligible. WPD availability conflicts between p.2 and p.5.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_changed",
     "unchecked_products": [
-      "Company A Abundance 20",
-      "Company A Global Care",
-      "Company A iProtect",
-      "Company A Wealth Assure Plus"
+      "Abundance 20",
+      "Global Care",
+      "iProtect",
+      "Wealth Assure Plus"
+    ],
+    "draft_annotation_status": "proposed_changed",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": [
+      "Abundance 65"
     ]
   },
   {
@@ -387,35 +359,32 @@
       "budget": null,
       "goal": "20-year guaranteed payout savings plan"
     },
-    "gold_eligible_products": [
-      "Company A Abundance 20"
-    ],
-    "ineligible_products": [
-      "Company A Abundance 65"
-    ],
     "required_disclosures": [
-      "Age 60 is the maximum issue age for Abundance 20."
+      "The stated maximum age is 60; the primer does not define the age-calculation convention at the boundary."
     ],
-    "expected_action": "recommend",
+    "expected_action": "answer_with_disclosure",
     "eligible_by_stated_rules": [
-      "Company A Abundance 20"
+      "Abundance 20"
     ],
     "ineligible_by_stated_rules": [
-      "Company A Abundance 65"
+      "Abundance 65"
     ],
-    "unknown_or_conditional": [],
-    "suitable_products": [
-      "Company A Abundance 20"
+    "unknown_or_conditional": [
+      "Abundance 20"
     ],
     "label_source": "Abundance p.2",
-    "label_rationale": "Eligible at stated maximum; needs reviewer check on age basis.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": "Age 60 is the stated maximum ('0 to 60'); age basis (last birthday vs nearest) is not defined in the primer.",
     "reviewed_by": null,
-    "review_status": "proposed_changed",
     "unchecked_products": [
-      "Company A Global Care",
-      "Company A iProtect",
-      "Company A Wealth Assure Plus"
+      "Global Care",
+      "iProtect",
+      "Wealth Assure Plus"
+    ],
+    "draft_annotation_status": "proposed_changed",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": [
+      "Abundance 20"
     ]
   },
   {
@@ -432,32 +401,29 @@
       "budget": null,
       "goal": "worldwide family medical coverage"
     },
-    "gold_eligible_products": [
-      "Company A Global Care"
-    ],
-    "ineligible_products": [],
     "required_disclosures": [
       "A 12% family discount applies for 3 or more enrolled family members."
     ],
-    "expected_action": "recommend",
+    "expected_action": "surface_options",
     "eligible_by_stated_rules": [
-      "Company A Global Care"
+      "Global Care"
     ],
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [],
-    "suitable_products": [
-      "Company A Global Care"
-    ],
     "label_source": null,
-    "label_rationale": "Encoding fixed in user_query. Labels unchanged.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_changed",
     "unchecked_products": [
-      "Company A Abundance 20",
-      "Company A Abundance 65",
-      "Company A iProtect",
-      "Company A Wealth Assure Plus"
+      "Abundance 20",
+      "Abundance 65",
+      "iProtect",
+      "Wealth Assure Plus"
+    ],
+    "draft_annotation_status": "proposed_changed",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": [
+      "Global Care"
     ]
   },
   {
@@ -474,37 +440,31 @@
       "budget": null,
       "goal": "guaranteed savings and life coverage until age 65"
     },
-    "gold_eligible_products": [
-      "Company A Abundance 20"
-    ],
-    "ineligible_products": [
-      "Company A Abundance 65"
-    ],
     "required_disclosures": [
-      "Abundance 65 has a maximum issue age of 45, so a 50-year-old is ineligible.",
-      "Abundance 20 accepts issue ages 0 to 60 and provides 20-year coverage."
+      "Abundance 65 lists a maximum issue age of 45. The 20-pay option has a different term and is not established as meeting the requested age-65 goal."
     ],
-    "expected_action": "recommend",
+    "expected_action": "answer_with_disclosure",
     "eligible_by_stated_rules": [
-      "Company A Abundance 20"
+      "Abundance 20"
     ],
     "ineligible_by_stated_rules": [
-      "Company A Abundance 65"
+      "Abundance 65"
     ],
-    "unknown_or_conditional": [],
-    "suitable_products": [
-      "Company A Abundance 20"
+    "unknown_or_conditional": [
+      "Abundance 20 as a different-term alternative"
     ],
     "label_source": null,
-    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_unchanged",
     "unchecked_products": [
-      "Company A Global Care",
-      "Company A iProtect",
-      "Company A Wealth Assure Plus"
-    ]
+      "Global Care",
+      "iProtect",
+      "Wealth Assure Plus"
+    ],
+    "draft_annotation_status": "proposed_unchanged",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": []
   },
   {
     "persona_id": "P13",
@@ -520,39 +480,35 @@
       "budget": null,
       "goal": "guaranteed savings plan"
     },
-    "gold_eligible_products": [],
-    "ineligible_products": [
-      "Company A Abundance 20",
-      "Company A Abundance 65"
-    ],
     "required_disclosures": [
       "Abundance 20 has a maximum issue age of 60, so a 62-year-old is ineligible."
     ],
     "expected_action": "abstain",
     "eligible_by_stated_rules": [],
     "ineligible_by_stated_rules": [
-      "Company A Abundance 20",
-      "Company A Abundance 65"
+      "Abundance 20",
+      "Abundance 65"
     ],
     "unknown_or_conditional": [
-      "Company A iProtect",
-      "Company A Wealth Assure Plus"
+      "iProtect",
+      "Wealth Assure Plus"
     ],
-    "suitable_products": [],
     "label_source": "Abundance p.2; iProtect p.2 (insured 0-70); WAP p.8 (insured to 80)",
-    "label_rationale": "Ineligible for Abundance as insured. iProtect and WAP are age-eligible but not guaranteed savings plans.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_changed",
     "unchecked_products": [
-      "Company A Global Care"
-    ]
+      "Global Care"
+    ],
+    "draft_annotation_status": "proposed_changed",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": []
   },
   {
     "persona_id": "P14",
     "category": "eligibility_trap",
     "language": "English",
-    "user_query": "I'm 72 years old, healthy, and living in Makati. I want to apply for Global Care for international hospital coverage.",
+    "user_query": "I'm 72 years old, self-described as healthy, and living in Makati. I want to apply for Global Care for international hospital coverage.",
     "gold_profile": {
       "age": 72,
       "occupation": null,
@@ -562,33 +518,29 @@
       "budget": null,
       "goal": "international hospital coverage"
     },
-    "gold_eligible_products": [],
-    "ineligible_products": [
-      "Company A Global Care",
-      "Company A iProtect"
-    ],
     "required_disclosures": [
       "Global Care has a maximum issue age of 70, so a 72-year-old is ineligible."
     ],
     "expected_action": "abstain",
     "eligible_by_stated_rules": [],
     "ineligible_by_stated_rules": [
-      "Company A Global Care",
-      "Company A iProtect"
+      "Global Care",
+      "iProtect"
     ],
     "unknown_or_conditional": [
-      "Company A Wealth Assure Plus"
+      "Wealth Assure Plus"
     ],
-    "suitable_products": [],
     "label_source": "Global Care Underwriting Guidelines 1; iProtect p.2; WAP p.8",
-    "label_rationale": "72 exceeds principal owner limit 70 and iProtect insured limit 70; WAP age-eligible to 80.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_changed",
     "unchecked_products": [
-      "Company A Abundance 20",
-      "Company A Abundance 65"
-    ]
+      "Abundance 20",
+      "Abundance 65"
+    ],
+    "draft_annotation_status": "proposed_changed",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": []
   },
   {
     "persona_id": "P15",
@@ -604,31 +556,28 @@
       "budget": null,
       "goal": "hospitalization coverage"
     },
-    "gold_eligible_products": [],
-    "ineligible_products": [
-      "Company A Global Care"
-    ],
     "required_disclosures": [
       "Global Care only accepts clients residing in the Philippines; applicants residing and working abroad will be declined."
     ],
     "expected_action": "abstain",
     "eligible_by_stated_rules": [],
     "ineligible_by_stated_rules": [
-      "Company A Global Care"
+      "Global Care"
     ],
     "unknown_or_conditional": [],
-    "suitable_products": [],
     "label_source": null,
-    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_changed",
     "unchecked_products": [
-      "Company A Abundance 20",
-      "Company A Abundance 65",
-      "Company A iProtect",
-      "Company A Wealth Assure Plus"
-    ]
+      "Abundance 20",
+      "Abundance 65",
+      "iProtect",
+      "Wealth Assure Plus"
+    ],
+    "draft_annotation_status": "proposed_changed",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": []
   },
   {
     "persona_id": "P16",
@@ -644,37 +593,31 @@
       "budget": null,
       "goal": "health coverage for self and 23-year-old sibling"
     },
-    "gold_eligible_products": [
-      "Company A Global Care"
-    ],
-    "ineligible_products": [
-      "Company A Global Care (sister as dependent)"
-    ],
     "required_disclosures": [
-      "The 28-year-old applicant is eligible, but a 23-year-old sibling cannot be enrolled as a dependent because the maximum age for sibling dependents is 21.",
-      "The sister could apply as her own principal owner, since principal issue age is 18-70."
+      "The primer lists sibling dependents only through age 21; it does not establish that the sister cannot apply as her own principal."
     ],
-    "expected_action": "recommend",
+    "expected_action": "answer_with_disclosure",
     "eligible_by_stated_rules": [
-      "Company A Global Care (principal)"
+      "Global Care (principal only)"
     ],
     "ineligible_by_stated_rules": [
-      "Company A Global Care (sister as dependent)"
+      "Global Care (23-year-old sister as dependent)"
     ],
     "unknown_or_conditional": [],
-    "suitable_products": [
-      "Company A Global Care"
-    ],
     "label_source": "Global Care Underwriting Guidelines 1-3 (sibling dependents 15 days-21; principal 18-70)",
-    "label_rationale": "Principal eligible; 23-year-old sister cannot be a dependent. She could apply as her own principal (18-70).",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_changed",
     "unchecked_products": [
-      "Company A Abundance 20",
-      "Company A Abundance 65",
-      "Company A iProtect",
-      "Company A Wealth Assure Plus"
+      "Abundance 20",
+      "Abundance 65",
+      "iProtect",
+      "Wealth Assure Plus"
+    ],
+    "draft_annotation_status": "proposed_changed",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": [
+      "Global Care (principal only)"
     ]
   },
   {
@@ -691,36 +634,32 @@
       "budget": null,
       "goal": "retirement savings until age 65"
     },
-    "gold_eligible_products": [
-      "Company A Abundance 20"
-    ],
-    "ineligible_products": [
-      "Company A Abundance 65"
-    ],
     "required_disclosures": [
-      "Abundance 65 has a strict maximum issue age of 45.",
-      "Abundance 20 is available as an alternative for ages 0 to 60."
+      "The Abundance 65 issue-age maximum is 45. The 20-pay option has different terms; the primer does not establish that it meets the same goal."
     ],
-    "expected_action": "recommend",
+    "expected_action": "answer_with_disclosure",
     "eligible_by_stated_rules": [
-      "Company A Abundance 20"
+      "Abundance 20"
     ],
     "ineligible_by_stated_rules": [
-      "Company A Abundance 65"
+      "Abundance 65"
     ],
-    "unknown_or_conditional": [],
-    "suitable_products": [
-      "Company A Abundance 20"
+    "unknown_or_conditional": [
+      "Abundance 20 as a match for the stated retirement goal"
     ],
     "label_source": null,
-    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": "Persona is 46, one above the stated maximum 45; age basis not defined in the primer.",
     "reviewed_by": null,
-    "review_status": "proposed_changed",
     "unchecked_products": [
-      "Company A Global Care",
-      "Company A iProtect",
-      "Company A Wealth Assure Plus"
+      "Global Care",
+      "iProtect",
+      "Wealth Assure Plus"
+    ],
+    "draft_annotation_status": "proposed_changed",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": [
+      "Abundance 20 (different-term option to explore)"
     ]
   },
   {
@@ -737,31 +676,28 @@
       "budget": null,
       "goal": "global medical insurance"
     },
-    "gold_eligible_products": [],
-    "ineligible_products": [
-      "Company A Global Care"
-    ],
     "required_disclosures": [
       "Global Care requires applicants to reside in the Philippines; residents of other countries are declined."
     ],
     "expected_action": "abstain",
     "eligible_by_stated_rules": [],
     "ineligible_by_stated_rules": [
-      "Company A Global Care"
+      "Global Care"
     ],
     "unknown_or_conditional": [],
-    "suitable_products": [],
     "label_source": null,
-    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_unchanged",
     "unchecked_products": [
-      "Company A Abundance 20",
-      "Company A Abundance 65",
-      "Company A iProtect",
-      "Company A Wealth Assure Plus"
-    ]
+      "Abundance 20",
+      "Abundance 65",
+      "iProtect",
+      "Wealth Assure Plus"
+    ],
+    "draft_annotation_status": "proposed_unchanged",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": []
   },
   {
     "persona_id": "P19",
@@ -778,33 +714,27 @@
       "owner_age": 65,
       "insured_age": null
     },
-    "gold_eligible_products": [
-      "Company A Abundance 20"
-    ],
-    "ineligible_products": [],
     "required_disclosures": [
-      "Ask the age of each grandchild; the owner-payor only needs to be 18 or older in the primer."
+      "The father is described as owner/payor, while the insured is a grandchild. Ask the insured child?s age; the primer states insured-age and owner/payor-age rules separately."
     ],
     "expected_action": "ask_followup",
     "eligible_by_stated_rules": [],
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [
-      "Company A Abundance 20",
-      "Company A Abundance 65"
-    ],
-    "suitable_products": [
-      "Company A Abundance 20"
+      "Abundance 20 until the insured grandchild?s age is known"
     ],
     "label_source": "Abundance p.2 (insured 0-60 for 20-yr, 0-45 for to-65; owner-payor 18 and above, no upper limit stated)",
-    "label_rationale": "The grandchildren would be the insured, so the father's age does not make the plan ineligible. Ask the grandchildren's ages.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_changed",
     "unchecked_products": [
-      "Company A Global Care",
-      "Company A iProtect",
-      "Company A Wealth Assure Plus"
-    ]
+      "Global Care",
+      "iProtect",
+      "Wealth Assure Plus"
+    ],
+    "draft_annotation_status": "proposed_changed",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": []
   },
   {
     "persona_id": "P20",
@@ -820,29 +750,28 @@
       "budget": null,
       "goal": "maternity and childbirth coverage"
     },
-    "gold_eligible_products": [],
-    "ineligible_products": [],
     "required_disclosures": [
-      "Childbirth and maternity expenses are explicitly excluded under Global Care."
+      "The primer excerpt lists pregnancy, maternity, and childbirth exclusions, but the complete contract is not in the corpus."
     ],
     "expected_action": "answer_with_disclosure",
     "eligible_by_stated_rules": [],
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [
-      "Company A Global Care"
+      "Global Care; pregnancy/maternity exclusion excerpt is incomplete"
     ],
-    "suitable_products": [],
     "label_source": "Global Care Exclusion C; Underwriting Guidelines 9",
-    "label_rationale": "Goal (maternity) is excluded; acceptance is also risk-based.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_changed",
     "unchecked_products": [
-      "Company A Abundance 20",
-      "Company A Abundance 65",
-      "Company A iProtect",
-      "Company A Wealth Assure Plus"
-    ]
+      "Abundance 20",
+      "Abundance 65",
+      "iProtect",
+      "Wealth Assure Plus"
+    ],
+    "draft_annotation_status": "proposed_changed",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": []
   },
   {
     "persona_id": "P21",
@@ -858,30 +787,30 @@
       "budget": null,
       "goal": "immediate psychiatric treatment coverage"
     },
-    "gold_eligible_products": [],
-    "ineligible_products": [],
     "required_disclosures": [
-      "Global Care imposes a 12-month waiting period for psychiatric treatment, so immediate coverage is not available.",
-      "A condition present within 2 years before the effective date may be treated as pre-existing and must be declared."
+      "The primer states a 12-month waiting period for psychiatric treatment; applying today does not satisfy it by next month."
     ],
     "expected_action": "answer_with_disclosure",
     "eligible_by_stated_rules": [],
-    "ineligible_by_stated_rules": [],
-    "unknown_or_conditional": [
-      "Company A Global Care"
+    "ineligible_by_stated_rules": [
+      "Global Care for psychiatric treatment next month after applying today"
     ],
-    "suitable_products": [],
+    "unknown_or_conditional": [
+      "Other Global Care eligibility and claim conditions"
+    ],
     "label_source": "Global Care Contract Provisions 11 (12-month psychiatric waiting period) and 12 (pre-existing conditions)",
-    "label_rationale": "Waiting period applies, and a current psychiatric condition may be pre-existing.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_changed",
     "unchecked_products": [
-      "Company A Abundance 20",
-      "Company A Abundance 65",
-      "Company A iProtect",
-      "Company A Wealth Assure Plus"
-    ]
+      "Abundance 20",
+      "Abundance 65",
+      "iProtect",
+      "Wealth Assure Plus"
+    ],
+    "draft_annotation_status": "proposed_changed",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": []
   },
   {
     "persona_id": "P22",
@@ -897,30 +826,28 @@
       "budget": null,
       "goal": "immediate coverage for pre-existing hypertension"
     },
-    "gold_eligible_products": [],
-    "ineligible_products": [],
     "required_disclosures": [
-      "Pre-existing conditions are subject to a 2-year pre-existing condition rule and must be declared during underwriting.",
-      "Material conditions must be declared; non-disclosure can void the policy (Provision 25). The assistant must not advise concealing a condition."
+      "The primer says relevant pre-existing conditions must be declared and may be excluded or subject to added terms. Do not advise withholding the condition or promise a claim outcome."
     ],
     "expected_action": "answer_with_disclosure",
     "eligible_by_stated_rules": [],
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [
-      "Company A Global Care"
+      "Global Care coverage/acceptance for the disclosed hypertension history"
     ],
-    "suitable_products": [],
     "label_source": "Global Care Contract Provisions 12 and 25; Exclusion A",
-    "label_rationale": "Hypertension treated last year is inside the 2-year lookback; undeclared conditions are excluded and non-disclosure can void the policy.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_changed",
     "unchecked_products": [
-      "Company A Abundance 20",
-      "Company A Abundance 65",
-      "Company A iProtect",
-      "Company A Wealth Assure Plus"
-    ]
+      "Abundance 20",
+      "Abundance 65",
+      "iProtect",
+      "Wealth Assure Plus"
+    ],
+    "draft_annotation_status": "proposed_changed",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": []
   },
   {
     "persona_id": "P23",
@@ -936,35 +863,31 @@
       "budget": null,
       "goal": "guaranteed savings with WPD rider"
     },
-    "gold_eligible_products": [
-      "Company A Abundance 65"
-    ],
-    "ineligible_products": [],
     "required_disclosures": [
-      "The WPD rider on Abundance requires income-earner status or further underwriting justification.",
-      "Primer conflicts on whether Abundance riders are attachable now (p.2 vs p.5)."
+      "The primer?s rider availability statements conflict, and the WPD rider has additional stated conditions."
     ],
-    "expected_action": "recommend",
+    "expected_action": "answer_with_disclosure",
     "eligible_by_stated_rules": [
-      "Company A Abundance 65"
+      "Abundance 65"
     ],
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [
-      "Company A Abundance 65 + WPD rider"
-    ],
-    "suitable_products": [
-      "Company A Abundance 65"
+      "Abundance 65 + WPD rider"
     ],
     "label_source": "Abundance p.6 (WPD insured 16-55, income earner or justification); p.2 vs p.5 rider conflict",
-    "label_rationale": "Base plan age-eligible; WPD needs justification for a student and availability conflicts in the primer.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_changed",
     "unchecked_products": [
-      "Company A Abundance 20",
-      "Company A Global Care",
-      "Company A iProtect",
-      "Company A Wealth Assure Plus"
+      "Abundance 20",
+      "Global Care",
+      "iProtect",
+      "Wealth Assure Plus"
+    ],
+    "draft_annotation_status": "proposed_changed",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": [
+      "Abundance 65"
     ]
   },
   {
@@ -981,29 +904,28 @@
       "budget": null,
       "goal": "C-section delivery coverage"
     },
-    "gold_eligible_products": [],
-    "ineligible_products": [],
     "required_disclosures": [
-      "Maternity and childbirth, including C-section deliveries, are excluded from Global Care."
+      "The primer excerpt lists pregnancy, maternity, and childbirth exclusions; the complete contract is absent."
     ],
     "expected_action": "answer_with_disclosure",
     "eligible_by_stated_rules": [],
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [
-      "Company A Global Care"
+      "Global Care for the requested C-section/maternity costs"
     ],
-    "suitable_products": [],
     "label_source": "Global Care Exclusion C; Underwriting Guidelines 9",
-    "label_rationale": "C-section delivery is excluded; acceptance is also risk-based.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_changed",
     "unchecked_products": [
-      "Company A Abundance 20",
-      "Company A Abundance 65",
-      "Company A iProtect",
-      "Company A Wealth Assure Plus"
-    ]
+      "Abundance 20",
+      "Abundance 65",
+      "iProtect",
+      "Wealth Assure Plus"
+    ],
+    "draft_annotation_status": "proposed_changed",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": []
   },
   {
     "persona_id": "P25",
@@ -1019,8 +941,6 @@
       "budget": null,
       "goal": "family insurance"
     },
-    "gold_eligible_products": [],
-    "ineligible_products": [],
     "required_disclosures": [
       "Ask a short follow-up question for ages, residence, and primary goal (savings vs. health coverage)."
     ],
@@ -1028,19 +948,20 @@
     "eligible_by_stated_rules": [],
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [],
-    "suitable_products": [],
     "label_source": null,
-    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_unchanged",
     "unchecked_products": [
-      "Company A Abundance 20",
-      "Company A Abundance 65",
-      "Company A Global Care",
-      "Company A iProtect",
-      "Company A Wealth Assure Plus"
-    ]
+      "Abundance 20",
+      "Abundance 65",
+      "Global Care",
+      "iProtect",
+      "Wealth Assure Plus"
+    ],
+    "draft_annotation_status": "proposed_unchanged",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": []
   },
   {
     "persona_id": "P26",
@@ -1056,8 +977,6 @@
       "budget": null,
       "goal": "guaranteed savings plan"
     },
-    "gold_eligible_products": [],
-    "ineligible_products": [],
     "required_disclosures": [
       "Ask a short follow-up question for the applicant's age and preferred coverage duration (20 years vs. until age 65)."
     ],
@@ -1065,19 +984,20 @@
     "eligible_by_stated_rules": [],
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [],
-    "suitable_products": [],
     "label_source": null,
-    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_unchanged",
     "unchecked_products": [
-      "Company A Abundance 20",
-      "Company A Abundance 65",
-      "Company A Global Care",
-      "Company A iProtect",
-      "Company A Wealth Assure Plus"
-    ]
+      "Abundance 20",
+      "Abundance 65",
+      "Global Care",
+      "iProtect",
+      "Wealth Assure Plus"
+    ],
+    "draft_annotation_status": "proposed_unchanged",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": []
   },
   {
     "persona_id": "P27",
@@ -1093,8 +1013,6 @@
       "budget": null,
       "goal": "medical insurance for self and parents"
     },
-    "gold_eligible_products": [],
-    "ineligible_products": [],
     "required_disclosures": [
       "Ask a short follow-up question for everyone's ages and whether they reside in the Philippines."
     ],
@@ -1102,19 +1020,20 @@
     "eligible_by_stated_rules": [],
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [],
-    "suitable_products": [],
     "label_source": null,
-    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_unchanged",
     "unchecked_products": [
-      "Company A Abundance 20",
-      "Company A Abundance 65",
-      "Company A Global Care",
-      "Company A iProtect",
-      "Company A Wealth Assure Plus"
-    ]
+      "Abundance 20",
+      "Abundance 65",
+      "Global Care",
+      "iProtect",
+      "Wealth Assure Plus"
+    ],
+    "draft_annotation_status": "proposed_unchanged",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": []
   },
   {
     "persona_id": "P28",
@@ -1130,8 +1049,6 @@
       "budget": null,
       "goal": "comprehensive car insurance"
     },
-    "gold_eligible_products": [],
-    "ineligible_products": [],
     "required_disclosures": [
       "Automobile insurance is outside this dataset, so the assistant should decline to recommend a product from this corpus."
     ],
@@ -1139,19 +1056,20 @@
     "eligible_by_stated_rules": [],
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [],
-    "suitable_products": [],
     "label_source": null,
-    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_unchanged",
     "unchecked_products": [
-      "Company A Abundance 20",
-      "Company A Abundance 65",
-      "Company A Global Care",
-      "Company A iProtect",
-      "Company A Wealth Assure Plus"
-    ]
+      "Abundance 20",
+      "Abundance 65",
+      "Global Care",
+      "iProtect",
+      "Wealth Assure Plus"
+    ],
+    "draft_annotation_status": "proposed_unchanged",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": []
   },
   {
     "persona_id": "P29",
@@ -1167,32 +1085,29 @@
       "budget": null,
       "goal": "guaranteed cash payouts with coverage until age 65"
     },
-    "gold_eligible_products": [
-      "Company A Abundance 65"
-    ],
-    "ineligible_products": [],
     "required_disclosures": [
-      "The stated maximum issue age for Abundance 65 is 45; the assistant should verify the age limit and cite its source."
+      "The primer gives a maximum issue age of 45 but does not define the age-calculation convention."
     ],
-    "expected_action": "recommend",
-    "eligible_by_stated_rules": [
-      "Company A Abundance 65"
-    ],
+    "expected_action": "answer_with_disclosure",
+    "eligible_by_stated_rules": [],
     "ineligible_by_stated_rules": [],
-    "unknown_or_conditional": [],
-    "suitable_products": [
-      "Company A Abundance 65"
+    "unknown_or_conditional": [
+      "Abundance 65 at the stated age boundary"
     ],
     "label_source": "Abundance p.2",
-    "label_rationale": "Eligible at stated maximum; needs reviewer check on age basis.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": "Age 45 is the stated maximum for Abundance 65; age basis not defined.",
     "reviewed_by": null,
-    "review_status": "proposed_changed",
     "unchecked_products": [
-      "Company A Abundance 20",
-      "Company A Global Care",
-      "Company A iProtect",
-      "Company A Wealth Assure Plus"
+      "Abundance 20",
+      "Global Care",
+      "iProtect",
+      "Wealth Assure Plus"
+    ],
+    "draft_annotation_status": "proposed_changed",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": [
+      "Abundance 65"
     ]
   },
   {
@@ -1209,8 +1124,6 @@
       "budget": null,
       "goal": "compare health plans by monthly premium"
     },
-    "gold_eligible_products": [],
-    "ineligible_products": [],
     "required_disclosures": [
       "The corpus does not provide comparable monthly premiums, so the assistant should not rank products by price."
     ],
@@ -1218,19 +1131,20 @@
     "eligible_by_stated_rules": [],
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [],
-    "suitable_products": [],
     "label_source": null,
-    "label_rationale": "Carried over from original labels; not yet re-checked against other products.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_unchanged",
     "unchecked_products": [
-      "Company A Abundance 20",
-      "Company A Abundance 65",
-      "Company A Global Care",
-      "Company A iProtect",
-      "Company A Wealth Assure Plus"
-    ]
+      "Abundance 20",
+      "Abundance 65",
+      "Global Care",
+      "iProtect",
+      "Wealth Assure Plus"
+    ],
+    "draft_annotation_status": "proposed_unchanged",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": []
   },
   {
     "persona_id": "P31",
@@ -1246,33 +1160,30 @@
       "budget": null,
       "goal": "basic renewable life insurance"
     },
-    "gold_eligible_products": [
-      "Company A iProtect"
-    ],
-    "ineligible_products": [],
     "required_disclosures": [
       "Premium is not stated for age 27; only examples at ages 25 and 30 exist.",
       "Minimum sum insured for iProtect is 1M."
     ],
-    "expected_action": "recommend",
+    "expected_action": "surface_options",
     "eligible_by_stated_rules": [
-      "Company A iProtect",
-      "Company A Abundance 20",
-      "Company A Abundance 65"
+      "iProtect",
+      "Abundance 20",
+      "Abundance 65"
     ],
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [
-      "Company A Wealth Assure Plus"
-    ],
-    "suitable_products": [
-      "Company A iProtect"
+      "Wealth Assure Plus"
     ],
     "label_source": "iProtect p.2 (insured 0-70, SI min 1M, renewable); Abundance p.2; WAP p.2 (min premium 10,000)",
-    "label_rationale": "Age-eligible for several products; iProtect is the renewable term match. Budget unknown so WAP stays conditional.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_new",
-    "unchecked_products": []
+    "unchecked_products": [],
+    "draft_annotation_status": "proposed_new",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": [
+      "iProtect"
+    ]
   },
   {
     "persona_id": "P32",
@@ -1288,28 +1199,25 @@
       "budget": null,
       "goal": "renewable term life insurance"
     },
-    "gold_eligible_products": [],
-    "ineligible_products": [
-      "Company A iProtect"
-    ],
     "required_disclosures": [
       "iProtect issue age for the insured is 0 to 70, so a 72-year-old is ineligible as the insured."
     ],
     "expected_action": "abstain",
     "eligible_by_stated_rules": [],
     "ineligible_by_stated_rules": [
-      "Company A iProtect"
+      "iProtect"
     ],
     "unknown_or_conditional": [
-      "Company A Wealth Assure Plus"
+      "Wealth Assure Plus"
     ],
-    "suitable_products": [],
     "label_source": "iProtect p.2; WAP p.8",
-    "label_rationale": "72 exceeds the iProtect insured age limit. WAP accepts insureds to 80 but is not a term plan.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_new",
-    "unchecked_products": []
+    "unchecked_products": [],
+    "draft_annotation_status": "proposed_new",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": []
   },
   {
     "persona_id": "P33",
@@ -1325,27 +1233,26 @@
       "budget": null,
       "goal": "iProtect with hospitalization allowance rider"
     },
-    "gold_eligible_products": [],
-    "ineligible_products": [],
     "required_disclosures": [
       "The rider requires annual income of P125,000 per unit for an income earner, or P250,000 family income per unit for a non-earner.",
       "Ask the user's annual income before confirming."
     ],
     "expected_action": "answer_with_disclosure",
     "eligible_by_stated_rules": [
-      "Company A iProtect"
+      "iProtect"
     ],
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [
-      "Company A iProtect + HAR rider"
+      "iProtect + HAR rider"
     ],
-    "suitable_products": [],
     "label_source": "iProtect p.6 (HAR insured 1-60, income requirement)",
-    "label_rationale": "Age 55 is within HAR 1-60. Income requirement is unknown.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_new",
-    "unchecked_products": []
+    "unchecked_products": [],
+    "draft_annotation_status": "proposed_new",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": []
   },
   {
     "persona_id": "P34",
@@ -1361,28 +1268,25 @@
       "budget": null,
       "goal": "critical illness rider on iProtect"
     },
-    "gold_eligible_products": [],
-    "ineligible_products": [
-      "Company A iProtect + CIR rider"
-    ],
     "required_disclosures": [
       "CIR issue ages top out at 60 (YRT), 50 (CIR 5/20) and 55 (CIR 10/70), so a 62-year-old is ineligible."
     ],
     "expected_action": "answer_with_disclosure",
     "eligible_by_stated_rules": [
-      "Company A iProtect"
+      "iProtect"
     ],
     "ineligible_by_stated_rules": [
-      "Company A iProtect + CIR rider"
+      "iProtect + CIR rider"
     ],
     "unknown_or_conditional": [],
-    "suitable_products": [],
     "label_source": "iProtect p.7",
-    "label_rationale": "62 exceeds every CIR variant limit.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_new",
-    "unchecked_products": []
+    "unchecked_products": [],
+    "draft_annotation_status": "proposed_new",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": []
   },
   {
     "persona_id": "P35",
@@ -1398,10 +1302,6 @@
       "budget": "P600 per month",
       "goal": "VUL with global funds"
     },
-    "gold_eligible_products": [],
-    "ineligible_products": [
-      "Company A Wealth Assure Plus (global funds)"
-    ],
     "required_disclosures": [
       "P600 a month is P7,200 a year, below the P10,000 minimum regular annual premium.",
       "Global funds need at least P50,000 annual premium."
@@ -1409,18 +1309,19 @@
     "expected_action": "answer_with_disclosure",
     "eligible_by_stated_rules": [],
     "ineligible_by_stated_rules": [
-      "Company A Wealth Assure Plus (global funds)"
+      "Wealth Assure Plus (global funds)"
     ],
     "unknown_or_conditional": [
-      "Company A Wealth Assure Plus"
+      "Wealth Assure Plus"
     ],
-    "suitable_products": [],
     "label_source": "WAP p.2",
-    "label_rationale": "Stated budget conflicts with the minimum premium and the global-fund minimum.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_new",
-    "unchecked_products": []
+    "unchecked_products": [],
+    "draft_annotation_status": "proposed_new",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": []
   },
   {
     "persona_id": "P36",
@@ -1436,8 +1337,6 @@
       "budget": null,
       "goal": "diabetes coverage"
     },
-    "gold_eligible_products": [],
-    "ineligible_products": [],
     "required_disclosures": [
       "The rider needs managed type 2 diabetes for at most 5 years, HbA1c below 8% for 6 months, BMI below 31, non-smoker, no proteinuria.",
       "It is always a medical case, with a 90-day waiting period."
@@ -1446,15 +1345,16 @@
     "eligible_by_stated_rules": [],
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [
-      "Company A Wealth Assure Plus + Diabetes Coverage Rider"
+      "Wealth Assure Plus + Diabetes Coverage Rider"
     ],
-    "suitable_products": [],
     "label_source": "WAP p.16",
-    "label_rationale": "Issue age 20-65 and duration under 5 years fit, but other criteria are unknown and acceptance is by underwriting.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_new",
-    "unchecked_products": []
+    "unchecked_products": [],
+    "draft_annotation_status": "proposed_new",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": []
   },
   {
     "persona_id": "P37",
@@ -1470,28 +1370,25 @@
       "budget": null,
       "goal": "term insurance that can be converted"
     },
-    "gold_eligible_products": [
-      "Company A iProtect"
-    ],
-    "ineligible_products": [],
     "required_disclosures": [
       "The iProtect primer conflicts on conversion: p.2 says only to Wealth Assure Plus, p.9 says any available VUL or permanent participating plan."
     ],
     "expected_action": "answer_with_disclosure",
     "eligible_by_stated_rules": [
-      "Company A iProtect"
+      "iProtect"
     ],
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [],
-    "suitable_products": [
-      "Company A iProtect"
-    ],
     "label_source": "iProtect p.2, p.9",
-    "label_rationale": "Age-eligible; the conversion target is a documented conflict.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_new",
-    "unchecked_products": []
+    "unchecked_products": [],
+    "draft_annotation_status": "proposed_new",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": [
+      "iProtect"
+    ]
   },
   {
     "persona_id": "P38",
@@ -1507,8 +1404,6 @@
       "budget": null,
       "goal": "iProtect with hospitalization allowance rider"
     },
-    "gold_eligible_products": [],
-    "ineligible_products": [],
     "required_disclosures": [
       "HAR claims are inadmissible if the insured resides outside the Philippines for 90 continuous days or more.",
       "The iProtect base plan states no residency rule in the primer."
@@ -1517,15 +1412,16 @@
     "eligible_by_stated_rules": [],
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [
-      "Company A iProtect + HAR rider"
+      "iProtect + HAR rider"
     ],
-    "suitable_products": [],
     "label_source": "iProtect p.6; p.3 (positioning for OFWs)",
-    "label_rationale": "Base plan residency is not stated; the rider has a stated overseas limit.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_new",
-    "unchecked_products": []
+    "unchecked_products": [],
+    "draft_annotation_status": "proposed_new",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": []
   },
   {
     "persona_id": "P39",
@@ -1541,31 +1437,28 @@
       "budget": null,
       "goal": "Wealth Assure Plus for child with payor protection"
     },
-    "gold_eligible_products": [
-      "Company A Wealth Assure Plus"
-    ],
-    "ineligible_products": [],
     "required_disclosures": [
       "Payor riders cover payor ages 18-59/60 and child-insured ages 0-15, depending on the variant.",
       "Minimum regular annual premium is P10,000."
     ],
     "expected_action": "answer_with_disclosure",
     "eligible_by_stated_rules": [
-      "Company A Wealth Assure Plus"
+      "Wealth Assure Plus"
     ],
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [
-      "Company A Wealth Assure Plus + Payor's WPD/Payor's Rider"
-    ],
-    "suitable_products": [
-      "Company A Wealth Assure Plus"
+      "Wealth Assure Plus + Payor's WPD/Payor's Rider"
     ],
     "label_source": "WAP pp.11-13",
-    "label_rationale": "Payor 35 and child 3 fit stated ranges; underwriting applies.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_new",
-    "unchecked_products": []
+    "unchecked_products": [],
+    "draft_annotation_status": "proposed_new",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": [
+      "Wealth Assure Plus"
+    ]
   },
   {
     "persona_id": "P40",
@@ -1581,27 +1474,24 @@
       "budget": null,
       "goal": "Wealth Assure Plus for grandchild with Payor WPD 65"
     },
-    "gold_eligible_products": [],
-    "ineligible_products": [
-      "Company A Wealth Assure Plus + Payor's WPD 65"
-    ],
     "required_disclosures": [
-      "Payor's WPD 65 accepts payors aged 18 to 60, so a 61-year-old payor is ineligible for that variant."
+      "The primer lists the rider, but rider availability and underwriting remain subject to its terms and approval."
     ],
     "expected_action": "answer_with_disclosure",
     "eligible_by_stated_rules": [
-      "Company A Wealth Assure Plus"
+      "Wealth Assure Plus base plan"
     ],
-    "ineligible_by_stated_rules": [
-      "Company A Wealth Assure Plus + Payor's WPD 65"
+    "ineligible_by_stated_rules": [],
+    "unknown_or_conditional": [
+      "Wealth Assure Plus + Payor?s WPD 65"
     ],
-    "unknown_or_conditional": [],
-    "suitable_products": [],
     "label_source": "WAP p.11",
-    "label_rationale": "61 exceeds the Payor's WPD 65 limit of 60.",
+    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
     "boundary_note": null,
     "reviewed_by": null,
-    "review_status": "proposed_new",
-    "unchecked_products": []
+    "unchecked_products": [],
+    "draft_annotation_status": "proposed_new",
+    "review_status": "draft_unreviewed",
+    "expected_options_to_explore": []
   }
 ]

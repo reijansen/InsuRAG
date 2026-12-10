@@ -69,6 +69,20 @@ It must not tell a user that they should buy a policy, that a product is definit
 
 Keep retrieval and generation modular so baselines use the same corpus and labels. Do not expand the corpus implicitly through model knowledge or live web search.
 
+### Framework decision for implementation
+
+Start with the current Python libraries and a small, explicit pipeline. Revisit a higher-level framework after the BM25 and dense-retrieval baselines are working. Choose one framework only if it reduces implementation work while preserving source IDs, page citations, and the ability to measure each retrieval stage.
+
+| Candidate | Revisit when | Possible use |
+|---|---|---|
+| [LangChain](https://docs.langchain.com/oss/python/learn) | Connecting model providers, prompts, and retrievers | Reusable integrations and composable RAG steps |
+| [LlamaIndex](https://developers.llamaindex.ai/python/framework/understanding/rag/) | Building document-centered indexing and query flows | Ingestion, indexing, retrieval, and citation workflows |
+| [Haystack](https://docs.haystack.deepset.ai/docs/pipelines) | Comparing transparent indexing and query pipelines | Connecting retrievers, rankers, and generators as inspectable components |
+| [LangGraph](https://docs.langchain.com/oss/python/langgraph/agentic-rag) | Adding branching or stateful conversation logic | Follow-up questions, retrieval retries, and abstention paths |
+| [DSPy](https://dspy.ai/current/tutorials/rag/) | After a reviewed evaluation set exists | Testing and optimizing prompts or RAG program behavior |
+
+These are alternatives for later evaluation, not dependencies to install together. Keep document extraction in the existing PyMuPDF and BeautifulSoup workflow unless a framework demonstrates better extraction while retaining reliable page-level provenance.
+
 ## Evaluation
 
 Build a manageable, reviewed question set from the actual corpus. Include direct facts, product comparisons that the source supports, profile scenarios, source conflicts, time-sensitive facts, and questions the corpus cannot answer. Label supporting passages and locations for answerable questions; explicitly mark abstention cases. Persona labels are evaluation targets, not endorsements or purchase advice. Keep “eligible by stated rules,” “ineligible by stated rules,” and “unknown or conditional” distinct from suitability.
