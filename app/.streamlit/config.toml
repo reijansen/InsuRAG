@@ -1,0 +1,63 @@
+[theme]
+base = "light"
+font = "Poppins:https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+showSidebarBorder = true
+
+[[theme.fontFaces]]
+family = "Poppins"
+url = "app/static/Poppins-Regular.ttf"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Poppins"
+url = "app/static/Poppins-Medium.ttf"
+weight = 500
+
+[[theme.fontFaces]]
+family = "Poppins"
+url = "app/static/Poppins-SemiBold.ttf"
+weight = 600
+
+[[theme.fontFaces]]
+family = "Poppins"
+url = "app/static/Poppins-Bold.ttf"
+weight = 700
+
+[theme.light]
+primaryColor = "#1D4ED8"
+backgroundColor = "#FAF9F5"
+secondaryBackgroundColor = "#F5F4ED"
+textColor = "#141413"
+borderColor = "#E8E6DC"
+linkColor = "#1D4ED8"
+
+[theme.light.sidebar]
+backgroundColor = "#F5F4ED"
+secondaryBackgroundColor = "#F0EEE6"
+textColor = "#141413"
+borderColor = "#DEDCD1"
+primaryColor = "#1D4ED8"
+linkColor = "#1D4ED8"
+
+[theme.dark]
+primaryColor = "#1D4ED8"
+backgroundColor = "#121212"
+secondaryBackgroundColor = "#242424"
+textColor = "#F5F5F5"
+borderColor = "#353535"
+linkColor = "#60A5FA"
+codeBackgroundColor = "#242424"
+codeTextColor = "#E5E7EB"
+
+[server]
+enableStaticServing = true
+
+[theme.dark.sidebar]
+backgroundColor = "#181818"
+secondaryBackgroundColor = "#242424"
+textColor = "#F5F5F5"
+borderColor = "#353535"
+primaryColor = "#1D4ED8"
+linkColor = "#60A5FA"
+codeBackgroundColor = "#242424"
+codeTextColor = "#E5E7EB"
