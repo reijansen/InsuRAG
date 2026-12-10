@@ -208,7 +208,7 @@ def test_provider_and_checker_errors_return_typed_failures(tmp_path, monkeypatch
         chat=SimpleNamespace(completions=SimpleNamespace(create=fail))
     )
     answer = generate_answer("secret question", P, client=client)
-    assert answer.status == "provider_error" and answer.abstained
+    assert answer.status == "provider_unavailable" and answer.abstained
     assert "private request detail" not in answer.text
 
     answer = generate_answer(

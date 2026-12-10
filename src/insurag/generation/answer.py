@@ -1,21 +1,41 @@
-"""Generate answers whose claims and citations can be checked against retrieved evidence."""
+"""Generate grounded answers with provider-independent validation and bounded failover."""
 
 from __future__ import annotations
 
 import json
 import os
+import random
+import time
+from collections.abc import Callable, Mapping
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal
 
-from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 
-PROMPT_VERSION = "v2"
+from .providers.base import (
+    ProviderAdapter,
+    ProviderConfigurationError,
+    ProviderFailure,
+    ProviderResponse,
+)
+from .providers.router import (
+    ProviderSlot,
+    RetryPolicy,
+    complete_with_retries,
+    provider_plan,
+    retry_policy_from_env,
+)
+
+PROMPT_VERSION = "v3"
 ABSTAIN_TEXT = (
     "I can't answer this from the documents I have. "
     "Please check with the insurer or a licensed professional."
 )
+UNAVAILABLE_TEXT = (
+    "Answer generation is temporarily unavailable. Please try again later."
+)
+CONFIGURATION_TEXT = "Answer generation is not configured. Check the provider settings."
 DISCLAIMER = "This is general information only. Confirm with the insurer or a licensed professional."
 
 SYSTEM_PROMPT = """You explain insurance product documents in plain language.
@@ -77,12 +97,28 @@ class Answer(BaseModel):
     invalid_tags: list[str] = Field(default_factory=list)
     limitations: list[str] = Field(default_factory=list)
     abstained: bool
-    status: Literal["answered", "abstained", "validation_error", "provider_error"] = (
-        "answered"
-    )
+    status: Literal[
+        "answered",
+        "abstained",
+        "validation_error",
+        "provider_error",
+        "provider_unavailable",
+        "configuration_error",
+    ] = "answered"
     error_code: str | None = None
     model: str
     prompt_version: str
+    generation_provider: str | None = None
+    generation_model: str | None = None
+    verification_provider: str | None = None
+    verification_model: str | None = None
+    final_provider: str | None = None
+    retry_count: int = 0
+    failover_used: bool = False
+    error_category: str | None = None
+    latency_ms: int = 0
+    input_tokens: int | None = None
+    output_tokens: int | None = None
 
 
 def _passage_id(passage: Passage, index: int) -> str:
@@ -120,33 +156,6 @@ def build_context(passages: list[Passage]) -> str:
     )
 
 
-def _make_client():
-    from openai import OpenAI
-
-    load_dotenv()
-    return OpenAI()
-
-
-def _response_text(response: Any) -> str:
-    try:
-        value = response.choices[0].message.content
-    except (AttributeError, IndexError, TypeError) as exc:
-        raise ValueError("Malformed provider response") from exc
-    if not isinstance(value, str) or not value.strip():
-        raise ValueError("Provider returned empty or malformed content")
-    return value
-
-
-def _json_object(text: str) -> dict[str, Any]:
-    try:
-        value = json.loads(text)
-    except json.JSONDecodeError as exc:
-        raise ValueError("Provider returned malformed JSON") from exc
-    if not isinstance(value, dict):
-        raise TypeError("Provider response must be a JSON object")
-    return value
-
-
 def _base_answer(
     text: str,
     model: str,
@@ -155,6 +164,7 @@ def _base_answer(
     error_code: str | None = None,
     invalid_tags: list[str] | None = None,
     limitations: list[str] | None = None,
+    metadata: dict[str, Any] | None = None,
 ) -> Answer:
     return Answer(
         text=text,
@@ -168,6 +178,342 @@ def _base_answer(
         error_code=error_code,
         model=model,
         prompt_version=PROMPT_VERSION,
+        **(metadata or {}),
+    )
+
+
+def _json_object(text: str) -> dict[str, Any]:
+    try:
+        value = json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise ValueError("malformed_output") from exc
+    if not isinstance(value, dict):
+        raise TypeError("malformed_output")
+    return value
+
+
+def _metadata(
+    slot: ProviderSlot,
+    generation: ProviderResponse | None,
+    verification: ProviderResponse | None,
+    *,
+    retries: int,
+    failover: bool,
+    error_category: str | None = None,
+    failed_stage: str | None = None,
+) -> dict[str, Any]:
+    return {
+        "generation_provider": slot.name
+        if generation or failed_stage == "verification"
+        else None,
+        "generation_model": generation.model
+        if generation
+        else (slot.model if failed_stage == "verification" else None),
+        "verification_provider": slot.name
+        if verification or failed_stage == "verification"
+        else None,
+        "verification_model": verification.model if verification else None,
+        "final_provider": slot.name if generation and verification else None,
+        "retry_count": retries,
+        "failover_used": failover,
+        "error_category": error_category,
+        "latency_ms": sum(
+            item.latency_ms for item in (generation, verification) if item
+        ),
+        "input_tokens": _sum_usage(generation, verification, "input_tokens"),
+        "output_tokens": _sum_usage(generation, verification, "output_tokens"),
+    }
+
+
+def _sum_usage(
+    first: ProviderResponse | None, second: ProviderResponse | None, field: str
+) -> int | None:
+    values = [getattr(item, field) for item in (first, second) if item is not None]
+    values = [item for item in values if isinstance(item, int)]
+    return sum(values) if values else None
+
+
+def _provider_error_text(category: str) -> str:
+    if category == "invalid_credentials":
+        return "The configured answer provider could not authenticate. Check its credentials."
+    if category == "invalid_request":
+        return "The answer request could not be completed with the provider settings."
+    if category == "content_refusal":
+        return "The provider could not generate this answer."
+    return "Answer generation failed. Please try again later or check the provider settings."
+
+
+def _attempt_answer(
+    *,
+    slot: ProviderSlot,
+    question: str,
+    passages: list[Passage],
+    screening_notes: str | None,
+    model_name: str,
+    policy: RetryPolicy,
+    sleeper: Callable[[float], None],
+    random_fn: Callable[[], float],
+    retry_offset: int,
+    failover: bool,
+    prior_error_category: str | None,
+) -> Answer:
+    user = json.dumps(
+        {
+            "question": question,
+            "evidence": build_context(passages),
+            "screening_notes": screening_notes,
+        },
+        ensure_ascii=False,
+    )
+    try:
+        generated, generation_retries = complete_with_retries(
+            slot,
+            messages=[
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": user},
+            ],
+            timeout=policy.timeout,
+            policy=policy,
+            sleeper=sleeper,
+            random_fn=random_fn,
+        )
+    except ProviderFailure as exc:
+        exc.stage = "generation"
+        exc.metrics = {
+            "retry_count": retry_offset + exc.retries_used,
+            "failover_used": failover,
+            "generation_provider": slot.name,
+            "generation_model": slot.model,
+        }
+        raise
+
+    metrics = _metadata(
+        slot,
+        generated,
+        None,
+        retries=retry_offset + generation_retries,
+        failover=failover,
+        error_category=prior_error_category,
+    )
+    try:
+        payload = _json_object(generated.content)
+    except ValueError:
+        return _base_answer(
+            ABSTAIN_TEXT,
+            model_name,
+            status="validation_error",
+            error_code="malformed_output",
+            limitations=["The provider output was malformed."],
+            metadata=metrics,
+        )
+    claims_data = payload.get("claims")
+    limitations_data = payload.get("limitations", [])
+    abstain = payload.get("abstain", False)
+    if (
+        not isinstance(claims_data, list)
+        or not isinstance(limitations_data, list)
+        or not isinstance(abstain, bool)
+    ):
+        return _base_answer(
+            ABSTAIN_TEXT,
+            model_name,
+            status="validation_error",
+            error_code="malformed_output",
+            limitations=["The provider output did not match the answer schema."],
+            metadata=metrics,
+        )
+    if abstain:
+        if claims_data:
+            return _base_answer(
+                ABSTAIN_TEXT,
+                model_name,
+                status="validation_error",
+                error_code="invalid_abstention",
+                limitations=[
+                    "The provider marked an answer as abstained but included claims."
+                ],
+                metadata=metrics,
+            )
+        return _base_answer(
+            ABSTAIN_TEXT,
+            model_name,
+            status="abstained",
+            limitations=["The supplied evidence was insufficient to answer."],
+            metadata=metrics,
+        )
+    if not claims_data:
+        return _base_answer(
+            ABSTAIN_TEXT,
+            model_name,
+            status="validation_error",
+            error_code="missing_claims",
+            limitations=["The provider returned no claims."],
+            metadata=metrics,
+        )
+
+    valid_indices = {f"S{i}": i - 1 for i in range(1, len(passages) + 1)}
+    validated_claims: list[Claim] = []
+    validated_limitations: list[Claim] = []
+    invalid_tags: list[str] = []
+    all_tags: set[str] = set()
+
+    def validate_items(items: list[Any], target: list[Claim]) -> None:
+        for item in items:
+            if (
+                not isinstance(item, dict)
+                or not isinstance(item.get("text"), str)
+                or not item["text"].strip()
+            ):
+                raise ValueError("invalid_claim")
+            tags = item.get("citations")
+            if (
+                not isinstance(tags, list)
+                or not tags
+                or not all(isinstance(tag, str) for tag in tags)
+            ):
+                raise ValueError("missing_citation")
+            citations = []
+            for tag in tags:
+                if tag not in valid_indices:
+                    invalid_tags.append(tag)
+                else:
+                    citations.append(
+                        _citation(
+                            tag, passages[valid_indices[tag]], valid_indices[tag] + 1
+                        )
+                    )
+                    all_tags.add(tag)
+            target.append(Claim(text=item["text"].strip(), citations=citations))
+
+    try:
+        validate_items(claims_data, validated_claims)
+        validate_items(limitations_data, validated_limitations)
+    except (ValueError, TypeError):
+        return _base_answer(
+            ABSTAIN_TEXT,
+            model_name,
+            status="validation_error",
+            error_code="invalid_claim_or_citation",
+            limitations=[
+                "A claim or limitation lacked valid text or a resolvable citation."
+            ],
+            metadata=metrics,
+        )
+    all_output_claims = validated_claims + validated_limitations
+    if invalid_tags or any(not claim.citations for claim in all_output_claims):
+        return _base_answer(
+            ABSTAIN_TEXT,
+            model_name,
+            status="validation_error",
+            error_code="invalid_citation",
+            invalid_tags=invalid_tags,
+            limitations=[
+                "The response contained citations that did not resolve to supplied passages."
+            ],
+            metadata=metrics,
+        )
+
+    support_payload = {
+        "claims": [
+            {
+                "text": claim.text,
+                "cited_passages": [
+                    passages[valid_indices[citation.tag]].text
+                    for citation in claim.citations
+                ],
+            }
+            for claim in all_output_claims
+        ]
+    }
+    try:
+        checked, verification_retries = complete_with_retries(
+            slot,
+            messages=[
+                {"role": "system", "content": SUPPORT_PROMPT},
+                {
+                    "role": "user",
+                    "content": json.dumps(support_payload, ensure_ascii=False),
+                },
+            ],
+            timeout=policy.timeout,
+            policy=policy,
+            sleeper=sleeper,
+            random_fn=random_fn,
+        )
+    except ProviderFailure as exc:
+        exc.stage = "verification"
+        exc.metrics = {
+            "retry_count": retry_offset + generation_retries + exc.retries_used,
+            "failover_used": failover,
+            "generation_provider": slot.name,
+            "generation_model": generated.model,
+            "verification_provider": slot.name,
+            "verification_model": slot.model,
+        }
+        raise
+
+    metrics = _metadata(
+        slot,
+        generated,
+        checked,
+        retries=retry_offset + generation_retries + verification_retries,
+        failover=failover,
+        error_category=prior_error_category,
+    )
+    try:
+        support = _json_object(checked.content).get("supported")
+    except ValueError:
+        support = None
+    if (
+        not isinstance(support, list)
+        or len(support) != len(all_output_claims)
+        or not all(isinstance(value, bool) for value in support)
+    ):
+        return _base_answer(
+            ABSTAIN_TEXT,
+            model_name,
+            status="validation_error",
+            error_code="invalid_evidence_check",
+            limitations=["The evidence support check returned malformed output."],
+            metadata=metrics,
+        )
+    if not all(support):
+        return _base_answer(
+            ABSTAIN_TEXT,
+            model_name,
+            status="validation_error",
+            error_code="unsupported_claim",
+            limitations=[
+                "At least one claim or limitation could not be confirmed by its cited evidence."
+            ],
+            metadata=metrics,
+        )
+
+    citations = [
+        citation for claim in all_output_claims for citation in claim.citations
+    ]
+    citations = list({citation.tag: citation for citation in citations}.values())
+    answer_text = "\n".join(
+        f"{claim.text} [{', '.join(citation.tag for citation in claim.citations)}]"
+        for claim in validated_claims
+    )
+    if validated_limitations:
+        answer_text += "\nLimitations: " + "; ".join(
+            f"{claim.text} [{', '.join(citation.tag for citation in claim.citations)}]"
+            for claim in validated_limitations
+        )
+    return Answer(
+        text=f"{answer_text}\n\n{DISCLAIMER}",
+        claims=validated_claims,
+        citations=citations,
+        cited_tags=sorted(all_tags),
+        invalid_tags=[],
+        limitations=[item.text for item in validated_limitations],
+        abstained=False,
+        status="answered",
+        model=generated.model,
+        prompt_version=PROMPT_VERSION,
+        **metrics,
     )
 
 
@@ -176,6 +522,10 @@ def generate_answer(
     passages: list[Passage],
     screening_notes: str | None = None,
     client=None,
+    *,
+    provider_adapters: Mapping[str, ProviderAdapter] | None = None,
+    sleeper: Callable[[float], None] = time.sleep,
+    random_fn: Callable[[], float] = random.random,
 ) -> Answer:
     model = os.getenv("OPENAI_MODEL", "unset")
     if not passages:
@@ -187,214 +537,108 @@ def generate_answer(
         )
         _log(answer)
         return answer
-
-    if client is None:
-        if model == "unset":
-            raise RuntimeError("Set OPENAI_MODEL in .env before calling the model.")
-        client = _make_client()
-
-    user_data = {
-        "question": question,
-        "evidence": build_context(passages),
-        "screening_notes": screening_notes,
-    }
-    user = json.dumps(user_data, ensure_ascii=False)
     try:
-        generated = client.chat.completions.create(
-            model=model,
-            temperature=0,
-            response_format={"type": "json_object"},
-            messages=[
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": user},
+        slots = provider_plan(client=client, adapters=provider_adapters)
+        policy = retry_policy_from_env()
+    except ProviderConfigurationError as exc:
+        answer = _base_answer(
+            CONFIGURATION_TEXT,
+            model,
+            status="configuration_error",
+            error_code=exc.category,
+            limitations=[
+                "Check the configured provider names, model names, and API keys."
             ],
         )
-    except Exception as exc:  # noqa: BLE001 - provider SDK exception hierarchies differ.
+        _log(answer)
+        return answer
+    except ImportError:
         answer = _base_answer(
-            ABSTAIN_TEXT,
+            CONFIGURATION_TEXT,
             model,
-            status="provider_error",
-            error_code=type(exc).__name__,
-            limitations=["Answer generation was unavailable."],
+            status="configuration_error",
+            error_code="missing_provider_dependency",
+            limitations=["Install the SDK for each configured provider."],
         )
         _log(answer)
         return answer
 
-    try:
-        payload = _json_object(_response_text(generated))
-        claims_data = payload.get("claims")
-        limitations_data = payload.get("limitations", [])
-        abstain = payload.get("abstain", False)
-        if (
-            not isinstance(claims_data, list)
-            or not isinstance(limitations_data, list)
-            or not isinstance(abstain, bool)
-        ):
-            raise TypeError("Provider response fields have invalid types")
-        if abstain:
-            if claims_data:
-                raise ValueError("An abstaining response cannot contain claims")
-            answer = _base_answer(
-                ABSTAIN_TEXT,
-                model,
-                status="abstained",
-                limitations=["The supplied evidence was insufficient to answer."],
-            )
-            _log(answer)
-            return answer
-        if not claims_data:
-            raise ValueError("A non-abstaining response must contain claims")
-
-        valid_indices = {f"S{i}": i - 1 for i in range(1, len(passages) + 1)}
-        validated_claims: list[Claim] = []
-        validated_limitations: list[Claim] = []
-        invalid_tags: list[str] = []
-        all_tags: set[str] = set()
-
-        def validate_items(items: list[Any], target: list[Claim]) -> None:
-            for item in items:
-                if (
-                    not isinstance(item, dict)
-                    or not isinstance(item.get("text"), str)
-                    or not item["text"].strip()
-                ):
-                    raise ValueError("Claim or limitation has invalid shape")
-                tags = item.get("citations")
-                if (
-                    not isinstance(tags, list)
-                    or not tags
-                    or not all(isinstance(tag, str) for tag in tags)
-                ):
-                    raise ValueError(
-                        "Every material claim or limitation must cite at least one passage"
-                    )
-                citations = []
-                for tag in tags:
-                    if tag not in valid_indices:
-                        invalid_tags.append(tag)
-                    else:
-                        citations.append(
-                            _citation(
-                                tag,
-                                passages[valid_indices[tag]],
-                                valid_indices[tag] + 1,
-                            )
-                        )
-                        all_tags.add(tag)
-                target.append(Claim(text=item["text"].strip(), citations=citations))
-
-        validate_items(claims_data, validated_claims)
-        validate_items(limitations_data, validated_limitations)
-        all_output_claims = validated_claims + validated_limitations
-        if invalid_tags or any(not claim.citations for claim in all_output_claims):
-            answer = _base_answer(
-                ABSTAIN_TEXT,
-                model,
-                status="validation_error",
-                invalid_tags=invalid_tags,
-                limitations=[
-                    "The response contained citations that did not resolve to supplied passages."
-                ],
-            )
-            _log(answer)
-            return answer
-
-        support_payload = {
-            "claims": [
-                {
-                    "text": claim.text,
-                    "cited_passages": [
-                        passages[valid_indices[citation.tag]].text
-                        for citation in claim.citations
-                    ],
-                }
-                for claim in all_output_claims
-            ]
-        }
+    retries_before_slot = 0
+    prior_error_category = None
+    last_failure: ProviderFailure | None = None
+    for slot_index, slot in enumerate(slots):
         try:
-            checked = client.chat.completions.create(
-                model=model,
-                temperature=0,
-                response_format={"type": "json_object"},
-                messages=[
-                    {"role": "system", "content": SUPPORT_PROMPT},
-                    {
-                        "role": "user",
-                        "content": json.dumps(support_payload, ensure_ascii=False),
-                    },
-                ],
+            answer = _attempt_answer(
+                slot=slot,
+                question=question,
+                passages=passages,
+                screening_notes=screening_notes,
+                model_name=slot.model,
+                policy=policy,
+                sleeper=sleeper,
+                random_fn=random_fn,
+                retry_offset=retries_before_slot,
+                failover=slot_index > 0,
+                prior_error_category=prior_error_category,
             )
-            support = _json_object(_response_text(checked)).get("supported")
-            if (
-                not isinstance(support, list)
-                or len(support) != len(all_output_claims)
-                or not all(isinstance(value, bool) for value in support)
-            ):
-                raise ValueError("Evidence checker returned malformed results")
-        except Exception as exc:  # noqa: BLE001 - fail closed for SDK errors and malformed output.
-            answer = _base_answer(
-                ABSTAIN_TEXT,
-                model,
-                status="validation_error",
-                error_code=type(exc).__name__,
-                limitations=["The evidence support check could not be completed."],
+        except ProviderFailure as exc:
+            last_failure = exc
+            retries_before_slot = max(
+                retries_before_slot,
+                int(
+                    exc.metrics.get(
+                        "retry_count", retries_before_slot + exc.retries_used
+                    )
+                ),
             )
-            _log(answer)
-            return answer
-
-        if not all(support):
+            if exc.failover_eligible and slot_index + 1 < len(slots):
+                prior_error_category = exc.category
+                continue
+            category = exc.category
+            status = (
+                "provider_unavailable" if exc.failover_eligible else "provider_error"
+            )
+            metadata = dict(exc.metrics)
+            metadata.update(
+                {
+                    "retry_count": retries_before_slot,
+                    "failover_used": slot_index > 0,
+                    "error_category": category,
+                }
+            )
             answer = _base_answer(
-                ABSTAIN_TEXT,
-                model,
-                status="validation_error",
+                UNAVAILABLE_TEXT
+                if status == "provider_unavailable"
+                else _provider_error_text(category),
+                slot.model,
+                status=status,
+                error_code=category,
                 limitations=[
-                    "At least one claim or limitation could not be confirmed by its cited evidence."
+                    "The provider could not complete generation and evidence validation."
                 ],
+                metadata=metadata,
             )
             _log(answer)
             return answer
+        if slot_index > 0:
+            answer.failover_used = True
+            answer.error_category = prior_error_category
+        _log(answer)
+        return answer
 
-        citations = [
-            citation for claim in all_output_claims for citation in claim.citations
-        ]
-        # De-duplicate while retaining model order.
-        citations = list({citation.tag: citation for citation in citations}.values())
-        answer = Answer(
-            text="\n".join(
-                f"{claim.text} [{', '.join(c.tag for c in claim.citations)}]"
-                for claim in validated_claims
-            )
-            + (
-                "\nLimitations: "
-                + "; ".join(
-                    f"{claim.text} [{', '.join(c.tag for c in claim.citations)}]"
-                    for claim in validated_limitations
-                )
-                if validated_limitations
-                else ""
-            )
-            + f"\n\n{DISCLAIMER}",
-            claims=validated_claims,
-            citations=citations,
-            cited_tags=sorted(all_tags),
-            invalid_tags=[],
-            limitations=[item.text for item in validated_limitations],
-            abstained=False,
-            status="answered",
-            model=model,
-            prompt_version=PROMPT_VERSION,
-        )
-    except (ValueError, TypeError, KeyError) as exc:
-        answer = _base_answer(
-            ABSTAIN_TEXT,
-            model,
-            status="validation_error",
-            error_code=type(exc).__name__,
-            limitations=[
-                "The generated answer did not meet the response and citation requirements."
-            ],
-        )
-
+    category = last_failure.category if last_failure else "provider_unavailable"
+    answer = _base_answer(
+        UNAVAILABLE_TEXT,
+        model,
+        status="provider_unavailable",
+        error_code=category,
+        limitations=["All configured providers were temporarily unavailable."],
+        metadata={
+            "retry_count": retries_before_slot,
+            "failover_used": len(slots) > 1,
+            "error_category": category,
+        },
+    )
     _log(answer)
     return answer
 
@@ -414,15 +658,21 @@ def _log(answer: Answer) -> None:
     log_path.parent.mkdir(parents=True, exist_ok=True)
     row = {
         "time": datetime.now(UTC).isoformat(),
-        "provider": "openai",
-        "model": answer.model,
+        "provider": answer.final_provider or answer.generation_provider,
+        "generation_provider": answer.generation_provider,
+        "generation_model": answer.generation_model or answer.model,
+        "verification_provider": answer.verification_provider,
+        "verification_model": answer.verification_model,
         "prompt_version": answer.prompt_version,
-        "temperature": 0,
         "status": answer.status,
         "abstained": answer.abstained,
         "cited_tags": answer.cited_tags,
-        "validation_error": answer.status == "validation_error",
-        "error_code": answer.error_code,
+        "retry_count": answer.retry_count,
+        "failover_used": answer.failover_used,
+        "error_category": answer.error_category or answer.error_code,
+        "latency_ms": answer.latency_ms,
+        "input_tokens": answer.input_tokens,
+        "output_tokens": answer.output_tokens,
     }
     with log_path.open("a", encoding="utf-8") as file:
         file.write(json.dumps(row, ensure_ascii=False) + "\n")
