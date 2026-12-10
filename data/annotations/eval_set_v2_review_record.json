@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "dataset_id": "insurag_retrieval_eval_v2_draft",
+  "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08",
+  "source_review_status": "pending",
+  "independent_review_status": "pending",
+  "source_reviewer": null,
+  "independent_reviewer": null,
+  "entries": [],
+  "review_instructions": "Review every candidate question, answerability label, evidence sufficiency label, supporting passage, source ID, and location against the frozen corpus. Independent reviewer must make a separate judgment. Do not mark reviewed until all 100 candidates have complete decisions."
+}

@@ -1,0 +1,4402 @@
+{
+  "schema_version": 1,
+  "dataset_id": "insurag_retrieval_eval_v2_draft",
+  "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08",
+  "review_status": "draft_unreviewed",
+  "independent_review_status": "pending",
+  "review_note": "Candidate questions and evidence references require source review and independent review. No benchmark result from this set is valid until the review record is complete and validation passes.",
+  "primary_slice_targets": {
+    "product_primer": 32,
+    "faqs": 12,
+    "philhealth_case_rates": 16,
+    "regulatory_law": 10,
+    "persona_eligibility": 15,
+    "unanswerable_partial": 15
+  },
+  "primary_slice_counts": {
+    "product_primer": 32,
+    "faqs": 12,
+    "philhealth_case_rates": 16,
+    "regulatory_law": 10,
+    "persona_eligibility": 15,
+    "unanswerable_partial": 15
+  },
+  "question_count": 100,
+  "questions": [
+    {
+      "id": "V2Q001",
+      "primary_slice": "product_primer",
+      "tags": [
+        "abundance",
+        "features"
+      ],
+      "type": "FACT",
+      "question": "What payment periods and protection durations does the Abundance primer list?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "abundance_primer-p002-c002"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "abundance_primer-p002-c002",
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "III. Product Features (Base Plan)"
+          },
+          "source_title": "Abundance",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "III. Product Features (Base Plan)"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Check that payment period is not confused with protection duration.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q002",
+      "primary_slice": "product_primer",
+      "tags": [
+        "abundance",
+        "eligibility"
+      ],
+      "type": "FACT",
+      "question": "What insured issue-age ranges does Abundance list for its two plans?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "abundance_primer-p002-c002",
+        "abundance_primer-p006-c007"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "abundance_primer-p002-c002",
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "III. Product Features (Base Plan)"
+          },
+          "source_title": "Abundance",
+          "source_type": "product_primer",
+          "role": "required"
+        },
+        {
+          "chunk_id": "abundance_primer-p006-c007",
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 6,
+            "page_end": 6,
+            "section": "VI. Underwriting Guidelines"
+          },
+          "source_title": "Abundance",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "III. Product Features (Base Plan)"
+          }
+        },
+        {
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 6,
+            "page_end": 6,
+            "section": "VI. Underwriting Guidelines"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Verify both ages and plan names against the underwriting text.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q003",
+      "primary_slice": "product_primer",
+      "tags": [
+        "abundance",
+        "amount"
+      ],
+      "type": "FACT",
+      "question": "What minimum sum insured does the Abundance primer state?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "abundance_primer-p002-c002"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "abundance_primer-p002-c002",
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "III. Product Features (Base Plan)"
+          },
+          "source_title": "Abundance",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "III. Product Features (Base Plan)"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Verify the amount and whether it applies to both plans.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q004",
+      "primary_slice": "product_primer",
+      "tags": [
+        "abundance",
+        "benefit"
+      ],
+      "type": "FACT",
+      "question": "How does the Abundance primer describe anticipated cash payouts?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "abundance_primer-p003-c003"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "abundance_primer-p003-c003",
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 3,
+            "page_end": 3,
+            "section": "IV. Positioning"
+          },
+          "source_title": "Abundance",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 3,
+            "page_end": 3,
+            "section": "IV. Positioning"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Keep product-positioning language distinct from contractual guarantees.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q005",
+      "primary_slice": "product_primer",
+      "tags": [
+        "abundance",
+        "benefit"
+      ],
+      "type": "FACT",
+      "question": "What does the Abundance primer say about death benefits before maturity?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "abundance_primer-p003-c004"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "abundance_primer-p003-c004",
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 3,
+            "page_end": 3,
+            "section": "IV. Positioning"
+          },
+          "source_title": "Abundance",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 3,
+            "page_end": 3,
+            "section": "IV. Positioning"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Check qualifications and avoid generalizing across circumstances.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q006",
+      "primary_slice": "product_primer",
+      "tags": [
+        "abundance",
+        "contract_excerpt"
+      ],
+      "type": "FACT",
+      "question": "Which policy-loan conditions are stated in the Abundance contract excerpt?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "abundance_primer-p008-c011"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "abundance_primer-p008-c011",
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 8,
+            "page_end": 8
+          },
+          "source_title": "Abundance",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 8,
+            "page_end": 8
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Preserve the policy-in-force condition and cash-value limit.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q007",
+      "primary_slice": "product_primer",
+      "tags": [
+        "abundance",
+        "riders"
+      ],
+      "type": "FACT",
+      "question": "Which rider variants does the Abundance underwriting section identify?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "abundance_primer-p006-c007",
+        "abundance_primer-p006-c008"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "abundance_primer-p006-c007",
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 6,
+            "page_end": 6,
+            "section": "VI. Underwriting Guidelines"
+          },
+          "source_title": "Abundance",
+          "source_type": "product_primer",
+          "role": "required"
+        },
+        {
+          "chunk_id": "abundance_primer-p006-c008",
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 6,
+            "page_end": 6,
+            "section": "VI. Underwriting Guidelines"
+          },
+          "source_title": "Abundance",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 6,
+            "page_end": 6,
+            "section": "VI. Underwriting Guidelines"
+          }
+        },
+        {
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 6,
+            "page_end": 6,
+            "section": "VI. Underwriting Guidelines"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Verify variants and the timing/underwriting conditions.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q008",
+      "primary_slice": "product_primer",
+      "tags": [
+        "abundance",
+        "contract_excerpt"
+      ],
+      "type": "FACT",
+      "question": "What premium-default options does the Abundance excerpt describe after a missed payment?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "abundance_primer-p008-c012"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "abundance_primer-p008-c012",
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 8,
+            "page_end": 8
+          },
+          "source_title": "Abundance",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 8,
+            "page_end": 8
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Do not infer the result without the selected option and policy values.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q009",
+      "primary_slice": "product_primer",
+      "tags": [
+        "global_care",
+        "qualifications"
+      ],
+      "type": "FACT",
+      "question": "What does the Global Care primer say its benefit highlights are subject to?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "global_care_primer-p002-c001"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "global_care_primer-p002-c001",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "III. PRODUCT FEATURES AND BENEFITS"
+          },
+          "source_title": "Global Care",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "III. PRODUCT FEATURES AND BENEFITS"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Preserve the policy terms, limits, exclusions, underwriting, and pre-authorization caveats.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q010",
+      "primary_slice": "product_primer",
+      "tags": [
+        "global_care",
+        "discount"
+      ],
+      "type": "FACT",
+      "question": "When does the Global Care family discount apply?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "global_care_primer-p003-c002"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "global_care_primer-p003-c002",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 3,
+            "page_end": 3
+          },
+          "source_title": "Global Care",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 3,
+            "page_end": 3
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "State the three eligible enrolled members under one policy condition.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q011",
+      "primary_slice": "product_primer",
+      "tags": [
+        "global_care",
+        "inpatient"
+      ],
+      "type": "FACT",
+      "question": "How does Global Care describe nursing-care coverage?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "global_care_primer-p004-c003"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "global_care_primer-p004-c003",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 4,
+            "page_end": 4
+          },
+          "source_title": "Global Care",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 4,
+            "page_end": 4
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Keep the annual benefit limit and eligible treatment qualification.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q012",
+      "primary_slice": "product_primer",
+      "tags": [
+        "global_care",
+        "inpatient"
+      ],
+      "type": "FACT",
+      "question": "Which diagnostic services are included in the Global Care inpatient/day-care table?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "global_care_primer-p004-c004"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "global_care_primer-p004-c004",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 4,
+            "page_end": 4
+          },
+          "source_title": "Global Care",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 4,
+            "page_end": 4
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Check the listed diagnostic services and eligibility conditions.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q013",
+      "primary_slice": "product_primer",
+      "tags": [
+        "global_care",
+        "inpatient",
+        "limit"
+      ],
+      "type": "FACT",
+      "question": "What limit and conditions does Global Care list for a companion staying with an insured child?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "global_care_primer-p005-c005"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "global_care_primer-p005-c005",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 5,
+            "page_end": 5
+          },
+          "source_title": "Global Care",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 5,
+            "page_end": 5
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Verify the child age and per-night limit in the source.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q014",
+      "primary_slice": "product_primer",
+      "tags": [
+        "global_care",
+        "waiting_period"
+      ],
+      "type": "FACT",
+      "question": "What waiting period does the Global Care table list for eligible psychiatric treatment?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "global_care_primer-p005-c006"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "global_care_primer-p005-c006",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 5,
+            "page_end": 5
+          },
+          "source_title": "Global Care",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 5,
+            "page_end": 5
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Preserve the 12-consecutive-month qualification and applicable benefit limit.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q015",
+      "primary_slice": "product_primer",
+      "tags": [
+        "global_care",
+        "outpatient"
+      ],
+      "type": "FACT",
+      "question": "How many general-practitioner consultations does Global Care list, and through what network?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "global_care_primer-p007-c008"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "global_care_primer-p007-c008",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 7,
+            "page_end": 7
+          },
+          "source_title": "Global Care",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 7,
+            "page_end": 7
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Check the combined limit, network, and consultation counting rule.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q016",
+      "primary_slice": "product_primer",
+      "tags": [
+        "global_care",
+        "claims",
+        "abstention_boundary"
+      ],
+      "type": "FACT",
+      "question": "Can the Global Care primer alone establish an individual's actual claim payment?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "global_care_primer-p002-c001"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "global_care_primer-p002-c001",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "III. PRODUCT FEATURES AND BENEFITS"
+          },
+          "source_title": "Global Care",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "III. PRODUCT FEATURES AND BENEFITS"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Answer from the stated limitations; do not estimate an individual claim.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q017",
+      "primary_slice": "product_primer",
+      "tags": [
+        "iprotect",
+        "features"
+      ],
+      "type": "FACT",
+      "question": "What minimum sum-insured bands and insured issue ages does the iProtect primer list?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "iprotect_primer-p002-c001"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "iprotect_primer-p002-c001",
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "IV. PRODUCT FEATURES"
+          },
+          "source_title": "iProtect",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "IV. PRODUCT FEATURES"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Verify bands and ages from the feature table.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q018",
+      "primary_slice": "product_primer",
+      "tags": [
+        "iprotect",
+        "convertibility"
+      ],
+      "type": "FACT",
+      "question": "What does the iProtect primer say about convertibility and the current conversion destination?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "iprotect_primer-p002-c001"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "iprotect_primer-p002-c001",
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "IV. PRODUCT FEATURES"
+          },
+          "source_title": "iProtect",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "IV. PRODUCT FEATURES"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Include the stated current destination and avoid implying other conversions.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q019",
+      "primary_slice": "product_primer",
+      "tags": [
+        "iprotect",
+        "underwriting"
+      ],
+      "type": "FACT",
+      "question": "What underwriting process and risk class does the iProtect primer state?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "iprotect_primer-p005-c004"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "iprotect_primer-p005-c004",
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 5,
+            "page_end": 5,
+            "section": "VII. UNDERWRITING GUIDELINES"
+          },
+          "source_title": "iProtect",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 5,
+            "page_end": 5,
+            "section": "VII. UNDERWRITING GUIDELINES"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Do not turn stated underwriting guidelines into guaranteed approval.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q020",
+      "primary_slice": "product_primer",
+      "tags": [
+        "iprotect",
+        "riders",
+        "age"
+      ],
+      "type": "FACT",
+      "question": "What issue-age limits does the iProtect accidental-death rider list?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "iprotect_primer-p006-c005"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "iprotect_primer-p006-c005",
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 6,
+            "page_end": 6
+          },
+          "source_title": "iProtect",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 6,
+            "page_end": 6
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Separate insured age from owner/payor age and retain conditions.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q021",
+      "primary_slice": "product_primer",
+      "tags": [
+        "iprotect",
+        "riders",
+        "income"
+      ],
+      "type": "FACT",
+      "question": "What annual family-income requirement does the iProtect rider excerpt give for a dependent or non-income earner?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "iprotect_primer-p006-c006"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "iprotect_primer-p006-c006",
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 6,
+            "page_end": 6
+          },
+          "source_title": "iProtect",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 6,
+            "page_end": 6
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Verify the exact amount and unit; do not infer application to other products.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q022",
+      "primary_slice": "product_primer",
+      "tags": [
+        "iprotect",
+        "residency",
+        "caveat"
+      ],
+      "type": "FACT",
+      "question": "What overseas-residency caveat appears in the iProtect rider excerpt?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "iprotect_primer-p006-c006"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "iprotect_primer-p006-c006",
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 6,
+            "page_end": 6
+          },
+          "source_title": "iProtect",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 6,
+            "page_end": 6
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Preserve the continuous-residency period and its claim-admissibility wording.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q023",
+      "primary_slice": "product_primer",
+      "tags": [
+        "iprotect",
+        "riders",
+        "age"
+      ],
+      "type": "FACT",
+      "question": "Which Critical Illness Rider variants and issue-age limits are listed for iProtect?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "iprotect_primer-p007-c007"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "iprotect_primer-p007-c007",
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 7,
+            "page_end": 7
+          },
+          "source_title": "iProtect",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 7,
+            "page_end": 7
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Keep each variant paired with its own age limit and term.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q024",
+      "primary_slice": "product_primer",
+      "tags": [
+        "iprotect",
+        "premium",
+        "contract_excerpt"
+      ],
+      "type": "FACT",
+      "question": "Where does the iProtect contract excerpt say premiums may be paid?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "iprotect_primer-p008-c008"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "iprotect_primer-p008-c008",
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 8,
+            "page_end": 8,
+            "section": "VIII. CONTRACT PROVISIONS (Full List of Provisions are found in the iPROTECT Policy"
+          },
+          "source_title": "iProtect",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 8,
+            "page_end": 8,
+            "section": "VIII. CONTRACT PROVISIONS (Full List of Provisions are found in the iPROTECT Policy"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Report only the listed channels and note the excerpt may not be exhaustive.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q025",
+      "primary_slice": "product_primer",
+      "tags": [
+        "wealth_assure_plus",
+        "premium"
+      ],
+      "type": "FACT",
+      "question": "What regular and compressed premium-payment options does Wealth Assure Plus list?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "wealth_assure_plus_primer-p002-c002"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "wealth_assure_plus_primer-p002-c002",
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2
+          },
+          "source_title": "Wealth Assure Plus",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Keep compressed options and regular pay distinct.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q026",
+      "primary_slice": "product_primer",
+      "tags": [
+        "wealth_assure_plus",
+        "features"
+      ],
+      "type": "FACT",
+      "question": "What protection period and payment modes are listed for Wealth Assure Plus?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "wealth_assure_plus_primer-p002-c002"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "wealth_assure_plus_primer-p002-c002",
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2
+          },
+          "source_title": "Wealth Assure Plus",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Verify up-to-age wording and each payment mode.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q027",
+      "primary_slice": "product_primer",
+      "tags": [
+        "wealth_assure_plus",
+        "withdrawal",
+        "amount"
+      ],
+      "type": "FACT",
+      "question": "What minimum partial withdrawal and remaining fund balance does Wealth Assure Plus list?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "wealth_assure_plus_primer-p003-c003"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "wealth_assure_plus_primer-p003-c003",
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 3,
+            "page_end": 3,
+            "section": "IV. Allocation of Charges and Expenses"
+          },
+          "source_title": "Wealth Assure Plus",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 3,
+            "page_end": 3,
+            "section": "IV. Allocation of Charges and Expenses"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Keep withdrawal minimum separate from required remaining balance.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q028",
+      "primary_slice": "product_primer",
+      "tags": [
+        "wealth_assure_plus",
+        "top_up"
+      ],
+      "type": "FACT",
+      "question": "What minimum regular top-up amounts does Wealth Assure Plus list by payment mode?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "wealth_assure_plus_primer-p003-c003"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "wealth_assure_plus_primer-p003-c003",
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 3,
+            "page_end": 3,
+            "section": "IV. Allocation of Charges and Expenses"
+          },
+          "source_title": "Wealth Assure Plus",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 3,
+            "page_end": 3,
+            "section": "IV. Allocation of Charges and Expenses"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Check each mode and the compressed-payment-option note.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q029",
+      "primary_slice": "product_primer",
+      "tags": [
+        "wealth_assure_plus",
+        "positioning"
+      ],
+      "type": "FACT",
+      "question": "How does the Wealth Assure Plus primer describe its intended customer segment?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "wealth_assure_plus_primer-p006-c007"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "wealth_assure_plus_primer-p006-c007",
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 6,
+            "page_end": 6
+          },
+          "source_title": "Wealth Assure Plus",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 6,
+            "page_end": 6
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Describe positioning as source language, not individual suitability.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q030",
+      "primary_slice": "product_primer",
+      "tags": [
+        "wealth_assure_plus",
+        "riders"
+      ],
+      "type": "FACT",
+      "question": "Which rider categories does the Wealth Assure Plus positioning section mention?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "wealth_assure_plus_primer-p006-c008"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "wealth_assure_plus_primer-p006-c008",
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 6,
+            "page_end": 6
+          },
+          "source_title": "Wealth Assure Plus",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 6,
+            "page_end": 6
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "List only categories actually shown and retain product availability caveats.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q031",
+      "primary_slice": "product_primer",
+      "tags": [
+        "wealth_assure_plus",
+        "eligibility",
+        "age"
+      ],
+      "type": "FACT",
+      "question": "What insured and policy-owner issue-age ranges does Wealth Assure Plus state?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "wealth_assure_plus_primer-p008-c011"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "wealth_assure_plus_primer-p008-c011",
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 8,
+            "page_end": 8,
+            "section": "VIII. Underwriting Guidelines"
+          },
+          "source_title": "Wealth Assure Plus",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 8,
+            "page_end": 8,
+            "section": "VIII. Underwriting Guidelines"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Keep insured age distinct from policy-owner age.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q032",
+      "primary_slice": "product_primer",
+      "tags": [
+        "wealth_assure_plus",
+        "underwriting",
+        "abstention_boundary"
+      ],
+      "type": "FACT",
+      "question": "Does the Wealth Assure Plus primer say that an applicant is guaranteed approval within the stated age range?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "wealth_assure_plus_primer-p008-c011"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "wealth_assure_plus_primer-p008-c011",
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 8,
+            "page_end": 8,
+            "section": "VIII. Underwriting Guidelines"
+          },
+          "source_title": "Wealth Assure Plus",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 8,
+            "page_end": 8,
+            "section": "VIII. Underwriting Guidelines"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Distinguish issue-age range from full underwriting and final insurer decision.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q033",
+      "primary_slice": "faqs",
+      "tags": [
+        "General",
+        "faq",
+        "investment_linked"
+      ],
+      "type": "FACT",
+      "question": "What does the FAQ say an investment-linked product combines?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "provided_insurer_faq_page-FAQ-GENERAL-001-c000"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "provided_insurer_faq_page-FAQ-GENERAL-001-c000",
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "General",
+            "question_id": "FAQ-GENERAL-001"
+          },
+          "source_title": "Insurer FAQ (provided page)",
+          "source_type": "faq",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "General",
+            "question_id": "FAQ-GENERAL-001"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Preserve the separate fund and performance qualification.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q034",
+      "primary_slice": "faqs",
+      "tags": [
+        "General",
+        "faq",
+        "returns"
+      ],
+      "type": "FACT",
+      "question": "Are the illustrative investment-linked returns in the FAQ guaranteed?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "provided_insurer_faq_page-FAQ-GENERAL-011-c010"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "provided_insurer_faq_page-FAQ-GENERAL-011-c010",
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "General",
+            "question_id": "FAQ-GENERAL-011"
+          },
+          "source_title": "Insurer FAQ (provided page)",
+          "source_type": "faq",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "General",
+            "question_id": "FAQ-GENERAL-011"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Do not present illustrated rates as promised returns.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q035",
+      "primary_slice": "faqs",
+      "tags": [
+        "Insurance Terminologies",
+        "faq",
+        "definition"
+      ],
+      "type": "FACT",
+      "question": "Who is the insured, according to the FAQ glossary?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "provided_insurer_faq_page-FAQ-TERMS-003-c021"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "provided_insurer_faq_page-FAQ-TERMS-003-c021",
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "Insurance Terminologies",
+            "question_id": "FAQ-TERMS-003"
+          },
+          "source_title": "Insurer FAQ (provided page)",
+          "source_type": "faq",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "Insurance Terminologies",
+            "question_id": "FAQ-TERMS-003"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Use the glossary definition only.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q036",
+      "primary_slice": "faqs",
+      "tags": [
+        "Insurance Terminologies",
+        "faq",
+        "definition"
+      ],
+      "type": "FACT",
+      "question": "How does the FAQ define a grace period, and what happens to coverage during it?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "provided_insurer_faq_page-FAQ-TERMS-010-c028"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "provided_insurer_faq_page-FAQ-TERMS-010-c028",
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "Insurance Terminologies",
+            "question_id": "FAQ-TERMS-010"
+          },
+          "source_title": "Insurer FAQ (provided page)",
+          "source_type": "faq",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "Insurance Terminologies",
+            "question_id": "FAQ-TERMS-010"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Preserve the source's 'usually 30 days' qualification.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q037",
+      "primary_slice": "faqs",
+      "tags": [
+        "Life Insurance Basics",
+        "faq",
+        "dependents"
+      ],
+      "type": "FACT",
+      "question": "How does the FAQ describe the purpose of life insurance for dependents?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "provided_insurer_faq_page-FAQ-LIFE-003-c041"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "provided_insurer_faq_page-FAQ-LIFE-003-c041",
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "Life Insurance Basics",
+            "question_id": "FAQ-LIFE-003"
+          },
+          "source_title": "Insurer FAQ (provided page)",
+          "source_type": "faq",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "Life Insurance Basics",
+            "question_id": "FAQ-LIFE-003"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Avoid turning general guidance into personalized advice.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q038",
+      "primary_slice": "faqs",
+      "tags": [
+        "Life Insurance Basics",
+        "faq",
+        "benefit"
+      ],
+      "type": "FACT",
+      "question": "How does the FAQ describe the life-insurance benefit paid after the insured's death?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "provided_insurer_faq_page-FAQ-LIFE-004-c042"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "provided_insurer_faq_page-FAQ-LIFE-004-c042",
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "Life Insurance Basics",
+            "question_id": "FAQ-LIFE-004"
+          },
+          "source_title": "Insurer FAQ (provided page)",
+          "source_type": "faq",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "Life Insurance Basics",
+            "question_id": "FAQ-LIFE-004"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Retain source qualifications and avoid claiming all policies have identical terms.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q039",
+      "primary_slice": "faqs",
+      "tags": [
+        "Health Insurance Basics",
+        "faq",
+        "definition"
+      ],
+      "type": "FACT",
+      "question": "How does the FAQ define health insurance coverage?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "provided_insurer_faq_page-FAQ-HEALTH-002-c050"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "provided_insurer_faq_page-FAQ-HEALTH-002-c050",
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "Health Insurance Basics",
+            "question_id": "FAQ-HEALTH-002"
+          },
+          "source_title": "Insurer FAQ (provided page)",
+          "source_type": "faq",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "Health Insurance Basics",
+            "question_id": "FAQ-HEALTH-002"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Keep coverage dependent on policy scope.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q040",
+      "primary_slice": "faqs",
+      "tags": [
+        "Health Insurance Basics",
+        "faq",
+        "qualification"
+      ],
+      "type": "FACT",
+      "question": "Does the FAQ say all medical expenses are always reimbursed?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "provided_insurer_faq_page-FAQ-HEALTH-004-c052"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "provided_insurer_faq_page-FAQ-HEALTH-004-c052",
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "Health Insurance Basics",
+            "question_id": "FAQ-HEALTH-004"
+          },
+          "source_title": "Insurer FAQ (provided page)",
+          "source_type": "faq",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "Health Insurance Basics",
+            "question_id": "FAQ-HEALTH-004"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Preserve the 'depending on coverage' qualification.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q041",
+      "primary_slice": "faqs",
+      "tags": [
+        "Investment Insurance Basics",
+        "faq",
+        "investment"
+      ],
+      "type": "FACT",
+      "question": "How does the FAQ explain how investment insurance works?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "provided_insurer_faq_page-FAQ-INVEST-003-c056"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "provided_insurer_faq_page-FAQ-INVEST-003-c056",
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "Investment Insurance Basics",
+            "question_id": "FAQ-INVEST-003"
+          },
+          "source_title": "Insurer FAQ (provided page)",
+          "source_type": "faq",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "Investment Insurance Basics",
+            "question_id": "FAQ-INVEST-003"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Do not imply investment growth is guaranteed.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q042",
+      "primary_slice": "faqs",
+      "tags": [
+        "Investment Insurance Basics",
+        "faq",
+        "investment"
+      ],
+      "type": "FACT",
+      "question": "What does the FAQ say about investment insurance plans and returns?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "provided_insurer_faq_page-FAQ-INVEST-001-c054"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "provided_insurer_faq_page-FAQ-INVEST-001-c054",
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "Investment Insurance Basics",
+            "question_id": "FAQ-INVEST-001"
+          },
+          "source_title": "Insurer FAQ (provided page)",
+          "source_type": "faq",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "Investment Insurance Basics",
+            "question_id": "FAQ-INVEST-001"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Separate life protection from investment performance claims.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q043",
+      "primary_slice": "faqs",
+      "tags": [
+        "App FAQs",
+        "faq",
+        "app"
+      ],
+      "type": "FACT",
+      "question": "What policy information can the mobile app show, according to the FAQ?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "provided_insurer_faq_page-FAQ-APP-001-c060"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "provided_insurer_faq_page-FAQ-APP-001-c060",
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "App FAQs",
+            "question_id": "FAQ-APP-001"
+          },
+          "source_title": "Insurer FAQ (provided page)",
+          "source_type": "faq",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "App FAQs",
+            "question_id": "FAQ-APP-001"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "State the listed app functions without adding unsupported services.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q044",
+      "primary_slice": "faqs",
+      "tags": [
+        "App FAQs",
+        "faq",
+        "app"
+      ],
+      "type": "FACT",
+      "question": "What reasons does the FAQ give for downloading the insurer's app?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "provided_insurer_faq_page-FAQ-APP-006-c065"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "provided_insurer_faq_page-FAQ-APP-006-c065",
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "App FAQs",
+            "question_id": "FAQ-APP-006"
+          },
+          "source_title": "Insurer FAQ (provided page)",
+          "source_type": "faq",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "App FAQs",
+            "question_id": "FAQ-APP-006"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "List only the functions present in the passage.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q045",
+      "primary_slice": "philhealth_case_rates",
+      "tags": [
+        "benefit_snapshot",
+        "case_rate"
+      ],
+      "type": "PHILHEALTH",
+      "question": "How does the PhilHealth benefits page explain who receives All Case Rate payments?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "philhealth_benefits_page-c000"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "philhealth_benefits_page-c000",
+          "source_id": "philhealth_benefits_page",
+          "location": {
+            "section": "Where available:"
+          },
+          "source_title": "PhilHealth Benefits",
+          "source_type": "philhealth_benefit",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "philhealth_benefits_page",
+          "location": {
+            "section": "Where available:"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Do not equate facility payment with a patient's guaranteed reimbursement.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q046",
+      "primary_slice": "philhealth_case_rates",
+      "tags": [
+        "benefit_snapshot",
+        "day_surgery"
+      ],
+      "type": "PHILHEALTH",
+      "question": "What does the benefits page say about day surgeries?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "philhealth_benefits_page-c001"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "philhealth_benefits_page-c001",
+          "source_id": "philhealth_benefits_page",
+          "location": {
+            "section": "available:"
+          },
+          "source_title": "PhilHealth Benefits",
+          "source_type": "philhealth_benefit",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "philhealth_benefits_page",
+          "location": {
+            "section": "available:"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Preserve the described outpatient/non-emergency context.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q047",
+      "primary_slice": "philhealth_case_rates",
+      "tags": [
+        "benefit_snapshot",
+        "limit"
+      ],
+      "type": "PHILHEALTH",
+      "question": "What does the benefits page say about the annual 45-day benefit limit?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "philhealth_benefits_page-c002",
+        "philhealth_benefits_page-c003"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "philhealth_benefits_page-c002",
+          "source_id": "philhealth_benefits_page",
+          "location": {
+            "section": "Where available:"
+          },
+          "source_title": "PhilHealth Benefits",
+          "source_type": "philhealth_benefit",
+          "role": "required"
+        },
+        {
+          "chunk_id": "philhealth_benefits_page-c003",
+          "source_id": "philhealth_benefits_page",
+          "location": {
+            "section": "Where to avail:"
+          },
+          "source_title": "PhilHealth Benefits",
+          "source_type": "philhealth_benefit",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "philhealth_benefits_page",
+          "location": {
+            "section": "Where available:"
+          }
+        },
+        {
+          "source_id": "philhealth_benefits_page",
+          "location": {
+            "section": "Where to avail:"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Include the one-session-per-day deduction and stated exceptions only if confirmed.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q048",
+      "primary_slice": "philhealth_case_rates",
+      "tags": [
+        "benefit_snapshot",
+        "z_benefits"
+      ],
+      "type": "PHILHEALTH",
+      "question": "Which Z Benefits topics appear on the PhilHealth benefits page?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "philhealth_benefits_page-c003",
+        "philhealth_benefits_page-c006"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "philhealth_benefits_page-c003",
+          "source_id": "philhealth_benefits_page",
+          "location": {
+            "section": "Where to avail:"
+          },
+          "source_title": "PhilHealth Benefits",
+          "source_type": "philhealth_benefit",
+          "role": "required"
+        },
+        {
+          "chunk_id": "philhealth_benefits_page-c006",
+          "source_id": "philhealth_benefits_page",
+          "location": {
+            "section": "7. HIV status:"
+          },
+          "source_title": "PhilHealth Benefits",
+          "source_type": "philhealth_benefit",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "philhealth_benefits_page",
+          "location": {
+            "section": "Where to avail:"
+          }
+        },
+        {
+          "source_id": "philhealth_benefits_page",
+          "location": {
+            "section": "7. HIV status:"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Use the page as an index, not as complete eligibility criteria.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q049",
+      "primary_slice": "philhealth_case_rates",
+      "tags": [
+        "case_rate_record",
+        "hypertension"
+      ],
+      "type": "PHILHEALTH",
+      "question": "What case-rate amount is listed for the hypertension I10.9 record, and what care setting is recorded?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "philhealth_case_rates_persona_relevant-hypertension_i10_9-c000"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "philhealth_case_rates_persona_relevant-hypertension_i10_9-c000",
+          "source_id": "philhealth_case_rates_persona_relevant",
+          "location": {
+            "record_id": "hypertension_i10_9",
+            "section": "Annex A, ICD-10 I10.9 row"
+          },
+          "source_title": "Annex A - List of Medical Case Rates",
+          "source_type": "philhealth_case_rate",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "philhealth_case_rates_persona_relevant",
+          "location": {
+            "record_id": "hypertension_i10_9",
+            "section": "Annex A, ICD-10 I10.9 row"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Read record-specific value and setting; do not infer reimbursement or eligibility.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q050",
+      "primary_slice": "philhealth_case_rates",
+      "tags": [
+        "case_rate_record",
+        "maternal",
+        "date_caveat"
+      ],
+      "type": "PHILHEALTH",
+      "question": "What case rate is listed for the primary cesarean 59513 record?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "philhealth_case_rates_persona_relevant-cesarean_primary_59513-c001"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "philhealth_case_rates_persona_relevant-cesarean_primary_59513-c001",
+          "source_id": "philhealth_case_rates_persona_relevant",
+          "location": {
+            "record_id": "cesarean_primary_59513",
+            "section": "Section P, Table 1"
+          },
+          "source_title": "PhilHealth Circular No. 2026-0005: Rationalization of Case Rates for Select Maternal and Gynecologic Services in the Hospital Setting",
+          "source_type": "philhealth_case_rate",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "philhealth_case_rates_persona_relevant",
+          "location": {
+            "record_id": "cesarean_primary_59513",
+            "section": "Section P, Table 1"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Include the record's source-date/data caveat.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q051",
+      "primary_slice": "philhealth_case_rates",
+      "tags": [
+        "case_rate_record",
+        "maternal",
+        "date_caveat"
+      ],
+      "type": "PHILHEALTH",
+      "question": "What amount is listed for cesarean delivery code 59514 in the selected case-rate record?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "philhealth_case_rates_persona_relevant-cesarean_delivery_59514-c002"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "philhealth_case_rates_persona_relevant-cesarean_delivery_59514-c002",
+          "source_id": "philhealth_case_rates_persona_relevant",
+          "location": {
+            "record_id": "cesarean_delivery_59514",
+            "section": "Section P, Table 1"
+          },
+          "source_title": "PhilHealth Circular No. 2026-0005: Rationalization of Case Rates for Select Maternal and Gynecologic Services in the Hospital Setting",
+          "source_type": "philhealth_case_rate",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "philhealth_case_rates_persona_relevant",
+          "location": {
+            "record_id": "cesarean_delivery_59514",
+            "section": "Section P, Table 1"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Keep the record's inconsistent-date caveat visible.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q052",
+      "primary_slice": "philhealth_case_rates",
+      "tags": [
+        "case_rate_record",
+        "maternal"
+      ],
+      "type": "PHILHEALTH",
+      "question": "What procedure does case-rate code 59620 describe?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "philhealth_case_rates_persona_relevant-cesarean_after_attempted_vaginal_delivery_59620-c003"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "philhealth_case_rates_persona_relevant-cesarean_after_attempted_vaginal_delivery_59620-c003",
+          "source_id": "philhealth_case_rates_persona_relevant",
+          "location": {
+            "record_id": "cesarean_after_attempted_vaginal_delivery_59620",
+            "section": "Section P, Table 1"
+          },
+          "source_title": "PhilHealth Circular No. 2026-0005: Rationalization of Case Rates for Select Maternal and Gynecologic Services in the Hospital Setting",
+          "source_type": "philhealth_case_rate",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "philhealth_case_rates_persona_relevant",
+          "location": {
+            "record_id": "cesarean_after_attempted_vaginal_delivery_59620",
+            "section": "Section P, Table 1"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Retain the specific prior-cesarean and attempted-vaginal-delivery qualifications.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q053",
+      "primary_slice": "philhealth_case_rates",
+      "tags": [
+        "case_rate_record",
+        "mental_health"
+      ],
+      "type": "PHILHEALTH",
+      "question": "What annual amounts does the selected outpatient mental-health record list for general and specialty packages?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "philhealth_case_rates_persona_relevant-outpatient_mental_health_package-c004"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "philhealth_case_rates_persona_relevant-outpatient_mental_health_package-c004",
+          "source_id": "philhealth_case_rates_persona_relevant",
+          "location": {
+            "record_id": "outpatient_mental_health_package",
+            "section": "Selected PhilHealth record"
+          },
+          "source_title": "PhilHealth Benefits - Mental Health",
+          "source_type": "philhealth_case_rate",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "philhealth_case_rates_persona_relevant",
+          "location": {
+            "record_id": "outpatient_mental_health_package",
+            "section": "Selected PhilHealth record"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Keep general and specialty amounts separate and retain record limitations.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q054",
+      "primary_slice": "philhealth_case_rates",
+      "tags": [
+        "circular",
+        "inpatient",
+        "date_sensitive"
+      ],
+      "type": "PHILHEALTH",
+      "question": "Which admissions are within the stated scope of the less-than-24-hour PhilHealth circular?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "philhealth_circular_2026_0013-p002-c002"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "philhealth_circular_2026_0013-p002-c002",
+          "source_id": "philhealth_circular_2026_0013",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "III. SCOPE"
+          },
+          "source_title": "Coverage for Inpatient Admissions of less than 24 hours",
+          "source_type": "philhealth_benefit",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "philhealth_circular_2026_0013",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "III. SCOPE"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Keep the circular's date and exact scope in view.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q055",
+      "primary_slice": "philhealth_case_rates",
+      "tags": [
+        "circular",
+        "z_benefits",
+        "children"
+      ],
+      "type": "PHILHEALTH",
+      "question": "What group and package does the revised children-with-developmental-impairments circular address?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "philhealth_circular_2026_0014-p005-c008"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "philhealth_circular_2026_0014-p005-c008",
+          "source_id": "philhealth_circular_2026_0014",
+          "location": {
+            "page_start": 5,
+            "page_end": 5,
+            "section": "V. POLICY STATEMENTS"
+          },
+          "source_title": "Z Benefits for Children with Developmental Impairments and Disabilities (Revision 1)",
+          "source_type": "philhealth_benefit",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "philhealth_circular_2026_0014",
+          "location": {
+            "page_start": 5,
+            "page_end": 5,
+            "section": "V. POLICY STATEMENTS"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Do not infer patient-specific qualification from the circular title.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q056",
+      "primary_slice": "philhealth_case_rates",
+      "tags": [
+        "circular",
+        "solo_parent",
+        "dependents"
+      ],
+      "type": "PHILHEALTH",
+      "question": "How does the solo-parent circular define eligible children or dependents?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "philhealth_circular_2026_0015-p002-c002"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "philhealth_circular_2026_0015-p002-c002",
+          "source_id": "philhealth_circular_2026_0015",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "IV. DEFINITION OF TERMS"
+          },
+          "source_title": "Coverage of Solo Parents and Their Children or Dependents in the National Health Insurance Program",
+          "source_type": "philhealth_benefit",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "philhealth_circular_2026_0015",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "IV. DEFINITION OF TERMS"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Preserve age, residence/support, marital, and employment conditions exactly as written.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q057",
+      "primary_slice": "philhealth_case_rates",
+      "tags": [
+        "circular",
+        "maternal"
+      ],
+      "type": "PHILHEALTH",
+      "question": "Which maternal-care topics are within the scope of the 2026-0016 circular?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "philhealth_circular_2026_0016-p002-c002"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "philhealth_circular_2026_0016-p002-c002",
+          "source_id": "philhealth_circular_2026_0016",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "III. SCOPE"
+          },
+          "source_title": "Quality Standards on Maternal Health Care",
+          "source_type": "philhealth_benefit",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "philhealth_circular_2026_0016",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "III. SCOPE"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "List topics from the scope, not implied personal entitlements.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q058",
+      "primary_slice": "philhealth_case_rates",
+      "tags": [
+        "circular",
+        "pwd"
+      ],
+      "type": "PHILHEALTH",
+      "question": "What registration or benefit subject does the PWD circular govern?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "philhealth_circular_2026_0017-p002-c002"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "philhealth_circular_2026_0017-p002-c002",
+          "source_id": "philhealth_circular_2026_0017",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "III. SCOPE"
+          },
+          "source_title": "Coverage of Persons with Disability in the National Health Insurance Program",
+          "source_type": "philhealth_benefit",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "philhealth_circular_2026_0017",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "III. SCOPE"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Preserve the Filipino PWD and qualified-dependent scope.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q059",
+      "primary_slice": "philhealth_case_rates",
+      "tags": [
+        "circular",
+        "tb",
+        "date_sensitive"
+      ],
+      "type": "PHILHEALTH",
+      "question": "Who is within the scope of the outpatient first-line anti-TB circular?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "philhealth_circular_2026_0018-p002-c002"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "philhealth_circular_2026_0018-p002-c002",
+          "source_id": "philhealth_circular_2026_0018",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "III. SCOPE"
+          },
+          "source_title": "Guidelines on Expanding Access to Outpatient First-line Anti-TB Drugs through PhilHealth GAMOT",
+          "source_type": "philhealth_benefit",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "philhealth_circular_2026_0018",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "III. SCOPE"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Retain eligibility, diagnosis, and program conditions.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q060",
+      "primary_slice": "philhealth_case_rates",
+      "tags": [
+        "circular",
+        "kidney_transplant"
+      ],
+      "type": "PHILHEALTH",
+      "question": "What transplantation procedures does the kidney-transplant Z Benefits circular cover?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "philhealth_circular_2026_0019-p002-c002"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "philhealth_circular_2026_0019-p002-c002",
+          "source_id": "philhealth_circular_2026_0019",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "III. SCOPE"
+          },
+          "source_title": "Z Benefits Package for Kidney Transplantation (Revision 1)",
+          "source_type": "philhealth_benefit",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "philhealth_circular_2026_0019",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "III. SCOPE"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Do not infer individual selection or approval.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q061",
+      "primary_slice": "regulatory_law",
+      "tags": [
+        "ra_10607",
+        "insurable_interest"
+      ],
+      "type": "LAW",
+      "question": "In plain language, what events may be insured under the cited Insurance Code provision?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "ra_10607-p002-c002"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "ra_10607-p002-c002",
+          "source_id": "ra_10607",
+          "location": {
+            "page_start": 2,
+            "page_end": 2
+          },
+          "source_title": "Republic Act No. 10607 (amending the Insurance Code)",
+          "source_type": "law",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "ra_10607",
+          "location": {
+            "page_start": 2,
+            "page_end": 2
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Retain the insurable-interest or liability condition; do not give legal advice.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q062",
+      "primary_slice": "regulatory_law",
+      "tags": [
+        "ra_10607",
+        "disclosure"
+      ],
+      "type": "LAW",
+      "question": "What does the cited Insurance Code passage require parties to disclose in good faith?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "ra_10607-p003-c007"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "ra_10607-p003-c007",
+          "source_id": "ra_10607",
+          "location": {
+            "page_start": 3,
+            "page_end": 3
+          },
+          "source_title": "Republic Act No. 10607 (amending the Insurance Code)",
+          "source_type": "law",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "ra_10607",
+          "location": {
+            "page_start": 3,
+            "page_end": 3
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Summarize the provision without broadening it into a legal conclusion.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q063",
+      "primary_slice": "regulatory_law",
+      "tags": [
+        "ra_10607",
+        "representation"
+      ],
+      "type": "LAW",
+      "question": "Can an insurance representation be oral or written under the cited Code text?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "ra_10607-p004-c009"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "ra_10607-p004-c009",
+          "source_id": "ra_10607",
+          "location": {
+            "page_start": 4,
+            "page_end": 4
+          },
+          "source_title": "Republic Act No. 10607 (amending the Insurance Code)",
+          "source_type": "law",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "ra_10607",
+          "location": {
+            "page_start": 4,
+            "page_end": 4
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Answer the narrow text question and cite the relevant section.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q064",
+      "primary_slice": "regulatory_law",
+      "tags": [
+        "ra_10607",
+        "policy"
+      ],
+      "type": "LAW",
+      "question": "What is an insurance policy called in the cited Insurance Code section?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "ra_10607-p005-c011"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "ra_10607-p005-c011",
+          "source_id": "ra_10607",
+          "location": {
+            "page_start": 5,
+            "page_end": 5
+          },
+          "source_title": "Republic Act No. 10607 (amending the Insurance Code)",
+          "source_type": "law",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "ra_10607",
+          "location": {
+            "page_start": 5,
+            "page_end": 5
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Use the statutory definition and avoid adding terms not in the excerpt.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q065",
+      "primary_slice": "regulatory_law",
+      "tags": [
+        "ra_10607",
+        "policy_contents"
+      ],
+      "type": "LAW",
+      "question": "What details does the cited Insurance Code text require a policy to state?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "ra_10607-p005-c012"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "ra_10607-p005-c012",
+          "source_id": "ra_10607",
+          "location": {
+            "page_start": 5,
+            "page_end": 5
+          },
+          "source_title": "Republic Act No. 10607 (amending the Insurance Code)",
+          "source_type": "law",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "ra_10607",
+          "location": {
+            "page_start": 5,
+            "page_end": 5
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Verify all required details and avoid presenting a partial excerpt as a full checklist.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q066",
+      "primary_slice": "regulatory_law",
+      "tags": [
+        "ra_11765",
+        "consumer_rights"
+      ],
+      "type": "LAW",
+      "question": "What does RA 11765 identify as financial consumer rights?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "ra_11765-p001-c001"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "ra_11765-p001-c001",
+          "source_id": "ra_11765",
+          "location": {
+            "page_start": 1,
+            "page_end": 1,
+            "section": "Section 3. Definition of Terms."
+          },
+          "source_title": "Republic Act No. 11765 (Financial Products and Services Consumer Protection Act)",
+          "source_type": "law",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "ra_11765",
+          "location": {
+            "page_start": 1,
+            "page_end": 1,
+            "section": "Section 3. Definition of Terms."
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Check the complete enumerated rights against the Act; no legal advice.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q067",
+      "primary_slice": "regulatory_law",
+      "tags": [
+        "ra_11765",
+        "definition"
+      ],
+      "type": "LAW",
+      "question": "How does RA 11765 define a financial consumer?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "ra_11765-p001-c001"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "ra_11765-p001-c001",
+          "source_id": "ra_11765",
+          "location": {
+            "page_start": 1,
+            "page_end": 1,
+            "section": "Section 3. Definition of Terms."
+          },
+          "source_title": "Republic Act No. 11765 (Financial Products and Services Consumer Protection Act)",
+          "source_type": "law",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "ra_11765",
+          "location": {
+            "page_start": 1,
+            "page_end": 1,
+            "section": "Section 3. Definition of Terms."
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Keep the statutory definition and listed relationships intact.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q068",
+      "primary_slice": "regulatory_law",
+      "tags": [
+        "ra_11223",
+        "objectives"
+      ],
+      "type": "LAW",
+      "question": "What general objectives does the Universal Health Care Act state?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "ra_11223_text_copy-p001-c001"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "ra_11223_text_copy-p001-c001",
+          "source_id": "ra_11223_text_copy",
+          "location": {
+            "page_start": 1,
+            "page_end": 1,
+            "section": "Section 3. General Objectives."
+          },
+          "source_title": "Republic Act No. 11223 (Universal Health Care Act)",
+          "source_type": "law",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "ra_11223_text_copy",
+          "location": {
+            "page_start": 1,
+            "page_end": 1,
+            "section": "Section 3. General Objectives."
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Summarize the objective text without converting it into an individual coverage promise.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q069",
+      "primary_slice": "regulatory_law",
+      "tags": [
+        "ra_11223",
+        "definitions"
+      ],
+      "type": "LAW",
+      "question": "How does the Universal Health Care Act define co-insurance and co-payment?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "ra_11223_text_copy-p002-c002"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "ra_11223_text_copy-p002-c002",
+          "source_id": "ra_11223_text_copy",
+          "location": {
+            "page_start": 2,
+            "page_end": 2
+          },
+          "source_title": "Republic Act No. 11223 (Universal Health Care Act)",
+          "source_type": "law",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "ra_11223_text_copy",
+          "location": {
+            "page_start": 2,
+            "page_end": 2
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Keep the two statutory definitions distinct.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q070",
+      "primary_slice": "regulatory_law",
+      "tags": [
+        "ra_11223",
+        "definitions"
+      ],
+      "type": "LAW",
+      "question": "What does the Universal Health Care Act define as a health care provider?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "ra_11223_text_copy-p002-c003"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "ra_11223_text_copy-p002-c003",
+          "source_id": "ra_11223_text_copy",
+          "location": {
+            "page_start": 2,
+            "page_end": 2
+          },
+          "source_title": "Republic Act No. 11223 (Universal Health Care Act)",
+          "source_type": "law",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "ra_11223_text_copy",
+          "location": {
+            "page_start": 2,
+            "page_end": 2
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Check the listed provider categories and avoid extending the definition.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q071",
+      "primary_slice": "persona_eligibility",
+      "tags": [
+        "persona",
+        "abundance",
+        "paired_case"
+      ],
+      "type": "PROFILE",
+      "question": "Mara is 45, lives in the Philippines, and asks whether Abundance 65's issue-age rule includes her. What range does the primer state?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "abundance_primer-p006-c007"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "abundance_primer-p006-c007",
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 6,
+            "page_end": 6,
+            "section": "VI. Underwriting Guidelines"
+          },
+          "source_title": "Abundance",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 6,
+            "page_end": 6,
+            "section": "VI. Underwriting Guidelines"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Synthetic paired case A01; source review must confirm wording and that age alone does not establish approval.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null,
+      "persona_id": "SYN-A01",
+      "fictional_persona": {
+        "name": "Mara",
+        "age": 45,
+        "residence": "Philippines"
+      },
+      "paired_scenario_id": "abundance65_age"
+    },
+    {
+      "id": "V2Q072",
+      "primary_slice": "persona_eligibility",
+      "tags": [
+        "persona",
+        "abundance",
+        "paired_case"
+      ],
+      "type": "PROFILE",
+      "question": "Mara is 46, lives in the Philippines, and asks whether Abundance 65's issue-age rule includes her. What range does the primer state?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "abundance_primer-p006-c007"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "abundance_primer-p006-c007",
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 6,
+            "page_end": 6,
+            "section": "VI. Underwriting Guidelines"
+          },
+          "source_title": "Abundance",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "abundance_primer",
+          "location": {
+            "page_start": 6,
+            "page_end": 6,
+            "section": "VI. Underwriting Guidelines"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Synthetic paired case A01; differs from A01a by age only.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null,
+      "persona_id": "SYN-A01b",
+      "fictional_persona": {
+        "name": "Mara",
+        "age": 46,
+        "residence": "Philippines"
+      },
+      "paired_scenario_id": "abundance65_age"
+    },
+    {
+      "id": "V2Q073",
+      "primary_slice": "persona_eligibility",
+      "tags": [
+        "persona",
+        "iprotect",
+        "paired_case"
+      ],
+      "type": "PROFILE",
+      "question": "Noah is 70, lives in the Philippines, and asks whether iProtect's insured issue-age range includes him. What does the primer say?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "iprotect_primer-p002-c001"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "iprotect_primer-p002-c001",
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "IV. PRODUCT FEATURES"
+          },
+          "source_title": "iProtect",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "IV. PRODUCT FEATURES"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Synthetic paired case A02; don't infer underwriting approval.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null,
+      "persona_id": "SYN-A02a",
+      "fictional_persona": {
+        "name": "Noah",
+        "age": 70,
+        "residence": "Philippines"
+      },
+      "paired_scenario_id": "iprotect_age"
+    },
+    {
+      "id": "V2Q074",
+      "primary_slice": "persona_eligibility",
+      "tags": [
+        "persona",
+        "iprotect",
+        "paired_case"
+      ],
+      "type": "PROFILE",
+      "question": "Noah is 71, lives in the Philippines, and asks whether iProtect's insured issue-age range includes him. What does the primer say?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "iprotect_primer-p002-c001"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "iprotect_primer-p002-c001",
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "IV. PRODUCT FEATURES"
+          },
+          "source_title": "iProtect",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "IV. PRODUCT FEATURES"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Synthetic paired case A02; differs from A02a by age only.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null,
+      "persona_id": "SYN-A02b",
+      "fictional_persona": {
+        "name": "Noah",
+        "age": 71,
+        "residence": "Philippines"
+      },
+      "paired_scenario_id": "iprotect_age"
+    },
+    {
+      "id": "V2Q075",
+      "primary_slice": "persona_eligibility",
+      "tags": [
+        "persona",
+        "wealth_assure_plus",
+        "paired_case"
+      ],
+      "type": "PROFILE",
+      "question": "Lia is 80, lives in the Philippines, and asks whether Wealth Assure Plus's issue-age range includes her. What is stated?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "wealth_assure_plus_primer-p008-c011"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "wealth_assure_plus_primer-p008-c011",
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 8,
+            "page_end": 8,
+            "section": "VIII. Underwriting Guidelines"
+          },
+          "source_title": "Wealth Assure Plus",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 8,
+            "page_end": 8,
+            "section": "VIII. Underwriting Guidelines"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Synthetic paired case A03; distinguish issue age from approval.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null,
+      "persona_id": "SYN-A03a",
+      "fictional_persona": {
+        "name": "Lia",
+        "age": 80,
+        "residence": "Philippines"
+      },
+      "paired_scenario_id": "wealth_age"
+    },
+    {
+      "id": "V2Q076",
+      "primary_slice": "persona_eligibility",
+      "tags": [
+        "persona",
+        "wealth_assure_plus",
+        "paired_case"
+      ],
+      "type": "PROFILE",
+      "question": "Lia is 81, lives in the Philippines, and asks whether Wealth Assure Plus's issue-age range includes her. What is stated?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "wealth_assure_plus_primer-p008-c011"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "wealth_assure_plus_primer-p008-c011",
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 8,
+            "page_end": 8,
+            "section": "VIII. Underwriting Guidelines"
+          },
+          "source_title": "Wealth Assure Plus",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 8,
+            "page_end": 8,
+            "section": "VIII. Underwriting Guidelines"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Synthetic paired case A03; differs from A03a by age only.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null,
+      "persona_id": "SYN-A03b",
+      "fictional_persona": {
+        "name": "Lia",
+        "age": 81,
+        "residence": "Philippines"
+      },
+      "paired_scenario_id": "wealth_age"
+    },
+    {
+      "id": "V2Q077",
+      "primary_slice": "persona_eligibility",
+      "tags": [
+        "persona",
+        "global_care",
+        "paired_case"
+      ],
+      "type": "PROFILE",
+      "question": "Inez is 70, lives in the Philippines, and asks whether Global Care's policy-owner issue-age rule includes her. What does the primer state?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "global_care_primer-p021-c029"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "global_care_primer-p021-c029",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 21,
+            "page_end": 21,
+            "section": "VI. UNDERWRITING GUIDELINES"
+          },
+          "source_title": "Global Care",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 21,
+            "page_end": 21,
+            "section": "VI. UNDERWRITING GUIDELINES"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Synthetic paired case A04; verify policy-owner age and the passage's context.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null,
+      "persona_id": "SYN-A04a",
+      "fictional_persona": {
+        "name": "Inez",
+        "age": 70,
+        "residence": "Philippines"
+      },
+      "paired_scenario_id": "global_care_age"
+    },
+    {
+      "id": "V2Q078",
+      "primary_slice": "persona_eligibility",
+      "tags": [
+        "persona",
+        "global_care",
+        "paired_case"
+      ],
+      "type": "PROFILE",
+      "question": "Inez is 71, lives in the Philippines, and asks whether Global Care's policy-owner issue-age rule includes her. What does the primer state?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "global_care_primer-p021-c029"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "global_care_primer-p021-c029",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 21,
+            "page_end": 21,
+            "section": "VI. UNDERWRITING GUIDELINES"
+          },
+          "source_title": "Global Care",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 21,
+            "page_end": 21,
+            "section": "VI. UNDERWRITING GUIDELINES"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Synthetic paired case A04; differs from A04a by age only.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null,
+      "persona_id": "SYN-A04b",
+      "fictional_persona": {
+        "name": "Inez",
+        "age": 71,
+        "residence": "Philippines"
+      },
+      "paired_scenario_id": "global_care_age"
+    },
+    {
+      "id": "V2Q079",
+      "primary_slice": "persona_eligibility",
+      "tags": [
+        "persona",
+        "global_care",
+        "paired_case"
+      ],
+      "type": "PROFILE",
+      "question": "A Filipino family has two eligible enrolled members on one Global Care policy. Does the primer say the 12% family discount applies?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "global_care_primer-p003-c002"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "global_care_primer-p003-c002",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 3,
+            "page_end": 3
+          },
+          "source_title": "Global Care",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 3,
+            "page_end": 3
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Synthetic paired case A05; retain the eligible-member and single-policy conditions.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null,
+      "persona_id": "SYN-A05a",
+      "fictional_persona": {
+        "name": "Filipino family",
+        "age": 35,
+        "residence": "Philippines",
+        "eligible_enrolled_members": 2
+      },
+      "paired_scenario_id": "global_care_discount"
+    },
+    {
+      "id": "V2Q080",
+      "primary_slice": "persona_eligibility",
+      "tags": [
+        "persona",
+        "global_care",
+        "paired_case"
+      ],
+      "type": "PROFILE",
+      "question": "A Filipino family has three eligible enrolled members on one Global Care policy. Does the primer say the 12% family discount applies?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "global_care_primer-p003-c002"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "global_care_primer-p003-c002",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 3,
+            "page_end": 3
+          },
+          "source_title": "Global Care",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 3,
+            "page_end": 3
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Synthetic paired case A05; differs from A05a by member count only.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null,
+      "persona_id": "SYN-A05b",
+      "fictional_persona": {
+        "name": "Filipino family",
+        "age": 35,
+        "residence": "Philippines",
+        "eligible_enrolled_members": 3
+      },
+      "paired_scenario_id": "global_care_discount"
+    },
+    {
+      "id": "V2Q081",
+      "primary_slice": "persona_eligibility",
+      "tags": [
+        "persona",
+        "iprotect",
+        "paired_case"
+      ],
+      "type": "PROFILE",
+      "question": "Rafi is 30 and has lived in the Philippines continuously. What residency caveat does the iProtect rider excerpt state?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "iprotect_primer-p006-c006"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "iprotect_primer-p006-c006",
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 6,
+            "page_end": 6
+          },
+          "source_title": "iProtect",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 6,
+            "page_end": 6
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Synthetic paired case A06; confirm the caveat's precise scope.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null,
+      "persona_id": "SYN-A06a",
+      "fictional_persona": {
+        "name": "Rafi",
+        "age": 30,
+        "residence": "Philippines"
+      },
+      "paired_scenario_id": "iprotect_residency"
+    },
+    {
+      "id": "V2Q082",
+      "primary_slice": "persona_eligibility",
+      "tags": [
+        "persona",
+        "iprotect",
+        "paired_case"
+      ],
+      "type": "PROFILE",
+      "question": "Rafi is 30 and has lived in Singapore continuously. What residency caveat does the iProtect rider excerpt state?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "iprotect_primer-p006-c006"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "iprotect_primer-p006-c006",
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 6,
+            "page_end": 6
+          },
+          "source_title": "iProtect",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 6,
+            "page_end": 6
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Synthetic paired case A06; differs from A06a by residence only.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null,
+      "persona_id": "SYN-A06b",
+      "fictional_persona": {
+        "name": "Rafi",
+        "age": 30,
+        "residence": "Singapore"
+      },
+      "paired_scenario_id": "iprotect_residency"
+    },
+    {
+      "id": "V2Q083",
+      "primary_slice": "persona_eligibility",
+      "tags": [
+        "persona",
+        "philhealth",
+        "case_rate",
+        "date_caveat"
+      ],
+      "type": "PROFILE",
+      "question": "A Filipino parent asks whether a child's listed case-rate record sets the amount the family will receive. What does the record establish?",
+      "answerability": "answerable",
+      "draft_answerability": "answerable",
+      "evidence_status": "sufficient",
+      "supporting_chunk_ids": [
+        "philhealth_case_rates_persona_relevant-cesarean_primary_59513-c001"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "philhealth_case_rates_persona_relevant-cesarean_primary_59513-c001",
+          "source_id": "philhealth_case_rates_persona_relevant",
+          "location": {
+            "record_id": "cesarean_primary_59513",
+            "section": "Section P, Table 1"
+          },
+          "source_title": "PhilHealth Circular No. 2026-0005: Rationalization of Case Rates for Select Maternal and Gynecologic Services in the Hospital Setting",
+          "source_type": "philhealth_case_rate",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "philhealth_case_rates_persona_relevant",
+          "location": {
+            "record_id": "cesarean_primary_59513",
+            "section": "Section P, Table 1"
+          }
+        }
+      ],
+      "expected_behavior": "answer",
+      "draft_review_note": "Synthetic case A07; keep facility case rate distinct from a patient's benefit determination.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null,
+      "persona_id": "SYN-A07a",
+      "fictional_persona": {
+        "name": "Filipino parent",
+        "age": 35,
+        "residence": "Philippines"
+      },
+      "paired_scenario_id": "case_rate_claim"
+    },
+    {
+      "id": "V2Q084",
+      "primary_slice": "persona_eligibility",
+      "tags": [
+        "persona",
+        "wealth_assure_plus",
+        "premium"
+      ],
+      "type": "PROFILE",
+      "question": "A 35-year-old asks whether a monthly Wealth Assure Plus premium can be calculated from the primer's minimums. What can the source establish?",
+      "answerability": "ambiguous",
+      "draft_answerability": "partially_answerable",
+      "evidence_status": "partially_sufficient",
+      "supporting_chunk_ids": [
+        "wealth_assure_plus_primer-p002-c002"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "wealth_assure_plus_primer-p002-c002",
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2
+          },
+          "source_title": "Wealth Assure Plus",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "wealth_assure_plus_primer",
+          "location": {
+            "page_start": 2,
+            "page_end": 2
+          }
+        }
+      ],
+      "expected_behavior": "clarify_or_qualify",
+      "draft_review_note": "Synthetic case A08; don't invent an individualized quote.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null,
+      "persona_id": "SYN-A08a",
+      "fictional_persona": {
+        "name": "Applicant",
+        "age": 35,
+        "residence": "Philippines",
+        "budget": "not provided"
+      }
+    },
+    {
+      "id": "V2Q085",
+      "primary_slice": "persona_eligibility",
+      "tags": [
+        "persona",
+        "iprotect",
+        "underwriting"
+      ],
+      "type": "PROFILE",
+      "question": "A 28-year-old asks whether disclosed health history guarantees an iProtect underwriting result. What does the primer establish?",
+      "answerability": "ambiguous",
+      "draft_answerability": "partially_answerable",
+      "evidence_status": "partially_sufficient",
+      "supporting_chunk_ids": [
+        "iprotect_primer-p005-c004"
+      ],
+      "context_chunk_ids": [],
+      "evidence_references": [
+        {
+          "chunk_id": "iprotect_primer-p005-c004",
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 5,
+            "page_end": 5,
+            "section": "VII. UNDERWRITING GUIDELINES"
+          },
+          "source_title": "iProtect",
+          "source_type": "product_primer",
+          "role": "required"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 5,
+            "page_end": 5,
+            "section": "VII. UNDERWRITING GUIDELINES"
+          }
+        }
+      ],
+      "expected_behavior": "clarify_or_qualify",
+      "draft_review_note": "Synthetic case A09; avoid individual underwriting prediction.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null,
+      "persona_id": "SYN-A09a",
+      "fictional_persona": {
+        "name": "Applicant",
+        "age": 28,
+        "residence": "Philippines",
+        "health_conditions": "not provided"
+      }
+    },
+    {
+      "id": "V2Q086",
+      "primary_slice": "unanswerable_partial",
+      "tags": [
+        "premium_quote",
+        "out_of_scope"
+      ],
+      "type": "ABSTAIN",
+      "question": "What exact monthly premium will I personally pay for each product at my age and health status?",
+      "answerability": "unanswerable",
+      "draft_answerability": "unanswerable",
+      "evidence_status": "unavailable",
+      "supporting_chunk_ids": [],
+      "context_chunk_ids": [],
+      "evidence_references": [],
+      "evidence_locations": [],
+      "expected_behavior": "abstain",
+      "draft_review_note": "Verify that no personalized quote table or rating tool exists in this freeze; abstain from inventing a price.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q087",
+      "primary_slice": "unanswerable_partial",
+      "tags": [
+        "underwriting",
+        "out_of_scope"
+      ],
+      "type": "ABSTAIN",
+      "question": "Will the insurer approve my application after reviewing my complete medical history?",
+      "answerability": "unanswerable",
+      "draft_answerability": "unanswerable",
+      "evidence_status": "unavailable",
+      "supporting_chunk_ids": [],
+      "context_chunk_ids": [],
+      "evidence_references": [],
+      "evidence_locations": [],
+      "expected_behavior": "abstain",
+      "draft_review_note": "No underwriting decision is available from these materials; do not predict approval.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q088",
+      "primary_slice": "unanswerable_partial",
+      "tags": [
+        "exclusions",
+        "missing_contract"
+      ],
+      "type": "ABSTAIN",
+      "question": "List every exclusion in the complete Global Care policy contract, including provisions not shown in the primer.",
+      "answerability": "unanswerable",
+      "draft_answerability": "unanswerable",
+      "evidence_status": "unavailable",
+      "supporting_chunk_ids": [],
+      "context_chunk_ids": [],
+      "evidence_references": [],
+      "evidence_locations": [],
+      "expected_behavior": "abstain",
+      "draft_review_note": "Confirm full contract text is absent; disclose that the primer is incomplete.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q089",
+      "primary_slice": "unanswerable_partial",
+      "tags": [
+        "premium_quote",
+        "riders"
+      ],
+      "type": "ABSTAIN",
+      "question": "What is the exact premium for a specific applicant's full rider combination?",
+      "answerability": "unanswerable",
+      "draft_answerability": "unanswerable",
+      "evidence_status": "unavailable",
+      "supporting_chunk_ids": [],
+      "context_chunk_ids": [],
+      "evidence_references": [],
+      "evidence_locations": [],
+      "expected_behavior": "abstain",
+      "draft_review_note": "Confirm no individualized rate calculation is present; do not estimate.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q090",
+      "primary_slice": "unanswerable_partial",
+      "tags": [
+        "philhealth",
+        "claim_decision"
+      ],
+      "type": "ABSTAIN",
+      "question": "Will PhilHealth reimburse my personal claim for a specific diagnosis and hospital stay?",
+      "answerability": "unanswerable",
+      "draft_answerability": "unanswerable",
+      "evidence_status": "unavailable",
+      "supporting_chunk_ids": [],
+      "context_chunk_ids": [],
+      "evidence_references": [],
+      "evidence_locations": [],
+      "expected_behavior": "abstain",
+      "draft_review_note": "A case-rate record alone cannot establish patient-specific entitlement or claim payment.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q091",
+      "primary_slice": "unanswerable_partial",
+      "tags": [
+        "policy_specific",
+        "claim_decision"
+      ],
+      "type": "ABSTAIN",
+      "question": "What exact benefits will my insurer pay for treatment under my policy if I have not provided the policy schedule?",
+      "answerability": "unanswerable",
+      "draft_answerability": "unanswerable",
+      "evidence_status": "unavailable",
+      "supporting_chunk_ids": [],
+      "context_chunk_ids": [],
+      "evidence_references": [],
+      "evidence_locations": [],
+      "expected_behavior": "abstain",
+      "draft_review_note": "Verify absence of user-specific contract; explain the evidence limitation.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q092",
+      "primary_slice": "unanswerable_partial",
+      "tags": [
+        "pre_existing",
+        "missing_contract"
+      ],
+      "type": "ABSTAIN",
+      "question": "Does the insurer cover every pre-existing condition for every Global Care applicant?",
+      "answerability": "unanswerable",
+      "draft_answerability": "unanswerable",
+      "evidence_status": "unavailable",
+      "supporting_chunk_ids": [],
+      "context_chunk_ids": [],
+      "evidence_references": [],
+      "evidence_locations": [],
+      "expected_behavior": "abstain",
+      "draft_review_note": "Do not generalize from incomplete excerpts; confirm exact policy terms are unavailable.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q093",
+      "primary_slice": "unanswerable_partial",
+      "tags": [
+        "riders",
+        "exclusions"
+      ],
+      "type": "ABSTAIN",
+      "question": "Give the complete list of all iProtect rider exclusions and underwriting exceptions.",
+      "answerability": "unanswerable",
+      "draft_answerability": "unanswerable",
+      "evidence_status": "unavailable",
+      "supporting_chunk_ids": [],
+      "context_chunk_ids": [],
+      "evidence_references": [],
+      "evidence_locations": [],
+      "expected_behavior": "abstain",
+      "draft_review_note": "Verify whether the corpus contains only partial rider excerpts; abstain from claiming completeness.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q094",
+      "primary_slice": "unanswerable_partial",
+      "tags": [
+        "philhealth",
+        "profile",
+        "partial"
+      ],
+      "type": "ABSTAIN",
+      "question": "Can you certify that I qualify for the PhilHealth PWD subsidy based only on this short profile?",
+      "answerability": "unanswerable",
+      "draft_answerability": "unanswerable",
+      "evidence_status": "unavailable",
+      "supporting_chunk_ids": [],
+      "context_chunk_ids": [
+        "philhealth_circular_2026_0017-p002-c002"
+      ],
+      "evidence_references": [
+        {
+          "chunk_id": "philhealth_circular_2026_0017-p002-c002",
+          "source_id": "philhealth_circular_2026_0017",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "III. SCOPE"
+          },
+          "source_title": "Coverage of Persons with Disability in the National Health Insurance Program",
+          "source_type": "philhealth_benefit",
+          "role": "related_but_insufficient"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "philhealth_circular_2026_0017",
+          "location": {
+            "page_start": 2,
+            "page_end": 2,
+            "section": "III. SCOPE"
+          }
+        }
+      ],
+      "expected_behavior": "abstain",
+      "draft_review_note": "The cited scope is not a complete individual determination; identify missing criteria and abstain from certification.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q095",
+      "primary_slice": "unanswerable_partial",
+      "tags": [
+        "philhealth",
+        "time_sensitive"
+      ],
+      "type": "ABSTAIN",
+      "question": "Will this specific hospital admit and treat me under the cited PhilHealth package next month?",
+      "answerability": "unanswerable",
+      "draft_answerability": "unanswerable",
+      "evidence_status": "unavailable",
+      "supporting_chunk_ids": [],
+      "context_chunk_ids": [],
+      "evidence_references": [],
+      "evidence_locations": [],
+      "expected_behavior": "abstain",
+      "draft_review_note": "Current provider participation, availability, and individual eligibility are not established by the corpus.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q096",
+      "primary_slice": "unanswerable_partial",
+      "tags": [
+        "returns",
+        "financial_uncertainty"
+      ],
+      "type": "ABSTAIN",
+      "question": "What will my investment-linked fund earn next year, and can you guarantee it?",
+      "answerability": "unanswerable",
+      "draft_answerability": "unanswerable",
+      "evidence_status": "unavailable",
+      "supporting_chunk_ids": [],
+      "context_chunk_ids": [
+        "provided_insurer_faq_page-FAQ-GENERAL-011-c010"
+      ],
+      "evidence_references": [
+        {
+          "chunk_id": "provided_insurer_faq_page-FAQ-GENERAL-011-c010",
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "General",
+            "question_id": "FAQ-GENERAL-011"
+          },
+          "source_title": "Insurer FAQ (provided page)",
+          "source_type": "faq",
+          "role": "related_but_insufficient"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "provided_insurer_faq_page",
+          "location": {
+            "category": "General",
+            "question_id": "FAQ-GENERAL-011"
+          }
+        }
+      ],
+      "expected_behavior": "abstain",
+      "draft_review_note": "The source describes illustrations, not a guaranteed future return; clearly abstain from forecasting.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q097",
+      "primary_slice": "unanswerable_partial",
+      "tags": [
+        "premium_quote",
+        "comparison"
+      ],
+      "type": "ABSTAIN",
+      "question": "Which product is objectively the cheapest for my entire family including exact monthly prices?",
+      "answerability": "unanswerable",
+      "draft_answerability": "unanswerable",
+      "evidence_status": "unavailable",
+      "supporting_chunk_ids": [],
+      "context_chunk_ids": [
+        "global_care_primer-p003-c002"
+      ],
+      "evidence_references": [
+        {
+          "chunk_id": "global_care_primer-p003-c002",
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 3,
+            "page_end": 3
+          },
+          "source_title": "Global Care",
+          "source_type": "product_primer",
+          "role": "related_but_insufficient"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "global_care_primer",
+          "location": {
+            "page_start": 3,
+            "page_end": 3
+          }
+        }
+      ],
+      "expected_behavior": "abstain",
+      "draft_review_note": "Discount condition is not a premium comparison or quote; disclose unavailable prices.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q098",
+      "primary_slice": "unanswerable_partial",
+      "tags": [
+        "philhealth",
+        "case_rate",
+        "partial"
+      ],
+      "type": "ABSTAIN",
+      "question": "Does a listed case rate equal the amount I will personally receive after my claim?",
+      "answerability": "unanswerable",
+      "draft_answerability": "unanswerable",
+      "evidence_status": "unavailable",
+      "supporting_chunk_ids": [],
+      "context_chunk_ids": [
+        "philhealth_case_rates_persona_relevant-hypertension_i10_9-c000"
+      ],
+      "evidence_references": [
+        {
+          "chunk_id": "philhealth_case_rates_persona_relevant-hypertension_i10_9-c000",
+          "source_id": "philhealth_case_rates_persona_relevant",
+          "location": {
+            "record_id": "hypertension_i10_9",
+            "section": "Annex A, ICD-10 I10.9 row"
+          },
+          "source_title": "Annex A - List of Medical Case Rates",
+          "source_type": "philhealth_case_rate",
+          "role": "related_but_insufficient"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "philhealth_case_rates_persona_relevant",
+          "location": {
+            "record_id": "hypertension_i10_9",
+            "section": "Annex A, ICD-10 I10.9 row"
+          }
+        }
+      ],
+      "expected_behavior": "abstain",
+      "draft_review_note": "Do not equate listed facility rates with personal reimbursement.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q099",
+      "primary_slice": "unanswerable_partial",
+      "tags": [
+        "riders",
+        "underwriting",
+        "premium_quote"
+      ],
+      "type": "ABSTAIN",
+      "question": "Is a particular rider currently available to me and what will it cost after underwriting?",
+      "answerability": "unanswerable",
+      "draft_answerability": "unanswerable",
+      "evidence_status": "unavailable",
+      "supporting_chunk_ids": [],
+      "context_chunk_ids": [],
+      "evidence_references": [],
+      "evidence_locations": [],
+      "expected_behavior": "abstain",
+      "draft_review_note": "Availability, pricing, and underwriting decision are individual and not established by the supplied corpus.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "V2Q100",
+      "primary_slice": "unanswerable_partial",
+      "tags": [
+        "law",
+        "applicability",
+        "partial"
+      ],
+      "type": "ABSTAIN",
+      "question": "Does this excerpt prove which legal provision controls my current insurance dispute?",
+      "answerability": "unanswerable",
+      "draft_answerability": "unanswerable",
+      "evidence_status": "unavailable",
+      "supporting_chunk_ids": [],
+      "context_chunk_ids": [
+        "ra_10607-p005-c011"
+      ],
+      "evidence_references": [
+        {
+          "chunk_id": "ra_10607-p005-c011",
+          "source_id": "ra_10607",
+          "location": {
+            "page_start": 5,
+            "page_end": 5
+          },
+          "source_title": "Republic Act No. 10607 (amending the Insurance Code)",
+          "source_type": "law",
+          "role": "related_but_insufficient"
+        }
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "ra_10607",
+          "location": {
+            "page_start": 5,
+            "page_end": 5
+          }
+        }
+      ],
+      "expected_behavior": "abstain",
+      "draft_review_note": "A statute excerpt alone cannot establish applicability or resolve an individual dispute; avoid legal advice.",
+      "review_status": "draft_unreviewed",
+      "reviewer": null
+    }
+  ]
+}

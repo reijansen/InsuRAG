@@ -10,7 +10,6 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "src"))
 
 import compare_retrieval  # noqa: E402
-import compare_retrieval  # noqa: E402
 from compare_retrieval import insufficient_passage_diagnostic, load_and_map_questions, print_report, score_results, summarize  # noqa: E402
 from retrieval_eval_utils import binary_ndcg, review_provenance  # noqa: E402
 
@@ -282,8 +281,69 @@ def test_comparison_report_serializes_review_metrics_and_ranked_passages(capsys)
     serialized = json.dumps(report)
     assert '"independent_review_validated": true' in serialized
     assert '"ndcg_at_k": 1.0' in serialized
-    assert '"text": "support"' in serialized
+    assert '"text": "support"' not in serialized
+    assert '"required_evidence_ranks"' in serialized
     assert "sufficiency" in serialized
+
+
+def test_score_diagnostics_identify_missing_required_evidence_and_rank(capsys):
+    question = {
+        "id": "multi", "question": "query", "answerability": "answerable",
+        "supporting_chunk_ids": ["one", "two"],
+        "relevant_keys": {("chunk", "one"), ("chunk", "two")},
+    }
+    fake = type("Fake", (), {"search": lambda self, query, *, top_k: [record("one")]})()
+    report = score_results([question], fake, 1)[0]
+    details = report["retrieval_diagnostics"]
+    assert details["required_evidence_count"] == 2
+    assert details["retrieved_required_evidence_count"] == 1
+    assert details["missed_required_evidence_count"] == 1
+    assert details["failure_cause"] == "incomplete_retrieval"
+    assert [row["first_rank"] for row in details["required_evidence_ranks"]] == [1, None]
+
+
+def test_aggregate_analysis_reports_denominators_and_small_groups():
+    from compare_retrieval import aggregate_analysis
+
+    questions = [{
+        "id": "q", "question": "query", "answerability": "answerable", "question_type": "FACT",
+        "supporting_chunk_ids": ["support"],
+        "relevant_keys": {("chunk", "support")}, "required_source_ids": ["s"],
+        "relevance_mapping_types": ["exact_chunk_id"],
+    }]
+    fake = type("Fake", (), {"search": lambda self, query, *, top_k: [record("support", source_id="s")]})()
+    scored = score_results(questions, fake, 1)
+    chunk = record("support", source_id="s")
+    chunk["source_type"] = "law"
+    analysis = aggregate_analysis(questions, {"bm25": scored}, [chunk])
+    group = analysis["dimensions"]["question_type"]["FACT"]
+    assert group["question_count"] == 1 and group["small_sample"] is True
+    assert group["methods"]["bm25"]["eligible_questions"] == 1
+    assert group["methods"]["bm25"]["any_required_evidence_rate"] == 1
+
+
+def test_machine_result_omits_passage_text():
+    from compare_retrieval import _machine_result
+
+    fake = type("Fake", (), {"search": lambda self, query, *, top_k: [record("support")]})()
+    question = {"id": "q", "question": "q", "answerability": "answerable", "supporting_chunk_ids": [],
+                "relevant_keys": {("chunk", "support")}}
+    item = _machine_result(score_results([question], fake, 1)[0])["results"][0]
+    assert "text" not in item
+
+
+def test_unanswerable_summary_does_not_score_retrieval_as_success():
+    from compare_retrieval import unanswerable_summary
+
+    question = {"id": "u", "answerability": "unanswerable"}
+    roles = {"questions": [{"question_id": "u", "methods": {"bm25": {
+        "retrieved_only_context_or_insufficient": True
+    }}}]}
+    result = unanswerable_summary([question], roles)
+    assert result["question_count"] == 1
+    assert result["ranking_metrics_available"] is False
+    assert result["methods"]["bm25"]["retrieved_only_context_or_insufficient_rate"] == 1
+    assert "success" not in result["methods"]["bm25"]
 
 
 def test_insufficient_diagnostic_uses_only_explicit_review_roles():

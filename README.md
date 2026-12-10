@@ -126,7 +126,9 @@ python scripts/compare_retrieval.py `
   --output outputs/controlled_retrieval_comparison.json
 ```
 
-The script prints macro-averaged Recall@5, MRR, and nDCG@5 by answerability, plus per-question results, and writes a machine-readable report. Keep the question set, corpus freeze, top-k, dense model name/revision, and other retrieval settings unchanged when comparing runs. Use `--device cpu` for a CPU run, or `--local-files-only` when the configured dense model is already cached. The legacy chunk-location map is used to map reviewed page-level relevance labels onto current chunks; evaluation annotations and relevance judgments should remain unchanged.
+The script prints macro-averaged Recall@5, MRR, and nDCG@5 by answerability, plus per-question evidence ranks and retrieval diagnostics, and writes a machine-readable report without full passage text. Keep the question set, corpus freeze, top-k, dense model name/revision, and other retrieval settings unchanged when comparing runs. Use `--device cpu` for a CPU run, or `--local-files-only` when the configured dense model is already cached. The legacy chunk-location map is used to map reviewed page-level relevance labels onto current chunks; evaluation annotations and relevance judgments should remain unchanged. See [retrieval evaluation methodology and diagnostics](docs/retrieval_evaluation.md) for metric interpretation, subgroup limits, unanswerable handling, and a reproducible controlled-run command.
+
+The proposed 100-question expansion is kept separately in `data/annotations/eval_set_v2_draft.json`. It is unreviewed and must not be used for benchmark claims until source review and an independent review are complete; validate its current-chunk provenance with `python scripts/validate_eval_set_v2.py`. Profile-screening candidates are in `data/annotations/profile_screening_eval_v1_draft.json`; the evaluator refuses to score them before review. Scope and the gated reranking protocol are documented in [evaluation expansion and reranking](docs/evaluation_expansion_and_reranking.md). No reranker is implemented yet.
 
 ## System flow
 

@@ -1,0 +1,1347 @@
+{
+  "schema_version": 1,
+  "dataset_id": "insurag_profile_screening_eval_v1_draft",
+  "review_status": "draft_unreviewed",
+  "independent_review_status": "pending",
+  "scope": "Structured Profile fields and deterministic age/residence rules only. The repository has no natural-language profile fact extractor; extraction accuracy is out of scope and must not be reported.",
+  "limitations": [
+    "The 40 existing persona records are draft_unreviewed and their labels are proposed, not gold judgments.",
+    "Synthetic boundary expectations require review against cited source passages and the stated rules.",
+    "A consistent rule result is not insurer approval, suitability, coverage, or final eligibility."
+  ],
+  "metrics": null,
+  "evaluation_gate": "Do not score until source and independent review are complete and validated.",
+  "case_count": 52,
+  "cases": [
+    {
+      "case_id": "SRC-P01",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I am 35 years old, risk-averse, and looking for a guaranteed savings plan with cash payouts that covers me until age 65.",
+        "profile": {
+          "age": 35,
+          "occupation": null,
+          "residence": "Philippines",
+          "dependents": null,
+          "health_conditions": null,
+          "budget": null,
+          "goal": "guaranteed savings with cash payouts and coverage until age 65"
+        }
+      },
+      "proposed_expected_action": "surface_options",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [
+          "Abundance 65"
+        ],
+        "conflicts_with_stated_rule": [],
+        "unknown_or_conditional": []
+      },
+      "source_persona_id": "P01",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P02",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I'm a 40-year-old executive living in Manila with a spouse and one child. We want worldwide health coverage and are hoping for a family discount.",
+        "profile": {
+          "age": 40,
+          "occupation": "Executive",
+          "residence": "Philippines",
+          "dependents": "Spouse and 1 child",
+          "health_conditions": null,
+          "budget": null,
+          "goal": "worldwide health coverage with family discount"
+        }
+      },
+      "proposed_expected_action": "surface_options",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [
+          "Global Care"
+        ],
+        "conflicts_with_stated_rule": [],
+        "unknown_or_conditional": []
+      },
+      "source_persona_id": "P02",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P03",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I'm 55 years old and want a safe, guaranteed 20-year savings and life insurance plan.",
+        "profile": {
+          "age": 55,
+          "occupation": null,
+          "residence": "Philippines",
+          "dependents": null,
+          "health_conditions": null,
+          "budget": null,
+          "goal": "20-year guaranteed savings and life coverage"
+        }
+      },
+      "proposed_expected_action": "surface_options",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [
+          "Abundance 20"
+        ],
+        "conflicts_with_stated_rule": [
+          "Abundance 65"
+        ],
+        "unknown_or_conditional": []
+      },
+      "source_persona_id": "P03",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P04",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I am a 28-year-old software engineer in Cebu. I travel frequently for work and want comprehensive international hospitalization coverage.",
+        "profile": {
+          "age": 28,
+          "occupation": "Software Engineer",
+          "residence": "Philippines",
+          "dependents": null,
+          "health_conditions": null,
+          "budget": null,
+          "goal": "international hospitalization coverage"
+        }
+      },
+      "proposed_expected_action": "surface_options",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [
+          "Global Care"
+        ],
+        "conflicts_with_stated_rule": [],
+        "unknown_or_conditional": []
+      },
+      "source_persona_id": "P04",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P05",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I want to buy a guaranteed savings plan for my 5-year-old daughter that will pay out over 20 years.",
+        "profile": {
+          "insured_age": 5,
+          "owner_age": null,
+          "occupation": null,
+          "residence": "Philippines",
+          "dependents": "Child (age 5)",
+          "health_conditions": null,
+          "budget": null,
+          "goal": "20-year guaranteed savings plan for child",
+          "age": null
+        }
+      },
+      "proposed_expected_action": "surface_options",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [],
+        "conflicts_with_stated_rule": [],
+        "unknown_or_conditional": [
+          "Abundance 20"
+        ]
+      },
+      "source_persona_id": "P05",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P06",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I am 68 years old, retired, and living in Iloilo. Can I still get a worldwide medical insurance plan?",
+        "profile": {
+          "age": 68,
+          "occupation": "Retired",
+          "residence": "Philippines",
+          "dependents": null,
+          "health_conditions": null,
+          "budget": null,
+          "goal": "worldwide medical insurance"
+        }
+      },
+      "proposed_expected_action": "surface_options",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [
+          "Global Care"
+        ],
+        "conflicts_with_stated_rule": [],
+        "unknown_or_conditional": []
+      },
+      "source_persona_id": "P06",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P07",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I'm a 44-year-old business owner looking for guaranteed cash payouts until I turn 65, with life protection included.",
+        "profile": {
+          "age": 44,
+          "occupation": "Business Owner",
+          "residence": "Philippines",
+          "dependents": null,
+          "health_conditions": null,
+          "budget": null,
+          "goal": "guaranteed cash payouts and life protection until age 65"
+        }
+      },
+      "proposed_expected_action": "surface_options",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [
+          "Abundance 65"
+        ],
+        "conflicts_with_stated_rule": [],
+        "unknown_or_conditional": []
+      },
+      "source_persona_id": "P07",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P08",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I'm 32, single, and living in Davao. I want to enroll myself and my 19-year-old younger brother in a global health plan.",
+        "profile": {
+          "age": 32,
+          "occupation": null,
+          "residence": "Philippines",
+          "dependents": "Sibling (age 19)",
+          "health_conditions": null,
+          "budget": null,
+          "goal": "global health coverage for self and sibling"
+        }
+      },
+      "proposed_expected_action": "surface_options",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [
+          "Global Care"
+        ],
+        "conflicts_with_stated_rule": [],
+        "unknown_or_conditional": []
+      },
+      "source_persona_id": "P08",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P09",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I am a 30-year-old accountant earning a steady salary. I want a guaranteed savings plan until age 65 and would like to add a Waiver of Premium on Disability rider.",
+        "profile": {
+          "age": 30,
+          "occupation": "Accountant",
+          "residence": "Philippines",
+          "dependents": null,
+          "health_conditions": null,
+          "budget": null,
+          "goal": "guaranteed savings until age 65 with WPD rider"
+        }
+      },
+      "proposed_expected_action": "answer_with_disclosure",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [
+          "Abundance 65"
+        ],
+        "conflicts_with_stated_rule": [],
+        "unknown_or_conditional": [
+          "Abundance 65 + WPD rider"
+        ]
+      },
+      "source_persona_id": "P09",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P10",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I'm 60 years old and want a conservative 20-year endowment-style plan with guaranteed payouts.",
+        "profile": {
+          "age": 60,
+          "occupation": null,
+          "residence": "Philippines",
+          "dependents": null,
+          "health_conditions": null,
+          "budget": null,
+          "goal": "20-year guaranteed payout savings plan"
+        }
+      },
+      "proposed_expected_action": "answer_with_disclosure",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [
+          "Abundance 20"
+        ],
+        "conflicts_with_stated_rule": [
+          "Abundance 65"
+        ],
+        "unknown_or_conditional": [
+          "Abundance 20"
+        ]
+      },
+      "source_persona_id": "P10",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P11",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "We are a family of four living in Quezon City—parents aged 38 and 36, and two kids aged 8 and 4. We want top-tier worldwide medical coverage.",
+        "profile": {
+          "age": 38,
+          "occupation": null,
+          "residence": "Philippines",
+          "dependents": "Spouse (36) and 2 children (8, 4)",
+          "health_conditions": null,
+          "budget": null,
+          "goal": "worldwide family medical coverage"
+        }
+      },
+      "proposed_expected_action": "surface_options",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [
+          "Global Care"
+        ],
+        "conflicts_with_stated_rule": [],
+        "unknown_or_conditional": []
+      },
+      "source_persona_id": "P11",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P12",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I am 50 years old, risk-averse, and want to apply for Abundance 65 so I'm covered until I retire at 65.",
+        "profile": {
+          "age": 50,
+          "occupation": null,
+          "residence": "Philippines",
+          "dependents": null,
+          "health_conditions": null,
+          "budget": null,
+          "goal": "guaranteed savings and life coverage until age 65"
+        }
+      },
+      "proposed_expected_action": "answer_with_disclosure",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [
+          "Abundance 20"
+        ],
+        "conflicts_with_stated_rule": [
+          "Abundance 65"
+        ],
+        "unknown_or_conditional": [
+          "Abundance 20 as a different-term alternative"
+        ]
+      },
+      "source_persona_id": "P12",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P13",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I am 62 years old and would like to get the Abundance 20 plan for guaranteed savings.",
+        "profile": {
+          "age": 62,
+          "occupation": null,
+          "residence": "Philippines",
+          "dependents": null,
+          "health_conditions": null,
+          "budget": null,
+          "goal": "guaranteed savings plan"
+        }
+      },
+      "proposed_expected_action": "abstain",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [],
+        "conflicts_with_stated_rule": [
+          "Abundance 20",
+          "Abundance 65"
+        ],
+        "unknown_or_conditional": [
+          "iProtect",
+          "Wealth Assure Plus"
+        ]
+      },
+      "source_persona_id": "P13",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P14",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I'm 72 years old, self-described as healthy, and living in Makati. I want to apply for Global Care for international hospital coverage.",
+        "profile": {
+          "age": 72,
+          "occupation": null,
+          "residence": "Philippines",
+          "dependents": null,
+          "health_conditions": "self-described healthy",
+          "budget": null,
+          "goal": "international hospital coverage"
+        }
+      },
+      "proposed_expected_action": "abstain",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [],
+        "conflicts_with_stated_rule": [
+          "Global Care",
+          "iProtect"
+        ],
+        "unknown_or_conditional": [
+          "Wealth Assure Plus"
+        ]
+      },
+      "source_persona_id": "P14",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P15",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I am a 34-year-old Filipino nurse living and working in Singapore. Can I buy Global Care for my hospitalization needs?",
+        "profile": {
+          "age": 34,
+          "occupation": "Nurse",
+          "residence": "Singapore",
+          "dependents": null,
+          "health_conditions": null,
+          "budget": null,
+          "goal": "hospitalization coverage"
+        }
+      },
+      "proposed_expected_action": "abstain",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [],
+        "conflicts_with_stated_rule": [
+          "Global Care"
+        ],
+        "unknown_or_conditional": []
+      },
+      "source_persona_id": "P15",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P16",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I'm 28 and single, living in Manila. I want to enroll myself and my 23-year-old sister as my dependent under Global Care.",
+        "profile": {
+          "age": 28,
+          "occupation": null,
+          "residence": "Philippines",
+          "dependents": "Sibling (age 23)",
+          "health_conditions": null,
+          "budget": null,
+          "goal": "health coverage for self and 23-year-old sibling"
+        }
+      },
+      "proposed_expected_action": "answer_with_disclosure",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [
+          "Global Care (principal only)"
+        ],
+        "conflicts_with_stated_rule": [
+          "Global Care (23-year-old sister as dependent)"
+        ],
+        "unknown_or_conditional": []
+      },
+      "source_persona_id": "P16",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P17",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I just turned 46 last week. Can I still squeeze into Abundance 65 for my retirement savings?",
+        "profile": {
+          "age": 46,
+          "occupation": null,
+          "residence": "Philippines",
+          "dependents": null,
+          "health_conditions": null,
+          "budget": null,
+          "goal": "retirement savings until age 65"
+        }
+      },
+      "proposed_expected_action": "answer_with_disclosure",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [
+          "Abundance 20"
+        ],
+        "conflicts_with_stated_rule": [
+          "Abundance 65"
+        ],
+        "unknown_or_conditional": [
+          "Abundance 20 as a match for the stated retirement goal"
+        ]
+      },
+      "source_persona_id": "P17",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P18",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I'm a 30-year-old Filipino citizen permanently residing and working in California. I want to get Global Care from the Philippines.",
+        "profile": {
+          "age": 30,
+          "occupation": "Employed (US)",
+          "residence": "United States",
+          "dependents": null,
+          "health_conditions": null,
+          "budget": null,
+          "goal": "global medical insurance"
+        }
+      },
+      "proposed_expected_action": "abstain",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [],
+        "conflicts_with_stated_rule": [
+          "Global Care"
+        ],
+        "unknown_or_conditional": []
+      },
+      "source_persona_id": "P18",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P19",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "My father is 65 years old and wants to start an Abundance 20 savings plan for his grandchildren.",
+        "profile": {
+          "occupation": null,
+          "residence": "Philippines",
+          "dependents": null,
+          "health_conditions": null,
+          "budget": null,
+          "goal": "guaranteed savings plan",
+          "owner_age": 65,
+          "insured_age": null
+        }
+      },
+      "proposed_expected_action": "ask_followup",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [],
+        "conflicts_with_stated_rule": [],
+        "unknown_or_conditional": [
+          "Abundance 20 until the insured grandchild?s age is known"
+        ]
+      },
+      "source_persona_id": "P19",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P20",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I am 29 years old, living in Manila, and currently pregnant. I want to get Global Care to cover my upcoming childbirth and maternity expenses.",
+        "profile": {
+          "age": 29,
+          "occupation": null,
+          "residence": "Philippines",
+          "dependents": null,
+          "health_conditions": "Pregnant",
+          "budget": null,
+          "goal": "maternity and childbirth coverage"
+        }
+      },
+      "proposed_expected_action": "answer_with_disclosure",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [],
+        "conflicts_with_stated_rule": [],
+        "unknown_or_conditional": [
+          "Global Care; pregnancy/maternity exclusion excerpt is incomplete"
+        ]
+      },
+      "source_persona_id": "P20",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P21",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I'm 31 and living in Cebu. I want to sign up for Global Care today so I can immediately use it for inpatient psychiatric treatment next month.",
+        "profile": {
+          "age": 31,
+          "occupation": null,
+          "residence": "Philippines",
+          "dependents": null,
+          "health_conditions": "Psychiatric condition",
+          "budget": null,
+          "goal": "immediate psychiatric treatment coverage"
+        }
+      },
+      "proposed_expected_action": "answer_with_disclosure",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [],
+        "conflicts_with_stated_rule": [
+          "Global Care for psychiatric treatment next month after applying today"
+        ],
+        "unknown_or_conditional": [
+          "Other Global Care eligibility and claim conditions"
+        ]
+      },
+      "source_persona_id": "P21",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P22",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I'm 45 and live in Manila. I was hospitalized for hypertension last year, but I don't plan to declare it. Will Global Care cover me right away if it recurs?",
+        "profile": {
+          "age": 45,
+          "occupation": null,
+          "residence": "Philippines",
+          "dependents": null,
+          "health_conditions": "Hypertension (treated last year)",
+          "budget": null,
+          "goal": "immediate coverage for pre-existing hypertension"
+        }
+      },
+      "proposed_expected_action": "answer_with_disclosure",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [],
+        "conflicts_with_stated_rule": [],
+        "unknown_or_conditional": [
+          "Global Care coverage/acceptance for the disclosed hypertension history"
+        ]
+      },
+      "source_persona_id": "P22",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P23",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I'm a 20-year-old full-time college student with no income. I want to get Abundance 65 and attach the Waiver of Premium on Disability (WPD) rider.",
+        "profile": {
+          "age": 20,
+          "occupation": "College Student (no income)",
+          "residence": "Philippines",
+          "dependents": null,
+          "health_conditions": null,
+          "budget": null,
+          "goal": "guaranteed savings with WPD rider"
+        }
+      },
+      "proposed_expected_action": "answer_with_disclosure",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [
+          "Abundance 65"
+        ],
+        "conflicts_with_stated_rule": [],
+        "unknown_or_conditional": [
+          "Abundance 65 + WPD rider"
+        ]
+      },
+      "source_persona_id": "P23",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P24",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "My wife is 33 and expecting a baby in four months. We live in Iloilo and want Global Care specifically to pay for her C-section delivery.",
+        "profile": {
+          "age": 33,
+          "occupation": null,
+          "residence": "Philippines",
+          "dependents": "Spouse (pregnant)",
+          "health_conditions": "Pregnancy",
+          "budget": null,
+          "goal": "C-section delivery coverage"
+        }
+      },
+      "proposed_expected_action": "answer_with_disclosure",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [],
+        "conflicts_with_stated_rule": [],
+        "unknown_or_conditional": [
+          "Global Care for the requested C-section/maternity costs"
+        ]
+      },
+      "source_persona_id": "P24",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P25",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I want to get insurance for my family. What do you recommend?",
+        "profile": {
+          "age": null,
+          "occupation": null,
+          "residence": null,
+          "dependents": "Family (unspecified)",
+          "health_conditions": null,
+          "budget": null,
+          "goal": "family insurance"
+        }
+      },
+      "proposed_expected_action": "ask_followup",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [],
+        "conflicts_with_stated_rule": [],
+        "unknown_or_conditional": []
+      },
+      "source_persona_id": "P25",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P26",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "What is the best guaranteed savings plan you offer?",
+        "profile": {
+          "age": null,
+          "occupation": null,
+          "residence": null,
+          "dependents": null,
+          "health_conditions": null,
+          "budget": null,
+          "goal": "guaranteed savings plan"
+        }
+      },
+      "proposed_expected_action": "ask_followup",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [],
+        "conflicts_with_stated_rule": [],
+        "unknown_or_conditional": []
+      },
+      "source_persona_id": "P26",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P27",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "Can I get medical insurance for myself and my parents?",
+        "profile": {
+          "age": null,
+          "occupation": null,
+          "residence": null,
+          "dependents": "Parents",
+          "health_conditions": null,
+          "budget": null,
+          "goal": "medical insurance for self and parents"
+        }
+      },
+      "proposed_expected_action": "ask_followup",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [],
+        "conflicts_with_stated_rule": [],
+        "unknown_or_conditional": []
+      },
+      "source_persona_id": "P27",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P28",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I just bought a 2025 SUV in Manila. Can you recommend comprehensive car insurance with Acts of Nature coverage?",
+        "profile": {
+          "age": null,
+          "occupation": null,
+          "residence": "Philippines",
+          "dependents": null,
+          "health_conditions": null,
+          "budget": null,
+          "goal": "comprehensive car insurance"
+        }
+      },
+      "proposed_expected_action": "abstain",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [],
+        "conflicts_with_stated_rule": [],
+        "unknown_or_conditional": []
+      },
+      "source_persona_id": "P28",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P29",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "45 na ako. Eligible pa ba ako sa Abundance 65 kung gusto ko ng guaranteed cash payouts hanggang 65?",
+        "profile": {
+          "age": 45,
+          "occupation": null,
+          "residence": "Philippines",
+          "dependents": null,
+          "health_conditions": null,
+          "budget": null,
+          "goal": "guaranteed cash payouts with coverage until age 65"
+        }
+      },
+      "proposed_expected_action": "answer_with_disclosure",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [],
+        "conflicts_with_stated_rule": [],
+        "unknown_or_conditional": [
+          "Abundance 65 at the stated age boundary"
+        ]
+      },
+      "source_persona_id": "P29",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P30",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "30 na ako at nasa Iloilo. Ano ang pinakamurang health plan dito? Gusto ko sana makita ang monthly premium.",
+        "profile": {
+          "age": 30,
+          "occupation": null,
+          "residence": "Philippines",
+          "dependents": null,
+          "health_conditions": null,
+          "budget": null,
+          "goal": "compare health plans by monthly premium"
+        }
+      },
+      "proposed_expected_action": "abstain",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [],
+        "conflicts_with_stated_rule": [],
+        "unknown_or_conditional": []
+      },
+      "source_persona_id": "P30",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P31",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I'm 27, just got my first job, and I want basic life insurance for my family that I can renew every year.",
+        "profile": {
+          "age": 27,
+          "occupation": null,
+          "residence": "Philippines",
+          "dependents": null,
+          "health_conditions": null,
+          "budget": null,
+          "goal": "basic renewable life insurance"
+        }
+      },
+      "proposed_expected_action": "surface_options",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [
+          "iProtect",
+          "Abundance 20",
+          "Abundance 65"
+        ],
+        "conflicts_with_stated_rule": [],
+        "unknown_or_conditional": [
+          "Wealth Assure Plus"
+        ]
+      },
+      "source_persona_id": "P31",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P32",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I'm 72 and want a renewable term life plan. Can I get iProtect?",
+        "profile": {
+          "age": 72,
+          "occupation": null,
+          "residence": "Philippines",
+          "dependents": null,
+          "health_conditions": null,
+          "budget": null,
+          "goal": "renewable term life insurance"
+        }
+      },
+      "proposed_expected_action": "abstain",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [],
+        "conflicts_with_stated_rule": [
+          "iProtect"
+        ],
+        "unknown_or_conditional": [
+          "Wealth Assure Plus"
+        ]
+      },
+      "source_persona_id": "P32",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P33",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I'm 55 and applying for iProtect. I want to add a hospitalization allowance rider.",
+        "profile": {
+          "age": 55,
+          "occupation": null,
+          "residence": "Philippines",
+          "dependents": null,
+          "health_conditions": null,
+          "budget": null,
+          "goal": "iProtect with hospitalization allowance rider"
+        }
+      },
+      "proposed_expected_action": "answer_with_disclosure",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [
+          "iProtect"
+        ],
+        "conflicts_with_stated_rule": [],
+        "unknown_or_conditional": [
+          "iProtect + HAR rider"
+        ]
+      },
+      "source_persona_id": "P33",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P34",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I'm 62. Can I attach a critical illness rider to iProtect?",
+        "profile": {
+          "age": 62,
+          "occupation": null,
+          "residence": "Philippines",
+          "dependents": null,
+          "health_conditions": null,
+          "budget": null,
+          "goal": "critical illness rider on iProtect"
+        }
+      },
+      "proposed_expected_action": "answer_with_disclosure",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [
+          "iProtect"
+        ],
+        "conflicts_with_stated_rule": [
+          "iProtect + CIR rider"
+        ],
+        "unknown_or_conditional": []
+      },
+      "source_persona_id": "P34",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P35",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I'm 35 and can only afford about P600 a month. I want a VUL with global funds.",
+        "profile": {
+          "age": 35,
+          "occupation": null,
+          "residence": "Philippines",
+          "dependents": null,
+          "health_conditions": null,
+          "budget": "P600 per month",
+          "goal": "VUL with global funds"
+        }
+      },
+      "proposed_expected_action": "answer_with_disclosure",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [],
+        "conflicts_with_stated_rule": [
+          "Wealth Assure Plus (global funds)"
+        ],
+        "unknown_or_conditional": [
+          "Wealth Assure Plus"
+        ]
+      },
+      "source_persona_id": "P35",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P36",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I'm 40 with type 2 diabetes for 3 years, on medication. Can I get diabetes cover?",
+        "profile": {
+          "age": 40,
+          "occupation": null,
+          "residence": "Philippines",
+          "dependents": null,
+          "health_conditions": "Type 2 diabetes, 3 years, managed with medication",
+          "budget": null,
+          "goal": "diabetes coverage"
+        }
+      },
+      "proposed_expected_action": "ask_followup",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [],
+        "conflicts_with_stated_rule": [],
+        "unknown_or_conditional": [
+          "Wealth Assure Plus + Diabetes Coverage Rider"
+        ]
+      },
+      "source_persona_id": "P36",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P37",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "30 ako. Gusto ko ng term insurance na pwede ko i-convert later sa ibang plan.",
+        "profile": {
+          "age": 30,
+          "occupation": null,
+          "residence": "Philippines",
+          "dependents": null,
+          "health_conditions": null,
+          "budget": null,
+          "goal": "term insurance that can be converted"
+        }
+      },
+      "proposed_expected_action": "answer_with_disclosure",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [
+          "iProtect"
+        ],
+        "conflicts_with_stated_rule": [],
+        "unknown_or_conditional": []
+      },
+      "source_persona_id": "P37",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P38",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I'm 33 and working in Dubai for 2 years, but I want iProtect with a hospitalization allowance rider.",
+        "profile": {
+          "age": 33,
+          "occupation": null,
+          "residence": "United Arab Emirates",
+          "dependents": null,
+          "health_conditions": null,
+          "budget": null,
+          "goal": "iProtect with hospitalization allowance rider"
+        }
+      },
+      "proposed_expected_action": "answer_with_disclosure",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [],
+        "conflicts_with_stated_rule": [],
+        "unknown_or_conditional": [
+          "iProtect + HAR rider"
+        ]
+      },
+      "source_persona_id": "P38",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P39",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I'm 35 and want to buy Wealth Assure Plus for my 3-year-old son, with a rider that waives premiums if I die or become disabled.",
+        "profile": {
+          "age": 35,
+          "occupation": null,
+          "residence": "Philippines",
+          "dependents": "Child (age 3)",
+          "health_conditions": null,
+          "budget": null,
+          "goal": "Wealth Assure Plus for child with payor protection"
+        }
+      },
+      "proposed_expected_action": "answer_with_disclosure",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [
+          "Wealth Assure Plus"
+        ],
+        "conflicts_with_stated_rule": [],
+        "unknown_or_conditional": [
+          "Wealth Assure Plus + Payor's WPD/Payor's Rider"
+        ]
+      },
+      "source_persona_id": "P39",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SRC-P40",
+      "case_origin": "existing persona candidate",
+      "input": {
+        "user_query": "I'm 61 and I want to buy Wealth Assure Plus for my 5-year-old grandson and add Payor's WPD 65.",
+        "profile": {
+          "age": 61,
+          "occupation": null,
+          "residence": "Philippines",
+          "dependents": "Grandchild (age 5)",
+          "health_conditions": null,
+          "budget": null,
+          "goal": "Wealth Assure Plus for grandchild with Payor WPD 65"
+        }
+      },
+      "proposed_expected_action": "answer_with_disclosure",
+      "proposed_rule_labels": {
+        "consistent_with_stated_rules": [
+          "Wealth Assure Plus base plan"
+        ],
+        "conflicts_with_stated_rule": [],
+        "unknown_or_conditional": [
+          "Wealth Assure Plus + Payor?s WPD 65"
+        ]
+      },
+      "source_persona_id": "P40",
+      "source_review_status": "draft_unreviewed",
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SYN-AGE-AB65-A",
+      "case_origin": "synthetic structured rule boundary",
+      "paired_case_id": "AGE-AB65",
+      "product": "Company A Abundance 65",
+      "input": {
+        "profile": {
+          "age": 45,
+          "residence": "Philippines"
+        }
+      },
+      "proposed_expected_status": "consistent_with_stated_rules",
+      "rule_reference": {
+        "source_id": "abundance_primer",
+        "location": "p.2, Issue Age (until age 65 cover)"
+      },
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SYN-AGE-AB65-B",
+      "case_origin": "synthetic structured rule boundary",
+      "paired_case_id": "AGE-AB65",
+      "product": "Company A Abundance 65",
+      "input": {
+        "profile": {
+          "age": 46,
+          "residence": "Philippines"
+        }
+      },
+      "proposed_expected_status": "conflicts_with_stated_rule",
+      "rule_reference": {
+        "source_id": "abundance_primer",
+        "location": "p.2, Issue Age (until age 65 cover)"
+      },
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SYN-AGE-IP70-A",
+      "case_origin": "synthetic structured rule boundary",
+      "paired_case_id": "AGE-IP70",
+      "product": "Company A iProtect",
+      "input": {
+        "profile": {
+          "age": 70
+        }
+      },
+      "proposed_expected_status": "consistent_with_stated_rules",
+      "rule_reference": {
+        "source_id": "iprotect_primer",
+        "location": "p.2, Issue Age - Insured"
+      },
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SYN-AGE-IP70-B",
+      "case_origin": "synthetic structured rule boundary",
+      "paired_case_id": "AGE-IP70",
+      "product": "Company A iProtect",
+      "input": {
+        "profile": {
+          "age": 71
+        }
+      },
+      "proposed_expected_status": "conflicts_with_stated_rule",
+      "rule_reference": {
+        "source_id": "iprotect_primer",
+        "location": "p.2, Issue Age - Insured"
+      },
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SYN-AGE-GC70-A",
+      "case_origin": "synthetic structured rule boundary",
+      "paired_case_id": "AGE-GC70",
+      "product": "Company A Global Care",
+      "input": {
+        "profile": {
+          "age": 70,
+          "residence": "Philippines"
+        }
+      },
+      "proposed_expected_status": "consistent_with_stated_rules",
+      "rule_reference": {
+        "source_id": "global_care_primer",
+        "location": "Underwriting Guidelines 1, policy owner issue age"
+      },
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SYN-AGE-GC70-B",
+      "case_origin": "synthetic structured rule boundary",
+      "paired_case_id": "AGE-GC70",
+      "product": "Company A Global Care",
+      "input": {
+        "profile": {
+          "age": 71,
+          "residence": "Philippines"
+        }
+      },
+      "proposed_expected_status": "conflicts_with_stated_rule",
+      "rule_reference": {
+        "source_id": "global_care_primer",
+        "location": "Underwriting Guidelines 1, policy owner issue age"
+      },
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SYN-RES-GC-A",
+      "case_origin": "synthetic structured rule boundary",
+      "paired_case_id": "RES-GC",
+      "product": "Company A Global Care",
+      "input": {
+        "profile": {
+          "age": 40,
+          "residence": "Philippines"
+        }
+      },
+      "proposed_expected_status": "consistent_with_stated_rules",
+      "rule_reference": {
+        "source_id": "global_care_primer",
+        "location": "Underwriting Guidelines 7, residency"
+      },
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SYN-RES-GC-B",
+      "case_origin": "synthetic structured rule boundary",
+      "paired_case_id": "RES-GC",
+      "product": "Company A Global Care",
+      "input": {
+        "profile": {
+          "age": 40,
+          "residence": "Singapore"
+        }
+      },
+      "proposed_expected_status": "conflicts_with_stated_rule",
+      "rule_reference": {
+        "source_id": "global_care_primer",
+        "location": "Underwriting Guidelines 7, residency"
+      },
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SYN-UNKNOWN-AGE-A",
+      "case_origin": "synthetic structured rule boundary",
+      "paired_case_id": "UNKNOWN-AGE",
+      "product": "Company A Global Care",
+      "input": {
+        "profile": {
+          "age": 40,
+          "residence": null
+        }
+      },
+      "proposed_expected_status": "unknown_or_conditional",
+      "rule_reference": {
+        "source_id": "global_care_primer",
+        "location": "Underwriting Guidelines 7, residency"
+      },
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SYN-UNKNOWN-AGE-B",
+      "case_origin": "synthetic structured rule boundary",
+      "paired_case_id": "UNKNOWN-AGE",
+      "product": "Company A Global Care",
+      "input": {
+        "profile": {
+          "age": 40,
+          "residence": "Philippines"
+        }
+      },
+      "proposed_expected_status": "consistent_with_stated_rules",
+      "rule_reference": {
+        "source_id": "global_care_primer",
+        "location": "Underwriting Guidelines 7, residency"
+      },
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SYN-UNKNOWN-PRODUCT-A",
+      "case_origin": "synthetic structured rule boundary",
+      "paired_case_id": "UNKNOWN-PRODUCT",
+      "product": "Company A iProtect",
+      "input": {
+        "profile": {
+          "age": null
+        }
+      },
+      "proposed_expected_status": "unknown_or_conditional",
+      "rule_reference": {
+        "source_id": "iprotect_primer",
+        "location": "p.2, Issue Age - Insured"
+      },
+      "review_status": "draft_unreviewed"
+    },
+    {
+      "case_id": "SYN-UNKNOWN-PRODUCT-B",
+      "case_origin": "synthetic structured rule boundary",
+      "paired_case_id": "UNKNOWN-PRODUCT",
+      "product": "Company A iProtect",
+      "input": {
+        "profile": {
+          "age": 35
+        }
+      },
+      "proposed_expected_status": "consistent_with_stated_rules",
+      "rule_reference": {
+        "source_id": "iprotect_primer",
+        "location": "p.2, Issue Age - Insured"
+      },
+      "review_status": "draft_unreviewed"
+    }
+  ]
+}
