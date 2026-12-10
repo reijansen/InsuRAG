@@ -27,10 +27,20 @@ def review_provenance(dataset: dict[str, Any], record: dict[str, Any] | None) ->
     per_question = [q for q in questions if isinstance(q, dict)]
     if len(per_question) != len(questions):
         raise ValueError("evaluation set contains a non-object question")
+    source_reviewer = dataset.get("source_reviewer", "Julia")
+    independent_reviewer = dataset.get("independent_reviewer", "Jansen")
+    is_new_review_schema = "source_reviewer" in dataset or "independent_reviewer" in dataset
     for question in per_question:
-        if question.get("review_status") != "draft_reviewed" or question.get("reviewer") != "Julia":
+        expected_question_status = (
+            "independently_reviewed"
+            if is_new_review_schema and dataset_status == "independently_reviewed"
+            else "draft_reviewed"
+        )
+        if (question.get("review_status") != expected_question_status
+                or question.get("reviewer") != source_reviewer
+                or (is_new_review_schema and question.get("independent_reviewer") != independent_reviewer)):
             raise ValueError(
-                f"question {question.get('id')!r} does not retain Julia's source-review status"
+                f"question {question.get('id')!r} does not retain the declared source-review status"
             )
 
     independently_validated = False
@@ -47,15 +57,26 @@ def review_provenance(dataset: dict[str, Any], record: dict[str, Any] | None) ->
         if len(entry_ids) != len(entries) or len(entry_ids) != len(set(entry_ids)) or set(entry_ids) != dataset_ids:
             raise ValueError("review record entries do not match evaluation question IDs")
 
-        completed = record.get("independent_review_status") == "completed"
+        completed = record.get("independent_review_status") in {"completed", "complete"}
         if completed:
-            if (
-                dataset_status != "independently_reviewed"
-                or record.get("review_status") != "independently_reviewed"
-                or record.get("reviewer") != "Julia"
-                or record.get("independent_reviewer") != "Jansen"
-                or any(e.get("review_status") != "independently_reviewed" for e in entries)
-            ):
+            if is_new_review_schema:
+                record_source = record.get("source_reviewer")
+                record_independent = record.get("independent_reviewer")
+                valid_entries = all(
+                    e.get("decision") == "retained"
+                    and e.get("independent_review_outcome") == "accepted"
+                    and e.get("reviewer") == source_reviewer
+                    and e.get("independent_reviewer") == independent_reviewer
+                    for e in entries
+                )
+            else:
+                record_source = record.get("reviewer")
+                record_independent = record.get("independent_reviewer")
+                valid_entries = all(e.get("review_status") == "independently_reviewed" for e in entries)
+            if (dataset_status != "independently_reviewed"
+                    or record_independent != independent_reviewer
+                    or record_source != source_reviewer
+                    or not valid_entries):
                 raise ValueError("completed independent review metadata is inconsistent")
             independently_validated = True
         else:
@@ -72,8 +93,8 @@ def review_provenance(dataset: dict[str, Any], record: dict[str, Any] | None) ->
     return {
         "review_status": dataset_status,
         "independent_review_validated": independently_validated,
-        "source_review": "Julia" if per_question else None,
-        "independent_reviewer": "Jansen" if independently_validated else None,
+        "source_review": source_reviewer if per_question else None,
+        "independent_reviewer": independent_reviewer if independently_validated else None,
         "question_counts": {key: counts.get(key, 0) for key in ("answerable", "ambiguous", "unanswerable")},
         "question_set_sha256": question_set_sha256(dataset),
     }

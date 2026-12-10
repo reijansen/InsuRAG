@@ -9,6 +9,7 @@ from scripts.evaluate_profile_screening import evaluate
 from scripts.prepare_eval_v2_draft import build_dataset
 from scripts.prepare_profile_screening_eval_draft import build as build_profile_dataset
 from scripts.validate_eval_set_v2 import _load_chunks, require_reviewed, validate
+from scripts.retrieval_eval_utils import review_provenance
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -35,13 +36,23 @@ def test_v2_benchmark_gate_rejects_pending_review() -> None:
         require_reviewed(dataset, review)
 
 
+def test_completed_v2_review_provenance_accepts_jansen_and_julia() -> None:
+    dataset = json.loads((ROOT / "data/annotations/eval_set_v2_draft.json").read_text(encoding="utf-8"))
+    review = json.loads((ROOT / "data/annotations/eval_set_v2_review_record.json").read_text(encoding="utf-8"))
+    result = review_provenance(dataset, review)
+    assert result["independent_review_validated"] is True
+    assert result["source_review"] == "Jansen"
+    assert result["independent_reviewer"] == "Julia"
+
+
 def test_profile_dataset_retains_unreviewed_source_labels_and_boundary_pairs() -> None:
     dataset = build_profile_dataset()
     assert dataset["case_count"] == 52
     source = [case for case in dataset["cases"] if case["case_origin"] == "existing persona candidate"]
     synthetic = [case for case in dataset["cases"] if case["case_origin"] == "synthetic structured rule boundary"]
     assert len(source) == 40
-    assert all(case["source_review_status"] == "draft_unreviewed" for case in source)
+    assert all(case["source_review_status"] == "independently_reviewed" for case in source)
+    assert all(case["review_status"] == "draft_unreviewed" for case in source)
     assert len(synthetic) == 12
     assert dataset["metrics"] is None
 

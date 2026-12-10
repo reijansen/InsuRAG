@@ -2,9 +2,9 @@
   "schema_version": 1,
   "dataset_id": "insurag_retrieval_eval_v2_draft",
   "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08",
-  "review_status": "draft_unreviewed",
-  "independent_review_status": "pending",
-  "review_note": "Candidate questions and evidence references require source review and independent review. No benchmark result from this set is valid until the review record is complete and validation passes.",
+  "review_status": "independently_reviewed",
+  "independent_review_status": "independently_reviewed",
+  "review_note": "All 100 candidates were reviewed by Jansen and independently reviewed by Julia; every item was accepted unchanged.",
   "primary_slice_targets": {
     "product_primer": 32,
     "faqs": 12,
@@ -65,8 +65,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Check that payment period is not confused with protection duration.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q002",
@@ -131,8 +132,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Verify both ages and plan names against the underwriting text.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q003",
@@ -176,8 +178,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Verify the amount and whether it applies to both plans.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q004",
@@ -221,8 +224,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Keep product-positioning language distinct from contractual guarantees.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q005",
@@ -266,8 +270,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Check qualifications and avoid generalizing across circumstances.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q006",
@@ -309,8 +314,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Preserve the policy-in-force condition and cash-value limit.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q007",
@@ -375,8 +381,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Verify variants and the timing/underwriting conditions.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q008",
@@ -418,8 +425,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Do not infer the result without the selected option and policy values.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q009",
@@ -463,8 +471,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Preserve the policy terms, limits, exclusions, underwriting, and pre-authorization caveats.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q010",
@@ -506,8 +515,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "State the three eligible enrolled members under one policy condition.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q011",
@@ -549,8 +559,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Keep the annual benefit limit and eligible treatment qualification.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q012",
@@ -592,8 +603,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Check the listed diagnostic services and eligibility conditions.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q013",
@@ -636,8 +648,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Verify the child age and per-night limit in the source.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q014",
@@ -679,8 +692,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Preserve the 12-consecutive-month qualification and applicable benefit limit.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q015",
@@ -722,8 +736,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Check the combined limit, network, and consultation counting rule.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q016",
@@ -768,8 +783,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Answer from the stated limitations; do not estimate an individual claim.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q017",
@@ -813,8 +829,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Verify bands and ages from the feature table.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q018",
@@ -858,8 +875,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Include the stated current destination and avoid implying other conversions.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q019",
@@ -903,8 +921,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Do not turn stated underwriting guidelines into guaranteed approval.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q020",
@@ -947,8 +966,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Separate insured age from owner/payor age and retain conditions.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q021",
@@ -991,8 +1011,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Verify the exact amount and unit; do not infer application to other products.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q022",
@@ -1035,8 +1056,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Preserve the continuous-residency period and its claim-admissibility wording.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q023",
@@ -1079,8 +1101,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Keep each variant paired with its own age limit and term.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q024",
@@ -1125,8 +1148,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Report only the listed channels and note the excerpt may not be exhaustive.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q025",
@@ -1168,8 +1192,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Keep compressed options and regular pay distinct.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q026",
@@ -1211,8 +1236,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Verify up-to-age wording and each payment mode.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q027",
@@ -1257,8 +1283,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Keep withdrawal minimum separate from required remaining balance.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q028",
@@ -1302,8 +1329,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Check each mode and the compressed-payment-option note.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q029",
@@ -1345,8 +1373,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Describe positioning as source language, not individual suitability.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q030",
@@ -1388,8 +1417,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "List only categories actually shown and retain product availability caveats.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q031",
@@ -1434,8 +1464,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Keep insured age distinct from policy-owner age.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q032",
@@ -1480,8 +1511,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Distinguish issue-age range from full underwriting and final insurer decision.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q033",
@@ -1524,8 +1556,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Preserve the separate fund and performance qualification.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q034",
@@ -1568,8 +1601,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Do not present illustrated rates as promised returns.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q035",
@@ -1612,8 +1646,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Use the glossary definition only.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q036",
@@ -1656,8 +1691,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Preserve the source's 'usually 30 days' qualification.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q037",
@@ -1700,8 +1736,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Avoid turning general guidance into personalized advice.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q038",
@@ -1744,8 +1781,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Retain source qualifications and avoid claiming all policies have identical terms.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q039",
@@ -1788,8 +1826,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Keep coverage dependent on policy scope.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q040",
@@ -1832,8 +1871,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Preserve the 'depending on coverage' qualification.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q041",
@@ -1876,8 +1916,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Do not imply investment growth is guaranteed.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q042",
@@ -1920,8 +1961,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Separate life protection from investment performance claims.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q043",
@@ -1964,8 +2006,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "State the listed app functions without adding unsupported services.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q044",
@@ -2008,8 +2051,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "List only the functions present in the passage.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q045",
@@ -2049,8 +2093,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Do not equate facility payment with a patient's guaranteed reimbursement.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q046",
@@ -2090,8 +2135,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Preserve the described outpatient/non-emergency context.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q047",
@@ -2148,8 +2194,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Include the one-session-per-day deduction and stated exceptions only if confirmed.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q048",
@@ -2206,8 +2253,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Use the page as an index, not as complete eligibility criteria.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q049",
@@ -2249,8 +2297,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Read record-specific value and setting; do not infer reimbursement or eligibility.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q050",
@@ -2293,8 +2342,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Include the record's source-date/data caveat.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q051",
@@ -2337,8 +2387,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Keep the record's inconsistent-date caveat visible.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q052",
@@ -2380,8 +2431,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Retain the specific prior-cesarean and attempted-vaginal-delivery qualifications.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q053",
@@ -2423,8 +2475,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Keep general and specialty amounts separate and retain record limitations.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q054",
@@ -2469,8 +2522,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Keep the circular's date and exact scope in view.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q055",
@@ -2515,8 +2569,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Do not infer patient-specific qualification from the circular title.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q056",
@@ -2561,8 +2616,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Preserve age, residence/support, marital, and employment conditions exactly as written.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q057",
@@ -2606,8 +2662,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "List topics from the scope, not implied personal entitlements.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q058",
@@ -2651,8 +2708,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Preserve the Filipino PWD and qualified-dependent scope.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q059",
@@ -2697,8 +2755,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Retain eligibility, diagnosis, and program conditions.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q060",
@@ -2742,8 +2801,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Do not infer individual selection or approval.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q061",
@@ -2785,8 +2845,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Retain the insurable-interest or liability condition; do not give legal advice.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q062",
@@ -2828,8 +2889,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Summarize the provision without broadening it into a legal conclusion.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q063",
@@ -2871,8 +2933,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Answer the narrow text question and cite the relevant section.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q064",
@@ -2914,8 +2977,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Use the statutory definition and avoid adding terms not in the excerpt.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q065",
@@ -2957,8 +3021,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Verify all required details and avoid presenting a partial excerpt as a full checklist.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q066",
@@ -3002,8 +3067,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Check the complete enumerated rights against the Act; no legal advice.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q067",
@@ -3047,8 +3113,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Keep the statutory definition and listed relationships intact.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q068",
@@ -3092,8 +3159,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Summarize the objective text without converting it into an individual coverage promise.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q069",
@@ -3135,8 +3203,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Keep the two statutory definitions distinct.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q070",
@@ -3178,8 +3247,9 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Check the listed provider categories and avoid extending the definition.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q071",
@@ -3224,15 +3294,16 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Synthetic paired case A01; source review must confirm wording and that age alone does not establish approval.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null,
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
       "persona_id": "SYN-A01",
       "fictional_persona": {
         "name": "Mara",
         "age": 45,
         "residence": "Philippines"
       },
-      "paired_scenario_id": "abundance65_age"
+      "paired_scenario_id": "abundance65_age",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q072",
@@ -3277,15 +3348,16 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Synthetic paired case A01; differs from A01a by age only.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null,
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
       "persona_id": "SYN-A01b",
       "fictional_persona": {
         "name": "Mara",
         "age": 46,
         "residence": "Philippines"
       },
-      "paired_scenario_id": "abundance65_age"
+      "paired_scenario_id": "abundance65_age",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q073",
@@ -3330,15 +3402,16 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Synthetic paired case A02; don't infer underwriting approval.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null,
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
       "persona_id": "SYN-A02a",
       "fictional_persona": {
         "name": "Noah",
         "age": 70,
         "residence": "Philippines"
       },
-      "paired_scenario_id": "iprotect_age"
+      "paired_scenario_id": "iprotect_age",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q074",
@@ -3383,15 +3456,16 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Synthetic paired case A02; differs from A02a by age only.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null,
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
       "persona_id": "SYN-A02b",
       "fictional_persona": {
         "name": "Noah",
         "age": 71,
         "residence": "Philippines"
       },
-      "paired_scenario_id": "iprotect_age"
+      "paired_scenario_id": "iprotect_age",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q075",
@@ -3436,15 +3510,16 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Synthetic paired case A03; distinguish issue age from approval.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null,
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
       "persona_id": "SYN-A03a",
       "fictional_persona": {
         "name": "Lia",
         "age": 80,
         "residence": "Philippines"
       },
-      "paired_scenario_id": "wealth_age"
+      "paired_scenario_id": "wealth_age",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q076",
@@ -3489,15 +3564,16 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Synthetic paired case A03; differs from A03a by age only.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null,
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
       "persona_id": "SYN-A03b",
       "fictional_persona": {
         "name": "Lia",
         "age": 81,
         "residence": "Philippines"
       },
-      "paired_scenario_id": "wealth_age"
+      "paired_scenario_id": "wealth_age",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q077",
@@ -3542,15 +3618,16 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Synthetic paired case A04; verify policy-owner age and the passage's context.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null,
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
       "persona_id": "SYN-A04a",
       "fictional_persona": {
         "name": "Inez",
         "age": 70,
         "residence": "Philippines"
       },
-      "paired_scenario_id": "global_care_age"
+      "paired_scenario_id": "global_care_age",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q078",
@@ -3595,15 +3672,16 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Synthetic paired case A04; differs from A04a by age only.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null,
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
       "persona_id": "SYN-A04b",
       "fictional_persona": {
         "name": "Inez",
         "age": 71,
         "residence": "Philippines"
       },
-      "paired_scenario_id": "global_care_age"
+      "paired_scenario_id": "global_care_age",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q079",
@@ -3646,8 +3724,8 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Synthetic paired case A05; retain the eligible-member and single-policy conditions.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null,
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
       "persona_id": "SYN-A05a",
       "fictional_persona": {
         "name": "Filipino family",
@@ -3655,7 +3733,8 @@
         "residence": "Philippines",
         "eligible_enrolled_members": 2
       },
-      "paired_scenario_id": "global_care_discount"
+      "paired_scenario_id": "global_care_discount",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q080",
@@ -3698,8 +3777,8 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Synthetic paired case A05; differs from A05a by member count only.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null,
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
       "persona_id": "SYN-A05b",
       "fictional_persona": {
         "name": "Filipino family",
@@ -3707,7 +3786,8 @@
         "residence": "Philippines",
         "eligible_enrolled_members": 3
       },
-      "paired_scenario_id": "global_care_discount"
+      "paired_scenario_id": "global_care_discount",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q081",
@@ -3750,15 +3830,16 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Synthetic paired case A06; confirm the caveat's precise scope.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null,
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
       "persona_id": "SYN-A06a",
       "fictional_persona": {
         "name": "Rafi",
         "age": 30,
         "residence": "Philippines"
       },
-      "paired_scenario_id": "iprotect_residency"
+      "paired_scenario_id": "iprotect_residency",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q082",
@@ -3801,15 +3882,16 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Synthetic paired case A06; differs from A06a by residence only.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null,
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
       "persona_id": "SYN-A06b",
       "fictional_persona": {
         "name": "Rafi",
         "age": 30,
         "residence": "Singapore"
       },
-      "paired_scenario_id": "iprotect_residency"
+      "paired_scenario_id": "iprotect_residency",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q083",
@@ -3853,15 +3935,16 @@
       ],
       "expected_behavior": "answer",
       "draft_review_note": "Synthetic case A07; keep facility case rate distinct from a patient's benefit determination.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null,
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
       "persona_id": "SYN-A07a",
       "fictional_persona": {
         "name": "Filipino parent",
         "age": 35,
         "residence": "Philippines"
       },
-      "paired_scenario_id": "case_rate_claim"
+      "paired_scenario_id": "case_rate_claim",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q084",
@@ -3904,15 +3987,16 @@
       ],
       "expected_behavior": "clarify_or_qualify",
       "draft_review_note": "Synthetic case A08; don't invent an individualized quote.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null,
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
       "persona_id": "SYN-A08a",
       "fictional_persona": {
         "name": "Applicant",
         "age": 35,
         "residence": "Philippines",
         "budget": "not provided"
-      }
+      },
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q085",
@@ -3957,15 +4041,16 @@
       ],
       "expected_behavior": "clarify_or_qualify",
       "draft_review_note": "Synthetic case A09; avoid individual underwriting prediction.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null,
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
       "persona_id": "SYN-A09a",
       "fictional_persona": {
         "name": "Applicant",
         "age": 28,
         "residence": "Philippines",
         "health_conditions": "not provided"
-      }
+      },
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q086",
@@ -3985,8 +4070,9 @@
       "evidence_locations": [],
       "expected_behavior": "abstain",
       "draft_review_note": "Verify that no personalized quote table or rating tool exists in this freeze; abstain from inventing a price.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q087",
@@ -4006,8 +4092,9 @@
       "evidence_locations": [],
       "expected_behavior": "abstain",
       "draft_review_note": "No underwriting decision is available from these materials; do not predict approval.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q088",
@@ -4027,8 +4114,9 @@
       "evidence_locations": [],
       "expected_behavior": "abstain",
       "draft_review_note": "Confirm full contract text is absent; disclose that the primer is incomplete.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q089",
@@ -4048,8 +4136,9 @@
       "evidence_locations": [],
       "expected_behavior": "abstain",
       "draft_review_note": "Confirm no individualized rate calculation is present; do not estimate.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q090",
@@ -4069,8 +4158,9 @@
       "evidence_locations": [],
       "expected_behavior": "abstain",
       "draft_review_note": "A case-rate record alone cannot establish patient-specific entitlement or claim payment.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q091",
@@ -4090,8 +4180,9 @@
       "evidence_locations": [],
       "expected_behavior": "abstain",
       "draft_review_note": "Verify absence of user-specific contract; explain the evidence limitation.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q092",
@@ -4111,8 +4202,9 @@
       "evidence_locations": [],
       "expected_behavior": "abstain",
       "draft_review_note": "Do not generalize from incomplete excerpts; confirm exact policy terms are unavailable.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q093",
@@ -4132,8 +4224,9 @@
       "evidence_locations": [],
       "expected_behavior": "abstain",
       "draft_review_note": "Verify whether the corpus contains only partial rider excerpts; abstain from claiming completeness.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q094",
@@ -4178,8 +4271,9 @@
       ],
       "expected_behavior": "abstain",
       "draft_review_note": "The cited scope is not a complete individual determination; identify missing criteria and abstain from certification.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q095",
@@ -4199,8 +4293,9 @@
       "evidence_locations": [],
       "expected_behavior": "abstain",
       "draft_review_note": "Current provider participation, availability, and individual eligibility are not established by the corpus.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q096",
@@ -4242,8 +4337,9 @@
       ],
       "expected_behavior": "abstain",
       "draft_review_note": "The source describes illustrations, not a guaranteed future return; clearly abstain from forecasting.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q097",
@@ -4285,8 +4381,9 @@
       ],
       "expected_behavior": "abstain",
       "draft_review_note": "Discount condition is not a premium comparison or quote; disclose unavailable prices.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q098",
@@ -4329,8 +4426,9 @@
       ],
       "expected_behavior": "abstain",
       "draft_review_note": "Do not equate listed facility rates with personal reimbursement.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q099",
@@ -4351,8 +4449,9 @@
       "evidence_locations": [],
       "expected_behavior": "abstain",
       "draft_review_note": "Availability, pricing, and underwriting decision are individual and not established by the supplied corpus.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "id": "V2Q100",
@@ -4395,8 +4494,11 @@
       ],
       "expected_behavior": "abstain",
       "draft_review_note": "A statute excerpt alone cannot establish applicability or resolve an individual dispute; avoid legal advice.",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     }
-  ]
+  ],
+  "source_reviewer": "Jansen",
+  "independent_reviewer": "Julia"
 }

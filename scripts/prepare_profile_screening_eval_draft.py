@@ -76,5 +76,12 @@ def build() -> dict[str, Any]:
 
 
 if __name__ == "__main__":
+    if OUTPUT.exists():
+        existing = json.loads(OUTPUT.read_text(encoding="utf-8"))
+        if existing.get("review_status") != "draft_unreviewed":
+            raise SystemExit(
+                f"Refusing to overwrite reviewed screening data at {OUTPUT.relative_to(ROOT)}. "
+                "Create a separate candidate file for a new draft."
+            )
     OUTPUT.write_text(json.dumps(build(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"wrote draft profile screening cases to {OUTPUT.relative_to(ROOT)}")

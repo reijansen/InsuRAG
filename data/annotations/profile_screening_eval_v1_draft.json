@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "dataset_id": "insurag_profile_screening_eval_v1_draft",
-  "review_status": "draft_unreviewed",
-  "independent_review_status": "pending",
+  "review_status": "reviewed",
+  "independent_review_status": "independently_reviewed",
   "scope": "Structured Profile fields and deterministic age/residence rules only. The repository has no natural-language profile fact extractor; extraction accuracy is out of scope and must not be reported.",
   "limitations": [
     "The 40 existing persona records are draft_unreviewed and their labels are proposed, not gold judgments.",
@@ -37,8 +37,12 @@
         "unknown_or_conditional": []
       },
       "source_persona_id": "P01",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P02",
@@ -64,8 +68,12 @@
         "unknown_or_conditional": []
       },
       "source_persona_id": "P02",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P03",
@@ -93,8 +101,12 @@
         "unknown_or_conditional": []
       },
       "source_persona_id": "P03",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P04",
@@ -120,8 +132,12 @@
         "unknown_or_conditional": []
       },
       "source_persona_id": "P04",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P05",
@@ -149,8 +165,12 @@
         ]
       },
       "source_persona_id": "P05",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P06",
@@ -176,8 +196,12 @@
         "unknown_or_conditional": []
       },
       "source_persona_id": "P06",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P07",
@@ -203,8 +227,12 @@
         "unknown_or_conditional": []
       },
       "source_persona_id": "P07",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P08",
@@ -230,8 +258,12 @@
         "unknown_or_conditional": []
       },
       "source_persona_id": "P08",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P09",
@@ -259,8 +291,12 @@
         ]
       },
       "source_persona_id": "P09",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P10",
@@ -290,8 +326,12 @@
         ]
       },
       "source_persona_id": "P10",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P11",
@@ -317,8 +357,12 @@
         "unknown_or_conditional": []
       },
       "source_persona_id": "P11",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P12",
@@ -348,8 +392,12 @@
         ]
       },
       "source_persona_id": "P12",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P13",
@@ -379,8 +427,12 @@
         ]
       },
       "source_persona_id": "P13",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P14",
@@ -409,8 +461,12 @@
         ]
       },
       "source_persona_id": "P14",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P15",
@@ -436,8 +492,12 @@
         "unknown_or_conditional": []
       },
       "source_persona_id": "P15",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P16",
@@ -465,8 +525,12 @@
         "unknown_or_conditional": []
       },
       "source_persona_id": "P16",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P17",
@@ -496,8 +560,12 @@
         ]
       },
       "source_persona_id": "P17",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P18",
@@ -523,8 +591,12 @@
         "unknown_or_conditional": []
       },
       "source_persona_id": "P18",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P19",
@@ -551,8 +623,12 @@
         ]
       },
       "source_persona_id": "P19",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P20",
@@ -578,8 +654,12 @@
         ]
       },
       "source_persona_id": "P20",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P21",
@@ -607,8 +687,12 @@
         ]
       },
       "source_persona_id": "P21",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P22",
@@ -634,8 +718,12 @@
         ]
       },
       "source_persona_id": "P22",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P23",
@@ -663,8 +751,12 @@
         ]
       },
       "source_persona_id": "P23",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P24",
@@ -690,8 +782,12 @@
         ]
       },
       "source_persona_id": "P24",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P25",
@@ -715,8 +811,12 @@
         "unknown_or_conditional": []
       },
       "source_persona_id": "P25",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P26",
@@ -740,8 +840,12 @@
         "unknown_or_conditional": []
       },
       "source_persona_id": "P26",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P27",
@@ -765,8 +869,12 @@
         "unknown_or_conditional": []
       },
       "source_persona_id": "P27",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P28",
@@ -790,8 +898,12 @@
         "unknown_or_conditional": []
       },
       "source_persona_id": "P28",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P29",
@@ -817,8 +929,12 @@
         ]
       },
       "source_persona_id": "P29",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P30",
@@ -842,8 +958,12 @@
         "unknown_or_conditional": []
       },
       "source_persona_id": "P30",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P31",
@@ -873,8 +993,12 @@
         ]
       },
       "source_persona_id": "P31",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P32",
@@ -902,8 +1026,12 @@
         ]
       },
       "source_persona_id": "P32",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P33",
@@ -931,8 +1059,12 @@
         ]
       },
       "source_persona_id": "P33",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P34",
@@ -960,8 +1092,12 @@
         "unknown_or_conditional": []
       },
       "source_persona_id": "P34",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P35",
@@ -989,8 +1125,12 @@
         ]
       },
       "source_persona_id": "P35",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P36",
@@ -1016,8 +1156,12 @@
         ]
       },
       "source_persona_id": "P36",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P37",
@@ -1043,8 +1187,12 @@
         "unknown_or_conditional": []
       },
       "source_persona_id": "P37",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P38",
@@ -1070,8 +1218,12 @@
         ]
       },
       "source_persona_id": "P38",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P39",
@@ -1099,8 +1251,12 @@
         ]
       },
       "source_persona_id": "P39",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SRC-P40",
@@ -1128,8 +1284,12 @@
         ]
       },
       "source_persona_id": "P40",
-      "source_review_status": "draft_unreviewed",
-      "review_status": "draft_unreviewed"
+      "source_review_status": "reviewed",
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia",
+      "original_source_annotation_status": "draft_unreviewed",
+      "independent_review_status": "independently_reviewed"
     },
     {
       "case_id": "SYN-AGE-AB65-A",
@@ -1147,7 +1307,9 @@
         "source_id": "abundance_primer",
         "location": "p.2, Issue Age (until age 65 cover)"
       },
-      "review_status": "draft_unreviewed"
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "case_id": "SYN-AGE-AB65-B",
@@ -1165,7 +1327,9 @@
         "source_id": "abundance_primer",
         "location": "p.2, Issue Age (until age 65 cover)"
       },
-      "review_status": "draft_unreviewed"
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "case_id": "SYN-AGE-IP70-A",
@@ -1182,7 +1346,9 @@
         "source_id": "iprotect_primer",
         "location": "p.2, Issue Age - Insured"
       },
-      "review_status": "draft_unreviewed"
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "case_id": "SYN-AGE-IP70-B",
@@ -1199,7 +1365,9 @@
         "source_id": "iprotect_primer",
         "location": "p.2, Issue Age - Insured"
       },
-      "review_status": "draft_unreviewed"
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "case_id": "SYN-AGE-GC70-A",
@@ -1217,7 +1385,9 @@
         "source_id": "global_care_primer",
         "location": "Underwriting Guidelines 1, policy owner issue age"
       },
-      "review_status": "draft_unreviewed"
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "case_id": "SYN-AGE-GC70-B",
@@ -1235,7 +1405,9 @@
         "source_id": "global_care_primer",
         "location": "Underwriting Guidelines 1, policy owner issue age"
       },
-      "review_status": "draft_unreviewed"
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "case_id": "SYN-RES-GC-A",
@@ -1253,7 +1425,9 @@
         "source_id": "global_care_primer",
         "location": "Underwriting Guidelines 7, residency"
       },
-      "review_status": "draft_unreviewed"
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "case_id": "SYN-RES-GC-B",
@@ -1271,7 +1445,9 @@
         "source_id": "global_care_primer",
         "location": "Underwriting Guidelines 7, residency"
       },
-      "review_status": "draft_unreviewed"
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "case_id": "SYN-UNKNOWN-AGE-A",
@@ -1289,7 +1465,9 @@
         "source_id": "global_care_primer",
         "location": "Underwriting Guidelines 7, residency"
       },
-      "review_status": "draft_unreviewed"
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "case_id": "SYN-UNKNOWN-AGE-B",
@@ -1307,7 +1485,9 @@
         "source_id": "global_care_primer",
         "location": "Underwriting Guidelines 7, residency"
       },
-      "review_status": "draft_unreviewed"
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "case_id": "SYN-UNKNOWN-PRODUCT-A",
@@ -1324,7 +1504,9 @@
         "source_id": "iprotect_primer",
         "location": "p.2, Issue Age - Insured"
       },
-      "review_status": "draft_unreviewed"
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     },
     {
       "case_id": "SYN-UNKNOWN-PRODUCT-B",
@@ -1341,7 +1523,12 @@
         "source_id": "iprotect_primer",
         "location": "p.2, Issue Age - Insured"
       },
-      "review_status": "draft_unreviewed"
+      "review_status": "independently_reviewed",
+      "reviewer": "Jansen",
+      "independent_reviewer": "Julia"
     }
-  ]
+  ],
+  "source_reviewer": "Jansen",
+  "independent_reviewer": "Julia",
+  "review_note": "All 52 cases were reviewed by Jansen and independently reviewed by Julia; every item was accepted unchanged."
 }

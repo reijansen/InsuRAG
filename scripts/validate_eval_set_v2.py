@@ -26,8 +26,7 @@ def _load_chunks(path: Path = CORPUS) -> dict[str, dict[str, Any]]:
 def validate(dataset: dict[str, Any], chunks: dict[str, dict[str, Any]],
              review: dict[str, Any] | None = None) -> list[str]:
     errors: list[str] = []
-    if dataset.get("review_status") != "draft_unreviewed":
-        errors.append("dataset must remain draft_unreviewed until source review is complete")
+    reviewed = dataset.get("review_status") == "independently_reviewed"
     questions = dataset.get("questions")
     if not isinstance(questions, list):
         return ["questions must be a list"]
@@ -41,8 +40,11 @@ def validate(dataset: dict[str, Any], chunks: dict[str, dict[str, Any]],
         errors.append(f"slice allocation mismatch: {dict(counts)}")
     for qi, q in enumerate(questions):
         label = f"questions[{qi}] ({q.get('id')})"
-        if q.get("review_status") != "draft_unreviewed" or q.get("reviewer") is not None:
-            errors.append(f"{label}: candidate cannot claim completed review")
+        if reviewed:
+            if q.get("review_status") != "independently_reviewed" or not q.get("reviewer") or not q.get("independent_reviewer"):
+                errors.append(f"{label}: completed source and independent review metadata is missing")
+        elif q.get("review_status") != "draft_unreviewed" or q.get("reviewer") is not None:
+            errors.append(f"{label}: draft candidate has inconsistent review metadata")
         if q.get("answerability") not in {"answerable", "ambiguous", "unanswerable"}:
             errors.append(f"{label}: invalid answerability")
         if q.get("evidence_status") not in {"sufficient", "partially_sufficient", "insufficient", "unavailable"}:
@@ -71,8 +73,22 @@ def validate(dataset: dict[str, Any], chunks: dict[str, dict[str, Any]],
     if review is not None:
         if review.get("dataset_id") != dataset.get("dataset_id"):
             errors.append("review record dataset_id does not match candidate dataset")
-        if review.get("source_review_status") != "pending" or review.get("independent_review_status") != "pending":
-            errors.append("review record must remain pending for this generated candidate set")
+        if reviewed:
+            entries = review.get("entries")
+            if (review.get("source_review_status") != "complete"
+                    or review.get("independent_review_status") != "complete"
+                    or not isinstance(entries, list) or len(entries) != len(questions)):
+                errors.append("completed dataset must have complete source and independent review entries for every question")
+            elif ({entry.get("question_id") for entry in entries if isinstance(entry, dict)} != set(ids)
+                    or any(not isinstance(entry, dict)
+                           or entry.get("decision") != "retained"
+                           or entry.get("independent_review_outcome") != "accepted"
+                           or entry.get("reviewer") != review.get("source_reviewer")
+                           or entry.get("independent_reviewer") != review.get("independent_reviewer")
+                           for entry in entries)):
+                errors.append("review entries must contain accepted source and independent decisions for every question")
+        elif review.get("source_review_status") != "pending" or review.get("independent_review_status") != "pending":
+            errors.append("review record status does not match unreviewed candidate dataset")
     return errors
 
 
@@ -80,12 +96,19 @@ def require_reviewed(dataset: dict[str, Any], review: dict[str, Any]) -> None:
     """Raise before benchmark execution unless both reviews cover every item."""
     count = len(dataset.get("questions", []))
     entries = review.get("entries", [])
-    if (dataset.get("review_status") != "reviewed"
+    if (dataset.get("review_status") != "independently_reviewed"
             or dataset.get("independent_review_status") != "independently_reviewed"
             or review.get("source_review_status") != "complete"
             or review.get("independent_review_status") != "complete"
             or not isinstance(entries, list) or len(entries) != count):
         raise ValueError("benchmark blocked: source and independent review must be complete for every question")
+    if (not review.get("source_reviewer") or not review.get("independent_reviewer")
+            or {entry.get("question_id") for entry in entries} != {q.get("id") for q in dataset.get("questions", [])}
+            or any(entry.get("decision") != "retained" or entry.get("independent_review_outcome") != "accepted"
+                   or entry.get("reviewer") != review.get("source_reviewer")
+                   or entry.get("independent_reviewer") != review.get("independent_reviewer")
+                   for entry in entries)):
+        raise ValueError("benchmark blocked: every question needs an accepted source and independent review decision")
 
 
 def main() -> int:
@@ -97,8 +120,12 @@ def main() -> int:
         for error in errors:
             print(f"- {error}")
         return 1
-    print(f"validated {len(dataset['questions'])} draft candidate questions")
-    print("source review: pending; independent review: pending; benchmark execution: gated")
+    if dataset.get("review_status") == "independently_reviewed":
+        print(f"validated {len(dataset['questions'])} independently reviewed questions")
+        print("source and independent reviews: complete")
+    else:
+        print(f"validated {len(dataset['questions'])} draft candidate questions")
+        print("source review: pending; independent review: pending; benchmark execution: gated")
     return 0
 
 

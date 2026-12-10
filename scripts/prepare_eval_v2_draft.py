@@ -233,6 +233,13 @@ def build_dataset() -> dict[str, Any]:
 
 
 def main() -> None:
+    if OUTPUT.exists():
+        existing = json.loads(OUTPUT.read_text(encoding="utf-8"))
+        if existing.get("review_status") != "draft_unreviewed":
+            raise SystemExit(
+                f"Refusing to overwrite reviewed evaluation data at {OUTPUT.relative_to(ROOT)}. "
+                "Create a separate candidate file for a new draft."
+            )
     dataset = build_dataset()
     OUTPUT.write_text(json.dumps(dataset, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {len(dataset['questions'])} unreviewed candidate questions to {OUTPUT.relative_to(ROOT)}")

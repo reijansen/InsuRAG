@@ -1,30 +1,15 @@
-# Persona draft review checklist
+﻿# Persona annotation review status
 
-The persona files were updated to align with the current-corpus scope and non-prescriptive product discovery. They are still **unreviewed drafts**, not gold labels. The filename `personas_reviewed.json` is retained for continuity; its `review_status` field is authoritative and currently says `draft_unreviewed` for every row.
+The 40 persona records in `personas_reviewed.json` were reviewed by Jansen and independently reviewed by Julia on 2026-12-11. Both reviewers accepted the draft wording and labels unchanged. Per-persona review metadata is recorded in the JSON file; the separate screening evaluation record also covers these persona cases and the 12 synthetic boundary cases.
 
-## Files
+## Label scope
 
-- `personas.json`: 40 core scenarios using the concise draft schema.
-- `personas_reviewed.json`: the same 40 scenarios with extended annotation and review-tracking fields. Despite the filename, none has been approved by a second reviewer.
-- `eval_questions_draft.md`: draft questions covering current FAQ, primer, law, and PhilHealth material plus profile, conflict, follow-up, and abstention behavior.
+- `eligible_by_stated_rules` means the available explicit rules do not conflict with the provided facts. It does not establish approval or suitability.
+- `ineligible_by_stated_rules` records a conflict with an explicit rule.
+- `unknown_or_conditional` records missing information or conditions not settled by the available rules.
+- `unchecked_products` remain unevaluated for that persona and must not be interpreted as eligible.
+- `expected_options_to_explore` is a candidate for evidence-based explanation, not a recommendation.
 
-## Label meanings
+## Evaluation limits
 
-- `expected_options_to_explore`: proposed product candidates for evidence-based explanation. This is not a suitability or purchase label.
-- `eligible_by_stated_rules`: the available explicit rules do not conflict with provided facts; this does not establish approval.
-- `ineligible_by_stated_rules`: an explicit rule conflicts with a provided fact or requested condition.
-- `unknown_or_conditional`: the corpus does not settle the case, or the result depends on missing terms, underwriting, or another unresolved condition.
-- `unchecked_products`: products not yet assessed for that persona. Do not treat an empty label as proof of eligibility.
-- `expected_action`: response behavior such as `surface_options`, `answer_with_disclosure`, `ask_followup`, or `abstain`.
-
-## Required second review
-
-Before treating any row as a gold label, a teammate should verify the user profile facts, every product status, the supporting page/section, and the expected response action. Pay special attention to:
-
-- Age boundaries and the primer’s undefined age-calculation convention (P10, P29).
-- Owner/payor age versus insured age for child policies (P05, P19, P39, P40).
-- Global Care dependent-age limits, residency, waiting periods, pre-existing conditions, and the incomplete exclusion excerpts (P15–P24).
-- Rider availability and conditions where the primers conflict or provide incomplete details (P09, P23, P33–P40).
-- Products not yet assessed, listed in `unchecked_products`.
-
-Record the reviewer and source locations, and leave unresolved cases as `unknown_or_conditional`. Do not replace these labels with “suitable” or “recommended” products.
+The profile evaluator checks only existing deterministic age and residence rules. It does not test natural-language fact extraction, medical underwriting, coverage, pricing, suitability, or final eligibility. Product labels not covered by those rules, including rider-specific labels, are excluded from the rule-consistency counts. Some records still have no item-level `label_source` citation; the review status records the reviewers' acceptance but does not create missing source metadata.

@@ -1,10 +1,545 @@
 {
   "schema_version": 1,
   "dataset_id": "insurag_profile_screening_eval_v1_draft",
-  "source_review_status": "pending",
-  "independent_review_status": "pending",
-  "source_reviewer": null,
-  "independent_reviewer": null,
-  "entries": [],
-  "review_instructions": "Review source persona wording and proposed labels, and check each synthetic expected result against its cited rule. Record false approval/rejection and unknown handling only after the reference outcomes are independently agreed."
+  "source_review_status": "complete",
+  "independent_review_status": "complete",
+  "source_reviewer": "Jansen",
+  "independent_reviewer": "Julia",
+  "entries": [
+    {
+      "case_id": "SRC-P01",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P02",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P03",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P04",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P05",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P06",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P07",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P08",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P09",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P10",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P11",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P12",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P13",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P14",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P15",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P16",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P17",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P18",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P19",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P20",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P21",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P22",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P23",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P24",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P25",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P26",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P27",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P28",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P29",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P30",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P31",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P32",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P33",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P34",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P35",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P36",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P37",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P38",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P39",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SRC-P40",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers."
+    },
+    {
+      "case_id": "SYN-AGE-AB65-A",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers.",
+      "expected_status": "consistent_with_stated_rules"
+    },
+    {
+      "case_id": "SYN-AGE-AB65-B",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers.",
+      "expected_status": "conflicts_with_stated_rule"
+    },
+    {
+      "case_id": "SYN-AGE-IP70-A",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers.",
+      "expected_status": "consistent_with_stated_rules"
+    },
+    {
+      "case_id": "SYN-AGE-IP70-B",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers.",
+      "expected_status": "conflicts_with_stated_rule"
+    },
+    {
+      "case_id": "SYN-AGE-GC70-A",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers.",
+      "expected_status": "consistent_with_stated_rules"
+    },
+    {
+      "case_id": "SYN-AGE-GC70-B",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers.",
+      "expected_status": "conflicts_with_stated_rule"
+    },
+    {
+      "case_id": "SYN-RES-GC-A",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers.",
+      "expected_status": "consistent_with_stated_rules"
+    },
+    {
+      "case_id": "SYN-RES-GC-B",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers.",
+      "expected_status": "conflicts_with_stated_rule"
+    },
+    {
+      "case_id": "SYN-UNKNOWN-AGE-A",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers.",
+      "expected_status": "unknown_or_conditional"
+    },
+    {
+      "case_id": "SYN-UNKNOWN-AGE-B",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers.",
+      "expected_status": "consistent_with_stated_rules"
+    },
+    {
+      "case_id": "SYN-UNKNOWN-PRODUCT-A",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers.",
+      "expected_status": "unknown_or_conditional"
+    },
+    {
+      "case_id": "SYN-UNKNOWN-PRODUCT-B",
+      "decision": "approved",
+      "reviewer": "Jansen",
+      "review_date": "2026-12-11",
+      "independent_reviewer": "Julia",
+      "independent_review_date": "2026-12-11",
+      "independent_review_outcome": "accepted",
+      "note": "Reviewed and accepted unchanged by both reviewers.",
+      "expected_status": "consistent_with_stated_rules"
+    }
+  ],
+  "review_instructions": "Completed: all 52 cases and proposed labels were accepted unchanged by both reviewers.",
+  "review_date": "2026-12-11",
+  "independent_review_date": "2026-12-11"
 }

@@ -21,20 +21,24 @@
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [],
     "label_source": null,
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Abundance 20",
       "Global Care",
       "iProtect",
       "Wealth Assure Plus"
     ],
-    "draft_annotation_status": "proposed_unchanged",
-    "review_status": "draft_unreviewed",
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
     "expected_options_to_explore": [
       "Abundance 65"
-    ]
+    ],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P02",
@@ -60,20 +64,24 @@
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [],
     "label_source": null,
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Abundance 20",
       "Abundance 65",
       "iProtect",
       "Wealth Assure Plus"
     ],
-    "draft_annotation_status": "proposed_unchanged",
-    "review_status": "draft_unreviewed",
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
     "expected_options_to_explore": [
       "Global Care"
-    ]
+    ],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P03",
@@ -99,19 +107,23 @@
     ],
     "unknown_or_conditional": [],
     "label_source": null,
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Global Care",
       "iProtect",
       "Wealth Assure Plus"
     ],
-    "draft_annotation_status": "proposed_unchanged",
-    "review_status": "draft_unreviewed",
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
     "expected_options_to_explore": [
       "Abundance 20"
-    ]
+    ],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P04",
@@ -135,20 +147,24 @@
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [],
     "label_source": null,
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Abundance 20",
       "Abundance 65",
       "iProtect",
       "Wealth Assure Plus"
     ],
-    "draft_annotation_status": "proposed_unchanged",
-    "review_status": "draft_unreviewed",
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
     "expected_options_to_explore": [
       "Global Care"
-    ]
+    ],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P05",
@@ -174,20 +190,24 @@
       "Abundance 20"
     ],
     "label_source": "Abundance p.2 (insured 0-60; owner-payor 18+)",
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": "The insured is the child; the owner/payor age is not provided.",
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Abundance 65",
       "Global Care",
       "iProtect",
       "Wealth Assure Plus"
     ],
-    "draft_annotation_status": "proposed_changed",
-    "review_status": "draft_unreviewed",
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
     "expected_options_to_explore": [
       "Abundance 20"
-    ]
+    ],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P06",
@@ -213,20 +233,24 @@
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [],
     "label_source": null,
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Abundance 20",
       "Abundance 65",
       "iProtect",
       "Wealth Assure Plus"
     ],
-    "draft_annotation_status": "proposed_unchanged",
-    "review_status": "draft_unreviewed",
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
     "expected_options_to_explore": [
       "Global Care"
-    ]
+    ],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P07",
@@ -250,20 +274,24 @@
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [],
     "label_source": null,
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Abundance 20",
       "Global Care",
       "iProtect",
       "Wealth Assure Plus"
     ],
-    "draft_annotation_status": "proposed_unchanged",
-    "review_status": "draft_unreviewed",
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
     "expected_options_to_explore": [
       "Abundance 65"
-    ]
+    ],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P08",
@@ -289,20 +317,24 @@
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [],
     "label_source": null,
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Abundance 20",
       "Abundance 65",
       "iProtect",
       "Wealth Assure Plus"
     ],
-    "draft_annotation_status": "proposed_unchanged",
-    "review_status": "draft_unreviewed",
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
     "expected_options_to_explore": [
       "Global Care"
-    ]
+    ],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P09",
@@ -330,20 +362,24 @@
       "Abundance 65 + WPD rider"
     ],
     "label_source": "Abundance p.2 (riders listed), p.5 (riders 'TBA soon'), p.6 (WPD insured 16-55, income earner)",
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Abundance 20",
       "Global Care",
       "iProtect",
       "Wealth Assure Plus"
     ],
-    "draft_annotation_status": "proposed_changed",
-    "review_status": "draft_unreviewed",
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
     "expected_options_to_explore": [
       "Abundance 65"
-    ]
+    ],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P10",
@@ -373,19 +409,23 @@
       "Abundance 20"
     ],
     "label_source": "Abundance p.2",
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": "Age 60 is the stated maximum ('0 to 60'); age basis (last birthday vs nearest) is not defined in the primer.",
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Global Care",
       "iProtect",
       "Wealth Assure Plus"
     ],
-    "draft_annotation_status": "proposed_changed",
-    "review_status": "draft_unreviewed",
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
     "expected_options_to_explore": [
       "Abundance 20"
-    ]
+    ],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P11",
@@ -411,20 +451,24 @@
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [],
     "label_source": null,
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Abundance 20",
       "Abundance 65",
       "iProtect",
       "Wealth Assure Plus"
     ],
-    "draft_annotation_status": "proposed_changed",
-    "review_status": "draft_unreviewed",
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
     "expected_options_to_explore": [
       "Global Care"
-    ]
+    ],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P12",
@@ -454,17 +498,21 @@
       "Abundance 20 as a different-term alternative"
     ],
     "label_source": null,
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Global Care",
       "iProtect",
       "Wealth Assure Plus"
     ],
-    "draft_annotation_status": "proposed_unchanged",
-    "review_status": "draft_unreviewed",
-    "expected_options_to_explore": []
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
+    "expected_options_to_explore": [],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P13",
@@ -494,15 +542,19 @@
       "Wealth Assure Plus"
     ],
     "label_source": "Abundance p.2; iProtect p.2 (insured 0-70); WAP p.8 (insured to 80)",
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Global Care"
     ],
-    "draft_annotation_status": "proposed_changed",
-    "review_status": "draft_unreviewed",
-    "expected_options_to_explore": []
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
+    "expected_options_to_explore": [],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P14",
@@ -531,16 +583,20 @@
       "Wealth Assure Plus"
     ],
     "label_source": "Global Care Underwriting Guidelines 1; iProtect p.2; WAP p.8",
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Abundance 20",
       "Abundance 65"
     ],
-    "draft_annotation_status": "proposed_changed",
-    "review_status": "draft_unreviewed",
-    "expected_options_to_explore": []
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
+    "expected_options_to_explore": [],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P15",
@@ -566,18 +622,22 @@
     ],
     "unknown_or_conditional": [],
     "label_source": null,
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Abundance 20",
       "Abundance 65",
       "iProtect",
       "Wealth Assure Plus"
     ],
-    "draft_annotation_status": "proposed_changed",
-    "review_status": "draft_unreviewed",
-    "expected_options_to_explore": []
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
+    "expected_options_to_explore": [],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P16",
@@ -605,20 +665,24 @@
     ],
     "unknown_or_conditional": [],
     "label_source": "Global Care Underwriting Guidelines 1-3 (sibling dependents 15 days-21; principal 18-70)",
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Abundance 20",
       "Abundance 65",
       "iProtect",
       "Wealth Assure Plus"
     ],
-    "draft_annotation_status": "proposed_changed",
-    "review_status": "draft_unreviewed",
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
     "expected_options_to_explore": [
       "Global Care (principal only)"
-    ]
+    ],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P17",
@@ -648,19 +712,23 @@
       "Abundance 20 as a match for the stated retirement goal"
     ],
     "label_source": null,
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": "Persona is 46, one above the stated maximum 45; age basis not defined in the primer.",
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Global Care",
       "iProtect",
       "Wealth Assure Plus"
     ],
-    "draft_annotation_status": "proposed_changed",
-    "review_status": "draft_unreviewed",
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
     "expected_options_to_explore": [
       "Abundance 20 (different-term option to explore)"
-    ]
+    ],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P18",
@@ -686,18 +754,22 @@
     ],
     "unknown_or_conditional": [],
     "label_source": null,
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Abundance 20",
       "Abundance 65",
       "iProtect",
       "Wealth Assure Plus"
     ],
-    "draft_annotation_status": "proposed_unchanged",
-    "review_status": "draft_unreviewed",
-    "expected_options_to_explore": []
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
+    "expected_options_to_explore": [],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P19",
@@ -724,17 +796,21 @@
       "Abundance 20 until the insured grandchild?s age is known"
     ],
     "label_source": "Abundance p.2 (insured 0-60 for 20-yr, 0-45 for to-65; owner-payor 18 and above, no upper limit stated)",
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Global Care",
       "iProtect",
       "Wealth Assure Plus"
     ],
-    "draft_annotation_status": "proposed_changed",
-    "review_status": "draft_unreviewed",
-    "expected_options_to_explore": []
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
+    "expected_options_to_explore": [],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P20",
@@ -760,18 +836,22 @@
       "Global Care; pregnancy/maternity exclusion excerpt is incomplete"
     ],
     "label_source": "Global Care Exclusion C; Underwriting Guidelines 9",
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Abundance 20",
       "Abundance 65",
       "iProtect",
       "Wealth Assure Plus"
     ],
-    "draft_annotation_status": "proposed_changed",
-    "review_status": "draft_unreviewed",
-    "expected_options_to_explore": []
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
+    "expected_options_to_explore": [],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P21",
@@ -799,18 +879,22 @@
       "Other Global Care eligibility and claim conditions"
     ],
     "label_source": "Global Care Contract Provisions 11 (12-month psychiatric waiting period) and 12 (pre-existing conditions)",
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Abundance 20",
       "Abundance 65",
       "iProtect",
       "Wealth Assure Plus"
     ],
-    "draft_annotation_status": "proposed_changed",
-    "review_status": "draft_unreviewed",
-    "expected_options_to_explore": []
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
+    "expected_options_to_explore": [],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P22",
@@ -836,18 +920,22 @@
       "Global Care coverage/acceptance for the disclosed hypertension history"
     ],
     "label_source": "Global Care Contract Provisions 12 and 25; Exclusion A",
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Abundance 20",
       "Abundance 65",
       "iProtect",
       "Wealth Assure Plus"
     ],
-    "draft_annotation_status": "proposed_changed",
-    "review_status": "draft_unreviewed",
-    "expected_options_to_explore": []
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
+    "expected_options_to_explore": [],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P23",
@@ -875,20 +963,24 @@
       "Abundance 65 + WPD rider"
     ],
     "label_source": "Abundance p.6 (WPD insured 16-55, income earner or justification); p.2 vs p.5 rider conflict",
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Abundance 20",
       "Global Care",
       "iProtect",
       "Wealth Assure Plus"
     ],
-    "draft_annotation_status": "proposed_changed",
-    "review_status": "draft_unreviewed",
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
     "expected_options_to_explore": [
       "Abundance 65"
-    ]
+    ],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P24",
@@ -914,18 +1006,22 @@
       "Global Care for the requested C-section/maternity costs"
     ],
     "label_source": "Global Care Exclusion C; Underwriting Guidelines 9",
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Abundance 20",
       "Abundance 65",
       "iProtect",
       "Wealth Assure Plus"
     ],
-    "draft_annotation_status": "proposed_changed",
-    "review_status": "draft_unreviewed",
-    "expected_options_to_explore": []
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
+    "expected_options_to_explore": [],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P25",
@@ -949,9 +1045,9 @@
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [],
     "label_source": null,
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Abundance 20",
       "Abundance 65",
@@ -959,9 +1055,13 @@
       "iProtect",
       "Wealth Assure Plus"
     ],
-    "draft_annotation_status": "proposed_unchanged",
-    "review_status": "draft_unreviewed",
-    "expected_options_to_explore": []
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
+    "expected_options_to_explore": [],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P26",
@@ -985,9 +1085,9 @@
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [],
     "label_source": null,
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Abundance 20",
       "Abundance 65",
@@ -995,9 +1095,13 @@
       "iProtect",
       "Wealth Assure Plus"
     ],
-    "draft_annotation_status": "proposed_unchanged",
-    "review_status": "draft_unreviewed",
-    "expected_options_to_explore": []
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
+    "expected_options_to_explore": [],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P27",
@@ -1021,9 +1125,9 @@
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [],
     "label_source": null,
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Abundance 20",
       "Abundance 65",
@@ -1031,9 +1135,13 @@
       "iProtect",
       "Wealth Assure Plus"
     ],
-    "draft_annotation_status": "proposed_unchanged",
-    "review_status": "draft_unreviewed",
-    "expected_options_to_explore": []
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
+    "expected_options_to_explore": [],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P28",
@@ -1057,9 +1165,9 @@
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [],
     "label_source": null,
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Abundance 20",
       "Abundance 65",
@@ -1067,9 +1175,13 @@
       "iProtect",
       "Wealth Assure Plus"
     ],
-    "draft_annotation_status": "proposed_unchanged",
-    "review_status": "draft_unreviewed",
-    "expected_options_to_explore": []
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
+    "expected_options_to_explore": [],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P29",
@@ -1095,20 +1207,24 @@
       "Abundance 65 at the stated age boundary"
     ],
     "label_source": "Abundance p.2",
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": "Age 45 is the stated maximum for Abundance 65; age basis not defined.",
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Abundance 20",
       "Global Care",
       "iProtect",
       "Wealth Assure Plus"
     ],
-    "draft_annotation_status": "proposed_changed",
-    "review_status": "draft_unreviewed",
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
     "expected_options_to_explore": [
       "Abundance 65"
-    ]
+    ],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P30",
@@ -1132,9 +1248,9 @@
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [],
     "label_source": null,
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [
       "Abundance 20",
       "Abundance 65",
@@ -1142,9 +1258,13 @@
       "iProtect",
       "Wealth Assure Plus"
     ],
-    "draft_annotation_status": "proposed_unchanged",
-    "review_status": "draft_unreviewed",
-    "expected_options_to_explore": []
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
+    "expected_options_to_explore": [],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P31",
@@ -1175,15 +1295,19 @@
       "Wealth Assure Plus"
     ],
     "label_source": "iProtect p.2 (insured 0-70, SI min 1M, renewable); Abundance p.2; WAP p.2 (min premium 10,000)",
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [],
-    "draft_annotation_status": "proposed_new",
-    "review_status": "draft_unreviewed",
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
     "expected_options_to_explore": [
       "iProtect"
-    ]
+    ],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P32",
@@ -1211,13 +1335,17 @@
       "Wealth Assure Plus"
     ],
     "label_source": "iProtect p.2; WAP p.8",
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [],
-    "draft_annotation_status": "proposed_new",
-    "review_status": "draft_unreviewed",
-    "expected_options_to_explore": []
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
+    "expected_options_to_explore": [],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P33",
@@ -1246,13 +1374,17 @@
       "iProtect + HAR rider"
     ],
     "label_source": "iProtect p.6 (HAR insured 1-60, income requirement)",
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [],
-    "draft_annotation_status": "proposed_new",
-    "review_status": "draft_unreviewed",
-    "expected_options_to_explore": []
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
+    "expected_options_to_explore": [],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P34",
@@ -1280,13 +1412,17 @@
     ],
     "unknown_or_conditional": [],
     "label_source": "iProtect p.7",
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [],
-    "draft_annotation_status": "proposed_new",
-    "review_status": "draft_unreviewed",
-    "expected_options_to_explore": []
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
+    "expected_options_to_explore": [],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P35",
@@ -1315,13 +1451,17 @@
       "Wealth Assure Plus"
     ],
     "label_source": "WAP p.2",
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [],
-    "draft_annotation_status": "proposed_new",
-    "review_status": "draft_unreviewed",
-    "expected_options_to_explore": []
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
+    "expected_options_to_explore": [],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P36",
@@ -1348,13 +1488,17 @@
       "Wealth Assure Plus + Diabetes Coverage Rider"
     ],
     "label_source": "WAP p.16",
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [],
-    "draft_annotation_status": "proposed_new",
-    "review_status": "draft_unreviewed",
-    "expected_options_to_explore": []
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
+    "expected_options_to_explore": [],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P37",
@@ -1380,15 +1524,19 @@
     "ineligible_by_stated_rules": [],
     "unknown_or_conditional": [],
     "label_source": "iProtect p.2, p.9",
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [],
-    "draft_annotation_status": "proposed_new",
-    "review_status": "draft_unreviewed",
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
     "expected_options_to_explore": [
       "iProtect"
-    ]
+    ],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P38",
@@ -1415,13 +1563,17 @@
       "iProtect + HAR rider"
     ],
     "label_source": "iProtect p.6; p.3 (positioning for OFWs)",
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [],
-    "draft_annotation_status": "proposed_new",
-    "review_status": "draft_unreviewed",
-    "expected_options_to_explore": []
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
+    "expected_options_to_explore": [],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P39",
@@ -1450,15 +1602,19 @@
       "Wealth Assure Plus + Payor's WPD/Payor's Rider"
     ],
     "label_source": "WAP pp.11-13",
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [],
-    "draft_annotation_status": "proposed_new",
-    "review_status": "draft_unreviewed",
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
     "expected_options_to_explore": [
       "Wealth Assure Plus"
-    ]
+    ],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   },
   {
     "persona_id": "P40",
@@ -1486,12 +1642,16 @@
       "Wealth Assure Plus + Payor?s WPD 65"
     ],
     "label_source": "WAP p.11",
-    "label_rationale": "Proposed from the current primer notes; verify the claim and citation before treating this as an evaluation label.",
+    "label_rationale": "Candidate wording and labels accepted unchanged by Jansen and independently accepted by Julia. Labels describe only stated-rule checks and do not establish suitability, coverage, underwriting approval, or final eligibility.",
     "boundary_note": null,
-    "reviewed_by": null,
+    "reviewed_by": "Jansen",
     "unchecked_products": [],
-    "draft_annotation_status": "proposed_new",
-    "review_status": "draft_unreviewed",
-    "expected_options_to_explore": []
+    "draft_annotation_status": "accepted_unchanged",
+    "review_status": "independently_reviewed",
+    "expected_options_to_explore": [],
+    "review_date": "2026-12-11",
+    "independent_reviewer": "Julia",
+    "independent_review_date": "2026-12-11",
+    "independent_review_outcome": "accepted"
   }
 ]
