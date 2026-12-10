@@ -109,6 +109,43 @@ def test_missing_malformed_or_unknown_citations_fail_closed(
     assert answer.status == "validation_error"
 
 
+@pytest.mark.parametrize("response", ["[]", '"text"', "17", "true", "null"])
+def test_non_object_generation_json_fails_closed_with_provider_metadata(
+    response, tmp_path, monkeypatch
+):
+    monkeypatch.setenv("INSURAG_GENERATION_LOG_PATH", str(tmp_path / "log.jsonl"))
+    answer = generate_answer(
+        "What is the death benefit?", P, client=fake_client(response)
+    )
+    assert answer.status == "validation_error"
+    assert answer.error_code == "malformed_output"
+    assert answer.abstained and answer.text == ABSTAIN_TEXT
+    assert not answer.claims and not answer.citations
+    assert answer.generation_provider == "openai"
+    assert answer.generation_model == "injected-openai-model"
+    assert answer.retry_count == 0
+
+
+@pytest.mark.parametrize("response", ["[]", '"text"', "null"])
+def test_non_object_evidence_check_json_fails_closed_with_provider_metadata(
+    response, tmp_path, monkeypatch
+):
+    monkeypatch.setenv("INSURAG_GENERATION_LOG_PATH", str(tmp_path / "log.jsonl"))
+    answer = generate_answer(
+        "What is the death benefit?",
+        P,
+        client=fake_client(generated(claim("Death benefit is 200%.", "S1")), response),
+    )
+    assert answer.status == "validation_error"
+    assert answer.error_code == "invalid_evidence_check"
+    assert answer.abstained and answer.text == ABSTAIN_TEXT
+    assert not answer.claims and not answer.citations
+    assert answer.generation_provider == answer.verification_provider == "openai"
+    assert (
+        answer.generation_model == answer.verification_model == "injected-openai-model"
+    )
+
+
 def test_partial_support_rejects_entire_response(tmp_path, monkeypatch):
     monkeypatch.setenv("INSURAG_GENERATION_LOG_PATH", str(tmp_path / "log.jsonl"))
     answer = generate_answer(
@@ -170,6 +207,40 @@ def test_conflicting_evidence_is_reported_with_both_citations(tmp_path, monkeypa
     )
     assert not answer.abstained
     assert answer.cited_tags == ["S1", "S2"]
+    citations_by_tag = {citation.tag: citation for citation in answer.citations}
+    assert citations_by_tag["S1"].source_id == "iprotect_primer"
+    assert citations_by_tag["S1"].location == {"page_start": 2, "page_end": 2}
+    assert citations_by_tag["S2"].source_id == "later_brochure"
+    assert citations_by_tag["S2"].location == "p.4"
+
+
+def test_omitted_conflicting_passage_is_included_in_evidence_check_and_rejected(
+    tmp_path, monkeypatch
+):
+    monkeypatch.setenv("INSURAG_GENERATION_LOG_PATH", str(tmp_path / "log.jsonl"))
+    passages = [
+        P[0],
+        Passage(
+            source_id="later_brochure",
+            location="p.4",
+            text="Death Benefit: 150% of Sum Insured",
+        ),
+    ]
+    client = fake_client(
+        generated(claim("The death benefit is 200%.", "S1")),
+        '{"supported": [false]}',
+    )
+    answer = generate_answer("What is the death benefit?", passages, client=client)
+    checker_input = json.loads(client.calls[1]["messages"][1]["content"])
+    assert answer.status == "validation_error" and answer.abstained
+    assert answer.text == ABSTAIN_TEXT
+    assert checker_input["claims"][0]["citation_tags"] == ["S1"]
+    assert [item["tag"] for item in checker_input["all_supplied_passages"]] == [
+        "S1",
+        "S2",
+    ]
+    assert checker_input["all_supplied_passages"][1]["text"] == passages[1].text
+    assert "material conflict" in client.calls[1]["messages"][0]["content"]
 
 
 def test_screening_claim_is_only_accepted_when_evidence_supports_it(
@@ -304,3 +375,55 @@ def test_provider_exception_details_are_not_logged(tmp_path, monkeypatch):
     generate_answer("sensitive", P, client=client)
     assert "sensitive" not in Path(log_path).read_text(encoding="utf-8")
     assert "secret detail" not in Path(log_path).read_text(encoding="utf-8")
+
+
+def test_log_directory_creation_failure_does_not_change_successful_answer(
+    tmp_path, monkeypatch
+):
+    log_path = tmp_path / "unwritable" / "generation.jsonl"
+    monkeypatch.setenv("INSURAG_GENERATION_LOG_PATH", str(log_path))
+    original_mkdir = Path.mkdir
+
+    def denied_mkdir(path, *args, **kwargs):
+        if path == log_path.parent:
+            raise PermissionError("private directory detail")
+        return original_mkdir(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "mkdir", denied_mkdir)
+    answer = generate_answer(
+        "What is the death benefit?",
+        P,
+        client=fake_client(
+            generated(claim("Death benefit is 200%.", "S1")),
+            '{"supported": [true]}',
+        ),
+    )
+    assert answer.status == "answered" and not answer.abstained
+    assert "Death benefit is 200%" in answer.text
+    assert "private directory detail" not in answer.model_dump_json()
+    assert not log_path.exists()
+
+
+def test_log_append_failure_does_not_change_typed_abstention(tmp_path, monkeypatch):
+    log_path = tmp_path / "generation.jsonl"
+    monkeypatch.setenv("INSURAG_GENERATION_LOG_PATH", str(log_path))
+    original_open = Path.open
+
+    def denied_open(path, *args, **kwargs):
+        if path == log_path:
+            raise PermissionError("private file detail")
+        return original_open(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", denied_open)
+    answer = generate_answer(
+        "What is the cash value?",
+        P,
+        client=fake_client(
+            generated(claim("A guaranteed cash refund is available.", "S1")),
+            '{"supported": [false]}',
+        ),
+    )
+    assert answer.status == "validation_error" and answer.abstained
+    assert answer.text == ABSTAIN_TEXT
+    assert "private file detail" not in answer.model_dump_json()
+    assert not log_path.exists()
