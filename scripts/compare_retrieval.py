@@ -9,6 +9,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from dotenv import load_dotenv
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
@@ -452,6 +454,7 @@ def build_retrievers(chunks: list[dict[str, Any]], *, bm25_k1: float = 1.5, bm25
 
 
 def main(argv: list[str] | None = None) -> int:
+    load_dotenv(ROOT / ".env")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--top-k", type=int, default=5, help="maximum results per retriever (default: 5)")
     parser.add_argument("--questions", type=Path, default=DEFAULT_QUESTIONS_PATH, help="evaluation question set JSON")
