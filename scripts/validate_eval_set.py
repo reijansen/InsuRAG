@@ -17,6 +17,110 @@ REQUIRED_FIELDS = {
 REVIEW_FIELDS = {
     "question", "answerability", "expected_behavior", "supporting_chunk_ids", "evidence_locations",
 }
+DEFAULT_LEGACY_LOCATION_MAP = ROOT / "data" / "processed" / "chunks" / "legacy_chunk_locations.json"
+
+
+def _valid_page_range(location: Any) -> tuple[int, int] | None:
+    if not isinstance(location, dict):
+        return None
+    start = location.get("page_start")
+    end = location.get("page_end", start)
+    if (not isinstance(start, int) or isinstance(start, bool) or start < 1
+            or not isinstance(end, int) or isinstance(end, bool) or end < start):
+        return None
+    return start, end
+
+
+def _resolve_chunk_reference(
+    chunk_id: Any,
+    chunks: dict[str, dict[str, Any]],
+    legacy_locations: dict[str, Any],
+    errors: list[str],
+    where: str,
+    *,
+    source_id: Any = None,
+    location: Any = None,
+) -> bool:
+    """Validate a current ID or prove a legacy ID by complete source-page coverage."""
+    if not isinstance(chunk_id, str) or not chunk_id.strip():
+        errors.append(f"{where} has an invalid chunk_id: {chunk_id!r}")
+        return False
+    if chunk_id in chunks:
+        chunk = chunks[chunk_id]
+        if source_id is not None and source_id != chunk.get("source_id"):
+            errors.append(f"{where} source_id does not match the current corpus record")
+            return False
+        if location is not None and location != chunk.get("location"):
+            legacy = legacy_locations.get(chunk_id)
+            legacy_location = legacy.get("location") if isinstance(legacy, dict) else None
+            legacy_source = legacy.get("source_id") if isinstance(legacy, dict) else None
+            if (location != legacy_location or legacy_source != chunk.get("source_id")
+                    or source_id != legacy_source or _valid_page_range(legacy_location) is None):
+                errors.append(f"{where} location does not match the current corpus record or legacy locator")
+                return False
+            start, end = _valid_page_range(legacy_location)  # type: ignore[misc]
+            required_pages = set(range(start, end + 1))
+            covered_pages: set[int] = set()
+            for current in chunks.values():
+                if current.get("source_id") != legacy_source:
+                    continue
+                current_range = _valid_page_range(current.get("location"))
+                if current_range:
+                    covered_pages.update(set(range(current_range[0], current_range[1] + 1)) & required_pages)
+            if required_pages - covered_pages:
+                missing = ", ".join(f"p.{page}" for page in sorted(required_pages - covered_pages))
+                errors.append(f"{where} legacy locator pages are missing from current corpus: {legacy_source} {missing}")
+                return False
+        return True
+
+    legacy = legacy_locations.get(chunk_id)
+    if not isinstance(legacy, dict):
+        errors.append(f"{where} references unknown chunk: {chunk_id!r} (no legacy mapping)")
+        return False
+    legacy_source = legacy.get("source_id")
+    legacy_location = legacy.get("location")
+    page_range = _valid_page_range(legacy_location)
+    if not isinstance(legacy_source, str) or not legacy_source.strip() or page_range is None:
+        errors.append(f"{where} has invalid legacy mapping for {chunk_id!r}: expected source_id and valid page range")
+        return False
+    if source_id is not None and source_id != legacy_source:
+        errors.append(f"{where} source_id does not match legacy locator for {chunk_id!r}")
+        return False
+    if location is not None and location != legacy_location:
+        errors.append(f"{where} location does not match legacy locator for {chunk_id!r}")
+        return False
+
+    required_pages = set(range(page_range[0], page_range[1] + 1))
+    covered_pages: set[int] = set()
+    for chunk in chunks.values():
+        if chunk.get("source_id") != legacy_source:
+            continue
+        current_range = _valid_page_range(chunk.get("location"))
+        if current_range:
+            covered_pages.update(set(range(current_range[0], current_range[1] + 1)) & required_pages)
+    missing = sorted(required_pages - covered_pages)
+    if missing:
+        pages = ", ".join(f"p.{page}" for page in missing)
+        errors.append(f"{where} legacy chunk {chunk_id!r} maps to pages missing from current corpus: {legacy_source} {pages}")
+        return False
+    return True
+
+
+def _validate_passage_reference(
+    ref: dict[str, Any], chunks: dict[str, dict[str, Any]], legacy_locations: dict[str, Any],
+    errors: list[str], where: str,
+) -> bool:
+    source_id = ref.get("source_id")
+    if not isinstance(source_id, str) or not source_id.strip():
+        errors.append(f"{where} is missing or has an invalid source_id")
+        return False
+    if "location" not in ref:
+        errors.append(f"{where} is missing location")
+        return False
+    return _resolve_chunk_reference(
+        ref.get("chunk_id"), chunks, legacy_locations, errors, where,
+        source_id=source_id, location=ref["location"],
+    )
 
 
 def _read_json(path: Path, description: str, errors: list[str]) -> dict[str, Any] | None:
@@ -44,6 +148,7 @@ def _validate_review_record(
     labels: dict[str, Any],
     questions: list[dict[str, Any]],
     chunks: dict[str, dict[str, Any]],
+    legacy_locations: dict[str, Any],
     errors: list[str],
 ) -> bool:
     initial_error_count = len(errors)
@@ -138,15 +243,9 @@ def _validate_review_record(
                 errors.append(f"{ref_prefix} must be an object")
                 continue
             chunk_id = ref.get("chunk_id")
-            if chunk_id not in chunks:
-                errors.append(f"{ref_prefix} references unknown chunk: {chunk_id!r}")
+            if not _validate_passage_reference(ref, chunks, legacy_locations, errors, ref_prefix):
                 continue
             ref_ids.add(chunk_id)
-            chunk = chunks[chunk_id]
-            if ref.get("source_id") != chunk.get("source_id"):
-                errors.append(f"{ref_prefix} source_id does not match the corpus record")
-            if ref.get("location") != chunk.get("location"):
-                errors.append(f"{ref_prefix} location does not match the corpus record")
             role = ref.get("role")
             if role not in {"required", "corroborating_or_context_only", "related_but_insufficient"}:
                 errors.append(f"{ref_prefix} has invalid role: {role!r}")
@@ -185,6 +284,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--labels", type=Path, default=ROOT / "data" / "annotations" / "eval_set.json")
     parser.add_argument("--chunks", type=Path, default=ROOT / "data" / "processed" / "chunks" / "corpus_chunks.jsonl")
     parser.add_argument("--freeze", type=Path, default=ROOT / "data" / "corpus_freeze.json")
+    parser.add_argument("--legacy-location-map", type=Path, default=DEFAULT_LEGACY_LOCATION_MAP)
     parser.add_argument("--review-record", type=Path, help="optional Jansen review record JSON to validate")
     args = parser.parse_args(argv)
 
@@ -214,6 +314,11 @@ def main(argv: list[str] | None = None) -> int:
         for error in errors:
             print(f"ERROR: {error}")
         return 1
+    legacy_document = _read_json(args.legacy_location_map, "legacy chunk-location map", errors)
+    legacy_locations = legacy_document.get("chunk_locations") if legacy_document else {}
+    if not isinstance(legacy_locations, dict):
+        errors.append("legacy chunk-location map must contain a chunk_locations object")
+        legacy_locations = {}
     if labels.get("corpus_freeze_id") != freeze.get("freeze_id"):
         errors.append("corpus_freeze_id does not match data/corpus_freeze.json")
 
@@ -246,8 +351,7 @@ def main(argv: list[str] | None = None) -> int:
             if len(question["supporting_chunk_ids"]) != len(set(question["supporting_chunk_ids"])):
                 errors.append(f"{prefix} supporting_chunk_ids contains duplicates")
             for chunk_id in question["supporting_chunk_ids"]:
-                if chunk_id not in chunks:
-                    errors.append(f"{prefix} references unknown chunk: {chunk_id}")
+                _resolve_chunk_reference(chunk_id, chunks, legacy_locations, errors, prefix)
         review_status = question.get("review_status")
         reviewer = question.get("reviewer")
         if review_status == "draft_reviewed":
@@ -261,7 +365,9 @@ def main(argv: list[str] | None = None) -> int:
 
     review_validated = False
     if args.review_record and labels is not None:
-        review_validated = _validate_review_record(args.review_record, labels, questions, chunks, errors)
+        review_validated = _validate_review_record(
+            args.review_record, labels, questions, chunks, legacy_locations, errors
+        )
 
     if errors:
         for error in errors:
