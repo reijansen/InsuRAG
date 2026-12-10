@@ -1,46 +1,73 @@
 # Grounded answer generation
 
-Writes a plain-language answer from numbered passages only, with a citation after each claim. If the evidence is missing or not cited, it abstains.
+`answer.py` generates claim-based answers from supplied retrieval passages and can use OpenAI or Gemini. It does not perform retrieval or profile screening.
 
-## Files
-- `answer.py`: `Passage`, `Answer`, and `generate_answer(question, passages, screening_notes=None)`.
-- `examples.py`: four hand-built cases (direct answer, profile question, conflict, abstention) using passages copied from the primers.
+## Interface and grounding
 
-## How it behaves
-- Passages are numbered `[S1]`, `[S2]`, and so on, with their source ID and location.
-- The answer must cite the passages. Fake or out-of-range tags are rejected.
-- No passages, or no usable citation, returns the abstention text.
-- A general-information disclaimer is added to every answer.
-- Screening notes may be passed in. They are labeled as rule checks, not approval.
-- Each run is logged to `outputs/generation_log.jsonl` (model, prompt version, temperature, citations). The log is not committed.
+- `Passage` accepts `source_id`, `location`, and `text`, plus optional `chunk_id` and `source_title`. Existing string locations continue to work; retrieval may pass structured location objects.
+- `generate_answer(question, passages, screening_notes=None, client=None)` remains the entry point. `client` preserves the legacy OpenAI SDK test seam. For deterministic adapter tests, pass `provider_adapters`.
+- `Answer` preserves `text`, `cited_tags`, `invalid_tags`, `abstained`, `model`, and `prompt_version`; it also returns typed status, source-resolved citations, claim data, provider attribution, retry/fallback metadata, latency, and token usage.
+- Tags are assigned by passage order for each request (`S1`, `S2`, ...). Citations resolve to the input chunk ID, source ID, title, and location. No source metadata is accepted from the model.
+- Claims and factual limitations must cite supplied passages. A separate evidence check receives each claim and only the passage text it cites. A malformed or unsupported answer fails closed.
+- The support check is LLM-based, not a formal proof. It can miss an unsupported inference or reject a valid paraphrase. Conflicts are reported only when the generation model identifies them; there is no corpus-wide contradiction search.
+- Screening notes are rule-check context, never evidence of approval, coverage, suitability, or final eligibility. They cannot be cited as a source.
+- Passage and screening text are treated as untrusted data. Provider output is buffered until generation and evidence checking finish, so no partial answer is returned during failover.
 
-## Setup
-Put these in a local `.env` file. Never commit it:
+## Provider configuration
 
+The defaults preserve current OpenAI-only deployments. Put keys in `.env` locally or in deployment secrets:
+
+```dotenv
+OPENAI_API_KEY=...
+OPENAI_MODEL=...
+INSURAG_PRIMARY_PROVIDER=openai
 ```
-OPENAI_API_KEY=your-key
-OPENAI_MODEL=the-model-your-team-uses
+
+To enable Gemini as a fallback, add:
+
+```dotenv
+GEMINI_API_KEY=...
+GEMINI_MODEL=...
+INSURAG_FALLBACK_PROVIDER=gemini
 ```
 
-If `OPENAI_MODEL` is not set, a real call raises a clear error.
+`GOOGLE_API_KEY` is also accepted for Gemini credentials if `GEMINI_API_KEY` is unset.
 
-## Run the tests
-The tests use a fake client and need no key:
+`INSURAG_PRIMARY_PROVIDER` and `INSURAG_FALLBACK_PROVIDER` accept `openai` or `gemini`. The fallback is disabled unless explicitly configured. Existing `OPENAI_API_KEY` and `OPENAI_MODEL` settings continue to work. If a configured provider is missing its model or key, generation returns a typed configuration error before sending a request; it does not silently bypass the misconfiguration.
+
+Optional bounds:
+
+| Variable | Default | Allowed range | Meaning |
+|---|---:|---:|---|
+| `INSURAG_PROVIDER_RETRIES` | `1` | `0`–`3` | Retries after the initial attempt, per request stage |
+| `INSURAG_PROVIDER_TIMEOUT` | `45` | `5`–`120` | Request timeout in seconds |
+
+The adapters disable SDK-level retries so the project policy controls retry counts. Gemini's SDK `HttpRetryOptions` is set to one total attempt. The Google SDK documents that its default retry count can otherwise be five; see the [Google Gen AI Python SDK reference](https://googleapis.github.io/python-genai/genai.html).
+
+## Retry and fallback behavior
+
+The primary is tried first. Transient timeouts, connection errors, service overload, and ordinary rate limits receive bounded retries using exponential backoff with jitter. `Retry-After` and Gemini retry-delay guidance are honored up to the configured delay cap. Provider-specific exhausted quota can fail over immediately when marked as non-retryable exhaustion.
+
+Invalid credentials, malformed requests, unsupported parameters, refusals, malformed model output, and unsupported claims do not trigger fallback. If both providers are unavailable, the function returns `provider_unavailable`; it never presents partial output as a generated answer. Generation and verification use the same provider/model for an accepted answer. If verification exhausts transient retries, the primary answer is discarded and the fallback regenerates and validates the full answer.
+
+Fallback can improve availability, but providers can both be unavailable and may produce different answer quality or wording.
+
+## Outcomes and logging
+
+Statuses are `answered`, `abstained`, `validation_error`, `provider_error`, `provider_unavailable`, and `configuration_error`. Error categories are sanitized codes; raw SDK exception messages and response bodies are not returned or logged. `Answer` records generation and verification provider/model, retry count, failover use, final provider, latency, and token counts when provided by the SDK.
+
+Operational logging defaults to `outputs/generation_log.jsonl` and stores metadata only. It never logs questions, profiles, screening notes, passages, prompt/response content, keys, or raw exceptions. Set `INSURAG_GENERATION_LOG=0` to disable it, or set `INSURAG_GENERATION_LOG_PATH` to choose the file path.
+
+## Tests
+
+Tests use fake provider adapters and clients; they do not make live provider calls:
 
 ```powershell
-python -m pytest src/insurag/tests/test_generation.py -q
+python -m pytest src/insurag/tests/test_generation.py src/insurag/tests/test_provider_fallback.py -q
 ```
 
-## Run the examples
-These call the live model. Use fictional questions only:
+## Remaining limits
 
-```powershell
-$env:PYTHONPATH="src"
-python src/insurag/generation/examples.py
-```
-
-## Not covered yet
-- The answer is checked for valid citation tags, but not for whether the cited passage actually supports the claim.
-- Conflict handling relies on the prompt and has no automated test.
-- The examples have not been run against the live model.
-- Passages are supplied by hand. Retrieval will supply them later.
+- Evidence entailment is model-based and depends on the configured model's judgment.
+- The fallback path provides no guarantee of service availability or equivalent responses.
+- Gemini errors can vary in provider-specific detail; unknown errors fail closed instead of retrying.
