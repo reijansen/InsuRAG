@@ -13,7 +13,7 @@ def fake_client(*replies):
 
     def create(**kwargs):
         calls.append(kwargs)
-        content = next(queue)
+        content = _normalize_legacy_verifier(next(queue), kwargs)
         return SimpleNamespace(
             choices=[SimpleNamespace(message=SimpleNamespace(content=content))]
         )
@@ -36,12 +36,51 @@ P = [
 
 def generated(*claims, limitations=None, abstain=False):
     return json.dumps(
-        {"claims": list(claims), "limitations": limitations or [], "abstain": abstain}
+        {"claims": list(claims), "limitations": limitations or [], "abstain": abstain,
+         "evidence_sufficiency": "insufficient" if abstain else "sufficient"}
     )
 
 
 def claim(text, *citations):
     return {"text": text, "citations": list(citations)}
+
+
+def _normalize_legacy_verifier(content, kwargs):
+    try:
+        value = json.loads(content)
+        user = json.loads(kwargs["messages"][1]["content"])
+    except (TypeError, ValueError, KeyError, IndexError):
+        return content
+    if not isinstance(value, dict) or not isinstance(value.get("results"), list):
+        return content
+    if not value["results"] or "citations" in value["results"][0]:
+        return content
+    source_claims = user.get("claims", [])
+    results = []
+    for result, source_claim in zip(value["results"], source_claims):
+        legacy_class = result.get("evidence_classification")
+        classification = {
+            "direct_support": "direct", "conflict_described": "conflicting"
+        }.get(legacy_class, legacy_class)
+        support = result.get("support_status")
+        results.append({
+            "claim_id": result.get("claim_id"),
+            "support_status": support,
+            "evidence_classification": classification,
+            "temporal_status": "unknown",
+            "citations": [
+                {"tag": tag, "status": (
+                    "conflicts" if classification == "conflicting" else
+                    "does_not_support" if support == "unsupported" else "supports"
+                )}
+                for tag in source_claim.get("citation_tags", [])
+            ],
+        })
+    value["results"] = results
+    value["evidence_sufficiency"] = "conflicting" if any(
+        item["evidence_classification"] == "conflicting" for item in results
+    ) else "insufficient" if any(item["support_status"] != "supported" for item in results) else "sufficient"
+    return json.dumps(value)
 
 
 def test_no_passages_abstains_without_provider_call(tmp_path, monkeypatch):
@@ -65,8 +104,8 @@ def test_supported_claim_returns_resolved_citation(tmp_path, monkeypatch):
     assert answer.status == "answered"
     assert answer.cited_tags == ["S1"]
     assert answer.claims[0].claim_id == "claim_001"
-    assert answer.claims[0].evidence_classification == "direct_support"
-    assert answer.claims[0].verification_status == "supported"
+    assert answer.claims[0].evidence_classification == "direct"
+    assert answer.claims[0].verification_status == "verified"
     assert answer.citations[0].passage_id == "iprotect-p2-c1"
     assert answer.citations[0].source_id == "iprotect_primer"
     assert answer.citations[0].source_title == "iProtect Primer"
@@ -92,7 +131,7 @@ def test_claim_and_factual_limitation_receive_ordered_ids(tmp_path, monkeypatch)
     assert answer.status == "answered"
     assert answer.claims[0].claim_id == "claim_001"
     assert answer.limitation_claims[0].claim_id == "claim_002"
-    assert answer.limitation_claims[0].verification_status == "supported"
+    assert answer.limitation_claims[0].verification_status == "verified"
     assert answer.limitation_claims[0].citations[0].passage_id == "iprotect-p2-c1"
 
 
@@ -197,21 +236,30 @@ def test_non_object_evidence_check_json_fails_closed_with_provider_metadata(
     )
 
 
-def test_partial_support_rejects_entire_response(tmp_path, monkeypatch):
+def test_partial_support_returns_only_verified_claims(tmp_path, monkeypatch):
     monkeypatch.setenv("INSURAG_GENERATION_LOG_PATH", str(tmp_path / "log.jsonl"))
+    passages = [
+        P[0],
+        Passage(chunk_id="other-p1", source_id="other", source_title="Other",
+                location="p.1", text="A different unsupported detail."),
+    ]
     answer = generate_answer(
         "What does it pay?",
-        P,
+        passages,
         client=fake_client(
             generated(
                 claim("Death benefit is 200%.", "S1"),
-                claim("It also refunds all premiums.", "S1"),
+                claim("It also refunds all premiums.", "S2"),
             ),
             '{"results": [{"claim_id":"claim_001","support_status":"supported","evidence_classification":"direct_support"}, {"claim_id":"claim_002","support_status":"unsupported","evidence_classification":"direct_support"}]}',
         ),
     )
-    assert answer.abstained
-    assert answer.status == "validation_error"
+    assert not answer.abstained
+    assert answer.status == "partially_answered"
+    assert [item.text for item in answer.claims] == ["Death benefit is 200%."]
+    assert "refunds all premiums" not in answer.text
+    assert answer.cited_tags == ["S1"]
+    assert [citation.tag for citation in answer.citations] == ["S1"]
 
 
 def test_factual_limitation_also_requires_support(tmp_path, monkeypatch):
@@ -229,7 +277,7 @@ def test_factual_limitation_also_requires_support(tmp_path, monkeypatch):
             '{"results": [{"claim_id":"claim_001","support_status":"supported","evidence_classification":"direct_support"}, {"claim_id":"claim_002","support_status":"unsupported","evidence_classification":"direct_support"}]}',
         ),
     )
-    assert answer.abstained and answer.status == "validation_error"
+    assert not answer.abstained and answer.status == "partially_answered"
 
 
 def test_conflicting_evidence_is_reported_with_both_citations(tmp_path, monkeypatch):
@@ -237,7 +285,9 @@ def test_conflicting_evidence_is_reported_with_both_citations(tmp_path, monkeypa
     passages = [
         P[0],
         Passage(
+            chunk_id="brochure-p4",
             source_id="later_brochure",
+            source_title="Later brochure",
             location="p.4",
             text="Death Benefit: 150% of Sum Insured",
         ),
@@ -258,19 +308,21 @@ def test_conflicting_evidence_is_reported_with_both_citations(tmp_path, monkeypa
     )
     assert not answer.abstained
     assert answer.cited_tags == ["S1", "S2"]
-    assert answer.claims[0].evidence_classification == "conflict_described"
+    assert answer.claims[0].evidence_classification == "conflicting"
     citations_by_tag = {citation.tag: citation for citation in answer.citations}
     assert citations_by_tag["S1"].source_id == "iprotect_primer"
     assert citations_by_tag["S1"].location == {"page_start": 2, "page_end": 2}
     assert citations_by_tag["S2"].source_id == "later_brochure"
     assert citations_by_tag["S2"].location == "p.4"
+    assert all(item.semantic_status == "conflicts" for item in answer.citations)
 
 
 def test_conflict_classification_requires_multiple_citations(tmp_path, monkeypatch):
     monkeypatch.setenv("INSURAG_GENERATION_LOG_PATH", str(tmp_path / "log.jsonl"))
     passages = [
         P[0],
-        Passage(source_id="later_brochure", location="p.4", text="Death Benefit: 150%"),
+        Passage(chunk_id="brochure-p4", source_id="later_brochure",
+                source_title="Later brochure", location="p.4", text="Death Benefit: 150%"),
     ]
     answer = generate_answer(
         "What is the death benefit?",
@@ -499,3 +551,89 @@ def test_log_append_failure_does_not_change_typed_abstention(tmp_path, monkeypat
     assert answer.text == ABSTAIN_TEXT
     assert "private file detail" not in answer.model_dump_json()
     assert not log_path.exists()
+
+
+def test_incomplete_citation_metadata_fails_closed(tmp_path, monkeypatch):
+    monkeypatch.setenv("INSURAG_GENERATION_LOG_PATH", str(tmp_path / "log.jsonl"))
+    passage = Passage(source_id="source-without-location", location="", text="A fact.")
+    answer = generate_answer(
+        "What does the passage state?", [passage],
+        client=fake_client(generated(claim("A fact is stated.", "S1"))),
+    )
+    assert answer.status == "validation_error"
+    assert answer.error_code == "incomplete_citation"
+    assert answer.citation_validation_status == "incomplete"
+    assert answer.abstained and not answer.citations
+
+
+def test_quoted_text_must_appear_in_a_cited_passage(tmp_path, monkeypatch):
+    monkeypatch.setenv("INSURAG_GENERATION_LOG_PATH", str(tmp_path / "log.jsonl"))
+    answer = generate_answer(
+        "What does it say?", P,
+        client=fake_client(generated(claim('It states "one million pesos".', "S1"))),
+    )
+    assert answer.status == "validation_error" and answer.error_code == "invalid_quote"
+    assert answer.abstained and not answer.citations
+
+
+def test_quote_normalization_allows_whitespace_differences(tmp_path, monkeypatch):
+    monkeypatch.setenv("INSURAG_GENERATION_LOG_PATH", str(tmp_path / "log.jsonl"))
+    answer = generate_answer(
+        "What does it say?", P,
+        client=fake_client(
+            generated(claim('It states "Death Benefit: 200% of Sum Insured".', "S1")),
+            '{"evidence_sufficiency":"sufficient","results":[{"claim_id":"claim_001",'
+            '"support_status":"supported","evidence_classification":"direct",'
+            '"temporal_status":"unknown","citations":[{"tag":"S1","status":"supports"}]}]}',
+        ),
+    )
+    assert answer.status == "answered" and not answer.abstained
+
+
+def test_current_claim_requires_explicit_current_source_metadata(tmp_path, monkeypatch):
+    monkeypatch.setenv("INSURAG_GENERATION_LOG_PATH", str(tmp_path / "log.jsonl"))
+    passage = P[0].model_copy(update={"source_status": None})
+    answer = generate_answer(
+        "What is currently stated?", [passage],
+        client=fake_client(
+            generated(claim("The current benefit is 200%.", "S1")),
+            '{"evidence_sufficiency":"sufficient","results":[{"claim_id":"claim_001",'
+            '"support_status":"supported","evidence_classification":"direct",'
+            '"temporal_status":"current","citations":[{"tag":"S1","status":"supports"}]}]}',
+        ),
+    )
+    assert answer.abstained and answer.error_code == "unsupported_claim"
+    assert answer.citation_validation_status == "unsupported"
+
+
+def test_current_claim_carries_source_temporal_metadata(tmp_path, monkeypatch):
+    monkeypatch.setenv("INSURAG_GENERATION_LOG_PATH", str(tmp_path / "log.jsonl"))
+    passage = P[0].model_copy(update={"source_status": "current", "effective_date": "2025-01-01"})
+    answer = generate_answer(
+        "What is currently stated?", [passage],
+        client=fake_client(
+            generated(claim("The current benefit is 200%.", "S1")),
+            '{"evidence_sufficiency":"sufficient","results":[{"claim_id":"claim_001",'
+            '"support_status":"supported","evidence_classification":"direct",'
+            '"temporal_status":"current","citations":[{"tag":"S1","status":"supports"}]}]}',
+        ),
+    )
+    assert answer.status == "answered"
+    assert answer.citations[0].effective_date == "2025-01-01"
+    assert answer.citations[0].source_status == "current"
+
+
+def test_current_question_discloses_missing_applicability_metadata(tmp_path, monkeypatch):
+    monkeypatch.setenv("INSURAG_GENERATION_LOG_PATH", str(tmp_path / "log.jsonl"))
+    answer = generate_answer(
+        "What is the current death benefit?", P,
+        client=fake_client(
+            generated(claim("The death benefit is 200%.", "S1")),
+            '{"evidence_sufficiency":"sufficient","results":[{"claim_id":"claim_001",'
+            '"support_status":"supported","evidence_classification":"direct",'
+            '"temporal_status":"unknown","citations":[{"tag":"S1","status":"supports"}]}]}',
+        ),
+    )
+    assert answer.status == "partially_answered"
+    assert "does not establish whether these terms remain current" in answer.text
+    assert answer.citation_validation_status == "valid"

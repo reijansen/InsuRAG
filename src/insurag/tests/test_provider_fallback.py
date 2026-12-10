@@ -31,7 +31,7 @@ class FakeAdapter:
         if isinstance(outcome, ProviderResponse):
             return outcome
         return ProviderResponse(
-            content=outcome,
+            content=_normalize_legacy_verifier(outcome, kwargs),
             provider=self.provider,
             model=f"{self.provider}-actual-model",
             latency_ms=10,
@@ -52,8 +52,45 @@ def response_for(text, *tags):
             "claims": [{"text": text, "citations": list(tags)}],
             "limitations": [],
             "abstain": False,
+            "evidence_sufficiency": "sufficient",
         }
     )
+
+
+def _normalize_legacy_verifier(content, kwargs):
+    try:
+        value = json.loads(content)
+        user = json.loads(kwargs["messages"][1]["content"])
+    except (TypeError, ValueError, KeyError, IndexError):
+        return content
+    if not isinstance(value, dict) or not isinstance(value.get("results"), list):
+        return content
+    if not value["results"] or "citations" in value["results"][0]:
+        return content
+    results = []
+    for result, source_claim in zip(value["results"], user.get("claims", [])):
+        classification = {
+            "direct_support": "direct", "conflict_described": "conflicting"
+        }.get(result.get("evidence_classification"), result.get("evidence_classification"))
+        support = result.get("support_status")
+        results.append({
+            "claim_id": result.get("claim_id"),
+            "support_status": support,
+            "evidence_classification": classification,
+            "temporal_status": "unknown",
+            "citations": [
+                {"tag": tag, "status": (
+                    "conflicts" if classification == "conflicting" else
+                    "does_not_support" if support == "unsupported" else "supports"
+                )}
+                for tag in source_claim.get("citation_tags", [])
+            ],
+        })
+    value["results"] = results
+    value["evidence_sufficiency"] = "conflicting" if any(
+        item["evidence_classification"] == "conflicting" for item in results
+    ) else "insufficient" if any(item["support_status"] != "supported" for item in results) else "sufficient"
+    return json.dumps(value)
 
 
 P = [
