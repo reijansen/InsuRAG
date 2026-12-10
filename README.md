@@ -17,7 +17,7 @@ The prototype is for research and education. It does not determine underwriting 
 
 ## Current status
 
-The repository contains the current source corpus, FAQ and PhilHealth processing scripts, fictional personas, and draft evaluation materials. The reusable retrieval pipeline, index builder, evaluation runner, and demo application have not been implemented yet.
+The repository contains a frozen, token-aware chunk corpus; BM25, dense, and hybrid retrieval implementations; reviewed retrieval evaluation data; and scripts for corpus building, evaluation, grounded generation, and profile screening. The end-user demo application is not currently available as a runnable application.
 
 The four product PDFs are primers, not complete contracts. The future assistant may answer only what its indexed sources support. It can surface products whose documented features or stated rules appear relevant to a user-provided profile, with citations and qualifications; it must not tell users what to buy or claim definitive suitability, coverage, approval, or eligibility. Missing contract terms and other gaps should lead to a clear limitation or abstention, not an inferred answer.
 
@@ -26,17 +26,17 @@ The four product PDFs are primers, not complete contracts. The future assistant 
 ```text
 app/                  Planned Streamlit demo
 data/
-  annotations/        Fictional personas and evaluation labels
-  processed/          Collected FAQ data and extracted PhilHealth text
+  annotations/        Fictional personas and reviewed retrieval/generation evaluation sets
+  processed/          Extracted source data and frozen token-aware chunks
   raw/
     philhealth/       Benefit snapshots, circulars, and selected case-rate records
     products/         Four scoped product primers
     regulatory/       Philippine insurance and health laws
 docs/                 Project plan and protocol
-indexes/              Planned generated retrieval indexes
-outputs/              Planned evaluation results and reports
-scripts/              FAQ fetcher and PhilHealth text processor
-src/insurag/          Planned reusable ingestion, profile, retrieval, and generation code
+indexes/              Generated retrieval indexes, when used
+outputs/              Evaluation results and reports
+scripts/              Corpus processing, validation, evaluation, and benchmark scripts
+src/insurag/          Ingestion, profile screening, retrieval, and generation modules
 requirements.txt      Python dependencies
 ```
 
@@ -94,15 +94,37 @@ Output: `data/processed/philhealth/`, including page-marked text for the circula
 
 Check source dates, caveats, and extraction quality before using a passage to support an answer. Keep raw files unchanged and store cleaned or extracted versions under `data/processed/`.
 
-## Planned system flow
+## Retrieval evaluation
+
+Validate the reviewed retrieval set and its independent review record before benchmarking:
+
+```powershell
+python scripts/validate_eval_set.py --review-record data/annotations/eval_set_review_record.json
+```
+
+Run the controlled BM25, dense, and hybrid comparison against the frozen corpus and reviewed questions:
+
+```powershell
+python scripts/compare_retrieval.py `
+  --questions data/annotations/eval_set.json `
+  --review-record data/annotations/eval_set_review_record.json `
+  --corpus data/processed/chunks/corpus_chunks.jsonl `
+  --freeze data/corpus_freeze.json `
+  --top-k 5 `
+  --output outputs/controlled_retrieval_comparison.json
+```
+
+The script prints macro-averaged Recall@5, MRR, and nDCG@5 by answerability, plus per-question results, and writes a machine-readable report. Keep the question set, corpus freeze, top-k, dense model name/revision, and other retrieval settings unchanged when comparing runs. Use `--device cpu` for a CPU run, or `--local-files-only` when the configured dense model is already cached. The legacy chunk-location map is used to map reviewed page-level relevance labels onto current chunks; evaluation annotations and relevance judgments should remain unchanged.
+
+## System flow
 
 1. Extract text from source PDFs and web pages while retaining page or section locations.
-2. Split text into passages and attach source IDs, locations, versions, and verified product metadata.
-3. Compare BM25 keyword retrieval with multilingual dense retrieval, then test hybrid retrieval and reranking.
-4. Generate answers from retrieved passages, cite material claims, and state when evidence is missing or conflicting.
+2. Build token-aware chunks with source IDs, locations, versions, and metadata.
+3. Compare BM25 keyword retrieval, multilingual dense retrieval, and hybrid retrieval using the reviewed evaluation set.
+4. Generate answers from retrieved passages, validate citations and evidence, and state when evidence is missing or conflicting.
 5. Evaluate retrieval quality, answer grounding, eligibility errors, and abstention using reviewed questions and fictional personas.
 
-See the [project protocol](docs/protocol.md) for the intended procedure and evaluation measures. These pipeline steps are planned; corresponding end-to-end commands are not available yet.
+See the [project protocol](docs/protocol.md) for evaluation procedures and measures. Retrieval metrics are comparative diagnostics; do not claim an improvement unless runs use the same reviewed question set, corpus freeze, and retrieval settings.
 
 ## Data and privacy
 

@@ -1,7 +1,7 @@
 {
-  "extracted_at": "2026-11-28T21:42:17.573415+00:00",
+  "extracted_at": "2026-12-10T14:02:46.747518+00:00",
   "extractor": {
-    "pdf": "PyMuPDF 1.28.2",
+    "pdf": "PyMuPDF 2.2",
     "html": "BeautifulSoup html.parser"
   },
   "output_directory": "data/processed/corpus",
@@ -63,7 +63,7 @@
     {
       "source_id": "philhealth_benefits_page",
       "output_file": "html/philhealth_benefits_page.json",
-      "characters": 42367,
+      "characters": 45954,
       "text_extracted": true
     },
     {
