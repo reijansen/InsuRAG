@@ -17,14 +17,14 @@ The prototype is for research and education. It does not determine underwriting 
 
 ## Current status
 
-The repository contains a frozen, token-aware chunk corpus; BM25, dense, and hybrid retrieval implementations; reviewed retrieval evaluation data; and scripts for corpus building, evaluation, grounded generation, and profile screening. The end-user demo application is not currently available as a runnable application.
+The repository contains a frozen, token-aware chunk corpus; BM25, dense, and hybrid retrieval implementations; reviewed retrieval evaluation data; grounded generation, and a runnable Streamlit demo that connects retrieval to claim verification and citation validation.
 
 The four product PDFs are primers, not complete contracts. The future assistant may answer only what its indexed sources support. It can surface products whose documented features or stated rules appear relevant to a user-provided profile, with citations and qualifications; it must not tell users what to buy or claim definitive suitability, coverage, approval, or eligibility. Missing contract terms and other gaps should lead to a clear limitation or abstention, not an inferred answer.
 
 ## Repository map
 
 ```text
-app/                  Planned Streamlit demo
+app/                  Streamlit demo and cached runtime setup
 data/
   annotations/        Fictional personas and reviewed retrieval/generation evaluation sets
   processed/          Extracted source data and frozen token-aware chunks
@@ -36,7 +36,7 @@ docs/                 Project plan and protocol
 indexes/              Generated retrieval indexes, when used
 outputs/              Evaluation results and reports
 scripts/              Corpus processing, validation, evaluation, and benchmark scripts
-src/insurag/          Ingestion, profile screening, retrieval, and generation modules
+src/insurag/          Ingestion, profile screening, retrieval, generation, and query orchestration
 requirements.txt      Python dependencies
 ```
 
@@ -52,6 +52,18 @@ python -m pip install -r requirements.txt
 ```
 
 The dense retrieval libraries download model weights the first time a model is used. Hosted generation also requires an API key for the selected provider. Keep credentials in a local `.env` file and do not commit it.
+
+### Run the question-answering demo
+
+Copy `.env.example` to `.env`, set an LLM provider/model and API key, then launch:
+
+```powershell
+Copy-Item .env.example .env
+# Edit .env and set OPENAI_MODEL and OPENAI_API_KEY (or configure Gemini).
+python -m streamlit run app/streamlit_app.py
+```
+
+The first dense or hybrid query may download the pinned embedding model. For an offline run, set `INSURAG_LOCAL_FILES_ONLY=1` after caching the model. See [the app guide](app/README.md) for settings, behavior, and tests.
 
 ## Data workflows
 
@@ -136,4 +148,4 @@ Use public source documents and fictional personas. Do not add identifiable cust
 - The selected PhilHealth case-rate records cover only specific scenarios; they are not a complete case-rate database. State their source dates and limitations.
 - Product eligibility may depend on underwriting and contract conditions not represented in the corpus. A profile match is informational and does not establish approval, coverage, or suitability.
 - If a detail is absent, conflicting, incomplete, or time-sensitive, the assistant should say what the corpus does and does not establish and abstain from unsupported conclusions.
-- There is no runnable assistant or Streamlit entry point yet.
+- The Streamlit demo is informational and only covers the frozen local corpus. The current answer-level evaluation file is a draft; no human-reviewed answer-level quality metrics are reported.

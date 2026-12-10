@@ -70,26 +70,41 @@ def _normalize_legacy_verifier(content, kwargs):
     results = []
     for result, source_claim in zip(value["results"], user.get("claims", [])):
         classification = {
-            "direct_support": "direct", "conflict_described": "conflicting"
-        }.get(result.get("evidence_classification"), result.get("evidence_classification"))
+            "direct_support": "direct",
+            "conflict_described": "conflicting",
+        }.get(
+            result.get("evidence_classification"), result.get("evidence_classification")
+        )
         support = result.get("support_status")
-        results.append({
-            "claim_id": result.get("claim_id"),
-            "support_status": support,
-            "evidence_classification": classification,
-            "temporal_status": "unknown",
-            "citations": [
-                {"tag": tag, "status": (
-                    "conflicts" if classification == "conflicting" else
-                    "does_not_support" if support == "unsupported" else "supports"
-                )}
-                for tag in source_claim.get("citation_tags", [])
-            ],
-        })
+        results.append(
+            {
+                "claim_id": result.get("claim_id"),
+                "support_status": support,
+                "evidence_classification": classification,
+                "temporal_status": "unknown",
+                "citations": [
+                    {
+                        "tag": tag,
+                        "status": (
+                            "conflicts"
+                            if classification == "conflicting"
+                            else "does_not_support"
+                            if support == "unsupported"
+                            else "supports"
+                        ),
+                    }
+                    for tag in source_claim.get("citation_tags", [])
+                ],
+            }
+        )
     value["results"] = results
-    value["evidence_sufficiency"] = "conflicting" if any(
-        item["evidence_classification"] == "conflicting" for item in results
-    ) else "insufficient" if any(item["support_status"] != "supported" for item in results) else "sufficient"
+    value["evidence_sufficiency"] = (
+        "conflicting"
+        if any(item["evidence_classification"] == "conflicting" for item in results)
+        else "insufficient"
+        if any(item["support_status"] != "supported" for item in results)
+        else "sufficient"
+    )
     return json.dumps(value)
 
 
@@ -558,3 +573,29 @@ def test_retry_configuration_is_bounded(monkeypatch):
     monkeypatch.setenv("INSURAG_PROVIDER_RETRIES", "9")
     with pytest.raises(ProviderConfigurationError):
         retry_policy_from_env()
+
+
+def test_generation_controls_are_configurable_and_passed_to_provider(monkeypatch):
+    from insurag.generation.providers.router import (
+        ProviderSlot,
+        complete_with_retries,
+        retry_policy_from_env,
+    )
+
+    monkeypatch.setenv("INSURAG_GENERATION_TEMPERATURE", "0.25")
+    monkeypatch.setenv("INSURAG_MAX_OUTPUT_TOKENS", "3072")
+    policy = retry_policy_from_env()
+    assert policy.temperature == 0.25
+    assert policy.max_output_tokens == 3072
+
+    adapter = FakeAdapter("{}", provider="openai")
+    complete_with_retries(
+        ProviderSlot("openai", "fake-model", adapter),
+        messages=[],
+        timeout=policy.timeout,
+        policy=policy,
+        sleeper=lambda _: None,
+        random_fn=lambda: 0.5,
+    )
+    assert adapter.calls[0]["temperature"] == 0.25
+    assert adapter.calls[0]["max_output_tokens"] == 3072

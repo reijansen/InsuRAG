@@ -87,7 +87,16 @@ class GeminiAdapter:
             client = genai.Client(api_key=api_key, http_options=http_options)
         self.client = client
 
-    def complete(self, *, messages, model, temperature, response_format, timeout):
+    def complete(
+        self,
+        *,
+        messages,
+        model,
+        temperature,
+        response_format,
+        timeout,
+        max_output_tokens=2048,
+    ):
         from google.genai import types
 
         system = "\n\n".join(
@@ -105,6 +114,7 @@ class GeminiAdapter:
                     system_instruction=system,
                     temperature=temperature,
                     response_mime_type="application/json",
+                    max_output_tokens=max_output_tokens,
                 ),
             )
         except Exception as exc:

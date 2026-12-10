@@ -92,7 +92,16 @@ class OpenAIAdapter:
             client = OpenAI(api_key=api_key, timeout=timeout, max_retries=0)
         self.client = client
 
-    def complete(self, *, messages, model, temperature, response_format, timeout):
+    def complete(
+        self,
+        *,
+        messages,
+        model,
+        temperature,
+        response_format,
+        timeout,
+        max_output_tokens=2048,
+    ):
         started = time.perf_counter()
         try:
             response = self.client.chat.completions.create(
@@ -101,6 +110,7 @@ class OpenAIAdapter:
                 response_format=response_format,
                 messages=messages,
                 timeout=timeout,
+                max_completion_tokens=max_output_tokens,
             )
         except Exception as exc:
             raise classify_openai_error(exc) from exc

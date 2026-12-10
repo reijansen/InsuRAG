@@ -55,6 +55,7 @@ class ProviderAdapter(Protocol):
         temperature: float,
         response_format: dict[str, str],
         timeout: int,
+        max_output_tokens: int,
     ) -> ProviderResponse: ...
 
 

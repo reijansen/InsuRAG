@@ -33,6 +33,8 @@ class RetryPolicy:
     timeout: int = 45
     base_delay: float = 0.5
     max_delay: float = 8.0
+    temperature: float = 0.0
+    max_output_tokens: int = 2048
 
 
 def _bounded_int(
@@ -50,6 +52,13 @@ def _bounded_int(
 
 
 def retry_policy_from_env() -> RetryPolicy:
+    raw_temperature = os.getenv("INSURAG_GENERATION_TEMPERATURE", "0")
+    try:
+        temperature = float(raw_temperature)
+    except ValueError as exc:
+        raise ProviderConfigurationError("invalid_configuration") from exc
+    if not 0 <= temperature <= 2:
+        raise ProviderConfigurationError("invalid_configuration")
     return RetryPolicy(
         retries=_bounded_int(
             "INSURAG_PROVIDER_RETRIES", os.getenv("INSURAG_PROVIDER_RETRIES"), 1, 0, 3
@@ -61,6 +70,14 @@ def retry_policy_from_env() -> RetryPolicy:
             5,
             120,
         ),
+        max_output_tokens=_bounded_int(
+            "INSURAG_MAX_OUTPUT_TOKENS",
+            os.getenv("INSURAG_MAX_OUTPUT_TOKENS"),
+            2048,
+            128,
+            16384,
+        ),
+        temperature=temperature,
     )
 
 
@@ -132,9 +149,10 @@ def complete_with_retries(
             response = slot.adapter.complete(
                 messages=messages,
                 model=slot.model,
-                temperature=0,
+                temperature=policy.temperature,
                 response_format={"type": "json_object"},
                 timeout=timeout,
+                max_output_tokens=policy.max_output_tokens,
             )
             if not isinstance(response, ProviderResponse) or not isinstance(
                 response.content, str

@@ -148,16 +148,16 @@ Work through these phases in order. The UI can be built in parallel with ingesti
 - [x] Route typed questions and example prompts through the same submission flow; ignore blank or whitespace-only submissions.
 - [x] Display multiple user questions and clearly labeled, ungenerated placeholder responses in chronological order.
 - [x] Preserve the current conversation during Streamlit reruns and clear it with **New chat**.
-- [ ] Add a real loading state when retrieval or generation is connected; do not simulate progress.
-- [ ] Preserve the user's question and show a recoverable error if retrieval or generation fails.
+- [x] Add a real loading state when retrieval or generation is connected; do not simulate progress.
+- [x] Preserve the user's question and show a recoverable error if retrieval or generation fails.
 
 ### Phase 3: Retrieval baseline
 
-- [ ] Confirm the chunk and citation fields with ingestion before wiring retrieval.
-- [ ] Connect the app to Jansen's retrieval baseline, starting with sample chunks if Julia's corpus index is not ready.
-- [ ] Show retrieved passages with source title and page, section, or FAQ locator.
-- [ ] Let users inspect the evidence used for a response.
-- [ ] Display a no-evidence state when retrieval returns no useful passages.
+- [x] Confirm the chunk and citation fields with ingestion before wiring retrieval.
+- [x] Connect the app to the existing BM25, dense, and hybrid retrievers.
+- [x] Show retrieved passages with source title and page, section, or FAQ locator.
+- [x] Let users inspect the evidence used for a response.
+- [x] Display a no-evidence state when retrieval returns no useful passages.
 
 ### Phase 4: Context-based product exploration
 
@@ -169,18 +169,18 @@ Work through these phases in order. The UI can be built in parallel with ingesti
 
 ### Phase 5: Grounded answer presentation
 
-- [ ] Connect Junel's grounded answer generation interface.
-- [ ] Place citations beside material claims and open the exact retrieved passage from validated metadata.
-- [ ] Distinguish documented facts, conditions, missing details, and conflicting evidence.
-- [ ] Abstain when the corpus does not support an answer; do not fill gaps with model knowledge.
-- [ ] Present provider fallback or all-providers-unavailable states without exposing technical traces.
+- [x] Connect the existing grounded answer generation interface.
+- [x] Place validated citations with the answer and show the matching retrieved passage and metadata.
+- [x] Distinguish documented facts, conditions, missing details, and conflicting evidence.
+- [x] Abstain when the corpus does not support an answer; do not fill gaps with model knowledge.
+- [x] Present provider fallback or all-providers-unavailable states without exposing technical traces.
 
 ### Phase 6: Integration
 
 - [ ] Connect ingestion, retrieval, context screening, generation, and the Streamlit interface through agreed interfaces.
-- [ ] Confirm citation source locations survive the complete request flow.
+- [x] Confirm citation source locations survive the complete request flow.
 - [ ] Review representative factual, unsupported, conditional, and context-based exploration questions.
-- [ ] Confirm errors and empty results do not produce unsupported answers or product claims.
+- [x] Confirm errors and empty results do not produce unsupported answers or product claims.
 
 ### Phase 7: Demo polish and review
 
