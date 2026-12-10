@@ -1,0 +1,3599 @@
+{
+  "schema_version": 1,
+  "purpose": "Map pre-token-chunking page chunk IDs to stable source page locators for reviewed-set evaluation.",
+  "chunk_locations": {
+    "abundance_primer-p001-c000": {
+      "source_id": "abundance_primer",
+      "location": {
+        "page_start": 1,
+        "page_end": 1
+      }
+    },
+    "abundance_primer-p002-c001": {
+      "source_id": "abundance_primer",
+      "location": {
+        "page_start": 2,
+        "page_end": 2
+      }
+    },
+    "abundance_primer-p003-c002": {
+      "source_id": "abundance_primer",
+      "location": {
+        "page_start": 3,
+        "page_end": 3
+      }
+    },
+    "abundance_primer-p004-c003": {
+      "source_id": "abundance_primer",
+      "location": {
+        "page_start": 4,
+        "page_end": 4
+      }
+    },
+    "abundance_primer-p005-c004": {
+      "source_id": "abundance_primer",
+      "location": {
+        "page_start": 5,
+        "page_end": 5
+      }
+    },
+    "abundance_primer-p006-c005": {
+      "source_id": "abundance_primer",
+      "location": {
+        "page_start": 6,
+        "page_end": 6
+      }
+    },
+    "abundance_primer-p007-c006": {
+      "source_id": "abundance_primer",
+      "location": {
+        "page_start": 7,
+        "page_end": 7
+      }
+    },
+    "abundance_primer-p008-c007": {
+      "source_id": "abundance_primer",
+      "location": {
+        "page_start": 8,
+        "page_end": 8
+      }
+    },
+    "abundance_primer-p009-c008": {
+      "source_id": "abundance_primer",
+      "location": {
+        "page_start": 9,
+        "page_end": 9
+      }
+    },
+    "abundance_primer-p010-c009": {
+      "source_id": "abundance_primer",
+      "location": {
+        "page_start": 10,
+        "page_end": 10
+      }
+    },
+    "abundance_primer-p011-c010": {
+      "source_id": "abundance_primer",
+      "location": {
+        "page_start": 11,
+        "page_end": 11
+      }
+    },
+    "abundance_primer-p012-c011": {
+      "source_id": "abundance_primer",
+      "location": {
+        "page_start": 12,
+        "page_end": 12
+      }
+    },
+    "abundance_primer-p013-c012": {
+      "source_id": "abundance_primer",
+      "location": {
+        "page_start": 13,
+        "page_end": 13
+      }
+    },
+    "abundance_primer-p014-c013": {
+      "source_id": "abundance_primer",
+      "location": {
+        "page_start": 14,
+        "page_end": 14
+      }
+    },
+    "global_care_primer-p001-c000": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 1,
+        "page_end": 1
+      }
+    },
+    "global_care_primer-p002-c001": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 2,
+        "page_end": 2
+      }
+    },
+    "global_care_primer-p003-c002": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 3,
+        "page_end": 3
+      }
+    },
+    "global_care_primer-p004-c003": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 4,
+        "page_end": 4
+      }
+    },
+    "global_care_primer-p005-c004": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 5,
+        "page_end": 5
+      }
+    },
+    "global_care_primer-p006-c005": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 6,
+        "page_end": 6
+      }
+    },
+    "global_care_primer-p007-c006": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 7,
+        "page_end": 7
+      }
+    },
+    "global_care_primer-p008-c007": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 8,
+        "page_end": 8
+      }
+    },
+    "global_care_primer-p009-c008": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 9,
+        "page_end": 9
+      }
+    },
+    "global_care_primer-p010-c009": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 10,
+        "page_end": 10
+      }
+    },
+    "global_care_primer-p011-c010": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 11,
+        "page_end": 11
+      }
+    },
+    "global_care_primer-p012-c011": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 12,
+        "page_end": 12
+      }
+    },
+    "global_care_primer-p013-c012": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 13,
+        "page_end": 13
+      }
+    },
+    "global_care_primer-p014-c013": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 14,
+        "page_end": 14
+      }
+    },
+    "global_care_primer-p015-c014": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 15,
+        "page_end": 15
+      }
+    },
+    "global_care_primer-p016-c015": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 16,
+        "page_end": 16
+      }
+    },
+    "global_care_primer-p017-c016": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 17,
+        "page_end": 17
+      }
+    },
+    "global_care_primer-p018-c017": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 18,
+        "page_end": 18
+      }
+    },
+    "global_care_primer-p019-c018": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 19,
+        "page_end": 19
+      }
+    },
+    "global_care_primer-p020-c019": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 20,
+        "page_end": 20
+      }
+    },
+    "global_care_primer-p021-c020": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 21,
+        "page_end": 21
+      }
+    },
+    "global_care_primer-p022-c021": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 22,
+        "page_end": 22
+      }
+    },
+    "global_care_primer-p023-c022": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 23,
+        "page_end": 23
+      }
+    },
+    "global_care_primer-p024-c023": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 24,
+        "page_end": 24
+      }
+    },
+    "global_care_primer-p025-c024": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 25,
+        "page_end": 25
+      }
+    },
+    "global_care_primer-p026-c025": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 26,
+        "page_end": 26
+      }
+    },
+    "global_care_primer-p027-c026": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 27,
+        "page_end": 27
+      }
+    },
+    "global_care_primer-p028-c027": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 28,
+        "page_end": 28
+      }
+    },
+    "global_care_primer-p029-c028": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 29,
+        "page_end": 29
+      }
+    },
+    "global_care_primer-p030-c029": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 30,
+        "page_end": 30
+      }
+    },
+    "global_care_primer-p031-c030": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 31,
+        "page_end": 31
+      }
+    },
+    "global_care_primer-p032-c031": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 32,
+        "page_end": 32
+      }
+    },
+    "global_care_primer-p033-c032": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 33,
+        "page_end": 33
+      }
+    },
+    "global_care_primer-p034-c033": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 34,
+        "page_end": 34
+      }
+    },
+    "global_care_primer-p035-c034": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 35,
+        "page_end": 35
+      }
+    },
+    "global_care_primer-p036-c035": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 36,
+        "page_end": 36
+      }
+    },
+    "global_care_primer-p037-c036": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 37,
+        "page_end": 37
+      }
+    },
+    "global_care_primer-p038-c037": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 38,
+        "page_end": 38
+      }
+    },
+    "global_care_primer-p039-c038": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 39,
+        "page_end": 39
+      }
+    },
+    "global_care_primer-p040-c039": {
+      "source_id": "global_care_primer",
+      "location": {
+        "page_start": 40,
+        "page_end": 40
+      }
+    },
+    "iprotect_primer-p001-c000": {
+      "source_id": "iprotect_primer",
+      "location": {
+        "page_start": 1,
+        "page_end": 1
+      }
+    },
+    "iprotect_primer-p002-c001": {
+      "source_id": "iprotect_primer",
+      "location": {
+        "page_start": 2,
+        "page_end": 2
+      }
+    },
+    "iprotect_primer-p003-c002": {
+      "source_id": "iprotect_primer",
+      "location": {
+        "page_start": 3,
+        "page_end": 3
+      }
+    },
+    "iprotect_primer-p004-c003": {
+      "source_id": "iprotect_primer",
+      "location": {
+        "page_start": 4,
+        "page_end": 4
+      }
+    },
+    "iprotect_primer-p005-c004": {
+      "source_id": "iprotect_primer",
+      "location": {
+        "page_start": 5,
+        "page_end": 5
+      }
+    },
+    "iprotect_primer-p006-c005": {
+      "source_id": "iprotect_primer",
+      "location": {
+        "page_start": 6,
+        "page_end": 6
+      }
+    },
+    "iprotect_primer-p007-c006": {
+      "source_id": "iprotect_primer",
+      "location": {
+        "page_start": 7,
+        "page_end": 7
+      }
+    },
+    "iprotect_primer-p008-c007": {
+      "source_id": "iprotect_primer",
+      "location": {
+        "page_start": 8,
+        "page_end": 8
+      }
+    },
+    "iprotect_primer-p009-c008": {
+      "source_id": "iprotect_primer",
+      "location": {
+        "page_start": 9,
+        "page_end": 9
+      }
+    },
+    "iprotect_primer-p010-c009": {
+      "source_id": "iprotect_primer",
+      "location": {
+        "page_start": 10,
+        "page_end": 10
+      }
+    },
+    "iprotect_primer-p011-c010": {
+      "source_id": "iprotect_primer",
+      "location": {
+        "page_start": 11,
+        "page_end": 11
+      }
+    },
+    "iprotect_primer-p012-c011": {
+      "source_id": "iprotect_primer",
+      "location": {
+        "page_start": 12,
+        "page_end": 12
+      }
+    },
+    "iprotect_primer-p013-c012": {
+      "source_id": "iprotect_primer",
+      "location": {
+        "page_start": 13,
+        "page_end": 13
+      }
+    },
+    "wealth_assure_plus_primer-p001-c000": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 1,
+        "page_end": 1
+      }
+    },
+    "wealth_assure_plus_primer-p002-c001": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 2,
+        "page_end": 2
+      }
+    },
+    "wealth_assure_plus_primer-p003-c002": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 3,
+        "page_end": 3
+      }
+    },
+    "wealth_assure_plus_primer-p004-c003": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 4,
+        "page_end": 4
+      }
+    },
+    "wealth_assure_plus_primer-p005-c004": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 5,
+        "page_end": 5
+      }
+    },
+    "wealth_assure_plus_primer-p006-c005": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 6,
+        "page_end": 6
+      }
+    },
+    "wealth_assure_plus_primer-p007-c006": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 7,
+        "page_end": 7
+      }
+    },
+    "wealth_assure_plus_primer-p008-c007": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 8,
+        "page_end": 8
+      }
+    },
+    "wealth_assure_plus_primer-p009-c008": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 9,
+        "page_end": 9
+      }
+    },
+    "wealth_assure_plus_primer-p010-c009": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 10,
+        "page_end": 10
+      }
+    },
+    "wealth_assure_plus_primer-p011-c010": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 11,
+        "page_end": 11
+      }
+    },
+    "wealth_assure_plus_primer-p012-c011": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 12,
+        "page_end": 12
+      }
+    },
+    "wealth_assure_plus_primer-p013-c012": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 13,
+        "page_end": 13
+      }
+    },
+    "wealth_assure_plus_primer-p014-c013": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 14,
+        "page_end": 14
+      }
+    },
+    "wealth_assure_plus_primer-p015-c014": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 15,
+        "page_end": 15
+      }
+    },
+    "wealth_assure_plus_primer-p016-c015": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 16,
+        "page_end": 16
+      }
+    },
+    "wealth_assure_plus_primer-p017-c016": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 17,
+        "page_end": 17
+      }
+    },
+    "wealth_assure_plus_primer-p018-c017": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 18,
+        "page_end": 18
+      }
+    },
+    "wealth_assure_plus_primer-p019-c018": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 19,
+        "page_end": 19
+      }
+    },
+    "wealth_assure_plus_primer-p020-c019": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 20,
+        "page_end": 20
+      }
+    },
+    "wealth_assure_plus_primer-p021-c020": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 21,
+        "page_end": 21
+      }
+    },
+    "wealth_assure_plus_primer-p022-c021": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 22,
+        "page_end": 22
+      }
+    },
+    "wealth_assure_plus_primer-p023-c022": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 23,
+        "page_end": 23
+      }
+    },
+    "wealth_assure_plus_primer-p024-c023": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 24,
+        "page_end": 24
+      }
+    },
+    "wealth_assure_plus_primer-p025-c024": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 25,
+        "page_end": 25
+      }
+    },
+    "wealth_assure_plus_primer-p026-c025": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 26,
+        "page_end": 26
+      }
+    },
+    "wealth_assure_plus_primer-p027-c026": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 27,
+        "page_end": 27
+      }
+    },
+    "wealth_assure_plus_primer-p028-c027": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 28,
+        "page_end": 28
+      }
+    },
+    "wealth_assure_plus_primer-p029-c028": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 29,
+        "page_end": 29
+      }
+    },
+    "wealth_assure_plus_primer-p030-c029": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 30,
+        "page_end": 30
+      }
+    },
+    "wealth_assure_plus_primer-p031-c030": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 31,
+        "page_end": 31
+      }
+    },
+    "wealth_assure_plus_primer-p032-c031": {
+      "source_id": "wealth_assure_plus_primer",
+      "location": {
+        "page_start": 32,
+        "page_end": 32
+      }
+    },
+    "ra_10607-p001-c000": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 1,
+        "page_end": 1
+      }
+    },
+    "ra_10607-p002-c001": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 2,
+        "page_end": 2
+      }
+    },
+    "ra_10607-p003-c002": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 3,
+        "page_end": 3
+      }
+    },
+    "ra_10607-p004-c003": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 4,
+        "page_end": 4
+      }
+    },
+    "ra_10607-p005-c004": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 5,
+        "page_end": 5
+      }
+    },
+    "ra_10607-p006-c005": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 6,
+        "page_end": 6
+      }
+    },
+    "ra_10607-p007-c006": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 7,
+        "page_end": 7
+      }
+    },
+    "ra_10607-p008-c007": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 8,
+        "page_end": 8
+      }
+    },
+    "ra_10607-p009-c008": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 9,
+        "page_end": 9
+      }
+    },
+    "ra_10607-p010-c009": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 10,
+        "page_end": 10
+      }
+    },
+    "ra_10607-p011-c010": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 11,
+        "page_end": 11
+      }
+    },
+    "ra_10607-p012-c011": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 12,
+        "page_end": 12
+      }
+    },
+    "ra_10607-p013-c012": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 13,
+        "page_end": 13
+      }
+    },
+    "ra_10607-p014-c013": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 14,
+        "page_end": 14
+      }
+    },
+    "ra_10607-p015-c014": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 15,
+        "page_end": 15
+      }
+    },
+    "ra_10607-p016-c015": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 16,
+        "page_end": 16
+      }
+    },
+    "ra_10607-p017-c016": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 17,
+        "page_end": 17
+      }
+    },
+    "ra_10607-p018-c017": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 18,
+        "page_end": 18
+      }
+    },
+    "ra_10607-p019-c018": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 19,
+        "page_end": 19
+      }
+    },
+    "ra_10607-p020-c019": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 20,
+        "page_end": 20
+      }
+    },
+    "ra_10607-p021-c020": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 21,
+        "page_end": 21
+      }
+    },
+    "ra_10607-p022-c021": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 22,
+        "page_end": 22
+      }
+    },
+    "ra_10607-p023-c022": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 23,
+        "page_end": 23
+      }
+    },
+    "ra_10607-p024-c023": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 24,
+        "page_end": 24
+      }
+    },
+    "ra_10607-p025-c024": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 25,
+        "page_end": 25
+      }
+    },
+    "ra_10607-p026-c025": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 26,
+        "page_end": 26
+      }
+    },
+    "ra_10607-p027-c026": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 27,
+        "page_end": 27
+      }
+    },
+    "ra_10607-p028-c027": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 28,
+        "page_end": 28
+      }
+    },
+    "ra_10607-p029-c028": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 29,
+        "page_end": 29
+      }
+    },
+    "ra_10607-p030-c029": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 30,
+        "page_end": 30
+      }
+    },
+    "ra_10607-p031-c030": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 31,
+        "page_end": 31
+      }
+    },
+    "ra_10607-p032-c031": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 32,
+        "page_end": 32
+      }
+    },
+    "ra_10607-p033-c032": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 33,
+        "page_end": 33
+      }
+    },
+    "ra_10607-p034-c033": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 34,
+        "page_end": 34
+      }
+    },
+    "ra_10607-p035-c034": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 35,
+        "page_end": 35
+      }
+    },
+    "ra_10607-p036-c035": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 36,
+        "page_end": 36
+      }
+    },
+    "ra_10607-p037-c036": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 37,
+        "page_end": 37
+      }
+    },
+    "ra_10607-p038-c037": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 38,
+        "page_end": 38
+      }
+    },
+    "ra_10607-p039-c038": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 39,
+        "page_end": 39
+      }
+    },
+    "ra_10607-p040-c039": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 40,
+        "page_end": 40
+      }
+    },
+    "ra_10607-p041-c040": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 41,
+        "page_end": 41
+      }
+    },
+    "ra_10607-p042-c041": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 42,
+        "page_end": 42
+      }
+    },
+    "ra_10607-p043-c042": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 43,
+        "page_end": 43
+      }
+    },
+    "ra_10607-p044-c043": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 44,
+        "page_end": 44
+      }
+    },
+    "ra_10607-p045-c044": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 45,
+        "page_end": 45
+      }
+    },
+    "ra_10607-p046-c045": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 46,
+        "page_end": 46
+      }
+    },
+    "ra_10607-p047-c046": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 47,
+        "page_end": 47
+      }
+    },
+    "ra_10607-p048-c047": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 48,
+        "page_end": 48
+      }
+    },
+    "ra_10607-p049-c048": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 49,
+        "page_end": 49
+      }
+    },
+    "ra_10607-p050-c049": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 50,
+        "page_end": 50
+      }
+    },
+    "ra_10607-p051-c050": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 51,
+        "page_end": 51
+      }
+    },
+    "ra_10607-p052-c051": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 52,
+        "page_end": 52
+      }
+    },
+    "ra_10607-p053-c052": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 53,
+        "page_end": 53
+      }
+    },
+    "ra_10607-p054-c053": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 54,
+        "page_end": 54
+      }
+    },
+    "ra_10607-p055-c054": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 55,
+        "page_end": 55
+      }
+    },
+    "ra_10607-p056-c055": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 56,
+        "page_end": 56
+      }
+    },
+    "ra_10607-p057-c056": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 57,
+        "page_end": 57
+      }
+    },
+    "ra_10607-p058-c057": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 58,
+        "page_end": 58
+      }
+    },
+    "ra_10607-p059-c058": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 59,
+        "page_end": 59
+      }
+    },
+    "ra_10607-p060-c059": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 60,
+        "page_end": 60
+      }
+    },
+    "ra_10607-p061-c060": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 61,
+        "page_end": 61
+      }
+    },
+    "ra_10607-p062-c061": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 62,
+        "page_end": 62
+      }
+    },
+    "ra_10607-p063-c062": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 63,
+        "page_end": 63
+      }
+    },
+    "ra_10607-p064-c063": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 64,
+        "page_end": 64
+      }
+    },
+    "ra_10607-p065-c064": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 65,
+        "page_end": 65
+      }
+    },
+    "ra_10607-p066-c065": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 66,
+        "page_end": 66
+      }
+    },
+    "ra_10607-p067-c066": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 67,
+        "page_end": 67
+      }
+    },
+    "ra_10607-p068-c067": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 68,
+        "page_end": 68
+      }
+    },
+    "ra_10607-p069-c068": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 69,
+        "page_end": 69
+      }
+    },
+    "ra_10607-p070-c069": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 70,
+        "page_end": 70
+      }
+    },
+    "ra_10607-p071-c070": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 71,
+        "page_end": 71
+      }
+    },
+    "ra_10607-p072-c071": {
+      "source_id": "ra_10607",
+      "location": {
+        "page_start": 72,
+        "page_end": 72
+      }
+    },
+    "ra_11223_text_copy-p001-c000": {
+      "source_id": "ra_11223_text_copy",
+      "location": {
+        "page_start": 1,
+        "page_end": 1
+      }
+    },
+    "ra_11223_text_copy-p002-c001": {
+      "source_id": "ra_11223_text_copy",
+      "location": {
+        "page_start": 2,
+        "page_end": 2
+      }
+    },
+    "ra_11223_text_copy-p003-c002": {
+      "source_id": "ra_11223_text_copy",
+      "location": {
+        "page_start": 3,
+        "page_end": 3
+      }
+    },
+    "ra_11223_text_copy-p004-c003": {
+      "source_id": "ra_11223_text_copy",
+      "location": {
+        "page_start": 4,
+        "page_end": 4
+      }
+    },
+    "ra_11223_text_copy-p005-c004": {
+      "source_id": "ra_11223_text_copy",
+      "location": {
+        "page_start": 5,
+        "page_end": 5
+      }
+    },
+    "ra_11223_text_copy-p006-c005": {
+      "source_id": "ra_11223_text_copy",
+      "location": {
+        "page_start": 6,
+        "page_end": 6
+      }
+    },
+    "ra_11223_text_copy-p007-c006": {
+      "source_id": "ra_11223_text_copy",
+      "location": {
+        "page_start": 7,
+        "page_end": 7
+      }
+    },
+    "ra_11223_text_copy-p008-c007": {
+      "source_id": "ra_11223_text_copy",
+      "location": {
+        "page_start": 8,
+        "page_end": 8
+      }
+    },
+    "ra_11223_text_copy-p009-c008": {
+      "source_id": "ra_11223_text_copy",
+      "location": {
+        "page_start": 9,
+        "page_end": 9
+      }
+    },
+    "ra_11223_text_copy-p010-c009": {
+      "source_id": "ra_11223_text_copy",
+      "location": {
+        "page_start": 10,
+        "page_end": 10
+      }
+    },
+    "ra_11223_text_copy-p011-c010": {
+      "source_id": "ra_11223_text_copy",
+      "location": {
+        "page_start": 11,
+        "page_end": 11
+      }
+    },
+    "ra_11223_text_copy-p012-c011": {
+      "source_id": "ra_11223_text_copy",
+      "location": {
+        "page_start": 12,
+        "page_end": 12
+      }
+    },
+    "ra_11223_text_copy-p013-c012": {
+      "source_id": "ra_11223_text_copy",
+      "location": {
+        "page_start": 13,
+        "page_end": 13
+      }
+    },
+    "ra_11223_text_copy-p014-c013": {
+      "source_id": "ra_11223_text_copy",
+      "location": {
+        "page_start": 14,
+        "page_end": 14
+      }
+    },
+    "ra_11223_text_copy-p015-c014": {
+      "source_id": "ra_11223_text_copy",
+      "location": {
+        "page_start": 15,
+        "page_end": 15
+      }
+    },
+    "ra_11765-p001-c000": {
+      "source_id": "ra_11765",
+      "location": {
+        "page_start": 1,
+        "page_end": 1
+      }
+    },
+    "ra_11765-p002-c001": {
+      "source_id": "ra_11765",
+      "location": {
+        "page_start": 2,
+        "page_end": 2
+      }
+    },
+    "ra_11765-p003-c002": {
+      "source_id": "ra_11765",
+      "location": {
+        "page_start": 3,
+        "page_end": 3
+      }
+    },
+    "ra_11765-p004-c003": {
+      "source_id": "ra_11765",
+      "location": {
+        "page_start": 4,
+        "page_end": 4
+      }
+    },
+    "ra_11765-p005-c004": {
+      "source_id": "ra_11765",
+      "location": {
+        "page_start": 5,
+        "page_end": 5
+      }
+    },
+    "ra_11765-p006-c005": {
+      "source_id": "ra_11765",
+      "location": {
+        "page_start": 6,
+        "page_end": 6
+      }
+    },
+    "ra_11765-p007-c006": {
+      "source_id": "ra_11765",
+      "location": {
+        "page_start": 7,
+        "page_end": 7
+      }
+    },
+    "philhealth_circular_2026_0013-p001-c000": {
+      "source_id": "philhealth_circular_2026_0013",
+      "location": {
+        "page_start": 1,
+        "page_end": 1
+      }
+    },
+    "philhealth_circular_2026_0013-p002-c001": {
+      "source_id": "philhealth_circular_2026_0013",
+      "location": {
+        "page_start": 2,
+        "page_end": 2
+      }
+    },
+    "philhealth_circular_2026_0013-p003-c002": {
+      "source_id": "philhealth_circular_2026_0013",
+      "location": {
+        "page_start": 3,
+        "page_end": 3
+      }
+    },
+    "philhealth_circular_2026_0013-p004-c003": {
+      "source_id": "philhealth_circular_2026_0013",
+      "location": {
+        "page_start": 4,
+        "page_end": 4
+      }
+    },
+    "philhealth_circular_2026_0013-p005-c004": {
+      "source_id": "philhealth_circular_2026_0013",
+      "location": {
+        "page_start": 5,
+        "page_end": 5
+      }
+    },
+    "philhealth_circular_2026_0013-p006-c005": {
+      "source_id": "philhealth_circular_2026_0013",
+      "location": {
+        "page_start": 6,
+        "page_end": 6
+      }
+    },
+    "philhealth_circular_2026_0013-p007-c006": {
+      "source_id": "philhealth_circular_2026_0013",
+      "location": {
+        "page_start": 7,
+        "page_end": 7
+      }
+    },
+    "philhealth_circular_2026_0013-p008-c007": {
+      "source_id": "philhealth_circular_2026_0013",
+      "location": {
+        "page_start": 8,
+        "page_end": 8
+      }
+    },
+    "philhealth_circular_2026_0013-p009-c008": {
+      "source_id": "philhealth_circular_2026_0013",
+      "location": {
+        "page_start": 9,
+        "page_end": 9
+      }
+    },
+    "philhealth_circular_2026_0013-p010-c009": {
+      "source_id": "philhealth_circular_2026_0013",
+      "location": {
+        "page_start": 10,
+        "page_end": 10
+      }
+    },
+    "philhealth_circular_2026_0013-p011-c010": {
+      "source_id": "philhealth_circular_2026_0013",
+      "location": {
+        "page_start": 11,
+        "page_end": 11
+      }
+    },
+    "philhealth_circular_2026_0013-p012-c011": {
+      "source_id": "philhealth_circular_2026_0013",
+      "location": {
+        "page_start": 12,
+        "page_end": 12
+      }
+    },
+    "philhealth_circular_2026_0013-p013-c012": {
+      "source_id": "philhealth_circular_2026_0013",
+      "location": {
+        "page_start": 13,
+        "page_end": 13
+      }
+    },
+    "philhealth_circular_2026_0013-p014-c013": {
+      "source_id": "philhealth_circular_2026_0013",
+      "location": {
+        "page_start": 14,
+        "page_end": 14
+      }
+    },
+    "philhealth_circular_2026_0013-p015-c014": {
+      "source_id": "philhealth_circular_2026_0013",
+      "location": {
+        "page_start": 15,
+        "page_end": 15
+      }
+    },
+    "philhealth_circular_2026_0013-p016-c015": {
+      "source_id": "philhealth_circular_2026_0013",
+      "location": {
+        "page_start": 16,
+        "page_end": 16
+      }
+    },
+    "philhealth_circular_2026_0013-p017-c016": {
+      "source_id": "philhealth_circular_2026_0013",
+      "location": {
+        "page_start": 17,
+        "page_end": 17
+      }
+    },
+    "philhealth_circular_2026_0013-p018-c017": {
+      "source_id": "philhealth_circular_2026_0013",
+      "location": {
+        "page_start": 18,
+        "page_end": 18
+      }
+    },
+    "philhealth_circular_2026_0013-p019-c018": {
+      "source_id": "philhealth_circular_2026_0013",
+      "location": {
+        "page_start": 19,
+        "page_end": 19
+      }
+    },
+    "philhealth_circular_2026_0013-p020-c019": {
+      "source_id": "philhealth_circular_2026_0013",
+      "location": {
+        "page_start": 20,
+        "page_end": 20
+      }
+    },
+    "philhealth_circular_2026_0013-p021-c020": {
+      "source_id": "philhealth_circular_2026_0013",
+      "location": {
+        "page_start": 21,
+        "page_end": 21
+      }
+    },
+    "philhealth_circular_2026_0013-p022-c021": {
+      "source_id": "philhealth_circular_2026_0013",
+      "location": {
+        "page_start": 22,
+        "page_end": 22
+      }
+    },
+    "philhealth_circular_2026_0014-p001-c000": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 1,
+        "page_end": 1
+      }
+    },
+    "philhealth_circular_2026_0014-p002-c001": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 2,
+        "page_end": 2
+      }
+    },
+    "philhealth_circular_2026_0014-p003-c002": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 3,
+        "page_end": 3
+      }
+    },
+    "philhealth_circular_2026_0014-p004-c003": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 4,
+        "page_end": 4
+      }
+    },
+    "philhealth_circular_2026_0014-p005-c004": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 5,
+        "page_end": 5
+      }
+    },
+    "philhealth_circular_2026_0014-p006-c005": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 6,
+        "page_end": 6
+      }
+    },
+    "philhealth_circular_2026_0014-p007-c006": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 7,
+        "page_end": 7
+      }
+    },
+    "philhealth_circular_2026_0014-p008-c007": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 8,
+        "page_end": 8
+      }
+    },
+    "philhealth_circular_2026_0014-p009-c008": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 9,
+        "page_end": 9
+      }
+    },
+    "philhealth_circular_2026_0014-p010-c009": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 10,
+        "page_end": 10
+      }
+    },
+    "philhealth_circular_2026_0014-p011-c010": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 11,
+        "page_end": 11
+      }
+    },
+    "philhealth_circular_2026_0014-p012-c011": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 12,
+        "page_end": 12
+      }
+    },
+    "philhealth_circular_2026_0014-p013-c012": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 13,
+        "page_end": 13
+      }
+    },
+    "philhealth_circular_2026_0014-p014-c013": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 14,
+        "page_end": 14
+      }
+    },
+    "philhealth_circular_2026_0014-p015-c014": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 15,
+        "page_end": 15
+      }
+    },
+    "philhealth_circular_2026_0014-p016-c015": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 16,
+        "page_end": 16
+      }
+    },
+    "philhealth_circular_2026_0014-p017-c016": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 17,
+        "page_end": 17
+      }
+    },
+    "philhealth_circular_2026_0014-p018-c017": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 18,
+        "page_end": 18
+      }
+    },
+    "philhealth_circular_2026_0014-p019-c018": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 19,
+        "page_end": 19
+      }
+    },
+    "philhealth_circular_2026_0014-p020-c019": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 20,
+        "page_end": 20
+      }
+    },
+    "philhealth_circular_2026_0014-p021-c020": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 21,
+        "page_end": 21
+      }
+    },
+    "philhealth_circular_2026_0014-p022-c021": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 22,
+        "page_end": 22
+      }
+    },
+    "philhealth_circular_2026_0014-p023-c022": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 23,
+        "page_end": 23
+      }
+    },
+    "philhealth_circular_2026_0014-p024-c023": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 24,
+        "page_end": 24
+      }
+    },
+    "philhealth_circular_2026_0014-p025-c024": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 25,
+        "page_end": 25
+      }
+    },
+    "philhealth_circular_2026_0014-p026-c025": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 26,
+        "page_end": 26
+      }
+    },
+    "philhealth_circular_2026_0014-p027-c026": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 27,
+        "page_end": 27
+      }
+    },
+    "philhealth_circular_2026_0014-p028-c027": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 28,
+        "page_end": 28
+      }
+    },
+    "philhealth_circular_2026_0014-p029-c028": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 29,
+        "page_end": 29
+      }
+    },
+    "philhealth_circular_2026_0014-p030-c029": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 30,
+        "page_end": 30
+      }
+    },
+    "philhealth_circular_2026_0014-p031-c030": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 31,
+        "page_end": 31
+      }
+    },
+    "philhealth_circular_2026_0014-p032-c031": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 32,
+        "page_end": 32
+      }
+    },
+    "philhealth_circular_2026_0014-p033-c032": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 33,
+        "page_end": 33
+      }
+    },
+    "philhealth_circular_2026_0014-p034-c033": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 34,
+        "page_end": 34
+      }
+    },
+    "philhealth_circular_2026_0014-p035-c034": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 35,
+        "page_end": 35
+      }
+    },
+    "philhealth_circular_2026_0014-p036-c035": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 36,
+        "page_end": 36
+      }
+    },
+    "philhealth_circular_2026_0014-p037-c036": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 37,
+        "page_end": 37
+      }
+    },
+    "philhealth_circular_2026_0014-p038-c037": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 38,
+        "page_end": 38
+      }
+    },
+    "philhealth_circular_2026_0014-p039-c038": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 39,
+        "page_end": 39
+      }
+    },
+    "philhealth_circular_2026_0014-p040-c039": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 40,
+        "page_end": 40
+      }
+    },
+    "philhealth_circular_2026_0014-p041-c040": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 41,
+        "page_end": 41
+      }
+    },
+    "philhealth_circular_2026_0014-p042-c041": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 42,
+        "page_end": 42
+      }
+    },
+    "philhealth_circular_2026_0014-p043-c042": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 43,
+        "page_end": 43
+      }
+    },
+    "philhealth_circular_2026_0014-p044-c043": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 44,
+        "page_end": 44
+      }
+    },
+    "philhealth_circular_2026_0014-p045-c044": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 45,
+        "page_end": 45
+      }
+    },
+    "philhealth_circular_2026_0014-p046-c045": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 46,
+        "page_end": 46
+      }
+    },
+    "philhealth_circular_2026_0014-p047-c046": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 47,
+        "page_end": 47
+      }
+    },
+    "philhealth_circular_2026_0014-p048-c047": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 48,
+        "page_end": 48
+      }
+    },
+    "philhealth_circular_2026_0014-p049-c048": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 49,
+        "page_end": 49
+      }
+    },
+    "philhealth_circular_2026_0014-p050-c049": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 50,
+        "page_end": 50
+      }
+    },
+    "philhealth_circular_2026_0014-p051-c050": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 51,
+        "page_end": 51
+      }
+    },
+    "philhealth_circular_2026_0014-p052-c051": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 52,
+        "page_end": 52
+      }
+    },
+    "philhealth_circular_2026_0014-p053-c052": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 53,
+        "page_end": 53
+      }
+    },
+    "philhealth_circular_2026_0014-p054-c053": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 54,
+        "page_end": 54
+      }
+    },
+    "philhealth_circular_2026_0014-p055-c054": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 55,
+        "page_end": 55
+      }
+    },
+    "philhealth_circular_2026_0014-p056-c055": {
+      "source_id": "philhealth_circular_2026_0014",
+      "location": {
+        "page_start": 56,
+        "page_end": 56
+      }
+    },
+    "philhealth_circular_2026_0015-p001-c000": {
+      "source_id": "philhealth_circular_2026_0015",
+      "location": {
+        "page_start": 1,
+        "page_end": 1
+      }
+    },
+    "philhealth_circular_2026_0015-p002-c001": {
+      "source_id": "philhealth_circular_2026_0015",
+      "location": {
+        "page_start": 2,
+        "page_end": 2
+      }
+    },
+    "philhealth_circular_2026_0015-p003-c002": {
+      "source_id": "philhealth_circular_2026_0015",
+      "location": {
+        "page_start": 3,
+        "page_end": 3
+      }
+    },
+    "philhealth_circular_2026_0015-p004-c003": {
+      "source_id": "philhealth_circular_2026_0015",
+      "location": {
+        "page_start": 4,
+        "page_end": 4
+      }
+    },
+    "philhealth_circular_2026_0015-p005-c004": {
+      "source_id": "philhealth_circular_2026_0015",
+      "location": {
+        "page_start": 5,
+        "page_end": 5
+      }
+    },
+    "philhealth_circular_2026_0015-p006-c005": {
+      "source_id": "philhealth_circular_2026_0015",
+      "location": {
+        "page_start": 6,
+        "page_end": 6
+      }
+    },
+    "philhealth_circular_2026_0015-p007-c006": {
+      "source_id": "philhealth_circular_2026_0015",
+      "location": {
+        "page_start": 7,
+        "page_end": 7
+      }
+    },
+    "philhealth_circular_2026_0015-p008-c007": {
+      "source_id": "philhealth_circular_2026_0015",
+      "location": {
+        "page_start": 8,
+        "page_end": 8
+      }
+    },
+    "philhealth_circular_2026_0015-p009-c008": {
+      "source_id": "philhealth_circular_2026_0015",
+      "location": {
+        "page_start": 9,
+        "page_end": 9
+      }
+    },
+    "philhealth_circular_2026_0016-p001-c000": {
+      "source_id": "philhealth_circular_2026_0016",
+      "location": {
+        "page_start": 1,
+        "page_end": 1
+      }
+    },
+    "philhealth_circular_2026_0016-p002-c001": {
+      "source_id": "philhealth_circular_2026_0016",
+      "location": {
+        "page_start": 2,
+        "page_end": 2
+      }
+    },
+    "philhealth_circular_2026_0016-p003-c002": {
+      "source_id": "philhealth_circular_2026_0016",
+      "location": {
+        "page_start": 3,
+        "page_end": 3
+      }
+    },
+    "philhealth_circular_2026_0016-p004-c003": {
+      "source_id": "philhealth_circular_2026_0016",
+      "location": {
+        "page_start": 4,
+        "page_end": 4
+      }
+    },
+    "philhealth_circular_2026_0016-p005-c004": {
+      "source_id": "philhealth_circular_2026_0016",
+      "location": {
+        "page_start": 5,
+        "page_end": 5
+      }
+    },
+    "philhealth_circular_2026_0016-p006-c005": {
+      "source_id": "philhealth_circular_2026_0016",
+      "location": {
+        "page_start": 6,
+        "page_end": 6
+      }
+    },
+    "philhealth_circular_2026_0016-p007-c006": {
+      "source_id": "philhealth_circular_2026_0016",
+      "location": {
+        "page_start": 7,
+        "page_end": 7
+      }
+    },
+    "philhealth_circular_2026_0016-p008-c007": {
+      "source_id": "philhealth_circular_2026_0016",
+      "location": {
+        "page_start": 8,
+        "page_end": 8
+      }
+    },
+    "philhealth_circular_2026_0016-p009-c008": {
+      "source_id": "philhealth_circular_2026_0016",
+      "location": {
+        "page_start": 9,
+        "page_end": 9
+      }
+    },
+    "philhealth_circular_2026_0016-p010-c009": {
+      "source_id": "philhealth_circular_2026_0016",
+      "location": {
+        "page_start": 10,
+        "page_end": 10
+      }
+    },
+    "philhealth_circular_2026_0016-p011-c010": {
+      "source_id": "philhealth_circular_2026_0016",
+      "location": {
+        "page_start": 11,
+        "page_end": 11
+      }
+    },
+    "philhealth_circular_2026_0016-p012-c011": {
+      "source_id": "philhealth_circular_2026_0016",
+      "location": {
+        "page_start": 12,
+        "page_end": 12
+      }
+    },
+    "philhealth_circular_2026_0016-p013-c012": {
+      "source_id": "philhealth_circular_2026_0016",
+      "location": {
+        "page_start": 13,
+        "page_end": 13
+      }
+    },
+    "philhealth_circular_2026_0016-p014-c013": {
+      "source_id": "philhealth_circular_2026_0016",
+      "location": {
+        "page_start": 14,
+        "page_end": 14
+      }
+    },
+    "philhealth_circular_2026_0016-p015-c014": {
+      "source_id": "philhealth_circular_2026_0016",
+      "location": {
+        "page_start": 15,
+        "page_end": 15
+      }
+    },
+    "philhealth_circular_2026_0017-p001-c000": {
+      "source_id": "philhealth_circular_2026_0017",
+      "location": {
+        "page_start": 1,
+        "page_end": 1
+      }
+    },
+    "philhealth_circular_2026_0017-p002-c001": {
+      "source_id": "philhealth_circular_2026_0017",
+      "location": {
+        "page_start": 2,
+        "page_end": 2
+      }
+    },
+    "philhealth_circular_2026_0017-p003-c002": {
+      "source_id": "philhealth_circular_2026_0017",
+      "location": {
+        "page_start": 3,
+        "page_end": 3
+      }
+    },
+    "philhealth_circular_2026_0017-p004-c003": {
+      "source_id": "philhealth_circular_2026_0017",
+      "location": {
+        "page_start": 4,
+        "page_end": 4
+      }
+    },
+    "philhealth_circular_2026_0017-p005-c004": {
+      "source_id": "philhealth_circular_2026_0017",
+      "location": {
+        "page_start": 5,
+        "page_end": 5
+      }
+    },
+    "philhealth_circular_2026_0017-p006-c005": {
+      "source_id": "philhealth_circular_2026_0017",
+      "location": {
+        "page_start": 6,
+        "page_end": 6
+      }
+    },
+    "philhealth_circular_2026_0017-p007-c006": {
+      "source_id": "philhealth_circular_2026_0017",
+      "location": {
+        "page_start": 7,
+        "page_end": 7
+      }
+    },
+    "philhealth_circular_2026_0017-p008-c007": {
+      "source_id": "philhealth_circular_2026_0017",
+      "location": {
+        "page_start": 8,
+        "page_end": 8
+      }
+    },
+    "philhealth_circular_2026_0017-p009-c008": {
+      "source_id": "philhealth_circular_2026_0017",
+      "location": {
+        "page_start": 9,
+        "page_end": 9
+      }
+    },
+    "philhealth_circular_2026_0017-p010-c009": {
+      "source_id": "philhealth_circular_2026_0017",
+      "location": {
+        "page_start": 10,
+        "page_end": 10
+      }
+    },
+    "philhealth_circular_2026_0018-p001-c000": {
+      "source_id": "philhealth_circular_2026_0018",
+      "location": {
+        "page_start": 1,
+        "page_end": 1
+      }
+    },
+    "philhealth_circular_2026_0018-p002-c001": {
+      "source_id": "philhealth_circular_2026_0018",
+      "location": {
+        "page_start": 2,
+        "page_end": 2
+      }
+    },
+    "philhealth_circular_2026_0018-p003-c002": {
+      "source_id": "philhealth_circular_2026_0018",
+      "location": {
+        "page_start": 3,
+        "page_end": 3
+      }
+    },
+    "philhealth_circular_2026_0018-p004-c003": {
+      "source_id": "philhealth_circular_2026_0018",
+      "location": {
+        "page_start": 4,
+        "page_end": 4
+      }
+    },
+    "philhealth_circular_2026_0018-p005-c004": {
+      "source_id": "philhealth_circular_2026_0018",
+      "location": {
+        "page_start": 5,
+        "page_end": 5
+      }
+    },
+    "philhealth_circular_2026_0018-p006-c005": {
+      "source_id": "philhealth_circular_2026_0018",
+      "location": {
+        "page_start": 6,
+        "page_end": 6
+      }
+    },
+    "philhealth_circular_2026_0018-p007-c006": {
+      "source_id": "philhealth_circular_2026_0018",
+      "location": {
+        "page_start": 7,
+        "page_end": 7
+      }
+    },
+    "philhealth_circular_2026_0018-p008-c007": {
+      "source_id": "philhealth_circular_2026_0018",
+      "location": {
+        "page_start": 8,
+        "page_end": 8
+      }
+    },
+    "philhealth_circular_2026_0018-p009-c008": {
+      "source_id": "philhealth_circular_2026_0018",
+      "location": {
+        "page_start": 9,
+        "page_end": 9
+      }
+    },
+    "philhealth_circular_2026_0018-p010-c009": {
+      "source_id": "philhealth_circular_2026_0018",
+      "location": {
+        "page_start": 10,
+        "page_end": 10
+      }
+    },
+    "philhealth_circular_2026_0018-p011-c010": {
+      "source_id": "philhealth_circular_2026_0018",
+      "location": {
+        "page_start": 11,
+        "page_end": 11
+      }
+    },
+    "philhealth_circular_2026_0018-p012-c011": {
+      "source_id": "philhealth_circular_2026_0018",
+      "location": {
+        "page_start": 12,
+        "page_end": 12
+      }
+    },
+    "philhealth_circular_2026_0018-p013-c012": {
+      "source_id": "philhealth_circular_2026_0018",
+      "location": {
+        "page_start": 13,
+        "page_end": 13
+      }
+    },
+    "philhealth_circular_2026_0018-p014-c013": {
+      "source_id": "philhealth_circular_2026_0018",
+      "location": {
+        "page_start": 14,
+        "page_end": 14
+      }
+    },
+    "philhealth_circular_2026_0018-p015-c014": {
+      "source_id": "philhealth_circular_2026_0018",
+      "location": {
+        "page_start": 15,
+        "page_end": 15
+      }
+    },
+    "philhealth_circular_2026_0018-p016-c015": {
+      "source_id": "philhealth_circular_2026_0018",
+      "location": {
+        "page_start": 16,
+        "page_end": 16
+      }
+    },
+    "philhealth_circular_2026_0018-p017-c016": {
+      "source_id": "philhealth_circular_2026_0018",
+      "location": {
+        "page_start": 17,
+        "page_end": 17
+      }
+    },
+    "philhealth_circular_2026_0018-p018-c017": {
+      "source_id": "philhealth_circular_2026_0018",
+      "location": {
+        "page_start": 18,
+        "page_end": 18
+      }
+    },
+    "philhealth_circular_2026_0018-p019-c018": {
+      "source_id": "philhealth_circular_2026_0018",
+      "location": {
+        "page_start": 19,
+        "page_end": 19
+      }
+    },
+    "philhealth_circular_2026_0018-p020-c019": {
+      "source_id": "philhealth_circular_2026_0018",
+      "location": {
+        "page_start": 20,
+        "page_end": 20
+      }
+    },
+    "philhealth_circular_2026_0018-p021-c020": {
+      "source_id": "philhealth_circular_2026_0018",
+      "location": {
+        "page_start": 21,
+        "page_end": 21
+      }
+    },
+    "philhealth_circular_2026_0018-p022-c021": {
+      "source_id": "philhealth_circular_2026_0018",
+      "location": {
+        "page_start": 22,
+        "page_end": 22
+      }
+    },
+    "philhealth_circular_2026_0018-p023-c022": {
+      "source_id": "philhealth_circular_2026_0018",
+      "location": {
+        "page_start": 23,
+        "page_end": 23
+      }
+    },
+    "philhealth_circular_2026_0018-p024-c023": {
+      "source_id": "philhealth_circular_2026_0018",
+      "location": {
+        "page_start": 24,
+        "page_end": 24
+      }
+    },
+    "philhealth_circular_2026_0019-p001-c000": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 1,
+        "page_end": 1
+      }
+    },
+    "philhealth_circular_2026_0019-p002-c001": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 2,
+        "page_end": 2
+      }
+    },
+    "philhealth_circular_2026_0019-p003-c002": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 3,
+        "page_end": 3
+      }
+    },
+    "philhealth_circular_2026_0019-p004-c003": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 4,
+        "page_end": 4
+      }
+    },
+    "philhealth_circular_2026_0019-p005-c004": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 5,
+        "page_end": 5
+      }
+    },
+    "philhealth_circular_2026_0019-p006-c005": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 6,
+        "page_end": 6
+      }
+    },
+    "philhealth_circular_2026_0019-p007-c006": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 7,
+        "page_end": 7
+      }
+    },
+    "philhealth_circular_2026_0019-p008-c007": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 8,
+        "page_end": 8
+      }
+    },
+    "philhealth_circular_2026_0019-p009-c008": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 9,
+        "page_end": 9
+      }
+    },
+    "philhealth_circular_2026_0019-p010-c009": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 10,
+        "page_end": 10
+      }
+    },
+    "philhealth_circular_2026_0019-p011-c010": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 11,
+        "page_end": 11
+      }
+    },
+    "philhealth_circular_2026_0019-p012-c011": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 12,
+        "page_end": 12
+      }
+    },
+    "philhealth_circular_2026_0019-p013-c012": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 13,
+        "page_end": 13
+      }
+    },
+    "philhealth_circular_2026_0019-p014-c013": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 14,
+        "page_end": 14
+      }
+    },
+    "philhealth_circular_2026_0019-p015-c014": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 15,
+        "page_end": 15
+      }
+    },
+    "philhealth_circular_2026_0019-p016-c015": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 16,
+        "page_end": 16
+      }
+    },
+    "philhealth_circular_2026_0019-p017-c016": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 17,
+        "page_end": 17
+      }
+    },
+    "philhealth_circular_2026_0019-p018-c017": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 18,
+        "page_end": 18
+      }
+    },
+    "philhealth_circular_2026_0019-p019-c018": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 19,
+        "page_end": 19
+      }
+    },
+    "philhealth_circular_2026_0019-p020-c019": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 20,
+        "page_end": 20
+      }
+    },
+    "philhealth_circular_2026_0019-p021-c020": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 21,
+        "page_end": 21
+      }
+    },
+    "philhealth_circular_2026_0019-p022-c021": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 22,
+        "page_end": 22
+      }
+    },
+    "philhealth_circular_2026_0019-p023-c022": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 23,
+        "page_end": 23
+      }
+    },
+    "philhealth_circular_2026_0019-p024-c023": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 24,
+        "page_end": 24
+      }
+    },
+    "philhealth_circular_2026_0019-p025-c024": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 25,
+        "page_end": 25
+      }
+    },
+    "philhealth_circular_2026_0019-p026-c025": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 26,
+        "page_end": 26
+      }
+    },
+    "philhealth_circular_2026_0019-p027-c026": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 27,
+        "page_end": 27
+      }
+    },
+    "philhealth_circular_2026_0019-p028-c027": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 28,
+        "page_end": 28
+      }
+    },
+    "philhealth_circular_2026_0019-p029-c028": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 29,
+        "page_end": 29
+      }
+    },
+    "philhealth_circular_2026_0019-p030-c029": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 30,
+        "page_end": 30
+      }
+    },
+    "philhealth_circular_2026_0019-p031-c030": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 31,
+        "page_end": 31
+      }
+    },
+    "philhealth_circular_2026_0019-p032-c031": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 32,
+        "page_end": 32
+      }
+    },
+    "philhealth_circular_2026_0019-p033-c032": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 33,
+        "page_end": 33
+      }
+    },
+    "philhealth_circular_2026_0019-p034-c033": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 34,
+        "page_end": 34
+      }
+    },
+    "philhealth_circular_2026_0019-p035-c034": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 35,
+        "page_end": 35
+      }
+    },
+    "philhealth_circular_2026_0019-p036-c035": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 36,
+        "page_end": 36
+      }
+    },
+    "philhealth_circular_2026_0019-p037-c036": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 37,
+        "page_end": 37
+      }
+    },
+    "philhealth_circular_2026_0019-p038-c037": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 38,
+        "page_end": 38
+      }
+    },
+    "philhealth_circular_2026_0019-p039-c038": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 39,
+        "page_end": 39
+      }
+    },
+    "philhealth_circular_2026_0019-p040-c039": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 40,
+        "page_end": 40
+      }
+    },
+    "philhealth_circular_2026_0019-p041-c040": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 41,
+        "page_end": 41
+      }
+    },
+    "philhealth_circular_2026_0019-p042-c041": {
+      "source_id": "philhealth_circular_2026_0019",
+      "location": {
+        "page_start": 42,
+        "page_end": 42
+      }
+    },
+    "philhealth_circular_2026_0020-p001-c000": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 1,
+        "page_end": 1
+      }
+    },
+    "philhealth_circular_2026_0020-p002-c001": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 2,
+        "page_end": 2
+      }
+    },
+    "philhealth_circular_2026_0020-p003-c002": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 3,
+        "page_end": 3
+      }
+    },
+    "philhealth_circular_2026_0020-p004-c003": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 4,
+        "page_end": 4
+      }
+    },
+    "philhealth_circular_2026_0020-p005-c004": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 5,
+        "page_end": 5
+      }
+    },
+    "philhealth_circular_2026_0020-p006-c005": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 6,
+        "page_end": 6
+      }
+    },
+    "philhealth_circular_2026_0020-p007-c006": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 7,
+        "page_end": 7
+      }
+    },
+    "philhealth_circular_2026_0020-p008-c007": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 8,
+        "page_end": 8
+      }
+    },
+    "philhealth_circular_2026_0020-p009-c008": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 9,
+        "page_end": 9
+      }
+    },
+    "philhealth_circular_2026_0020-p010-c009": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 10,
+        "page_end": 10
+      }
+    },
+    "philhealth_circular_2026_0020-p011-c010": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 11,
+        "page_end": 11
+      }
+    },
+    "philhealth_circular_2026_0020-p012-c011": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 12,
+        "page_end": 12
+      }
+    },
+    "philhealth_circular_2026_0020-p013-c012": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 13,
+        "page_end": 13
+      }
+    },
+    "philhealth_circular_2026_0020-p014-c013": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 14,
+        "page_end": 14
+      }
+    },
+    "philhealth_circular_2026_0020-p015-c014": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 15,
+        "page_end": 15
+      }
+    },
+    "philhealth_circular_2026_0020-p016-c015": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 16,
+        "page_end": 16
+      }
+    },
+    "philhealth_circular_2026_0020-p017-c016": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 17,
+        "page_end": 17
+      }
+    },
+    "philhealth_circular_2026_0020-p018-c017": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 18,
+        "page_end": 18
+      }
+    },
+    "philhealth_circular_2026_0020-p019-c018": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 19,
+        "page_end": 19
+      }
+    },
+    "philhealth_circular_2026_0020-p020-c019": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 20,
+        "page_end": 20
+      }
+    },
+    "philhealth_circular_2026_0020-p021-c020": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 21,
+        "page_end": 21
+      }
+    },
+    "philhealth_circular_2026_0020-p022-c021": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 22,
+        "page_end": 22
+      }
+    },
+    "philhealth_circular_2026_0020-p023-c022": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 23,
+        "page_end": 23
+      }
+    },
+    "philhealth_circular_2026_0020-p024-c023": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 24,
+        "page_end": 24
+      }
+    },
+    "philhealth_circular_2026_0020-p025-c024": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 25,
+        "page_end": 25
+      }
+    },
+    "philhealth_circular_2026_0020-p026-c025": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 26,
+        "page_end": 26
+      }
+    },
+    "philhealth_circular_2026_0020-p027-c026": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 27,
+        "page_end": 27
+      }
+    },
+    "philhealth_circular_2026_0020-p028-c027": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 28,
+        "page_end": 28
+      }
+    },
+    "philhealth_circular_2026_0020-p029-c028": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 29,
+        "page_end": 29
+      }
+    },
+    "philhealth_circular_2026_0020-p030-c029": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 30,
+        "page_end": 30
+      }
+    },
+    "philhealth_circular_2026_0020-p031-c030": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 31,
+        "page_end": 31
+      }
+    },
+    "philhealth_circular_2026_0020-p032-c031": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 32,
+        "page_end": 32
+      }
+    },
+    "philhealth_circular_2026_0020-p033-c032": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 33,
+        "page_end": 33
+      }
+    },
+    "philhealth_circular_2026_0020-p034-c033": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 34,
+        "page_end": 34
+      }
+    },
+    "philhealth_circular_2026_0020-p035-c034": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 35,
+        "page_end": 35
+      }
+    },
+    "philhealth_circular_2026_0020-p036-c035": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 36,
+        "page_end": 36
+      }
+    },
+    "philhealth_circular_2026_0020-p037-c036": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 37,
+        "page_end": 37
+      }
+    },
+    "philhealth_circular_2026_0020-p038-c037": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 38,
+        "page_end": 38
+      }
+    },
+    "philhealth_circular_2026_0020-p039-c038": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 39,
+        "page_end": 39
+      }
+    },
+    "philhealth_circular_2026_0020-p040-c039": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 40,
+        "page_end": 40
+      }
+    },
+    "philhealth_circular_2026_0020-p041-c040": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 41,
+        "page_end": 41
+      }
+    },
+    "philhealth_circular_2026_0020-p042-c041": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 42,
+        "page_end": 42
+      }
+    },
+    "philhealth_circular_2026_0020-p043-c042": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 43,
+        "page_end": 43
+      }
+    },
+    "philhealth_circular_2026_0020-p044-c043": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 44,
+        "page_end": 44
+      }
+    },
+    "philhealth_circular_2026_0020-p045-c044": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 45,
+        "page_end": 45
+      }
+    },
+    "philhealth_circular_2026_0020-p046-c045": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 46,
+        "page_end": 46
+      }
+    },
+    "philhealth_circular_2026_0020-p047-c046": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 47,
+        "page_end": 47
+      }
+    },
+    "philhealth_circular_2026_0020-p048-c047": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 48,
+        "page_end": 48
+      }
+    },
+    "philhealth_circular_2026_0020-p049-c048": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 49,
+        "page_end": 49
+      }
+    },
+    "philhealth_circular_2026_0020-p050-c049": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 50,
+        "page_end": 50
+      }
+    },
+    "philhealth_circular_2026_0020-p051-c050": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 51,
+        "page_end": 51
+      }
+    },
+    "philhealth_circular_2026_0020-p052-c051": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 52,
+        "page_end": 52
+      }
+    },
+    "philhealth_circular_2026_0020-p053-c052": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 53,
+        "page_end": 53
+      }
+    },
+    "philhealth_circular_2026_0020-p054-c053": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 54,
+        "page_end": 54
+      }
+    },
+    "philhealth_circular_2026_0020-p055-c054": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 55,
+        "page_end": 55
+      }
+    },
+    "philhealth_circular_2026_0020-p056-c055": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 56,
+        "page_end": 56
+      }
+    },
+    "philhealth_circular_2026_0020-p057-c056": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 57,
+        "page_end": 57
+      }
+    },
+    "philhealth_circular_2026_0020-p058-c057": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 58,
+        "page_end": 58
+      }
+    },
+    "philhealth_circular_2026_0020-p059-c058": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 59,
+        "page_end": 59
+      }
+    },
+    "philhealth_circular_2026_0020-p060-c059": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 60,
+        "page_end": 60
+      }
+    },
+    "philhealth_circular_2026_0020-p061-c060": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 61,
+        "page_end": 61
+      }
+    },
+    "philhealth_circular_2026_0020-p062-c061": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 62,
+        "page_end": 62
+      }
+    },
+    "philhealth_circular_2026_0020-p063-c062": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 63,
+        "page_end": 63
+      }
+    },
+    "philhealth_circular_2026_0020-p064-c063": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 64,
+        "page_end": 64
+      }
+    },
+    "philhealth_circular_2026_0020-p065-c064": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 65,
+        "page_end": 65
+      }
+    },
+    "philhealth_circular_2026_0020-p066-c065": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 66,
+        "page_end": 66
+      }
+    },
+    "philhealth_circular_2026_0020-p067-c066": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 67,
+        "page_end": 67
+      }
+    },
+    "philhealth_circular_2026_0020-p068-c067": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 68,
+        "page_end": 68
+      }
+    },
+    "philhealth_circular_2026_0020-p069-c068": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 69,
+        "page_end": 69
+      }
+    },
+    "philhealth_circular_2026_0020-p070-c069": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 70,
+        "page_end": 70
+      }
+    },
+    "philhealth_circular_2026_0020-p071-c070": {
+      "source_id": "philhealth_circular_2026_0020",
+      "location": {
+        "page_start": 71,
+        "page_end": 71
+      }
+    },
+    "philhealth_circular_2026_0022-p001-c000": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 1,
+        "page_end": 1
+      }
+    },
+    "philhealth_circular_2026_0022-p002-c001": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 2,
+        "page_end": 2
+      }
+    },
+    "philhealth_circular_2026_0022-p003-c002": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 3,
+        "page_end": 3
+      }
+    },
+    "philhealth_circular_2026_0022-p004-c003": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 4,
+        "page_end": 4
+      }
+    },
+    "philhealth_circular_2026_0022-p005-c004": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 5,
+        "page_end": 5
+      }
+    },
+    "philhealth_circular_2026_0022-p006-c005": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 6,
+        "page_end": 6
+      }
+    },
+    "philhealth_circular_2026_0022-p007-c006": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 7,
+        "page_end": 7
+      }
+    },
+    "philhealth_circular_2026_0022-p008-c007": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 8,
+        "page_end": 8
+      }
+    },
+    "philhealth_circular_2026_0022-p009-c008": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 9,
+        "page_end": 9
+      }
+    },
+    "philhealth_circular_2026_0022-p010-c009": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 10,
+        "page_end": 10
+      }
+    },
+    "philhealth_circular_2026_0022-p011-c010": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 11,
+        "page_end": 11
+      }
+    },
+    "philhealth_circular_2026_0022-p012-c011": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 12,
+        "page_end": 12
+      }
+    },
+    "philhealth_circular_2026_0022-p013-c012": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 13,
+        "page_end": 13
+      }
+    },
+    "philhealth_circular_2026_0022-p014-c013": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 14,
+        "page_end": 14
+      }
+    },
+    "philhealth_circular_2026_0022-p015-c014": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 15,
+        "page_end": 15
+      }
+    },
+    "philhealth_circular_2026_0022-p016-c015": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 16,
+        "page_end": 16
+      }
+    },
+    "philhealth_circular_2026_0022-p017-c016": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 17,
+        "page_end": 17
+      }
+    },
+    "philhealth_circular_2026_0022-p018-c017": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 18,
+        "page_end": 18
+      }
+    },
+    "philhealth_circular_2026_0022-p019-c018": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 19,
+        "page_end": 19
+      }
+    },
+    "philhealth_circular_2026_0022-p020-c019": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 20,
+        "page_end": 20
+      }
+    },
+    "philhealth_circular_2026_0022-p021-c020": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 21,
+        "page_end": 21
+      }
+    },
+    "philhealth_circular_2026_0022-p022-c021": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 22,
+        "page_end": 22
+      }
+    },
+    "philhealth_circular_2026_0022-p023-c022": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 23,
+        "page_end": 23
+      }
+    },
+    "philhealth_circular_2026_0022-p024-c023": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 24,
+        "page_end": 24
+      }
+    },
+    "philhealth_circular_2026_0022-p025-c024": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 25,
+        "page_end": 25
+      }
+    },
+    "philhealth_circular_2026_0022-p026-c025": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 26,
+        "page_end": 26
+      }
+    },
+    "philhealth_circular_2026_0022-p027-c026": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 27,
+        "page_end": 27
+      }
+    },
+    "philhealth_circular_2026_0022-p028-c027": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 28,
+        "page_end": 28
+      }
+    },
+    "philhealth_circular_2026_0022-p029-c028": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 29,
+        "page_end": 29
+      }
+    },
+    "philhealth_circular_2026_0022-p030-c029": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 30,
+        "page_end": 30
+      }
+    },
+    "philhealth_circular_2026_0022-p031-c030": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 31,
+        "page_end": 31
+      }
+    },
+    "philhealth_circular_2026_0022-p032-c031": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 32,
+        "page_end": 32
+      }
+    },
+    "philhealth_circular_2026_0022-p033-c032": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 33,
+        "page_end": 33
+      }
+    },
+    "philhealth_circular_2026_0022-p034-c033": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 34,
+        "page_end": 34
+      }
+    },
+    "philhealth_circular_2026_0022-p035-c034": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 35,
+        "page_end": 35
+      }
+    },
+    "philhealth_circular_2026_0022-p036-c035": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 36,
+        "page_end": 36
+      }
+    },
+    "philhealth_circular_2026_0022-p037-c036": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 37,
+        "page_end": 37
+      }
+    },
+    "philhealth_circular_2026_0022-p038-c037": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 38,
+        "page_end": 38
+      }
+    },
+    "philhealth_circular_2026_0022-p039-c038": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 39,
+        "page_end": 39
+      }
+    },
+    "philhealth_circular_2026_0022-p040-c039": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 40,
+        "page_end": 40
+      }
+    },
+    "philhealth_circular_2026_0022-p041-c040": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 41,
+        "page_end": 41
+      }
+    },
+    "philhealth_circular_2026_0022-p042-c041": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 42,
+        "page_end": 42
+      }
+    },
+    "philhealth_circular_2026_0022-p043-c042": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 43,
+        "page_end": 43
+      }
+    },
+    "philhealth_circular_2026_0022-p044-c043": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 44,
+        "page_end": 44
+      }
+    },
+    "philhealth_circular_2026_0022-p045-c044": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 45,
+        "page_end": 45
+      }
+    },
+    "philhealth_circular_2026_0022-p046-c045": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 46,
+        "page_end": 46
+      }
+    },
+    "philhealth_circular_2026_0022-p047-c046": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 47,
+        "page_end": 47
+      }
+    },
+    "philhealth_circular_2026_0022-p048-c047": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 48,
+        "page_end": 48
+      }
+    },
+    "philhealth_circular_2026_0022-p049-c048": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 49,
+        "page_end": 49
+      }
+    },
+    "philhealth_circular_2026_0022-p050-c049": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 50,
+        "page_end": 50
+      }
+    },
+    "philhealth_circular_2026_0022-p051-c050": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 51,
+        "page_end": 51
+      }
+    },
+    "philhealth_circular_2026_0022-p052-c051": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 52,
+        "page_end": 52
+      }
+    },
+    "philhealth_circular_2026_0022-p053-c052": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 53,
+        "page_end": 53
+      }
+    },
+    "philhealth_circular_2026_0022-p054-c053": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 54,
+        "page_end": 54
+      }
+    },
+    "philhealth_circular_2026_0022-p055-c054": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 55,
+        "page_end": 55
+      }
+    },
+    "philhealth_circular_2026_0022-p056-c055": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 56,
+        "page_end": 56
+      }
+    },
+    "philhealth_circular_2026_0022-p057-c056": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 57,
+        "page_end": 57
+      }
+    },
+    "philhealth_circular_2026_0022-p058-c057": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 58,
+        "page_end": 58
+      }
+    },
+    "philhealth_circular_2026_0022-p059-c058": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 59,
+        "page_end": 59
+      }
+    },
+    "philhealth_circular_2026_0022-p060-c059": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 60,
+        "page_end": 60
+      }
+    },
+    "philhealth_circular_2026_0022-p061-c060": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 61,
+        "page_end": 61
+      }
+    },
+    "philhealth_circular_2026_0022-p062-c061": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 62,
+        "page_end": 62
+      }
+    },
+    "philhealth_circular_2026_0022-p063-c062": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 63,
+        "page_end": 63
+      }
+    },
+    "philhealth_circular_2026_0022-p064-c063": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 64,
+        "page_end": 64
+      }
+    },
+    "philhealth_circular_2026_0022-p065-c064": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 65,
+        "page_end": 65
+      }
+    },
+    "philhealth_circular_2026_0022-p066-c065": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 66,
+        "page_end": 66
+      }
+    },
+    "philhealth_circular_2026_0022-p067-c066": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 67,
+        "page_end": 67
+      }
+    },
+    "philhealth_circular_2026_0022-p068-c067": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 68,
+        "page_end": 68
+      }
+    },
+    "philhealth_circular_2026_0022-p069-c068": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 69,
+        "page_end": 69
+      }
+    },
+    "philhealth_circular_2026_0022-p070-c069": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 70,
+        "page_end": 70
+      }
+    },
+    "philhealth_circular_2026_0022-p071-c070": {
+      "source_id": "philhealth_circular_2026_0022",
+      "location": {
+        "page_start": 71,
+        "page_end": 71
+      }
+    }
+  },
+  "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08",
+  "chunking_description": "Original page-level PDF chunks before token-aware chunking."
+}

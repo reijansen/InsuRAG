@@ -8,8 +8,9 @@
 - `generate_answer(question, passages, screening_notes=None, client=None)` remains the entry point. `client` preserves the legacy OpenAI SDK test seam. For deterministic adapter tests, pass `provider_adapters`.
 - `Answer` preserves `text`, `cited_tags`, `invalid_tags`, `abstained`, `model`, and `prompt_version`; it also returns typed status, source-resolved citations, claim data, provider attribution, retry/fallback metadata, latency, and token usage.
 - Tags are assigned by passage order for each request (`S1`, `S2`, ...). Citations resolve to the input chunk ID, source ID, title, and location. No source metadata is accepted from the model.
-- Claims and factual limitations must cite supplied passages. A separate evidence check receives each claim and only the passage text it cites. A malformed or unsupported answer fails closed.
-- The support check is LLM-based, not a formal proof. It can miss an unsupported inference or reject a valid paraphrase. Conflicts are reported only when the generation model identifies them; there is no corpus-wide contradiction search.
+- Claims and factual limitations must cite supplied passages. Each returned claim has a per-answer ID, resolved citations, an evidence classification (`direct_support` or `conflict_described`), and a `supported` verification status. Factual limitations are available as `limitation_claims` with the same fields.
+- The evidence check receives each claim, its cited passage text, and all supplied passages so it can detect omitted conflicts. A malformed or unsupported answer fails closed.
+- The support check is LLM-based, not a formal proof. It can miss an unsupported inference or reject a valid paraphrase. It does not independently search beyond the passages supplied for the request.
 - Screening notes are rule-check context, never evidence of approval, coverage, suitability, or final eligibility. They cannot be cited as a source.
 - Passage and screening text are treated as untrusted data. Provider output is buffered until generation and evidence checking finish, so no partial answer is returned during failover.
 
@@ -65,6 +66,10 @@ Tests use fake provider adapters and clients; they do not make live provider cal
 ```powershell
 python -m pytest src/insurag/tests/test_generation.py src/insurag/tests/test_provider_fallback.py -q
 ```
+
+## Evaluation baseline
+
+The pre-change generation/provider baseline was 63 passing fake-provider tests (2.50 seconds on the local test run). This checks behavior and error handling, not answer correctness or real provider latency. The reviewed 28-question set measures retrieval relevance only; the available answer scenarios are marked draft and need a second review. There is no reviewed answer-level dataset for claim support, citation accuracy/completeness, abstention quality, or representative legal, benefit, waiting-period, age, limit, and exception questions, so those metrics are not reported.
 
 ## Remaining limits
 

@@ -64,6 +64,12 @@ def extract_html(source_id: str, relative_path: str, metadata: dict[str, object]
     soup = BeautifulSoup(path.read_text(encoding="utf-8", errors="replace"), "html.parser")
     for element in soup(["script", "style", "noscript", "svg", "nav", "footer"]):
         element.decompose()
+    for row in soup.find_all("tr"):
+        cells = row.find_all(["th", "td"])
+        values = [" ".join(cell.get_text(" ", strip=True).split()) for cell in cells]
+        if values:
+            row.clear()
+            row.append(" | ".join(values))
     text = "\n".join(
         line.strip()
         for line in soup.get_text(separator="\n").splitlines()

@@ -1,0 +1,172 @@
+{
+  "built_at": "2026-12-10T11:47:37.758112+00:00",
+  "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08",
+  "tokenizer": {
+    "model": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+  },
+  "chunking": {
+    "chunk_size_tokens": 400,
+    "overlap_tokens": 50,
+    "embedding_input_limit": 512
+  },
+  "before": {
+    "total_chunks": 606,
+    "chunks_per_source_type": {
+      "faq": 66,
+      "law": 94,
+      "philhealth_benefit": 342,
+      "philhealth_case_rate": 5,
+      "product_primer": 99
+    },
+    "average_token_count": 536.65,
+    "maximum_token_count": 1501,
+    "chunks_at_or_over_limit": 307,
+    "flagged_chunks": 2,
+    "excluded_content_count": 0,
+    "sources_at_or_over_limit": [
+      {
+        "source_id": "abundance_primer",
+        "chunks_at_or_over_limit": 4,
+        "maximum_token_count": 689
+      },
+      {
+        "source_id": "global_care_primer",
+        "chunks_at_or_over_limit": 16,
+        "maximum_token_count": 701
+      },
+      {
+        "source_id": "iprotect_primer",
+        "chunks_at_or_over_limit": 3,
+        "maximum_token_count": 569
+      },
+      {
+        "source_id": "philhealth_benefits_page",
+        "chunks_at_or_over_limit": 20,
+        "maximum_token_count": 699
+      },
+      {
+        "source_id": "philhealth_circular_2026_0013",
+        "chunks_at_or_over_limit": 15,
+        "maximum_token_count": 600
+      },
+      {
+        "source_id": "philhealth_circular_2026_0014",
+        "chunks_at_or_over_limit": 21,
+        "maximum_token_count": 1288
+      },
+      {
+        "source_id": "philhealth_circular_2026_0015",
+        "chunks_at_or_over_limit": 5,
+        "maximum_token_count": 822
+      },
+      {
+        "source_id": "philhealth_circular_2026_0016",
+        "chunks_at_or_over_limit": 4,
+        "maximum_token_count": 553
+      },
+      {
+        "source_id": "philhealth_circular_2026_0017",
+        "chunks_at_or_over_limit": 9,
+        "maximum_token_count": 647
+      },
+      {
+        "source_id": "philhealth_circular_2026_0018",
+        "chunks_at_or_over_limit": 17,
+        "maximum_token_count": 992
+      },
+      {
+        "source_id": "philhealth_circular_2026_0019",
+        "chunks_at_or_over_limit": 25,
+        "maximum_token_count": 1441
+      },
+      {
+        "source_id": "philhealth_circular_2026_0020",
+        "chunks_at_or_over_limit": 25,
+        "maximum_token_count": 741
+      },
+      {
+        "source_id": "philhealth_circular_2026_0022",
+        "chunks_at_or_over_limit": 44,
+        "maximum_token_count": 962
+      },
+      {
+        "source_id": "ra_10607",
+        "chunks_at_or_over_limit": 71,
+        "maximum_token_count": 1501
+      },
+      {
+        "source_id": "ra_11223_text_copy",
+        "chunks_at_or_over_limit": 14,
+        "maximum_token_count": 1104
+      },
+      {
+        "source_id": "ra_11765",
+        "chunks_at_or_over_limit": 6,
+        "maximum_token_count": 1205
+      },
+      {
+        "source_id": "wealth_assure_plus_primer",
+        "chunks_at_or_over_limit": 8,
+        "maximum_token_count": 680
+      }
+    ]
+  },
+  "after": {
+    "total_chunks": 1176,
+    "chunks_per_source_type": {
+      "faq": 66,
+      "law": 315,
+      "philhealth_benefit": 633,
+      "philhealth_case_rate": 5,
+      "product_primer": 157
+    },
+    "average_token_count": 299.77,
+    "maximum_token_count": 400,
+    "chunks_at_or_over_limit": 0,
+    "flagged_chunks": 0,
+    "excluded_content_count": 3,
+    "sources_at_or_over_limit": []
+  },
+  "excluded_content": [
+    {
+      "source_id": "abundance_primer",
+      "source_file": "products/abundance_product_primer.pdf",
+      "location": {
+        "page_start": 4,
+        "page_end": 4
+      },
+      "status": "excluded",
+      "reason": "page text is clipped in the source extraction"
+    },
+    {
+      "source_id": "abundance_primer",
+      "source_file": "products/abundance_product_primer.pdf",
+      "location": {
+        "page_start": 12,
+        "page_end": 12
+      },
+      "status": "excluded",
+      "reason": "page text is garbled in the source extraction"
+    },
+    {
+      "source_id": "abundance_primer",
+      "source_file": "products/abundance_product_primer.pdf",
+      "location": {
+        "page_start": 15,
+        "page_end": 15
+      },
+      "status": "excluded",
+      "reason": "page has no extracted text"
+    }
+  ],
+  "excluded_page_count": 3,
+  "chunker_version": "token-aware-v1",
+  "extraction_provenance": {
+    "extracted_at": "2026-11-28T21:42:17.573415+00:00",
+    "parsers": {
+      "pdf": "PyMuPDF 1.28.2",
+      "html": "BeautifulSoup html.parser"
+    }
+  }
+}

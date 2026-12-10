@@ -147,6 +147,26 @@ def test_lineage_page_mapping_and_span_overlap(tmp_path):
     assert _record_keys_for_test(selected_chunks[0]) & prepared[0]["relevant_keys"]
 
 
+def test_same_freeze_chunking_change_maps_legacy_ids_by_source_page(tmp_path):
+    questions = tmp_path / "questions.json"
+    questions.write_text(json.dumps({
+        "corpus_freeze_id": "same-freeze",
+        "questions": [{"id": "q", "question": "query", "answerability": "answerable",
+                       "supporting_chunk_ids": ["old-p003-c002"]}],
+    }), encoding="utf-8")
+    location_map = tmp_path / "locations.json"
+    location_map.write_text(json.dumps({"chunk_locations": {
+        "old-p003-c002": {"source_id": "old", "location": {"page_start": 3, "page_end": 3}}
+    }}), encoding="utf-8")
+    selected = [{"chunk_id": "new-p003-c000", "source_id": "old", "location": {"page_start": 3, "page_end": 3}}]
+    _, prepared, method = load_and_map_questions(
+        questions, {"freeze_id": "same-freeze"}, selected,
+        tmp_path / "unused.jsonl", tmp_path / "unused-freeze.json", location_map,
+    )
+    assert prepared[0]["relevant_keys"] == {("page", "old", 3)}
+    assert "legacy chunk IDs" in method
+
+
 def _record_keys_for_test(item):
     from compare_retrieval import _record_keys
     return _record_keys(item)
@@ -286,3 +306,17 @@ def test_insufficient_diagnostic_uses_only_explicit_review_roles():
     assert diagnostic["questions"][0]["sufficient_answer_retrieved"] is None
     assert diagnostic["questions"][1]["has_explicit_insufficient_labels"] is False
     assert diagnostic["questions"][1]["methods"]["bm25"]["contains_labeled_insufficient"] is None
+
+
+def test_insufficient_legacy_labels_map_to_retrieved_source_page():
+    questions = [{"id": "u", "answerability": "unanswerable", "relevant_keys": set()}]
+    review = {"entries": [{"question_id": "u", "source_passages_inspected": [
+        {"chunk_id": "old-p003-c002", "role": "related_but_insufficient"}
+    ]}]}
+    retrieved = record("new-p003-c000", source_id="old", start=3)
+    report = {"retrieved_ids": [retrieved["chunk_id"]], "ranked": [retrieved]}
+    location_map = {"chunk_locations": {"old-p003-c002": {
+        "source_id": "old", "location": {"page_start": 3, "page_end": 3}
+    }}}
+    diagnostic = insufficient_passage_diagnostic(review, questions, {"bm25": [report]}, location_map)
+    assert diagnostic["questions"][0]["methods"]["bm25"]["retrieved_labeled_insufficient_ids"] == ["old-p003-c002"]

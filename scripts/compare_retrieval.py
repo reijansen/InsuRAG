@@ -31,6 +31,7 @@ from retrieval_eval_utils import binary_ndcg, metric_summary, review_provenance
 
 DEFAULT_QUESTIONS_PATH = ROOT / "data" / "annotations" / "eval_set.json"
 DEFAULT_REVIEW_RECORD_PATH = ROOT / "data" / "annotations" / "eval_set_review_record.json"
+DEFAULT_LEGACY_LOCATION_MAP_PATH = ROOT / "data" / "processed" / "chunks" / "legacy_chunk_locations.json"
 SCORED_LABELS = {"answerable", "ambiguous"}
 ALL_LABELS = SCORED_LABELS | {"unanswerable"}
 PREVIEW_CHARS = 240
@@ -75,6 +76,7 @@ def load_and_map_questions(
     chunks: list[dict[str, Any]],
     annotation_corpus_path: Path,
     annotation_freeze_path: Path,
+    legacy_location_map_path: Path = DEFAULT_LEGACY_LOCATION_MAP_PATH,
 ) -> tuple[dict[str, Any], list[dict[str, Any]], str]:
     dataset = read_json_object(path, "Evaluation question set")
     selected_freeze_id = freeze.get("freeze_id")
@@ -101,6 +103,8 @@ def load_and_map_questions(
             )
         annotation_chunks = load_chunks(annotation_corpus_path, annotation_freeze_path)
         annotation_chunks_by_id = {chunk["chunk_id"]: chunk for chunk in annotation_chunks}
+    legacy_location_map = read_json_object(legacy_location_map_path, "Legacy chunk-location map")
+    legacy_locations = legacy_location_map.get("chunk_locations", {})
 
     questions = dataset.get("questions")
     if not isinstance(questions, list):
@@ -112,6 +116,7 @@ def load_and_map_questions(
     }
     seen_ids: set[str] = set()
     prepared: list[dict[str, Any]] = []
+    used_chunking_map = False
     for index, question in enumerate(questions):
         where = f"{path}: questions[{index}]"
         if not isinstance(question, dict):
@@ -135,12 +140,25 @@ def load_and_map_questions(
         relevant_keys: set[tuple[Any, ...]] = set()
         for chunk_id in support_ids:
             if not page_mapping:
-                if chunk_id not in chunks_by_id:
+                if chunk_id in chunks_by_id:
+                    relevant_keys.add(_chunk_key(chunk_id))
+                    continue
+                legacy = legacy_locations.get(chunk_id)
+                locator = legacy.get("location", {}) if isinstance(legacy, dict) else {}
+                source_id = legacy.get("source_id") if isinstance(legacy, dict) else None
+                start = locator.get("page_start")
+                end = locator.get("page_end", start)
+                legacy_pages = {_page_key(source_id, page) for page in range(start, end + 1)} if (
+                    isinstance(source_id, str) and isinstance(start, int) and not isinstance(start, bool)
+                    and isinstance(end, int) and not isinstance(end, bool) and end >= start
+                ) else set()
+                if not legacy_pages or not legacy_pages.issubset(pages):
                     raise ValueError(
                         f"{where} ({question_id}) references missing chunk ID {chunk_id!r}; "
-                        "check that the selected corpus matches the question set."
+                        "no validated source-page mapping exists in the selected corpus."
                     )
-                relevant_keys.add(_chunk_key(chunk_id))
+                relevant_keys.update(legacy_pages)
+                used_chunking_map = True
                 continue
 
             original = annotation_chunks_by_id.get(chunk_id)
@@ -173,7 +191,9 @@ def load_and_map_questions(
             "relevant_keys": relevant_keys,
         })
 
-    method = "source-page span overlap (explicit lineage only)" if page_mapping else "exact chunk-ID relevance"
+    method = ("source-page span overlap (explicit lineage only)" if page_mapping else
+              "source-page mapping for legacy chunk IDs; exact IDs otherwise" if used_chunking_map else
+              "exact chunk-ID relevance")
     return dataset, prepared, method
 
 
@@ -231,10 +251,12 @@ def insufficient_passage_diagnostic(
     review_record: dict[str, Any],
     questions: list[dict[str, Any]],
     reports_by_method: dict[str, list[dict[str, Any]]],
+    legacy_location_map: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Measure only explicitly labeled insufficient passages; sufficiency stays manual-only."""
     entries = {entry["question_id"]: entry for entry in review_record.get("entries", [])
                if isinstance(entry, dict) and isinstance(entry.get("question_id"), str)}
+    legacy_locations = (legacy_location_map or {}).get("chunk_locations", {})
     rows = []
     for index, question in enumerate(questions):
         insufficient_ids = sorted({
@@ -248,7 +270,27 @@ def insufficient_passage_diagnostic(
         method_results = {}
         for method, reports in reports_by_method.items():
             retrieved = set(reports[index]["retrieved_ids"])
-            found = sorted(retrieved & set(insufficient_ids))
+            retrieved_pages = {
+                key for item in reports[index].get("ranked", [])
+                for key in _record_keys(item) if key[0] == "page"
+            }
+            found = []
+            for chunk_id in insufficient_ids:
+                if chunk_id in retrieved:
+                    found.append(chunk_id)
+                    continue
+                legacy = legacy_locations.get(chunk_id)
+                locator = legacy.get("location", {}) if isinstance(legacy, dict) else {}
+                source_id = legacy.get("source_id") if isinstance(legacy, dict) else None
+                start = locator.get("page_start")
+                end = locator.get("page_end", start)
+                pages = {_page_key(source_id, page) for page in range(start, end + 1)} if (
+                    isinstance(source_id, str) and isinstance(start, int) and not isinstance(start, bool)
+                    and isinstance(end, int) and not isinstance(end, bool) and end >= start
+                ) else set()
+                if pages & retrieved_pages:
+                    found.append(chunk_id)
+            found.sort()
             method_results[method] = {
                 "retrieved_labeled_insufficient_ids": found,
                 "contains_labeled_insufficient": bool(found) if insufficient_ids else None,
@@ -286,6 +328,7 @@ def print_report(
     relevance_method: str,
     top_k: int,
     review_record: dict[str, Any] | None = None,
+    legacy_location_map: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     bm25_metrics = summarize(bm25_reports, top_k)
     dense_metrics = summarize(dense_reports, top_k)
@@ -346,6 +389,7 @@ def print_report(
         "insufficient_evidence_diagnostic": insufficient_passage_diagnostic(
             review_record or {}, questions,
             {"bm25": bm25_reports, "dense": dense_reports, "hybrid": hybrid_reports},
+            legacy_location_map,
         ),
         "score_scale_note": "BM25, dense similarity, and RRF fused scores are not directly comparable.",
         "metrics": {"bm25": bm25_metrics, "dense": dense_metrics, "hybrid": hybrid_metrics},
@@ -462,6 +506,7 @@ def main(argv: list[str] | None = None) -> int:
             args.annotation_corpus,
             args.annotation_freeze,
         )
+        legacy_location_map = read_json_object(DEFAULT_LEGACY_LOCATION_MAP_PATH, "Legacy chunk-location map")
         review_record = read_json_object(args.review_record, "Review record")
         provenance = review_provenance(dataset, review_record)
         bm25, dense, hybrid = build_retrievers(
@@ -531,6 +576,7 @@ def main(argv: list[str] | None = None) -> int:
         relevance_method,
         args.top_k,
         review_record,
+        legacy_location_map,
     )
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

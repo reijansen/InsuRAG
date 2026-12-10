@@ -64,14 +64,15 @@ For FAQs, identify the category and stable FAQ entry ID:
 
 For web pages or records without page numbers, use the most stable available locator, such as `section`, `record_id`, or `url_fragment`. Do not invent page numbers. If a chunk spans pages, set both `page_start` and `page_end`.
 
-## Initial chunking settings
+## Chunking settings and build provenance
 
-- Start at approximately **350 tokens per chunk**, with **50 tokens of overlap**. Treat these as baseline settings to evaluate, not permanent values.
-- Split on headings, FAQ boundaries, and table boundaries when possible. Keep a rule with its conditions, exceptions, and nearby context.
+- The default target is **400 tokens** with **50 tokens of overlap**, measured with the tokenizer pinned to `intfloat/multilingual-e5-small` used by dense retrieval. The builder reserves space for the `passage:` prefix and tokenizer special tokens so input stays below 512 tokens. Override with `--chunk-size` and `--overlap`.
+- PDF chunks stay within one source page. Text is split at sentence and line boundaries where possible; legal section labels and table rows are retained. FAQ question-answer pairs remain atomic and are rejected if one exceeds the configured bound.
+- Preserve headings in `location.section` when detected, and retain `document_type`, `parent_id`, source file, source title, version and freeze metadata.
 - Never combine different sources in one chunk.
 - Preserve table headings and labels with their values so retrieved rows remain understandable.
-- Exclude unreliable extracted passages from the index until reviewed. Keep the issue in extraction notes or the build manifest.
-- Record tokenizer/model, target chunk size, overlap, parser versions, source freeze ID, and build timestamp in the chunk/index manifest.
+- Exclude unreliable extracted passages from the index until reviewed. Every excluded page is recorded with its source, location, status and reason in `chunking_manifest.json`; blank extracted pages are recorded too.
+- The manifest records tokenizer/model, target chunk size, overlap, source freeze ID, build time, before/after counts, token statistics and exclusions. Chunk boundaries changing does not change the source freeze ID; it does change chunk IDs within an affected source and requires rebuilding downstream indexes.
 
 ## Citation contract
 

@@ -82,7 +82,7 @@ def provider_env(monkeypatch, tmp_path):
 def test_primary_success_uses_one_provider_for_generation_and_check():
     openai = FakeAdapter(
         response_for("Death benefit is 200% of the sum insured.", "S1"),
-        '{"supported": [true]}',
+        '{"results": [{"claim_id":"claim_001","support_status":"supported","evidence_classification":"direct_support"}]}',
         provider="openai",
     )
     gemini = FakeAdapter(provider="gemini")
@@ -104,7 +104,7 @@ def test_transient_primary_failure_retries_then_succeeds(monkeypatch):
     openai = FakeAdapter(
         transient(),
         response_for("Death benefit is 200%.", "S1"),
-        '{"supported": [true]}',
+        '{"results": [{"claim_id":"claim_001","support_status":"supported","evidence_classification":"direct_support"}]}',
         provider="openai",
     )
     answer = generate_answer(
@@ -125,7 +125,7 @@ def test_retry_after_is_honored_within_a_bounded_delay(monkeypatch):
     openai = FakeAdapter(
         transient("rate_limit", retry_after=3.25),
         response_for("Death benefit is 200%.", "S1"),
-        '{"supported": [true]}',
+        '{"results": [{"claim_id":"claim_001","support_status":"supported","evidence_classification":"direct_support"}]}',
         provider="openai",
     )
     answer = generate_answer(
@@ -146,7 +146,7 @@ def test_exponential_retry_delay_is_bounded_and_deterministic(monkeypatch):
         transient("timeout"),
         transient("timeout"),
         response_for("Death benefit is 200%.", "S1"),
-        '{"supported": [true]}',
+        '{"results": [{"claim_id":"claim_001","support_status":"supported","evidence_classification":"direct_support"}]}',
         provider="openai",
     )
     answer = generate_answer(
@@ -166,7 +166,7 @@ def test_retry_delay_is_capped(monkeypatch):
     openai = FakeAdapter(
         transient("rate_limit", retry_after=999),
         response_for("Death benefit is 200%.", "S1"),
-        '{"supported": [true]}',
+        '{"results": [{"claim_id":"claim_001","support_status":"supported","evidence_classification":"direct_support"}]}',
         provider="openai",
     )
     answer = generate_answer(
@@ -185,7 +185,7 @@ def test_retry_exhaustion_fails_over_and_records_attribution():
     )
     gemini = FakeAdapter(
         response_for("Death benefit is 200%.", "S1"),
-        '{"supported": [true]}',
+        '{"results": [{"claim_id":"claim_001","support_status":"supported","evidence_classification":"direct_support"}]}',
         provider="gemini",
     )
     answer = generate_answer(
@@ -211,7 +211,7 @@ def test_verification_exhaustion_discards_primary_answer_and_restarts_on_fallbac
     )
     gemini = FakeAdapter(
         response_for("Death benefit is 200%.", "S1"),
-        '{"supported": [true]}',
+        '{"results": [{"claim_id":"claim_001","support_status":"supported","evidence_classification":"direct_support"}]}',
         provider="gemini",
     )
     answer = generate_answer(
@@ -319,7 +319,7 @@ def test_invalid_primary_output_is_not_retried_or_failed_over():
 def test_unsupported_primary_claim_does_not_trigger_fallback():
     openai = FakeAdapter(
         response_for("The policy guarantees a 500 peso refund.", "S1"),
-        '{"supported": [false]}',
+        '{"results": [{"claim_id":"claim_001","support_status":"unsupported","evidence_classification":"direct_support"}]}',
         provider="openai",
     )
     gemini = FakeAdapter(provider="gemini")
@@ -335,7 +335,7 @@ def test_fallback_output_still_uses_claim_and_evidence_validation():
     openai = FakeAdapter(transient(), transient(), provider="openai")
     gemini = FakeAdapter(
         response_for("The policy guarantees a 500 peso refund.", "S1"),
-        '{"supported": [false]}',
+        '{"results": [{"claim_id":"claim_001","support_status":"unsupported","evidence_classification":"direct_support"}]}',
         provider="gemini",
     )
     answer = generate_answer(
@@ -458,7 +458,7 @@ def test_gemini_adapter_normalizes_request_and_response(monkeypatch):
         def generate_content(**kwargs):
             calls.append(kwargs)
             return SimpleNamespace(
-                text='{"supported": [true]}',
+                text='{"results": [{"claim_id":"claim_001","support_status":"supported","evidence_classification":"direct_support"}]}',
                 model_version="gemini-real",
                 candidates=[],
                 usage_metadata=SimpleNamespace(

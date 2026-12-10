@@ -17,6 +17,8 @@ import unicodedata
 from pathlib import Path
 from typing import Optional
 
+from .chunking import DEFAULT_CHUNK_SIZE, load_tokenizer, max_safe_chunk_size, token_count
+
 CATEGORY_SLUGS = {
     "General": "GENERAL",
     "Insurance Terminologies": "TERMS",
@@ -52,8 +54,12 @@ def load_freeze_id(path) -> str:
     raise KeyError(f"no freeze ID found in {path}; looked for {FREEZE_KEYS}; top-level keys: {keys}")
 
 
-def build_faq_chunks(faq_path, freeze_id: str, source_title: str = "Insurer FAQ (provided page)") -> list[dict]:
+def build_faq_chunks(faq_path, freeze_id: str, source_title: str = "Insurer FAQ (provided page)", *,
+                     tokenizer=None, chunk_size: int = DEFAULT_CHUNK_SIZE) -> list[dict]:
     data = json.loads(Path(faq_path).read_text(encoding="utf-8"))
+    tokenizer = tokenizer or load_tokenizer()
+    if not 1 <= chunk_size <= max_safe_chunk_size(tokenizer):
+        raise ValueError("chunk_size must leave room for the embedding prefix and special tokens below 512 tokens.")
     source_id = data["source_id"]
     retrieved_at = data.get("retrieved_at")
     chunks: list[dict] = []
@@ -63,6 +69,9 @@ def build_faq_chunks(faq_path, freeze_id: str, source_title: str = "Insurer FAQ 
             q, a = clean(item["question"]), clean(item["answer"])
             if not q or not a:
                 raise ValueError(f"empty question or answer in {cat['category']!r} entry {pos}")
+            text = f"Q: {q}\nA: {a}"
+            if token_count(text, tokenizer) > chunk_size:
+                raise ValueError(f"FAQ {cat['category']!r} entry {pos} exceeds the configured chunk size; question-answer pairs are kept intact.")
             qid = f"FAQ-{slug}-{pos:03d}"
             idx = len(chunks)
             chunks.append({
@@ -74,9 +83,10 @@ def build_faq_chunks(faq_path, freeze_id: str, source_title: str = "Insurer FAQ 
                 "corpus_freeze_id": freeze_id,
                 "location": {"category": cat["category"], "question_id": qid},
                 "chunk_index": idx,
-                "text": f"Q: {q}\nA: {a}",
+                "text": text,
                 "metadata": {"product_name": None, "language": "en",
-                             "extraction_status": "structured_json", "retrieved_at": retrieved_at},
+                             "extraction_status": "structured_json", "retrieved_at": retrieved_at,
+                             "document_type": "faq", "parent_id": source_id},
             })
     return chunks
 

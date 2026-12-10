@@ -27,7 +27,7 @@ from .providers.router import (
     retry_policy_from_env,
 )
 
-PROMPT_VERSION = "v3"
+PROMPT_VERSION = "v4"
 ABSTAIN_TEXT = (
     "I can't answer this from the documents I have. "
     "Please check with the insurer or a licensed professional."
@@ -68,7 +68,12 @@ omitted from its citations, mark the claim unsupported. A claim may pass when it
 describes the conflict and cites every passage establishing both sides. Do not resolve conflicts
 by source date, title, or presumed authority unless the supplied evidence itself supports that
 resolution. Do not use outside knowledge. Return only JSON:
-{"supported": [true, false, ...]} in the same order as the claims.
+{"results": [{"claim_id": "claim_001", "support_status": "supported",
+              "evidence_classification": "direct_support"}]}
+Use one result for every input claim, in the same order. Set support_status to "unsupported"
+when any part of a claim is not supported. evidence_classification must be "direct_support" or
+"conflict_described". Use conflict_described only when the claim accurately reports the material
+conflict and cites passages establishing every side.
 """
 
 
@@ -91,13 +96,17 @@ class Citation(BaseModel):
 
 
 class Claim(BaseModel):
+    claim_id: str
     text: str
     citations: list[Citation]
+    evidence_classification: Literal["direct_support", "conflict_described"]
+    verification_status: Literal["pending", "supported"]
 
 
 class Answer(BaseModel):
     text: str
     claims: list[Claim] = Field(default_factory=list)
+    limitation_claims: list[Claim] = Field(default_factory=list)
     citations: list[Citation] = Field(default_factory=list)
     cited_tags: list[str] = Field(default_factory=list)
     invalid_tags: list[str] = Field(default_factory=list)
@@ -389,7 +398,16 @@ def _attempt_answer(
                         )
                     )
                     all_tags.add(tag)
-            target.append(Claim(text=item["text"].strip(), citations=citations))
+            claim_id = f"claim_{len(validated_claims) + len(validated_limitations) + 1:03d}"
+            target.append(
+                Claim(
+                    claim_id=claim_id,
+                    text=item["text"].strip(),
+                    citations=citations,
+                    evidence_classification="direct_support",
+                    verification_status="pending",
+                )
+            )
 
     try:
         validate_items(claims_data, validated_claims)
@@ -432,6 +450,7 @@ def _attempt_answer(
     support_payload = {
         "claims": [
             {
+                "claim_id": f"claim_{index:03d}",
                 "text": claim.text,
                 "citation_tags": [citation.tag for citation in claim.citations],
                 "cited_passages": [
@@ -439,7 +458,7 @@ def _attempt_answer(
                     for citation in claim.citations
                 ],
             }
-            for claim in all_output_claims
+            for index, claim in enumerate(all_output_claims, start=1)
         ],
         "all_supplied_passages": evidence_records,
     }
@@ -479,13 +498,22 @@ def _attempt_answer(
         error_category=prior_error_category,
     )
     try:
-        support = _json_object(checked.content).get("supported")
+        results = _json_object(checked.content).get("results")
     except (ValueError, TypeError):
-        support = None
+        results = None
     if (
-        not isinstance(support, list)
-        or len(support) != len(all_output_claims)
-        or not all(isinstance(value, bool) for value in support)
+        not isinstance(results, list)
+        or len(results) != len(all_output_claims)
+        or not all(isinstance(value, dict) for value in results)
+        or any(
+            result.get("claim_id") != f"claim_{index:03d}"
+            or not isinstance(result.get("support_status"), str)
+            or result["support_status"] not in {"supported", "unsupported"}
+            or not isinstance(result.get("evidence_classification"), str)
+            or result["evidence_classification"]
+            not in {"direct_support", "conflict_described"}
+            for index, result in enumerate(results, start=1)
+        )
     ):
         return _base_answer(
             ABSTAIN_TEXT,
@@ -495,7 +523,7 @@ def _attempt_answer(
             limitations=["The evidence support check returned malformed output."],
             metadata=metrics,
         )
-    if not all(support):
+    if any(result["support_status"] != "supported" for result in results):
         return _base_answer(
             ABSTAIN_TEXT,
             model_name,
@@ -506,6 +534,21 @@ def _attempt_answer(
             ],
             metadata=metrics,
         )
+
+    for claim, result in zip(all_output_claims, results):
+        if result["evidence_classification"] == "conflict_described" and len(
+            {citation.tag for citation in claim.citations}
+        ) < 2:
+            return _base_answer(
+                ABSTAIN_TEXT,
+                model_name,
+                status="validation_error",
+                error_code="unsupported_claim",
+                limitations=["A conflicting claim did not cite both sides of the evidence."],
+                metadata=metrics,
+            )
+        claim.evidence_classification = result["evidence_classification"]
+        claim.verification_status = "supported"
 
     citations = [
         citation for claim in all_output_claims for citation in claim.citations
@@ -523,6 +566,7 @@ def _attempt_answer(
     return Answer(
         text=f"{answer_text}\n\n{DISCLAIMER}",
         claims=validated_claims,
+        limitation_claims=validated_limitations,
         citations=citations,
         cited_tags=sorted(all_tags),
         invalid_tags=[],

@@ -58,16 +58,67 @@ def test_supported_claim_returns_resolved_citation(tmp_path, monkeypatch):
         P,
         client=fake_client(
             generated(claim("The death benefit is 200% of the sum insured.", "S1")),
-            '{"supported": [true]}',
+            '{"results": [{"claim_id":"claim_001","support_status":"supported","evidence_classification":"direct_support"}]}',
         ),
     )
     assert not answer.abstained
     assert answer.status == "answered"
     assert answer.cited_tags == ["S1"]
+    assert answer.claims[0].claim_id == "claim_001"
+    assert answer.claims[0].evidence_classification == "direct_support"
+    assert answer.claims[0].verification_status == "supported"
     assert answer.citations[0].passage_id == "iprotect-p2-c1"
     assert answer.citations[0].source_id == "iprotect_primer"
     assert answer.citations[0].source_title == "iProtect Primer"
     assert answer.citations[0].location == {"page_start": 2, "page_end": 2}
+
+
+def test_claim_and_factual_limitation_receive_ordered_ids(tmp_path, monkeypatch):
+    monkeypatch.setenv("INSURAG_GENERATION_LOG_PATH", str(tmp_path / "log.jsonl"))
+    answer = generate_answer(
+        "What is the death benefit and is a refund stated?",
+        P,
+        client=fake_client(
+            generated(
+                claim("Death benefit is 200%.", "S1"),
+                limitations=[claim("A premium refund is not stated.", "S1")],
+            ),
+            '{"results": [{"claim_id":"claim_001","support_status":"supported",'
+            '"evidence_classification":"direct_support"}, '
+            '{"claim_id":"claim_002","support_status":"supported",'
+            '"evidence_classification":"direct_support"}]}',
+        ),
+    )
+    assert answer.status == "answered"
+    assert answer.claims[0].claim_id == "claim_001"
+    assert answer.limitation_claims[0].claim_id == "claim_002"
+    assert answer.limitation_claims[0].verification_status == "supported"
+    assert answer.limitation_claims[0].citations[0].passage_id == "iprotect-p2-c1"
+
+
+@pytest.mark.parametrize(
+    "response",
+    [
+        '{"results": [{"claim_id":"wrong","support_status":"supported",'
+        '"evidence_classification":"direct_support"}]}',
+        '{"results": [{"claim_id":"claim_001","support_status":[], '
+        '"evidence_classification":"direct_support"}]}',
+        '{"results": [{"claim_id":"claim_001","support_status":"supported",'
+        '"evidence_classification":"unknown"}]}',
+    ],
+)
+def test_evidence_check_requires_valid_claim_identity_and_classification(
+    response, tmp_path, monkeypatch
+):
+    monkeypatch.setenv("INSURAG_GENERATION_LOG_PATH", str(tmp_path / "log.jsonl"))
+    answer = generate_answer(
+        "What is the death benefit?",
+        P,
+        client=fake_client(generated(claim("Death benefit is 200%.", "S1")), response),
+    )
+    assert answer.status == "validation_error"
+    assert answer.error_code == "invalid_evidence_check"
+    assert answer.abstained and not answer.claims and not answer.citations
 
 
 def test_valid_tag_with_unsupported_claim_is_rejected(tmp_path, monkeypatch):
@@ -79,7 +130,7 @@ def test_valid_tag_with_unsupported_claim_is_rejected(tmp_path, monkeypatch):
             generated(
                 claim("The policy has a guaranteed cash value of 500 pesos.", "S1")
             ),
-            '{"supported": [false]}',
+            '{"results": [{"claim_id":"claim_001","support_status":"unsupported","evidence_classification":"direct_support"}]}',
         ),
     )
     assert answer.abstained and answer.status == "validation_error"
@@ -156,7 +207,7 @@ def test_partial_support_rejects_entire_response(tmp_path, monkeypatch):
                 claim("Death benefit is 200%.", "S1"),
                 claim("It also refunds all premiums.", "S1"),
             ),
-            '{"supported": [true, false]}',
+            '{"results": [{"claim_id":"claim_001","support_status":"supported","evidence_classification":"direct_support"}, {"claim_id":"claim_002","support_status":"unsupported","evidence_classification":"direct_support"}]}',
         ),
     )
     assert answer.abstained
@@ -175,7 +226,7 @@ def test_factual_limitation_also_requires_support(tmp_path, monkeypatch):
                     claim("The passage does not specify a premium refund.", "S1")
                 ],
             ),
-            '{"supported": [true, false]}',
+            '{"results": [{"claim_id":"claim_001","support_status":"supported","evidence_classification":"direct_support"}, {"claim_id":"claim_002","support_status":"unsupported","evidence_classification":"direct_support"}]}',
         ),
     )
     assert answer.abstained and answer.status == "validation_error"
@@ -202,16 +253,37 @@ def test_conflicting_evidence_is_reported_with_both_citations(tmp_path, monkeypa
                     "S2",
                 )
             ),
-            '{"supported": [true]}',
+            '{"results": [{"claim_id":"claim_001","support_status":"supported","evidence_classification":"conflict_described"}]}',
         ),
     )
     assert not answer.abstained
     assert answer.cited_tags == ["S1", "S2"]
+    assert answer.claims[0].evidence_classification == "conflict_described"
     citations_by_tag = {citation.tag: citation for citation in answer.citations}
     assert citations_by_tag["S1"].source_id == "iprotect_primer"
     assert citations_by_tag["S1"].location == {"page_start": 2, "page_end": 2}
     assert citations_by_tag["S2"].source_id == "later_brochure"
     assert citations_by_tag["S2"].location == "p.4"
+
+
+def test_conflict_classification_requires_multiple_citations(tmp_path, monkeypatch):
+    monkeypatch.setenv("INSURAG_GENERATION_LOG_PATH", str(tmp_path / "log.jsonl"))
+    passages = [
+        P[0],
+        Passage(source_id="later_brochure", location="p.4", text="Death Benefit: 150%"),
+    ]
+    answer = generate_answer(
+        "What is the death benefit?",
+        passages,
+        client=fake_client(
+            generated(claim("The passages conflict over the benefit.", "S1")),
+            '{"results": [{"claim_id":"claim_001","support_status":"supported",'
+            '"evidence_classification":"conflict_described"}]}',
+        ),
+    )
+    assert answer.status == "validation_error"
+    assert answer.error_code == "unsupported_claim"
+    assert answer.abstained and not answer.claims and not answer.citations
 
 
 def test_omitted_conflicting_passage_is_included_in_evidence_check_and_rejected(
@@ -228,7 +300,7 @@ def test_omitted_conflicting_passage_is_included_in_evidence_check_and_rejected(
     ]
     client = fake_client(
         generated(claim("The death benefit is 200%.", "S1")),
-        '{"supported": [false]}',
+        '{"results": [{"claim_id":"claim_001","support_status":"unsupported","evidence_classification":"direct_support"}]}',
     )
     answer = generate_answer("What is the death benefit?", passages, client=client)
     checker_input = json.loads(client.calls[1]["messages"][1]["content"])
@@ -253,7 +325,7 @@ def test_screening_claim_is_only_accepted_when_evidence_supports_it(
         screening_notes="Age is consistent with stated rules.",
         client=fake_client(
             generated(claim("You are approved and covered.", "S1")),
-            '{"supported": [false]}',
+            '{"results": [{"claim_id":"claim_001","support_status":"unsupported","evidence_classification":"direct_support"}]}',
         ),
     )
     assert answer.abstained
@@ -277,7 +349,7 @@ def test_screening_notes_cannot_prove_approval_coverage_suitability_or_eligibili
         P,
         screening_notes="All profile checks passed.",
         client=fake_client(
-            generated(claim(claim_text, "S1")), '{"supported": [false]}'
+            generated(claim(claim_text, "S1")), '{"results": [{"claim_id":"claim_001","support_status":"unsupported","evidence_classification":"direct_support"}]}'
         ),
     )
     assert answer.abstained and answer.status == "validation_error"
@@ -329,7 +401,7 @@ def test_logs_contain_no_question_notes_or_passage_text(tmp_path, monkeypatch):
         P,
         screening_notes="private profile note",
         client=fake_client(
-            generated(claim("Death benefit is 200%.", "S1")), '{"supported": [true]}'
+            generated(claim("Death benefit is 200%.", "S1")), '{"results": [{"claim_id":"claim_001","support_status":"supported","evidence_classification":"direct_support"}]}'
         ),
     )
     log_text = log_path.read_text(encoding="utf-8")
@@ -347,7 +419,7 @@ def test_logs_exclude_prompts_provider_responses_and_secrets(tmp_path, monkeypat
         "private prompt question",
         P,
         screening_notes="private screening notes",
-        client=fake_client(provider_output, '{"supported": [true]}'),
+        client=fake_client(provider_output, '{"results": [{"claim_id":"claim_001","support_status":"supported","evidence_classification":"direct_support"}]}'),
     )
     log_text = log_path.read_text(encoding="utf-8")
     for sensitive_value in (
@@ -395,7 +467,7 @@ def test_log_directory_creation_failure_does_not_change_successful_answer(
         P,
         client=fake_client(
             generated(claim("Death benefit is 200%.", "S1")),
-            '{"supported": [true]}',
+            '{"results": [{"claim_id":"claim_001","support_status":"supported","evidence_classification":"direct_support"}]}',
         ),
     )
     assert answer.status == "answered" and not answer.abstained
@@ -420,7 +492,7 @@ def test_log_append_failure_does_not_change_typed_abstention(tmp_path, monkeypat
         P,
         client=fake_client(
             generated(claim("A guaranteed cash refund is available.", "S1")),
-            '{"supported": [false]}',
+            '{"results": [{"claim_id":"claim_001","support_status":"unsupported","evidence_classification":"direct_support"}]}',
         ),
     )
     assert answer.status == "validation_error" and answer.abstained

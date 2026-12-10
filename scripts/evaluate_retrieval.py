@@ -17,6 +17,7 @@ DEFAULT_QUESTIONS = ROOT / "data" / "annotations" / "eval_set.json"
 DEFAULT_CORPUS = ROOT / "data" / "processed" / "chunks" / "corpus_chunks.jsonl"
 DEFAULT_FREEZE = ROOT / "data" / "corpus_freeze.json"
 DEFAULT_REVIEW_RECORD = ROOT / "data" / "annotations" / "eval_set_review_record.json"
+DEFAULT_LEGACY_LOCATION_MAP = ROOT / "data" / "processed" / "chunks" / "legacy_chunk_locations.json"
 SCORED_LABELS = {"answerable", "ambiguous"}
 ALL_LABELS = SCORED_LABELS | {"unanswerable"}
 PREVIEW_CHARS = 240
@@ -36,7 +37,19 @@ def load_json_object(path: Path, description: str) -> dict[str, Any]:
     return value
 
 
-def load_questions(path: Path, expected_freeze_id: str, chunk_ids: set[str]) -> list[dict[str, Any]]:
+def _result_keys(record: dict[str, Any]) -> set[tuple[Any, ...]]:
+    keys = {("chunk", record["chunk_id"])}
+    location = record.get("location", {})
+    start = location.get("page_start")
+    end = location.get("page_end", start)
+    if isinstance(start, int) and not isinstance(start, bool) and isinstance(end, int) and end >= start:
+        keys.update(("page", record["source_id"], page) for page in range(start, end + 1))
+    return keys
+
+
+def load_questions(path: Path, expected_freeze_id: str, chunk_ids: set[str], *,
+                   current_chunks: list[dict[str, Any]] | None = None,
+                   legacy_location_map: dict[str, Any] | None = None) -> list[dict[str, Any]]:
     data = load_json_object(path, "Question set")
     actual_freeze_id = data.get("corpus_freeze_id")
     if actual_freeze_id != expected_freeze_id:
@@ -77,12 +90,31 @@ def load_questions(path: Path, expected_freeze_id: str, chunk_ids: set[str]) -> 
             raise ValueError(f"{prefix} ({question_id}) needs a list of non-empty supporting_chunk_ids.")
         if len(supporting_ids) != len(set(supporting_ids)):
             raise ValueError(f"{prefix} ({question_id}) contains duplicate supporting_chunk_ids.")
+        relevant_keys: set[tuple[Any, ...]] = set()
+        current_pages = {
+            key for chunk in current_chunks or [] for key in _result_keys(chunk) if key[0] == "page"
+        }
+        locations = (legacy_location_map or {}).get("chunk_locations", {})
         for chunk_id in supporting_ids:
             if chunk_id not in chunk_ids:
-                raise ValueError(
-                    f"{prefix} ({question_id}) references missing chunk ID {chunk_id!r}; "
-                    "check that the selected corpus matches the question set."
-                )
+                legacy = locations.get(chunk_id)
+                loc = legacy.get("location", {}) if isinstance(legacy, dict) else {}
+                source_id = legacy.get("source_id") if isinstance(legacy, dict) else None
+                start = loc.get("page_start")
+                end = loc.get("page_end", start)
+                page_keys = {("page", source_id, page) for page in range(start, end + 1)} if (
+                    isinstance(source_id, str) and isinstance(start, int) and not isinstance(start, bool)
+                    and isinstance(end, int) and not isinstance(end, bool) and end >= start
+                ) else set()
+                if not page_keys or not page_keys.issubset(current_pages):
+                    raise ValueError(
+                        f"{prefix} ({question_id}) references missing chunk ID {chunk_id!r}; "
+                        "no validated source-page mapping exists in the selected corpus."
+                    )
+                relevant_keys.update(page_keys)
+            else:
+                relevant_keys.add(("chunk", chunk_id))
+        question["relevant_keys"] = relevant_keys
     return questions
 
 
@@ -106,16 +138,17 @@ def evaluate(questions: list[dict[str, Any]], retriever: BM25Retriever, top_k: i
     for question in questions:
         ranked = retriever.search(question["question"], top_k=top_k)
         retrieved_ids = [record["chunk_id"] for record in ranked]
-        relevant_ids = question["supporting_chunk_ids"]
+        relevant_keys = question.get("relevant_keys") or {("chunk", cid) for cid in question["supporting_chunk_ids"]}
         answerability = question["answerability"]
-        is_scored = answerability in SCORED_LABELS and bool(relevant_ids)
+        is_scored = answerability in SCORED_LABELS and bool(relevant_keys)
 
         if is_scored:
-            retrieved_positions = {chunk_id: rank for rank, chunk_id in enumerate(retrieved_ids, start=1)}
-            found_ranks = [retrieved_positions[chunk_id] for chunk_id in relevant_ids if chunk_id in retrieved_positions]
-            recall = len(set(relevant_ids) & set(retrieved_ids)) / len(relevant_ids)
+            ranked_keys = [_result_keys(record) for record in ranked]
+            found_ranks = [rank for rank, keys in enumerate(ranked_keys, start=1) if keys & relevant_keys]
+            retrieved_keys = set().union(*ranked_keys) if ranked_keys else set()
+            recall = len(retrieved_keys & relevant_keys) / len(relevant_keys)
             reciprocal_rank = 1 / min(found_ranks) if found_ranks else 0.0
-            ndcg = binary_ndcg(set(relevant_ids), [{chunk_id} for chunk_id in retrieved_ids], top_k)
+            ndcg = binary_ndcg(relevant_keys, ranked_keys, top_k)
             hit_status = "HIT" if found_ranks else "MISS"
         else:
             recall = None
@@ -127,7 +160,8 @@ def evaluate(questions: list[dict[str, Any]], retriever: BM25Retriever, top_k: i
             "question": question,
             "ranked": ranked,
             "retrieved_ids": retrieved_ids,
-            "relevant_ids": relevant_ids,
+            "relevant_ids": question["supporting_chunk_ids"],
+            "relevant_keys": sorted([list(key) for key in relevant_keys]),
             "scored": is_scored,
             "hit_status": hit_status,
             "recall": recall,
@@ -193,6 +227,8 @@ def print_current_report(reports: list[dict[str, Any]], top_k: int, freeze_id: s
     print(f"Dataset: {dataset.get('dataset_id')} | review: {provenance['review_status']} | "
           f"independent review validated: {provenance['independent_review_validated']}")
     print(f"Corpus freeze: {freeze_id} | top_k: {top_k} | questions SHA-256: {provenance['question_set_sha256']}")
+    if any(any(key[0] == "page" for key in report.get("relevant_keys", [])) for report in reports):
+        print("Relevance mapping: legacy chunk IDs map to the same source page; page-level retrieval is credited.")
     metric_reports = [{**r, "answerability": r["question"]["answerability"]} for r in reports]
     metrics = metric_summary(metric_reports, top_k)
     print("Metrics (binary required-evidence gains; macro-average per eligible question):")
@@ -256,7 +292,9 @@ def main(argv: list[str] | None = None) -> int:
         if not isinstance(freeze_id, str) or not freeze_id.strip():
             raise ValueError(f"Corpus freeze file {args.freeze} must contain a non-empty 'freeze_id'.")
         chunks = load_chunks(args.corpus, args.freeze)
-        questions = load_questions(args.questions, freeze_id, {chunk["chunk_id"] for chunk in chunks})
+        legacy_location_map = load_json_object(DEFAULT_LEGACY_LOCATION_MAP, "Legacy chunk-location map")
+        questions = load_questions(args.questions, freeze_id, {chunk["chunk_id"] for chunk in chunks},
+                                   current_chunks=chunks, legacy_location_map=legacy_location_map)
         dataset = load_json_object(args.questions, "Question set")
         review_record = load_json_object(args.review_record, "Review record")
         provenance = review_provenance(dataset, review_record)
