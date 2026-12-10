@@ -29,7 +29,7 @@ from .providers.router import (
     retry_policy_from_env,
 )
 
-PROMPT_VERSION = "v5"
+PROMPT_VERSION = "v8"
 ABSTAIN_TEXT = (
     "I can't answer this from the documents I have. "
     "Please check with the insurer or a licensed professional."
@@ -38,6 +38,10 @@ UNAVAILABLE_TEXT = (
     "Answer generation is temporarily unavailable. Please try again later."
 )
 CONFIGURATION_TEXT = "Answer generation is not configured. Check the provider settings."
+NO_EVIDENCE_TEXT = (
+    "The supplied documents do not contain evidence to answer this question. "
+    "That absence does not establish that the information does not exist."
+)
 
 SYSTEM_PROMPT = """You explain insurance product documents in plain language.
 Return one JSON object with this shape:
@@ -56,12 +60,23 @@ Rules:
   material factual assertion traceable to one or more supplied passage tags.
 - Keep answers concise: combine closely related supported points without repeating the source
   title or a generic disclaimer. Do not omit a material qualification to shorten an answer.
-- When supplied passages materially conflict, state the disagreement explicitly, summarize each
-  side with citations to both, and say that the supplied evidence does not resolve applicability.
+- When supplied passages materially conflict, explain what each passage says and cite each side.
+  Explicitly state that the statements differ and whether the supplied evidence establishes which
+  provision applies to the user's policy or situation. If applicability is not established, say so
+  directly. Do not imply that one statement controls by giving it more detail or presenting it last.
 - State when evidence is missing, unclear, incomplete, or conflicting. Never resolve conflicts by
   preferring a newer publication, source title, or presumed authority. Do not claim current legal
   applicability unless supplied metadata establishes it; state when applicability is unknown.
 - Never say a user is approved, covered, guaranteed to qualify, or advised to buy a product.
+- For personal health or eligibility questions, do not decide the person's coverage or approval.
+  When passages describe application review, explain the material process and listed risk factors,
+  including full or risk-based underwriting, current health or medical declarations, and past
+  history or pre-existing conditions when present. Include supported requests for additional
+  information or reports, and possible special terms or exclusions, premium changes, or decline.
+  Explain relevant pre-existing-condition terms and their stated qualifications, such as written
+  acceptance for an exception. Cite each point to its supporting passage. Then clearly state that
+  general rules do not determine this person's outcome. Do not omit these useful rules or abstain
+  from all useful information when the passages directly support them.
 - Do not estimate prices or infer omitted contract terms. Preserve numbers and qualifications exactly.
 - If abstaining, return no claims, set abstain=true, and use limitations to describe what is missing.
 - Cite limitations that make factual statements about supplied passages.
@@ -92,6 +107,122 @@ when it accurately reports the conflict and cites passages establishing both sid
 publication, effective, and amendment dates as distinct; never infer current applicability or
 supersession from publication date alone. Use unknown when metadata is absent.
 """
+
+
+GENERATION_RESPONSE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "claims": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "text": {"type": "string"},
+                    "citations": {"type": "array", "items": {"type": "string"}},
+                },
+                "required": ["text", "citations"],
+            },
+        },
+        "limitations": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "text": {"type": "string"},
+                    "citations": {"type": "array", "items": {"type": "string"}},
+                },
+                "required": ["text", "citations"],
+            },
+        },
+        "evidence_sufficiency": {
+            "type": "string",
+            "enum": [
+                "sufficient",
+                "partially_sufficient",
+                "insufficient",
+                "conflicting",
+                "unavailable",
+            ],
+        },
+        "abstain": {"type": "boolean"},
+    },
+    "required": ["claims", "limitations", "evidence_sufficiency", "abstain"],
+}
+
+EVIDENCE_RESPONSE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "evidence_sufficiency": {
+            "type": "string",
+            "enum": [
+                "sufficient",
+                "partially_sufficient",
+                "insufficient",
+                "conflicting",
+                "unavailable",
+            ],
+        },
+        "results": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "claim_id": {"type": "string"},
+                    "support_status": {
+                        "type": "string",
+                        "enum": [
+                            "supported",
+                            "partially_supported",
+                            "unsupported",
+                            "unverifiable",
+                        ],
+                    },
+                    "evidence_classification": {
+                        "type": "string",
+                        "enum": [
+                            "direct",
+                            "inference",
+                            "partial",
+                            "conflicting",
+                            "insufficient",
+                        ],
+                    },
+                    "temporal_status": {
+                        "type": "string",
+                        "enum": ["current", "historical", "superseded", "unknown"],
+                    },
+                    "citations": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "tag": {"type": "string"},
+                                "status": {
+                                    "type": "string",
+                                    "enum": [
+                                        "supports",
+                                        "conflicts",
+                                        "does_not_support",
+                                        "unverifiable",
+                                    ],
+                                },
+                            },
+                            "required": ["tag", "status"],
+                        },
+                    },
+                },
+                "required": [
+                    "claim_id",
+                    "support_status",
+                    "evidence_classification",
+                    "temporal_status",
+                    "citations",
+                ],
+            },
+        },
+    },
+    "required": ["evidence_sufficiency", "results"],
+}
 
 
 class Passage(BaseModel):
@@ -172,6 +303,7 @@ class Answer(BaseModel):
     final_provider: str | None = None
     primary_model: str | None = None
     retry_count: int = 0
+    provider_call_count: int = 0
     failover_used: bool = False
     error_category: str | None = None
     latency_ms: int = 0
@@ -308,6 +440,7 @@ def _metadata(
     verification: ProviderResponse | None,
     *,
     retries: int,
+    provider_calls: int,
     failover: bool,
     primary_model: str,
     error_category: str | None = None,
@@ -327,6 +460,7 @@ def _metadata(
         "final_provider": slot.name if generation and verification else None,
         "primary_model": primary_model,
         "retry_count": retries,
+        "provider_call_count": provider_calls,
         "failover_used": failover,
         "error_category": error_category,
         "latency_ms": sum(
@@ -367,6 +501,7 @@ def _attempt_answer(
     sleeper: Callable[[float], None],
     random_fn: Callable[[], float],
     retry_offset: int,
+    provider_call_offset: int,
     failover: bool,
     prior_error_category: str | None,
 ) -> Answer:
@@ -387,6 +522,10 @@ def _attempt_answer(
             ],
             timeout=policy.timeout,
             policy=policy,
+            response_format={
+                "type": "json_schema",
+                "schema": GENERATION_RESPONSE_SCHEMA,
+            },
             sleeper=sleeper,
             random_fn=random_fn,
         )
@@ -394,6 +533,7 @@ def _attempt_answer(
         exc.stage = "generation"
         exc.metrics = {
             "retry_count": retry_offset + exc.retries_used,
+            "provider_call_count": provider_call_offset + exc.retries_used + 1,
             "failover_used": failover,
             "generation_provider": slot.name,
             "generation_model": slot.model,
@@ -406,6 +546,7 @@ def _attempt_answer(
         generated,
         None,
         retries=retry_offset + generation_retries,
+        provider_calls=provider_call_offset + generation_retries + 1,
         failover=failover,
         primary_model=primary_model,
         error_category=prior_error_category,
@@ -624,6 +765,10 @@ def _attempt_answer(
             ],
             timeout=policy.timeout,
             policy=policy,
+            response_format={
+                "type": "json_schema",
+                "schema": EVIDENCE_RESPONSE_SCHEMA,
+            },
             sleeper=sleeper,
             random_fn=random_fn,
         )
@@ -631,6 +776,13 @@ def _attempt_answer(
         exc.stage = "verification"
         exc.metrics = {
             "retry_count": retry_offset + generation_retries + exc.retries_used,
+            "provider_call_count": (
+                provider_call_offset
+                + generation_retries
+                + 1
+                + exc.retries_used
+                + 1
+            ),
             "failover_used": failover,
             "generation_provider": slot.name,
             "generation_model": generated.model,
@@ -645,6 +797,9 @@ def _attempt_answer(
         generated,
         checked,
         retries=retry_offset + generation_retries + verification_retries,
+        provider_calls=(
+            provider_call_offset + generation_retries + 1 + verification_retries + 1
+        ),
         failover=failover,
         primary_model=primary_model,
         error_category=prior_error_category,
@@ -746,7 +901,8 @@ def _attempt_answer(
                 passages[valid_indices[citation.tag]].source_status == "superseded"
                 for citation in claim.citations
             )
-        if re.search(r"\b(current|currently|today|as of now|at present|presently|latest|in force)\b", claim.text, re.I):
+        temporal_claim_text = re.sub(r"\bcurrent health\b", "", claim.text, flags=re.I)
+        if re.search(r"\b(current|currently|today|as of now|at present|presently|latest|in force)\b", temporal_claim_text, re.I):
             supported = supported and all(
                 passages[valid_indices[citation.tag]].source_status == "current"
                 for citation in claim.citations
@@ -856,10 +1012,12 @@ def generate_answer(
     model = os.getenv("GEMINI_MODEL", "unset")
     if not passages:
         answer = _base_answer(
-            ABSTAIN_TEXT,
+            NO_EVIDENCE_TEXT,
             model,
             status="abstained",
-            limitations=["No evidence passages were supplied."],
+            limitations=[
+                "No evidence passages were supplied; their absence does not establish that the requested information does not exist."
+            ],
         )
         _log(answer)
         return answer
@@ -890,6 +1048,7 @@ def generate_answer(
         return answer
 
     retries_before_slot = 0
+    provider_calls_before_slot = 0
     prior_error_category = None
     last_failure: ProviderFailure | None = None
     for slot_index, slot in enumerate(slots):
@@ -905,6 +1064,7 @@ def generate_answer(
                 sleeper=sleeper,
                 random_fn=random_fn,
                 retry_offset=retries_before_slot,
+                provider_call_offset=provider_calls_before_slot,
                 failover=slot_index > 0,
                 prior_error_category=prior_error_category,
             )
@@ -918,6 +1078,10 @@ def generate_answer(
                     )
                 ),
             )
+            provider_calls_before_slot = max(
+                provider_calls_before_slot,
+                int(exc.metrics.get("provider_call_count", provider_calls_before_slot)),
+            )
             if exc.failover_eligible and slot_index + 1 < len(slots):
                 prior_error_category = exc.category
                 continue
@@ -929,6 +1093,7 @@ def generate_answer(
             metadata.update(
                 {
                     "retry_count": retries_before_slot,
+                    "provider_call_count": provider_calls_before_slot,
                     "failover_used": slot_index > 0,
                     "error_category": category,
                 }
@@ -959,9 +1124,10 @@ def generate_answer(
         model,
         status="provider_unavailable",
         error_code=category,
-        limitations=["All configured providers were temporarily unavailable."],
+        limitations=["All configured Gemini models were temporarily unavailable."],
         metadata={
             "retry_count": retries_before_slot,
+            "provider_call_count": provider_calls_before_slot,
             "failover_used": len(slots) > 1,
             "error_category": category,
             "primary_model": slots[0].model,
@@ -995,6 +1161,7 @@ def _log(answer: Answer) -> None:
         "abstained": answer.abstained,
         "cited_tags": answer.cited_tags,
         "retry_count": answer.retry_count,
+        "provider_call_count": answer.provider_call_count,
         "failover_used": answer.failover_used,
         "error_category": answer.error_category or answer.error_code,
         "latency_ms": answer.latency_ms,

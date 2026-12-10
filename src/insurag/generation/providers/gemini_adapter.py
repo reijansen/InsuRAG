@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import re
 import time
 from typing import Any
@@ -20,6 +21,27 @@ def classify_gemini_error(exc: Exception) -> ProviderFailure:
         status = getattr(getattr(exc, "response", None), "status_code", None)
     details = str(exc).lower()
     retry_after = retry_after_seconds(response_headers(exc))
+    if (
+        status in {401, 403}
+        or "unauthorized" in details
+        or "api key not valid" in details
+    ):
+        return ProviderFailure(
+            "invalid_credentials", retryable=False, failover_eligible=False
+        )
+    model_unavailable = bool(
+        re.search(
+            r"\bmodels?\b.{0,100}\b(?:not found|is not found|does not exist|not available|is not available)\b",
+            details,
+        )
+        or "model_not_found" in details
+        or "not supported for generatecontent" in details
+        or (status == 404 and ("model" in details or "models/" in details))
+    )
+    if model_unavailable:
+        return ProviderFailure(
+            "model_unavailable", retryable=False, failover_eligible=True
+        )
     if retry_after is None:
         match = re.search(r"retry(?:\s+in|delay)[^0-9]*(\d+(?:\.\d+)?)\s*s", details)
         if match:
@@ -52,14 +74,6 @@ def classify_gemini_error(exc: Exception) -> ProviderFailure:
             retryable=True,
             failover_eligible=True,
             retry_after=retry_after,
-        )
-    if (
-        status in {401, 403}
-        or "unauthorized" in details
-        or "api key not valid" in details
-    ):
-        return ProviderFailure(
-            "invalid_credentials", retryable=False, failover_eligible=False
         )
     if status == 400:
         return ProviderFailure(
@@ -107,17 +121,29 @@ class GeminiAdapter:
         prompt = "\n\n".join(
             item["content"] for item in messages if item["role"] != "system"
         )
+        config_options = {
+            "system_instruction": system,
+            "temperature": temperature,
+            "response_mime_type": "application/json",
+            "max_output_tokens": max_output_tokens,
+        }
+        if response_format.get("type") == "json_schema":
+            schema = response_format.get("schema")
+            if not isinstance(schema, dict):
+                raise ProviderFailure(
+                    "invalid_response_schema",
+                    retryable=False,
+                    failover_eligible=False,
+                )
+            config_options["response_json_schema"] = schema
         started = time.perf_counter()
         try:
             response = self.client.models.generate_content(
                 model=model,
                 contents=prompt,
-                config=(self._types.GenerateContentConfig if self._types else SimpleNamespace)(
-                    system_instruction=system,
-                    temperature=temperature,
-                    response_mime_type="application/json",
-                    max_output_tokens=max_output_tokens,
-                ),
+                config=(
+                    self._types.GenerateContentConfig if self._types else SimpleNamespace
+                )(**config_options),
             )
         except Exception as exc:
             raise classify_gemini_error(exc) from exc
@@ -139,7 +165,17 @@ class GeminiAdapter:
                     raise ProviderFailure(
                         "content_refusal", retryable=False, failover_eligible=False
                     )
-            content = response.text or ""
+            content = response.text
+            if not content:
+                parsed = getattr(response, "parsed", None)
+                if isinstance(parsed, dict):
+                    content = json.dumps(parsed, ensure_ascii=False)
+                elif callable(getattr(parsed, "model_dump", None)):
+                    content = json.dumps(
+                        parsed.model_dump(mode="json"), ensure_ascii=False
+                    )
+                else:
+                    content = ""
         except ProviderFailure:
             raise
         except (AttributeError, TypeError, ValueError) as exc:

@@ -24,11 +24,13 @@ Put the Google AI Studio API key in `.env` locally or in deployment secrets:
 
 ```dotenv
 GEMINI_API_KEY=...
-GEMINI_MODEL=gemini-3.8-flash
-GEMINI_FALLBACK_MODEL=gemini-3.5-flash-lite
+GEMINI_MODEL=gemini-4-hydrogen
+GEMINI_FALLBACK_MODELS=gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemma-4-31b-it
 ```
 
-`GEMINI_MODEL` selects the primary model. `GEMINI_FALLBACK_MODEL` is optional and must differ from the primary; both requests use the same Gemini API key and project. `GOOGLE_API_KEY` is accepted if `GEMINI_API_KEY` is unset. If a required model or key is missing, generation returns a typed configuration error before sending a request.
+`GEMINI_MODEL` selects the primary model. `GEMINI_FALLBACK_MODELS` is an ordered comma-separated list of up to five fallback models; each must be distinct from the primary and from the other fallbacks. The list takes precedence when set, including when it is empty. For older `.env` files, the single `GEMINI_FALLBACK_MODEL` is used only when `GEMINI_FALLBACK_MODELS` is unset. All models use the same Gemini API key and project. `GOOGLE_API_KEY` is accepted if `GEMINI_API_KEY` is unset. If model configuration is malformed or the key is missing, generation returns a typed configuration error before sending a request.
+
+These are the requested Gemini API model IDs, in primary-then-fallback order. Gemini and Gemma models use the same API adapter and key. Free-tier model access and quotas are project-specific and can change; check the AI Studio model availability and rate-limit dashboard for the project behind your API key. Configuring a model ID does not guarantee that the project can call it. In particular, verify that `gemini-4-hydrogen` is enabled for the API project before relying on it as primary; the fallback chain is only used for eligible provider failures.
 
 Optional bounds:
 
@@ -41,9 +43,9 @@ The adapters disable SDK-level retries so the project policy controls retry coun
 
 ## Retry and fallback behavior
 
-The primary model is tried first. Transient timeouts, connection errors, service overload, and ordinary rate limits receive bounded retries using exponential backoff with jitter. `Retry-After` and Gemini retry-delay guidance are honored up to the configured delay cap. Gemini exhausted quota can move to the fallback model without retrying.
+The primary model is tried first, followed by fallback models in configured order. Transient timeouts, connection errors, service overload, and ordinary rate limits receive bounded retries using exponential backoff with jitter. `Retry-After` and Gemini retry-delay guidance are honored up to the configured delay cap. Gemini exhausted quota and model-specific unavailable/not-found errors move to the next model without retrying the same exhausted/unavailable model. A model-specific not-found result does not stop the remaining configured chain.
 
-Invalid credentials, malformed requests, unsupported parameters, refusals, malformed model output, and unsupported claims do not trigger model fallback. If both configured models are unavailable, the function returns `provider_unavailable`; it never presents partial output as a generated answer. Generation and verification use the same model for an accepted answer. If verification exhausts transient retries, the primary answer is discarded and the fallback model regenerates and validates the full answer.
+Invalid credentials, malformed requests, unsupported parameters, refusals, malformed model output, and unsupported claims do not trigger model fallback. If all configured models are unavailable, the function returns `provider_unavailable`; it never presents partial output as a generated answer or labels a provider failure as insufficient evidence. Generation and verification use the same model for an accepted answer. If verification exhausts eligible retries, that model's answer is discarded and the next model regenerates and validates the full answer. Total requests are bounded by the six configured model slots, two stages per accepted answer, and the configured per-stage retry limit (at most 48 requests with the maximum retry setting).
 
 Model fallback can help with model-specific service issues. It does not provide provider independence: both models share the same Gemini API key, project, billing, and potentially project-level quota limits, and may produce different answer quality or wording.
 
@@ -51,7 +53,7 @@ Model fallback can help with model-specific service issues. It does not provide 
 
 Statuses are `answered`, `partially_answered`, `abstained`, `validation_error`, `provider_error`, `provider_unavailable`, and `configuration_error`. Error categories are sanitized codes; raw SDK exception messages and response bodies are not returned or logged. `Answer` records generation and verification provider/model, retry count, failover use, final provider, latency, and token counts when provided by the SDK.
 
-Operational logging defaults to `outputs/generation_log.jsonl` and stores metadata only. It never logs questions, profiles, screening notes, passages, prompt/response content, keys, or raw exceptions. Set `INSURAG_GENERATION_LOG=0` to disable it, or set `INSURAG_GENERATION_LOG_PATH` to choose the file path.
+Operational logging defaults to `outputs/generation_log.jsonl` and stores metadata only. It never logs questions, profiles, screening notes, passages, prompt/response content, keys, or raw exceptions. It records the bounded `provider_call_count` alongside retry and model metadata. Set `INSURAG_GENERATION_LOG=0` to disable it, or set `INSURAG_GENERATION_LOG_PATH` to choose the file path.
 
 ## Tests
 
@@ -76,10 +78,10 @@ python scripts/evaluate_generation.py
 To generate a review artifact using configured provider credentials (this makes provider calls):
 
 ```powershell
-python scripts/evaluate_generation.py --run
+python scripts/evaluate_generation.py --run --case Q12,Q19
 ```
 
-The default output is `scripts/outputs/generation-evaluation-v2.json`; it preserves earlier runs. The artifact separates `rubric_review_status` from `answer_review_status` and records the requested primary model alongside the models that generated and verified each answer. Answer correctness, claim support, citation precision/completeness, unsupported-claim rate, abstention accuracy, conflict detection, and temporal accuracy remain `null` until a human reviewer records claim-level and citation-level judgments. Keep the output private if evaluation questions or answers are sensitive.
+`--case` may be repeated or accept comma-separated IDs. When run without `--output`, new provider runs write to `scripts/outputs/generation-evaluation-v3.json`; existing files are never replaced unless `--overwrite` is supplied. Q26 has no evidence passages and abstains without calling a provider. The artifact separates `rubric_review_status` from `answer_review_status` and records the requested primary model alongside the models that generated and verified each answer. Answer correctness, claim support, citation precision/completeness, unsupported-claim rate, abstention accuracy, conflict detection, and temporal accuracy remain `null` until a human reviewer records explicit claim-level and citation-level judgments. Keep output private if evaluation questions or answers are sensitive.
 
 Review the `review` fields in the artifact, then calculate rates from those judgments:
 

@@ -53,7 +53,7 @@ class ProviderAdapter(Protocol):
         messages: list[dict[str, str]],
         model: str,
         temperature: float,
-        response_format: dict[str, str],
+        response_format: dict[str, Any],
         timeout: int,
         max_output_tokens: int,
     ) -> ProviderResponse: ...

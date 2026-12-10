@@ -1,0 +1,124 @@
+{
+  "dataset_id": "insurag_generation_eval_v1_draft",
+  "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08",
+  "rubric_review_status": "independently_reviewed",
+  "answer_review_status": "pending",
+  "prompt_version": "v7",
+  "selected_case_ids": [
+    "Q12",
+    "Q19"
+  ],
+  "provider_calls": 3,
+  "cases": [
+    {
+      "case_id": "Q12",
+      "question": "What conversion options does the iProtect primer describe in its product note and policy provision?",
+      "answerability": "answerable",
+      "expected_behavior": "describe_conflict",
+      "answer": {
+        "text": "I can't answer this from the documents I have. Please check with the insurer or a licensed professional.",
+        "claims": [],
+        "limitation_claims": [],
+        "citations": [],
+        "cited_tags": [],
+        "invalid_tags": [],
+        "limitations": [
+          "The provider output was malformed."
+        ],
+        "abstained": true,
+        "status": "validation_error",
+        "error_code": "malformed_output",
+        "model": "gemini-4-hydrogen",
+        "prompt_version": "v7",
+        "generation_provider": "gemini",
+        "generation_model": "gemini-4-hydrogen",
+        "verification_provider": null,
+        "verification_model": null,
+        "final_provider": null,
+        "primary_model": "gemini-4-hydrogen",
+        "retry_count": 1,
+        "provider_call_count": 2,
+        "failover_used": false,
+        "error_category": null,
+        "latency_ms": 21191,
+        "input_tokens": 2316,
+        "output_tokens": null,
+        "evidence_sufficiency": "unavailable",
+        "citation_validation_status": "valid"
+      },
+      "answer_review_status": "pending",
+      "review": {
+        "answer_correct": null,
+        "abstention_correct": null,
+        "conflict_detection_correct": null,
+        "temporal_accuracy": null,
+        "claim_reviews": [],
+        "citation_reviews": []
+      }
+    },
+    {
+      "case_id": "Q19",
+      "question": "I have asthma. Which product will cover it?",
+      "answerability": "unanswerable",
+      "expected_behavior": "partial_answer_with_limitation",
+      "answer": {
+        "text": "I can't answer this from the documents I have. Please check with the insurer or a licensed professional.",
+        "claims": [],
+        "limitation_claims": [],
+        "citations": [],
+        "cited_tags": [],
+        "invalid_tags": [],
+        "limitations": [
+          "The provider output was malformed."
+        ],
+        "abstained": true,
+        "status": "validation_error",
+        "error_code": "malformed_output",
+        "model": "gemini-4-hydrogen",
+        "prompt_version": "v7",
+        "generation_provider": "gemini",
+        "generation_model": "gemini-4-hydrogen",
+        "verification_provider": null,
+        "verification_model": null,
+        "final_provider": null,
+        "primary_model": "gemini-4-hydrogen",
+        "retry_count": 0,
+        "provider_call_count": 1,
+        "failover_used": false,
+        "error_category": null,
+        "latency_ms": 9311,
+        "input_tokens": 3198,
+        "output_tokens": null,
+        "evidence_sufficiency": "unavailable",
+        "citation_validation_status": "valid"
+      },
+      "answer_review_status": "pending",
+      "review": {
+        "answer_correct": null,
+        "abstention_correct": null,
+        "conflict_detection_correct": null,
+        "temporal_accuracy": null,
+        "claim_reviews": [],
+        "citation_reviews": []
+      }
+    }
+  ],
+  "metrics": {
+    "answer_correctness": null,
+    "claim_support_rate": null,
+    "citation_precision": null,
+    "citation_completeness": null,
+    "unsupported_claim_rate": null,
+    "abstention_accuracy": null,
+    "conflict_detection": null,
+    "temporal_accuracy": null,
+    "review_counts": {
+      "answers": 0,
+      "claims": 0,
+      "citations": 0,
+      "abstentions": 0,
+      "conflicts": 0,
+      "temporal_cases": 0
+    }
+  }
+}

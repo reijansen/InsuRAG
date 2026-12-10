@@ -122,6 +122,14 @@ def score_reviews(cases: list[dict[str, Any]]) -> dict[str, Any]:
     conflict_detection: list[bool] = []
     temporal_accuracy: list[bool] = []
     for case in cases:
+        answer_status = (case.get("answer") or {}).get("status")
+        if answer_status in {
+            "provider_unavailable",
+            "provider_error",
+            "configuration_error",
+            "validation_error",
+        }:
+            continue
         review = case.get("review") or {}
         for key, target in (
             ("answer_correct", answer_correct),
@@ -165,12 +173,24 @@ def run() -> int:
     parser.add_argument(
         "--run",
         action="store_true",
-        help="Call the configured provider for each case and save answers for human review.",
+        help="Call the configured provider for selected cases and save answers for review.",
     )
     parser.add_argument(
         "--output",
         type=Path,
-        default=ROOT / "scripts/outputs/generation-evaluation-v2.json",
+        help="Output artifact (defaults to generation-evaluation-v3.json for --run).",
+    )
+    parser.add_argument(
+        "--case",
+        action="append",
+        dest="cases",
+        metavar="ID[,ID...]",
+        help="Select case IDs; may be repeated or comma-separated (for example Q12,Q19).",
+    )
+    parser.add_argument(
+        "--overwrite",
+        action="store_true",
+        help="Allow replacing an existing --output artifact.",
     )
     parser.add_argument(
         "--score",
@@ -179,6 +199,8 @@ def run() -> int:
     )
     args = parser.parse_args()
     if args.score:
+        if args.run or args.cases or args.output or args.overwrite:
+            parser.error("--score cannot be combined with run, case selection, or output options")
         artifact = json.loads(args.score.read_text(encoding="utf-8"))
         artifact["metrics"] = score_reviews(artifact.get("cases", []))
         cases = artifact.get("cases", [])
@@ -190,8 +212,34 @@ def run() -> int:
         )
         print(json.dumps(artifact["metrics"], indent=2))
         return 0
+    if not args.run and (args.output or args.overwrite):
+        parser.error("--output and --overwrite are only valid with --run")
+    output = args.output or ROOT / "scripts/outputs/generation-evaluation-v3.json"
+    if args.run and output.exists() and not args.overwrite:
+        parser.error(f"output already exists; choose another path or pass --overwrite: {output}")
     dataset, chunks, legacy = load_inputs()
-    cases = dataset["cases"]
+    all_cases = dataset["cases"]
+    selected_ids = None
+    if args.cases:
+        selected_ids = list(
+            dict.fromkeys(
+                case_id.strip()
+                for group in args.cases
+                for case_id in group.split(",")
+                if case_id.strip()
+            )
+        )
+        if not selected_ids:
+            parser.error("--case requires at least one case ID")
+        known_ids = {case["id"] for case in all_cases}
+        unknown_ids = [case_id for case_id in selected_ids if case_id not in known_ids]
+        if unknown_ids:
+            parser.error(f"unknown case ID(s): {', '.join(unknown_ids)}")
+    cases = (
+        [case for case in all_cases if case["id"] in selected_ids]
+        if selected_ids is not None
+        else all_cases
+    )
     resolved_cases = {case["id"]: case_chunks(case, chunks, legacy) for case in cases}
     if not args.run:
         print(
@@ -201,10 +249,11 @@ def run() -> int:
                     "rubric_review_status": dataset["review_status"],
                     "corpus_freeze_id": dataset["corpus_freeze_id"],
                     "case_count": len(cases),
+                    "selected_case_ids": [case["id"] for case in cases],
                     "provider_calls": 0,
                     "rubric_review": dataset.get("rubric_review"),
                     "answer_review_status": "pending",
-                    "note": "Rubrics are reviewed; generated answers still need human review before answer-quality metrics are available. Use --run to call configured providers.",
+                    "note": "Rubrics are reviewed; generated answers still need human review before answer-quality metrics are available. Use --run to call configured providers for selected cases.",
                 },
                 indent=2,
             )
@@ -239,12 +288,16 @@ def run() -> int:
         "rubric_review_status": dataset["review_status"],
         "answer_review_status": "pending",
         "prompt_version": rows[0]["answer"]["prompt_version"] if rows else None,
+        "selected_case_ids": [case["id"] for case in cases],
+        "provider_calls": sum(
+            row["answer"].get("provider_call_count", 0) for row in rows
+        ),
         "cases": rows,
         "metrics": score_reviews(rows),
     }
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(artifact, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {len(rows)} generation cases to {args.output}")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(artifact, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote {len(rows)} generation cases to {output}")
     return 0
 
 

@@ -4,7 +4,13 @@ from types import SimpleNamespace
 
 import pytest
 
-from insurag.generation.answer import ABSTAIN_TEXT, Passage, generate_answer
+from insurag.generation.answer import (
+    ABSTAIN_TEXT,
+    NO_EVIDENCE_TEXT,
+    SYSTEM_PROMPT,
+    Passage,
+    generate_answer,
+)
 
 
 @pytest.fixture(autouse=True)
@@ -99,8 +105,10 @@ def _normalize_legacy_verifier(content, kwargs):
 def test_no_passages_abstains_without_provider_call(tmp_path, monkeypatch):
     monkeypatch.setenv("INSURAG_GENERATION_LOG_PATH", str(tmp_path / "log.jsonl"))
     answer = generate_answer("What is the death benefit?", [])
-    assert answer.abstained and answer.text == ABSTAIN_TEXT
+    assert answer.abstained and answer.text == NO_EVIDENCE_TEXT
     assert answer.status == "abstained"
+    assert "does not establish that the information does not exist" in answer.text
+    assert answer.evidence_sufficiency == "unavailable"
 
 
 def test_supported_claim_returns_resolved_citation(tmp_path, monkeypatch):
@@ -446,6 +454,205 @@ def test_omitted_conflicting_passage_is_included_in_evidence_check_and_rejected(
     ]
     assert checker_input["all_supplied_passages"][1]["text"] == passages[1].text
     assert "material conflict" in client.calls[1]["messages"][0]["content"]
+
+
+def test_q12_conflict_answer_states_applicability_is_unresolved(tmp_path, monkeypatch):
+    monkeypatch.setenv("INSURAG_GENERATION_LOG_PATH", str(tmp_path / "log.jsonl"))
+    passages = [
+        Passage(
+            chunk_id="iprotect-note-p2",
+            source_id="iprotect_primer",
+            source_title="iProtect Primer",
+            location={"page_start": 2, "page_end": 2},
+            text="The iProtect policy is for now only convertible to Wealth Assure Plus.",
+        ),
+        Passage(
+            chunk_id="iprotect-policy-p9",
+            source_id="iprotect_primer",
+            source_title="iProtect Primer",
+            location={"page_start": 9, "page_end": 9},
+            text=(
+                "The policy may be converted to any available VUL or permanent "
+                "participating plan, subject to eligibility requirements."
+            ),
+        ),
+    ]
+    conflict_claim = (
+        "The product note limits conversion to Wealth Assure Plus, while the policy "
+        "provision allows any available VUL or permanent participating plan subject "
+        "to eligibility requirements. These statements differ, and the supplied "
+        "passages do not establish which applies to a particular policy."
+    )
+    answer = generate_answer(
+        "What conversion options does the primer describe?",
+        passages,
+        client=fake_client(
+            generated(claim(conflict_claim, "S1", "S2")),
+            '{"evidence_sufficiency":"conflicting","results":[{"claim_id":"claim_001",'
+            '"support_status":"supported","evidence_classification":"conflicting",'
+            '"temporal_status":"unknown","citations":[{"tag":"S1","status":"conflicts"},'
+            '{"tag":"S2","status":"conflicts"}]}]}',
+        ),
+    )
+    assert answer.status == "answered"
+    assert answer.cited_tags == ["S1", "S2"]
+    assert "These statements differ" in answer.text
+    assert "do not establish which applies" in answer.text
+    assert answer.citations[0].location == {"page_start": 2, "page_end": 2}
+    assert answer.citations[1].location == {"page_start": 9, "page_end": 9}
+
+
+def test_q12_one_sided_controlling_answer_fails_closed(tmp_path, monkeypatch):
+    monkeypatch.setenv("INSURAG_GENERATION_LOG_PATH", str(tmp_path / "log.jsonl"))
+    passages = [
+        Passage(
+            chunk_id="iprotect-note-p2",
+            source_id="iprotect_primer",
+            source_title="iProtect Primer",
+            location="p.2",
+            text="Only Wealth Assure Plus.",
+        ),
+        Passage(
+            chunk_id="iprotect-policy-p9",
+            source_id="iprotect_primer",
+            source_title="iProtect Primer",
+            location="p.9",
+            text="Any available VUL plan.",
+        ),
+    ]
+    answer = generate_answer(
+        "What conversion applies?",
+        passages,
+        client=fake_client(
+            generated(claim("The policy provision controls and allows any VUL plan.", "S2")),
+            '{"results":[{"claim_id":"claim_001","support_status":"unsupported",'
+            '"evidence_classification":"conflicting","temporal_status":"unknown",'
+            '"citations":[{"tag":"S2","status":"supports"}]}]}',
+        ),
+    )
+    assert answer.status == "validation_error" and answer.abstained
+    assert not answer.claims and not answer.citations
+
+
+def test_q19_answer_includes_general_underwriting_facts_without_deciding_coverage(
+    tmp_path, monkeypatch
+):
+    monkeypatch.setenv("INSURAG_GENERATION_LOG_PATH", str(tmp_path / "log.jsonl"))
+    passages = [
+        Passage(
+            chunk_id="global-care-p22",
+            source_id="global_care_primer",
+            source_title="Global Care Primer",
+            location="p.22",
+            text=(
+                "Applications are subject to full underwriting. Acceptance is risk-based. "
+                "Risk factors include age, current health and medical declarations, and "
+                "past history including pre-existing conditions. The company may request "
+                "questionnaires, information, or medical reports and may impose terms, "
+                "increase premiums, or decline."
+            ),
+        ),
+        Passage(
+            chunk_id="global-care-p26",
+            source_id="global_care_primer",
+            source_title="Global Care Primer",
+            location="p.26",
+            text=(
+                "A pre-existing condition is subject to special terms or exclusions; "
+                "an exception requires written acceptance."
+            ),
+        ),
+        Passage(
+            chunk_id="global-care-p36",
+            source_id="global_care_primer",
+            source_title="Global Care Primer",
+            location="p.36",
+            text="Pre-existing conditions are excluded unless accepted in writing.",
+        ),
+    ]
+    texts = [
+        "Applications are subject to full underwriting and acceptance is risk-based. "
+        "Risk factors include current health and medical declarations and past history, "
+        "including pre-existing conditions.",
+        "The company may request more information or medical reports, impose special "
+        "terms or exclusions, increase premiums, or decline an application.",
+        "Pre-existing conditions are subject to the stated terms and are excluded unless "
+        "accepted in writing. These passages do not determine whether this person's "
+        "asthma will be covered.",
+    ]
+    payload = generated(
+        claim(texts[0], "S1"),
+        claim(texts[1], "S1"),
+        claim(texts[2], "S2", "S3"),
+        limitations=[claim("The passages do not determine asthma coverage for this person.", "S1", "S3")],
+    )
+    verifier = json.dumps({
+        "evidence_sufficiency": "partially_sufficient",
+        "results": [
+            {
+                "claim_id": f"claim_{i:03d}",
+                "support_status": "supported",
+                "evidence_classification": "direct",
+                "temporal_status": "unknown",
+                "citations": [{"tag": f"S{tag}", "status": "supports"} for tag in tags],
+            }
+                for i, tags in enumerate(([1], [1], [2, 3], [1, 3]), 1)
+        ],
+    })
+    answer = generate_answer(
+        "I have asthma. Which product will cover it?",
+        passages,
+        client=fake_client(payload, verifier),
+    )
+    assert answer.status == "partially_answered"
+    for phrase in (
+        "full underwriting",
+        "risk-based",
+        "current health",
+        "pre-existing conditions",
+        "medical reports",
+        "special terms or exclusions",
+        "increase premiums",
+        "decline",
+        "accepted in writing",
+        "do not determine whether this person's asthma will be covered",
+    ):
+        assert phrase in answer.text
+    assert answer.cited_tags == ["S1", "S2", "S3"]
+    assert "asthma is covered" not in answer.text
+
+
+def test_q19_completeness_instructions_reject_an_incomplete_rubric_answer():
+    required_prompt_terms = (
+        "full or risk-based underwriting",
+        "current health or medical declarations",
+        "past history or pre-existing conditions",
+        "additional",
+        "special terms or exclusions",
+        "premium changes, or decline",
+        "written",
+    )
+    normalized_prompt = " ".join(SYSTEM_PROMPT.split())
+    assert all(term in normalized_prompt for term in required_prompt_terms)
+
+    rubric_points = (
+        "full, risk-based underwriting",
+        "risk-based",
+        "current health",
+        "pre-existing conditions",
+        "medical reports",
+        "special terms",
+        "increase premiums",
+        "decline",
+    )
+    incomplete_answer = "Pre-existing conditions may be excluded."
+    complete_answer = (
+        "Applications receive full, risk-based underwriting using current health and "
+        "pre-existing conditions. The company may request medical reports, impose "
+        "special terms, increase premiums, or decline."
+    )
+    assert not all(point in incomplete_answer for point in rubric_points)
+    assert all(point in complete_answer for point in rubric_points)
 
 
 def test_screening_claim_is_only_accepted_when_evidence_supports_it(

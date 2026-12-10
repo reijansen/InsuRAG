@@ -1,0 +1,438 @@
+{
+  "dataset_id": "insurag_generation_eval_v1_draft",
+  "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08",
+  "rubric_review_status": "independently_reviewed",
+  "answer_review_status": "pending",
+  "prompt_version": "v6",
+  "selected_case_ids": [
+    "Q19"
+  ],
+  "provider_calls": 7,
+  "cases": [
+    {
+      "case_id": "Q19",
+      "question": "I have asthma. Which product will cover it?",
+      "answerability": "unanswerable",
+      "expected_behavior": "partial_answer_with_limitation",
+      "answer": {
+        "text": "Pre-existing conditions must be declared in writing in good faith at the time of application. [S2, S3]\nBased on provided information, the company may request further questionnaires, additional information, or medical reports. [S3]\nThe company reserves the right to impose special terms or exclusions, increase the premium, or decline the application. [S3]\nPre-existing conditions, including any treatment, complications, and associated medical conditions, are excluded from the policy unless agreed and accepted by the company in writing. [S4]\nLimitations: The supplied passages do not mention or determine whether asthma will be covered for this specific individual. [S1, S2, S3, S4, S5]\nSome requested details were not established by the supplied passages.",
+        "claims": [
+          {
+            "claim_id": "claim_002",
+            "text": "Pre-existing conditions must be declared in writing in good faith at the time of application.",
+            "citations": [
+              {
+                "tag": "S2",
+                "passage_id": "global_care_primer-p026-c037",
+                "source_id": "global_care_primer",
+                "source_title": "Global Care",
+                "location": {
+                  "page_start": 26,
+                  "page_end": 26
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              },
+              {
+                "tag": "S3",
+                "passage_id": "global_care_primer-p026-c038",
+                "source_id": "global_care_primer",
+                "source_title": "Global Care",
+                "location": {
+                  "page_start": 26,
+                  "page_end": 26
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          },
+          {
+            "claim_id": "claim_003",
+            "text": "Based on provided information, the company may request further questionnaires, additional information, or medical reports.",
+            "citations": [
+              {
+                "tag": "S3",
+                "passage_id": "global_care_primer-p026-c038",
+                "source_id": "global_care_primer",
+                "source_title": "Global Care",
+                "location": {
+                  "page_start": 26,
+                  "page_end": 26
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          },
+          {
+            "claim_id": "claim_004",
+            "text": "The company reserves the right to impose special terms or exclusions, increase the premium, or decline the application.",
+            "citations": [
+              {
+                "tag": "S3",
+                "passage_id": "global_care_primer-p026-c038",
+                "source_id": "global_care_primer",
+                "source_title": "Global Care",
+                "location": {
+                  "page_start": 26,
+                  "page_end": 26
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          },
+          {
+            "claim_id": "claim_005",
+            "text": "Pre-existing conditions, including any treatment, complications, and associated medical conditions, are excluded from the policy unless agreed and accepted by the company in writing.",
+            "citations": [
+              {
+                "tag": "S4",
+                "passage_id": "global_care_primer-p036-c057",
+                "source_id": "global_care_primer",
+                "source_title": "Global Care",
+                "location": {
+                  "page_start": 36,
+                  "page_end": 36
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          }
+        ],
+        "limitation_claims": [
+          {
+            "claim_id": "claim_006",
+            "text": "The supplied passages do not mention or determine whether asthma will be covered for this specific individual.",
+            "citations": [
+              {
+                "tag": "S1",
+                "passage_id": "global_care_primer-p022-c030",
+                "source_id": "global_care_primer",
+                "source_title": "Global Care",
+                "location": {
+                  "page_start": 22,
+                  "page_end": 22,
+                  "section": "VII. CONTRACT PROVISIONS (Full List of Provisions are found in the Company A’s IGC Policy"
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              },
+              {
+                "tag": "S2",
+                "passage_id": "global_care_primer-p026-c037",
+                "source_id": "global_care_primer",
+                "source_title": "Global Care",
+                "location": {
+                  "page_start": 26,
+                  "page_end": 26
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              },
+              {
+                "tag": "S3",
+                "passage_id": "global_care_primer-p026-c038",
+                "source_id": "global_care_primer",
+                "source_title": "Global Care",
+                "location": {
+                  "page_start": 26,
+                  "page_end": 26
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              },
+              {
+                "tag": "S4",
+                "passage_id": "global_care_primer-p036-c057",
+                "source_id": "global_care_primer",
+                "source_title": "Global Care",
+                "location": {
+                  "page_start": 36,
+                  "page_end": 36
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              },
+              {
+                "tag": "S5",
+                "passage_id": "global_care_primer-p036-c058",
+                "source_id": "global_care_primer",
+                "source_title": "Global Care",
+                "location": {
+                  "page_start": 36,
+                  "page_end": 36
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          }
+        ],
+        "citations": [
+          {
+            "tag": "S2",
+            "passage_id": "global_care_primer-p026-c037",
+            "source_id": "global_care_primer",
+            "source_title": "Global Care",
+            "location": {
+              "page_start": 26,
+              "page_end": 26
+            },
+            "validation_status": "valid",
+            "semantic_status": "supports",
+            "document_type": "product_primer",
+            "document_version": null,
+            "publication_date": null,
+            "effective_date": null,
+            "amendment_date": null,
+            "source_status": null,
+            "issuing_authority": null,
+            "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+          },
+          {
+            "tag": "S3",
+            "passage_id": "global_care_primer-p026-c038",
+            "source_id": "global_care_primer",
+            "source_title": "Global Care",
+            "location": {
+              "page_start": 26,
+              "page_end": 26
+            },
+            "validation_status": "valid",
+            "semantic_status": "supports",
+            "document_type": "product_primer",
+            "document_version": null,
+            "publication_date": null,
+            "effective_date": null,
+            "amendment_date": null,
+            "source_status": null,
+            "issuing_authority": null,
+            "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+          },
+          {
+            "tag": "S4",
+            "passage_id": "global_care_primer-p036-c057",
+            "source_id": "global_care_primer",
+            "source_title": "Global Care",
+            "location": {
+              "page_start": 36,
+              "page_end": 36
+            },
+            "validation_status": "valid",
+            "semantic_status": "supports",
+            "document_type": "product_primer",
+            "document_version": null,
+            "publication_date": null,
+            "effective_date": null,
+            "amendment_date": null,
+            "source_status": null,
+            "issuing_authority": null,
+            "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+          },
+          {
+            "tag": "S1",
+            "passage_id": "global_care_primer-p022-c030",
+            "source_id": "global_care_primer",
+            "source_title": "Global Care",
+            "location": {
+              "page_start": 22,
+              "page_end": 22,
+              "section": "VII. CONTRACT PROVISIONS (Full List of Provisions are found in the Company A’s IGC Policy"
+            },
+            "validation_status": "valid",
+            "semantic_status": "supports",
+            "document_type": "product_primer",
+            "document_version": null,
+            "publication_date": null,
+            "effective_date": null,
+            "amendment_date": null,
+            "source_status": null,
+            "issuing_authority": null,
+            "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+          },
+          {
+            "tag": "S5",
+            "passage_id": "global_care_primer-p036-c058",
+            "source_id": "global_care_primer",
+            "source_title": "Global Care",
+            "location": {
+              "page_start": 36,
+              "page_end": 36
+            },
+            "validation_status": "valid",
+            "semantic_status": "supports",
+            "document_type": "product_primer",
+            "document_version": null,
+            "publication_date": null,
+            "effective_date": null,
+            "amendment_date": null,
+            "source_status": null,
+            "issuing_authority": null,
+            "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+          }
+        ],
+        "cited_tags": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "invalid_tags": [],
+        "limitations": [
+          "The supplied passages do not mention or determine whether asthma will be covered for this specific individual."
+        ],
+        "abstained": false,
+        "status": "partially_answered",
+        "error_code": null,
+        "model": "gemini-3.5-flash-lite",
+        "prompt_version": "v6",
+        "generation_provider": "gemini",
+        "generation_model": "gemini-3.5-flash-lite",
+        "verification_provider": "gemini",
+        "verification_model": "gemini-3.5-flash-lite",
+        "final_provider": "gemini",
+        "primary_model": "gemini-4-hydrogen",
+        "retry_count": 2,
+        "provider_call_count": 7,
+        "failover_used": true,
+        "error_category": "service_unavailable",
+        "latency_ms": 14233,
+        "input_tokens": 12318,
+        "output_tokens": 1006,
+        "evidence_sufficiency": "partially_sufficient",
+        "citation_validation_status": "valid"
+      },
+      "answer_review_status": "pending",
+      "review": {
+        "answer_correct": null,
+        "abstention_correct": null,
+        "conflict_detection_correct": null,
+        "temporal_accuracy": null,
+        "claim_reviews": [],
+        "citation_reviews": []
+      }
+    }
+  ],
+  "metrics": {
+    "answer_correctness": null,
+    "claim_support_rate": null,
+    "citation_precision": null,
+    "citation_completeness": null,
+    "unsupported_claim_rate": null,
+    "abstention_accuracy": null,
+    "conflict_detection": null,
+    "temporal_accuracy": null,
+    "review_counts": {
+      "answers": 0,
+      "claims": 0,
+      "citations": 0,
+      "abstentions": 0,
+      "conflicts": 0,
+      "temporal_cases": 0
+    }
+  }
+}

@@ -17,6 +17,24 @@ from .base import (
 from .gemini_adapter import GeminiAdapter
 
 SUPPORTED_PROVIDER = "gemini"
+MAX_FALLBACK_MODELS = 5
+
+
+def _looks_like_text_generation_model(model: str) -> bool:
+    lowered = model.lower()
+    specialized_tokens = {
+        "audio",
+        "image",
+        "live",
+        "omni",
+        "transcribe",
+        "translate",
+        "tts",
+        "video",
+    }
+    return lowered.startswith(("gemini-", "gemma-")) and not (
+        set(lowered.split("-")) & specialized_tokens
+    )
 
 
 @dataclass(frozen=True)
@@ -93,15 +111,34 @@ def provider_plan(
         return [ProviderSlot(SUPPORTED_PROVIDER, model, GeminiAdapter("", client=client))]
 
     primary_model = os.getenv("GEMINI_MODEL", "").strip()
-    fallback_model = os.getenv("GEMINI_FALLBACK_MODEL", "").strip()
     if not primary_model:
         raise ProviderConfigurationError("missing_gemini_model")
-    if fallback_model and fallback_model == primary_model:
+
+    configured_fallbacks = os.getenv("GEMINI_FALLBACK_MODELS")
+    legacy_fallback = os.getenv("GEMINI_FALLBACK_MODEL", "")
+    if configured_fallbacks is not None:
+        if not configured_fallbacks.strip():
+            fallback_models: list[str] = []
+        else:
+            raw_models = configured_fallbacks.split(",")
+            fallback_models = [model.strip() for model in raw_models]
+            if any(not model for model in fallback_models):
+                raise ProviderConfigurationError("invalid_gemini_fallback_models")
+    else:
+        fallback_models = [legacy_fallback.strip()] if legacy_fallback.strip() else []
+
+    if len(fallback_models) > MAX_FALLBACK_MODELS:
+        raise ProviderConfigurationError("too_many_gemini_fallback_models")
+    models = [primary_model, *fallback_models]
+    if len(set(models)) != len(models):
         raise ProviderConfigurationError("duplicate_gemini_model")
+    if any(not model or any(char.isspace() for char in model) for model in models):
+        raise ProviderConfigurationError("invalid_gemini_model")
+    if not adapters and any(not _looks_like_text_generation_model(model) for model in models):
+        raise ProviderConfigurationError("unsupported_gemini_model_type")
 
     shared_adapter = adapters.get(SUPPORTED_PROVIDER)
     api_key = (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or "").strip()
-    models = [primary_model] + ([fallback_model] if fallback_model else [])
     model_adapters = {
         model: adapters.get(f"{SUPPORTED_PROVIDER}:{model}") or shared_adapter
         for model in models
@@ -129,6 +166,7 @@ def complete_with_retries(
     messages: list[dict[str, str]],
     timeout: int,
     policy: RetryPolicy,
+    response_format: dict[str, object] | None = None,
     sleeper: Callable[[float], None] = time.sleep,
     random_fn: Callable[[], float] = random.random,
 ) -> tuple[ProviderResponse, int]:
@@ -139,7 +177,7 @@ def complete_with_retries(
                 messages=messages,
                 model=slot.model,
                 temperature=policy.temperature,
-                response_format={"type": "json_object"},
+                response_format=response_format or {"type": "json_object"},
                 timeout=timeout,
                 max_output_tokens=policy.max_output_tokens,
             )
