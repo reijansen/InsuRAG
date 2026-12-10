@@ -39,14 +39,17 @@ indexes/**/*.pkl
 .cache/
 /outputs/*
 !/outputs/README.md
+outputs/generation_log.jsonl
+
+# Local logs
+*.log
 
 # Jupyter
 .ipynb_checkpoints/
 
-# Local logs and editor/OS files
-*.log
+# Editors and operating systems
 .vscode/
 .idea/
-*.swp
 .DS_Store
 Thumbs.db
+*.swp
