@@ -69,7 +69,7 @@ This section separates code defaults from settings verified in completed runs. T
 
 For dense retrieval, the model and normalized chunk embeddings are held in memory by the retriever instance. The model files are expected in the external Hugging Face cache or a supplied local path; they are not stored in the repository. `max_seq_length` is the model-configured value unless a shorter override is explicitly supplied. Increasing it cannot exceed the model's supported limit.
 
-#### Completed run record
+#### Historical run record (2026-12-08)
 
 | Run | Dataset / review status | Corpus | Settings actually recorded | Metrics / run metadata |
 |---|---|---|---|---|
@@ -77,9 +77,9 @@ For dense retrieval, the model and normalized chunk embeddings are held in memor
 | Dense standalone run | — | — | No separate standalone evaluation run recorded | Dense metrics are available in the completed three-way comparison below. |
 | Three-way comparison | `insurag_eval_v1_partial_review` / `partially_reviewed` | `insurag-current-corpus-v2-2026-12-08` | `top_k=5`; BM25 `k1=1.5`, `b=0.75`; dense `intfloat/multilingual-e5-small` @ `614241f622f53c4eeff9890bdc4f31cfecc418b3`, batch size `32`, model default max sequence length, E5 prefixes, normalized embeddings/cosine similarity; hybrid RRF `c=60`, candidate depth `5`; exact chunk-ID relevance; local-only model load; device auto-selected | Run date `2026-12-08` (exact UTC time not saved). Metrics by method are recorded below. |
 
-The comparison script uses the evaluation set's `corpus_freeze_id` and validates all supporting IDs. When annotation and selected corpus freezes match, relevance uses exact chunk IDs. If they differ, it only permits the documented lineage-based page mapping: a supporting baseline chunk maps to its `(source_id, page)`, and any retrieved child chunk from that page counts as retrieved. It verifies the annotation ID in the annotation corpus and the page in the selected corpus; unmappable support fails instead of being guessed. The recorded BM25 run above used exact IDs, with no page mapping.
+The comparison script validates the evaluation set and review record before scoring. When annotation and selected corpus freezes match, relevance uses exact chunk IDs. If they differ, page-level mapping is allowed only when the selected freeze explicitly names the annotation freeze in `scope_change_from`. A required chunk maps to its `(source_id, page)` span, and a retrieved chunk counts for each annotated page its own span overlaps. All pages in an annotated span must exist in the selected corpus; otherwise evaluation stops. Page mapping is coarse: it can credit a chunk that covers only part of the evidence on a page, and page metadata must be accurate. Exact-ID scoring is used for the current run.
 
-Successful comparisons report Recall@k and MRR for answerable, ambiguous, and overall eligible questions. Unanswerable and unsupported questions are excluded from metrics and displayed for manual inspection. The report includes `generated_at_utc`, but it is persisted only when `--output` is supplied. The run records model ID/revision, batch size, sequence length, prefixes, normalization, similarity method, BM25 tokenizer, `k1`, and `b`; an unspecified dense device is recorded as `null` (not recorded). BM25, dense, and RRF scores have different scales and must not be compared directly.
+Successful comparisons report Recall@k, MRR, and binary nDCG@k for answerable, ambiguous, and overall eligible questions, with eligible and total denominators. nDCG assigns gain 1 to a ranked result that retrieves at least one new required evidence key; no graded relevance is inferred. Unanswerable and unsupported questions are excluded from answerable metrics and retained for manual inspection. The JSON report records `generated_at_utc`, dataset and freeze IDs, question-set SHA-256, review provenance, model and revision, selected device, encoding settings, BM25 settings, RRF settings, and package versions. BM25, dense, and RRF scores have different scales and must not be compared directly.
 
 To reproduce the default comparison from the repository root in PowerShell:
 
@@ -103,7 +103,7 @@ Omit `--local-files-only` for the first run if the pinned model is not cached an
 
 All three retrievers receive identical query text and the same loaded chunk records. The script validates the selected corpus against its freeze and the question set against its annotation freeze. If the annotation and selected freeze IDs match, support is matched by exact chunk ID. If they differ, page-level mapping is allowed only when the selected freeze's `scope_change_from` directly names the annotation freeze. The script then loads the annotation corpus/freeze, verifies every supporting ID exists there, maps page-level supporting chunks to `(source_id, page)`, and verifies that each page exists in the selected corpus. A retrieved child chunk counts as retrieval of its annotated page; non-page support IDs must remain unchanged. Missing source pages or unresolvable IDs stop the run with an error. This mapping does not edit the evaluation set and deduplicates multiple annotations that point to the same source page.
 
-Recall@k and MRR are computed for answerable and ambiguous questions with support, plus their overall macro-average. Unanswerable and unsupported questions are excluded from metrics and their top-k passages are printed for manual inspection. The report records the UTC run time, corpus freeze, dataset/review status, top-k, BM25 tokenizer and `k1`/`b`, and dense model revision and encoding settings. BM25 scores and dense similarity scores have different scales; compare ranking metrics and inspect passages rather than comparing their raw scores. Labels remain partially reviewed, so the metrics are provisional.
+Recall@k, MRR, and binary nDCG@k are computed for answerable and ambiguous questions with required support, plus their overall macro-average. Unanswerable and unsupported questions are excluded from those metrics; their passages remain available for manual inspection, with explicitly labeled `related_but_insufficient` IDs tracked where available. The validated set is independently reviewed; see the current run record below for its hash, timestamp, denominators, and metrics. BM25, dense, and RRF raw scores have different scales.
 
 ## Provisional BM25 evaluation
 
@@ -113,19 +113,19 @@ Run the draft question set from the repository root in PowerShell:
 python scripts/evaluate_retrieval.py --top-k 5
 ```
 
-The script accepts `--questions PATH`, `--corpus PATH`, and `--freeze PATH` to select alternate inputs. It verifies that the question-set freeze ID matches the selected freeze and that every referenced supporting chunk ID exists in the selected corpus. It prints a console report and does not write result files.
+The script accepts `--questions PATH`, `--corpus PATH`, `--freeze PATH`, and `--review-record PATH` to select inputs. It verifies the question-set freeze and supporting chunk IDs, then checks the review record's dataset/freeze/question IDs and the Julia/Jansen review states before describing a set as independently reviewed. It prints a console report and does not write result files.
 
-For answerable and ambiguous questions that have supporting chunk IDs, **Recall@k** is computed per question as the fraction of its supporting IDs present in the top-k results, then macro-averaged across eligible questions. **MRR** is the reciprocal rank of the first supporting chunk, averaged across eligible questions; a question with no supporting result contributes zero. The report shows separate answerable and ambiguous metrics and an overall macro-average over both groups.
+For answerable and ambiguous questions that have supporting chunk IDs, **Recall@k** is the fraction of unique required evidence IDs present in the top-k results. **MRR** is the reciprocal rank of the first required evidence ID; misses contribute zero. **nDCG@k** uses binary gain 1 for a ranked result that retrieves a new required key and an ideal ranking of up to `k` relevant keys. All three are macro-averaged across eligible questions; empty groups are `n/a`.
 
-Unanswerable questions and questions without supporting IDs are excluded from both metrics. Their top-k results are printed with source, location, score, and passage previews for manual inspection of potentially misleading evidence. The historical metrics predate the full Jansen source review recorded below and must not be treated as results for the revised annotation set. Question-level labels remain `draft_unreviewed` pending an independent second review. All metrics are provisional and must not be treated as gold-standard retrieval quality until human review is complete.
+Unanswerable questions and questions without supporting IDs are excluded from answerable metrics. Their top-k results are printed with source, location, score, and passage previews for manual inspection. Review roles identify related-but-insufficient passages only for some cases; no role marks a result set as a sufficient answer. The latter judgment remains manual-only, and retrieval metrics do not measure abstention or answer safety.
 
 ## Source review of the evaluation questions
 
-The current annotations are in `data/annotations/eval_set.json`. Jansen's source-based review of all 28 questions is recorded in `data/annotations/eval_set_review_record.json`, including before/after values, source pages inspected, required versus corroborating/context passages, rationale, and remaining uncertainty. The dataset remains `partially_reviewed`; individual `review_status` values remain `draft_unreviewed` and `reviewer` remains null until an independent second review is complete.
+The current annotations are in `data/annotations/eval_set.json`. Julia's source review and Jansen's independent review of all 28 questions are recorded in `data/annotations/eval_set_review_record.json`. The validator checks that the dataset and record agree, each question retains Julia's `draft_reviewed` attribution, and each review entry reflects the pending or completed independent-review state. The validated dataset status is `independently_reviewed`; this does not make the small evaluation set a universal gold standard.
 
 In the review record, `supporting_chunk_ids` are the required evidence IDs used by the current exact-ID evaluation. A passage marked `corroborating_or_context_only` adds context or repeats a fact but is not an independent sufficient alternative and is not counted as a hit. `related_but_insufficient` records a tempting passage inspected and rejected as support. The review did not introduce alternate IDs that should count as equivalent relevance; a future annotation with truly equivalent alternatives would need an explicit relevance-group schema and matching evaluator support before its metrics could count those alternatives.
 
-The source review clarified that Q12 asks for both explicit conversion statements and is answerable as a report of the difference; Q17 remains ambiguous because the child's age is absent; Q20 is phrased to ask what the exclusion excerpt states with its policy-document caveat; and Q25 is answerable because the selected record explicitly says it does not establish outpatient payments or medicines. Previously recorded BM25 and BM25/dense runs remain unchanged; the later three-way evaluation against the revised annotations is recorded above. See each review entry's `unresolved_uncertainty` for matters such as pending independent review and the iProtect p.2 extraction mismatch.
+The source review clarified that Q12 asks for both explicit conversion statements and is answerable as a report of the difference; Q17 remains ambiguous because the child's age is absent; Q20 is phrased to ask what the exclusion excerpt states with its policy-document caveat; and Q25 is answerable because the selected record explicitly says it does not establish outpatient payments or medicines. The current measured BM25 and three-way runs are recorded below and in `scripts/outputs/retrieval-comparison.json`.
 
 Validate the annotations and full review record from the repository root in PowerShell:
 
@@ -163,13 +163,12 @@ The CLI accepts `--corpus`, `--freeze`, `--model-name`, `--model-revision`, `--b
 python scripts/compare_retrieval.py --top-k 5 --hybrid-rrf-c 60 --local-files-only
 ```
 
-The command retains its existing corpus, freeze, annotation mapping, dense model/revision, device, and optional JSON output arguments. `--hybrid-rrf-c` controls the RRF constant. The report gives Recall@k and MRR for answerable, ambiguous, and overall eligible questions, per-question component results, and retrieved passages for unanswerable or unsupported questions. Its settings record states the RRF method, `c`, candidate depth, and deterministic tie rule. Results remain provisional while question labels are pending independent review.
+The command accepts the evaluation set and review record, corpus/freeze inputs, dense model/revision/device settings, and optional JSON output. `--hybrid-rrf-c` controls the RRF constant. The report gives Recall@k, MRR, and binary nDCG@k for eligible groups, per-question component results, and ranked passages for manual-only cases. Its settings record states the RRF method, `c`, candidate depth, and deterministic tie rule.
 
-### Hybrid settings and run record
+### Current validated settings and run record
 
-| Setting | Configured default | Completed hybrid evaluation |
+| Setting | Configured default | Current run: 2026-12-10T11:11:02Z |
 |---|---|---|
-| Setting | Configured default | Completed run: 2026-12-08 |
 |---|---|---|
 | Corpus freeze | `insurag-current-corpus-v2-2026-12-08` | `insurag-current-corpus-v2-2026-12-08` (606 chunks) |
 | Dense model | `intfloat/multilingual-e5-small` @ `614241f622f53c4eeff9890bdc4f31cfecc418b3` | Same pinned model/revision; loaded from local cache with `--local-files-only` |
@@ -178,16 +177,22 @@ The command retains its existing corpus, freeze, annotation mapping, dense model
 | `top_k` / component candidate depth | `5` | `5` |
 | RRF constant `c` | `60` | `60` |
 | Fusion / tie-breaking | `sum(1 / (c + rank))`; fused score descending, best component rank ascending, then BM25-first deterministic encounter order | Same |
-| Evaluation dataset | `insurag_eval_v1_partial_review`; `partially_reviewed` | Same; 22 eligible questions (21 answerable, 1 ambiguous); unanswerable/unsupported excluded |
-| Relevance | Exact chunk IDs for matching freeze; documented source-page mapping when lineage permits | Exact supporting chunk IDs |
-| Timestamp | `generated_at_utc` included in optional JSON output | Run date `2026-12-08`; exact UTC timestamp not saved (console-only run) |
+| Evaluation dataset | `insurag_eval_v1_partial_review` | Same; `independently_reviewed`; Julia source review and Jansen independent review validated; 28 questions (21 answerable, 1 ambiguous, 6 unanswerable) |
+| Relevance | Exact chunk IDs for matching freeze; documented page-span mapping only for explicit lineage | Exact required chunk IDs |
+| Question set | Dataset version plus SHA-256 | `209053aa038a239a83e0c27a748d41de512304a4a549a198b1bca3cf14cc83c8` |
+| Device / packages | Runtime-selected device; package versions | `cpu`; rank-bm25 `0.2.2`, sentence-transformers `6.3.0`, numpy `2.5.5` |
+| Output | `--output PATH` | `scripts/outputs/retrieval-comparison.json` |
 
 #### Recorded metrics
 
-| Retriever | Answerable (n=21) Recall@5 / MRR | Ambiguous (n=1) Recall@5 / MRR | Overall (n=22) Recall@5 / MRR |
+| Retriever | Answerable (n=21) Recall / MRR / nDCG@5 | Ambiguous (n=1) Recall / MRR / nDCG@5 | Overall (n=22) Recall / MRR / nDCG@5 |
 |---|---:|---:|---:|
-| BM25 | `0.738` / `0.548` | `0.000` / `0.000` | `0.705` / `0.523` |
-| Dense | `0.929` / `0.672` | `1.000` / `0.500` | `0.932` / `0.664` |
-| Hybrid (RRF) | `0.762` / `0.640` | `1.000` / `0.250` | `0.773` / `0.623` |
+| BM25 | `0.738` / `0.548` / `0.585` | `0.000` / `0.000` / `0.000` | `0.705` / `0.523` / `0.558` |
+| Dense | `0.929` / `0.672` / `0.717` | `1.000` / `0.500` / `0.631` | `0.932` / `0.664` / `0.713` |
+| Hybrid (RRF) | `0.762` / `0.640` / `0.650` | `1.000` / `0.250` / `0.431` | `0.773` / `0.623` / `0.640` |
 
-This run's hybrid metrics exceeded BM25's overall metrics but were below dense retrieval's overall Recall@5 and MRR. This is an observation on the current partially reviewed set, not evidence of a general improvement. Exact-ID scoring and one ambiguous example limit interpretation. Inspect per-question results and passages from a fresh run before drawing conclusions. These metrics reflect the revised annotations and supersede the historical pre-review results for this corpus/evaluation combination. The comparison command records `generated_at_utc` in its JSON output when `--output` is supplied; the completed run above was console-only, so its exact UTC timestamp was not retained.
+The dense retriever has the highest aggregate scores in this run; this is a result on 22 eligible questions, with only one ambiguous case, and does not establish a general ranking advantage. The scored labels measure retrieval of required evidence IDs, not whether a generated answer is correct. The review record explicitly labels some related-but-insufficient passages (Q16, Q22, and Q28); none of the annotations labels a sufficient answer, so sufficiency remains manual-only and these metrics do not measure abstention or safety. Current answerable partial matches: Q11 BM25/Dense/Hybrid `0.5/0.5/0.5`; Q12 `0.5/1.0/0.5`; Q20 `0.5/0.5/0.5`. BM25 misses Q14, Q15, Q16, Q17, and Q21; dense has no complete miss among scored cases; hybrid misses Q15, Q16, and Q21. For explicit insufficient passages, BM25 and Dense retrieve at least one for Q22, Hybrid does not; all three retrieve the labeled Q28 family-discount passage; none retrieve Q16's labeled passage. These are evidence-retrieval observations, not answer-quality findings. The JSON retains full ranked passages for each question.
+
+Unanswerable/insufficient-evidence diagnostic: the review record explicitly labels related-but-insufficient passages for Q16, Q22, and Q28; the comparison reports whether each appears in top-k by exact ID. Other questions without this role remain manual-only. No annotation role marks a retrieved set as a sufficient answer, so sufficiency judgment stays manual-only for all cases. A non-empty ranking is not counted as a success.
+
+The source-page mapping is intentionally coarse. A retrieved chunk spanning multiple pages is credited for each page in its `page_start`–`page_end` range; for mapped support, every page in the annotated span must be represented in the selected corpus. This does not prove that each page's full relevant content is present in the retrieved chunk. Similar wording and neighboring pages are never used to infer relevance.

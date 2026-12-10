@@ -1,5 +1,25 @@
 # Initial BM25 Retrieval Baseline Findings
 
+## Current validated evaluation (2026-12-10)
+
+The current set `insurag_eval_v1_partial_review` is marked `independently_reviewed`. `scripts/validate_eval_set.py --review-record data/annotations/eval_set_review_record.json` validates Julia's source review and Jansen's independent review for all 28 questions. The annotation freeze and selected corpus freeze are both `insurag-current-corpus-v2-2026-12-08`. The canonical question-set SHA-256 is `209053aa038a239a83e0c27a748d41de512304a4a549a198b1bca3cf14cc83c8`.
+
+The BM25 command `python scripts/evaluate_retrieval.py --top-k 5` and the cached local-only three-way command `python scripts/compare_retrieval.py --top-k 5 --hybrid-rrf-c 60 --local-files-only --output scripts/outputs/retrieval-comparison.json` ran against the same frozen corpus and question set. The comparison artifact was written at `2026-12-10T11:11:02.330616+00:00`; the dense model was `intfloat/multilingual-e5-small` at revision `614241f622f53c4eeff9890bdc4f31cfecc418b3`, on CPU. BM25 used `k1=1.5`, `b=0.75`; hybrid used RRF `c=60` and candidate depth 5. The artifact records sequence length, prefixes, package versions, actual device, portable corpus path, settings, and ranked passages.
+
+| Retriever | Answerable n=21 Recall@5 / MRR / nDCG@5 | Ambiguous n=1 Recall@5 / MRR / nDCG@5 | Overall n=22 Recall@5 / MRR / nDCG@5 |
+|---|---:|---:|---:|
+| BM25 | 0.738 / 0.548 / 0.585 | 0.000 / 0.000 / 0.000 | 0.705 / 0.523 / 0.558 |
+| Dense | 0.929 / 0.672 / 0.717 | 1.000 / 0.500 / 0.631 | 0.932 / 0.664 / 0.713 |
+| Hybrid (RRF) | 0.762 / 0.640 / 0.650 | 1.000 / 0.250 / 0.431 | 0.773 / 0.623 / 0.640 |
+
+Metrics use binary relevance. Recall is the fraction of unique required evidence IDs in top-k, MRR is the first required ID's reciprocal rank, and nDCG gives gain 1 to a ranked result that retrieves a new required key, with an ideal ranking of up to k required keys. Macro averages are per eligible question. Denominators are answerable 21/21, ambiguous 1/1, unanswerable 0/6, overall 22/28 (eligible/total). Unanswerable questions remain excluded from answerable metrics.
+
+Current answerable partial retrieval by required-ID recall: Q11 BM25/Dense/Hybrid = 0.5/0.5/0.5; Q12 = 0.5/1.0/0.5; Q20 = 0.5/0.5/0.5. BM25 misses Q14, Q15, Q16, Q17, and Q21; dense has no complete miss among scored questions; hybrid misses Q15, Q16, and Q21. These results measure retrieval of annotated evidence, not answer correctness. The six unanswerable cases (Q13, Q18, Q19, Q22, Q26, Q28) remain outside answerable metrics. The review record labels related-but-insufficient passages for Q22 and Q28 (and for answerable Q16), so the comparison reports their retrieval by exact ID where available: BM25 and dense retrieve at least one such Q22 passage, hybrid retrieves none; all three retrieve the labeled Q28 family-discount passage; none retrieve Q16's labeled passage. No annotation role establishes a sufficient answer; that judgment remains manual-only. A non-empty retrieval is not a success, and these metrics do not assess abstention or safety.
+
+Lineage-based page mapping remains disabled for this same-freeze run. If used with an explicitly permitted freeze lineage, retrieved spans match annotated pages by `(source_id, page)` overlap; every page in an annotated support span must exist. This coarse mapping cannot prove that a chunk contains the complete evidence on each page. No alternate relevant passages are inferred from wording or neighboring source pages.
+
+The sections below document earlier baseline and review observations. Their historical review statuses and scores describe those earlier runs; use the current metrics and the comparison JSON above for the current evaluation.
+
 ## Run configuration
 
 | Setting | Value |
@@ -124,4 +144,4 @@ Recommended next steps:
 3. Consider section-aware chunking for long pages, keeping citations and qualifiers intact; create a new chunk build and rerun this evaluation as a separately identified run.
 4. Compare later retrieval changes against this recorded BM25 run. Keep unanswerable-question inspection separate from answerable/ambiguous retrieval metrics.
 
-The five revised question records remain `draft_unreviewed` pending an independent second review; the other 23 records remain untouched draft labels. These results are provisional and are not gold-standard performance measurements.
+At the time this historical review was written, independent review was still pending. The current review record now validates Julia's source review and Jansen's independent review for all 28 questions, as summarized at the start of this report. Even with completed review, the small set and its single ambiguous question limit generalization.

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import importlib.metadata
 import json
 import sys
 from datetime import UTC, datetime
@@ -26,8 +27,10 @@ from insurag.retrieval.dense import (
     DenseRetriever,
 )
 from insurag.retrieval.hybrid import DEFAULT_RRF_C, HybridRetriever
+from retrieval_eval_utils import binary_ndcg, metric_summary, review_provenance
 
 DEFAULT_QUESTIONS_PATH = ROOT / "data" / "annotations" / "eval_set.json"
+DEFAULT_REVIEW_RECORD_PATH = ROOT / "data" / "annotations" / "eval_set_review_record.json"
 SCORED_LABELS = {"answerable", "ambiguous"}
 ALL_LABELS = SCORED_LABELS | {"unanswerable"}
 PREVIEW_CHARS = 240
@@ -57,9 +60,12 @@ def _chunk_key(chunk_id: str) -> tuple[str, str]:
 
 def _record_keys(record: dict[str, Any]) -> set[tuple[Any, ...]]:
     keys: set[tuple[Any, ...]] = {_chunk_key(record["chunk_id"])}
-    page = record["location"].get("page_start")
-    if isinstance(page, int) and not isinstance(page, bool):
-        keys.add(_page_key(record["source_id"], page))
+    location = record["location"]
+    start = location.get("page_start")
+    end = location.get("page_end", start)
+    if (isinstance(start, int) and not isinstance(start, bool)
+            and isinstance(end, int) and not isinstance(end, bool) and end >= start):
+        keys.update(_page_key(record["source_id"], page) for page in range(start, end + 1))
     return keys
 
 
@@ -102,11 +108,7 @@ def load_and_map_questions(
 
     chunks_by_id = {chunk["chunk_id"]: chunk for chunk in chunks}
     pages = {
-        _page_key(chunk["source_id"], chunk["location"]["page_start"])
-        for chunk in chunks
-        if isinstance(chunk.get("location"), dict)
-        and isinstance(chunk["location"].get("page_start"), int)
-        and not isinstance(chunk["location"].get("page_start"), bool)
+        key for chunk in chunks for key in _record_keys(chunk) if key[0] == "page"
     }
     seen_ids: set[str] = set()
     prepared: list[dict[str, Any]] = []
@@ -147,15 +149,14 @@ def load_and_map_questions(
                     f"{where} ({question_id}) references chunk ID {chunk_id!r} that is absent from "
                     f"the annotation corpus {annotation_corpus_path}."
                 )
-            original_page = original["location"].get("page_start")
-            if isinstance(original_page, int) and not isinstance(original_page, bool):
-                page_key = _page_key(original["source_id"], original_page)
-                if page_key not in pages:
+            original_page_keys = {key for key in _record_keys(original) if key[0] == "page"}
+            if original_page_keys:
+                if not original_page_keys.issubset(pages):
                     raise ValueError(
                         f"{where} ({question_id}) cannot map supporting chunk {chunk_id!r}: "
-                        "its source page is absent from the selected corpus."
+                        "one or more source pages are absent from the selected corpus."
                     )
-                relevant_keys.add(page_key)
+                relevant_keys.update(original_page_keys)
             elif chunk_id in chunks_by_id:
                 relevant_keys.add(_chunk_key(chunk_id))
             else:
@@ -172,7 +173,7 @@ def load_and_map_questions(
             "relevant_keys": relevant_keys,
         })
 
-    method = "source-page relevance (any retrieved child chunk counts)" if page_mapping else "exact chunk-ID relevance"
+    method = "source-page span overlap (explicit lineage only)" if page_mapping else "exact chunk-ID relevance"
     return dataset, prepared, method
 
 
@@ -195,6 +196,7 @@ def score_results(
             if scored else None
         )
         reciprocal_rank = (1 / min(found_ranks) if found_ranks else 0.0) if scored else None
+        ndcg = binary_ndcg(relevant, [_record_keys(item) for item in ranked], top_k) if scored else None
         reports.append({
             "question_id": question["id"],
             "answerability": question["answerability"],
@@ -204,6 +206,7 @@ def score_results(
             "relevant_keys": sorted([list(key) for key in relevant]),
             "recall": recall,
             "reciprocal_rank": reciprocal_rank,
+            "ndcg": ndcg,
             "retrieved_ids": [item["chunk_id"] for item in ranked],
             "ranked": ranked,
         })
@@ -211,16 +214,7 @@ def score_results(
 
 
 def summarize(reports: list[dict[str, Any]], top_k: int) -> dict[str, dict[str, float | int | None]]:
-    summary: dict[str, dict[str, float | int | None]] = {}
-    scored = [report for report in reports if report["scored"]]
-    for label in ("answerable", "ambiguous", "overall"):
-        items = scored if label == "overall" else [r for r in scored if r["answerability"] == label]
-        summary[label] = {
-            "eligible_questions": len(items),
-            "recall_at_k": sum(r["recall"] for r in items) / len(items) if items else None,
-            "mrr": sum(r["reciprocal_rank"] for r in items) / len(items) if items else None,
-        }
-    return summary
+    return metric_summary(reports, top_k)
 
 
 def _display_summary(name: str, metrics: dict[str, dict[str, float | int | None]], top_k: int) -> None:
@@ -229,7 +223,52 @@ def _display_summary(name: str, metrics: dict[str, dict[str, float | int | None]
         values = metrics[label]
         recall = "n/a" if values["recall_at_k"] is None else f"{values['recall_at_k']:.3f}"
         mrr = "n/a" if values["mrr"] is None else f"{values['mrr']:.3f}"
-        print(f"  {label}: n={values['eligible_questions']} Recall@{top_k}={recall} MRR={mrr}")
+        ndcg = "n/a" if values["ndcg_at_k"] is None else f"{values['ndcg_at_k']:.3f}"
+        print(f"  {label}: n={values['eligible_questions']} Recall@{top_k}={recall} MRR={mrr} nDCG@{top_k}={ndcg}")
+
+
+def insufficient_passage_diagnostic(
+    review_record: dict[str, Any],
+    questions: list[dict[str, Any]],
+    reports_by_method: dict[str, list[dict[str, Any]]],
+) -> dict[str, Any]:
+    """Measure only explicitly labeled insufficient passages; sufficiency stays manual-only."""
+    entries = {entry["question_id"]: entry for entry in review_record.get("entries", [])
+               if isinstance(entry, dict) and isinstance(entry.get("question_id"), str)}
+    rows = []
+    for index, question in enumerate(questions):
+        insufficient_ids = sorted({
+            passage.get("chunk_id")
+            for passage in entries.get(question["id"], {}).get("source_passages_inspected", [])
+            if isinstance(passage, dict) and passage.get("role") == "related_but_insufficient"
+            and isinstance(passage.get("chunk_id"), str)
+        })
+        if question["answerability"] != "unanswerable" and insufficient_ids == [] and question["relevant_keys"]:
+            continue
+        method_results = {}
+        for method, reports in reports_by_method.items():
+            retrieved = set(reports[index]["retrieved_ids"])
+            found = sorted(retrieved & set(insufficient_ids))
+            method_results[method] = {
+                "retrieved_labeled_insufficient_ids": found,
+                "contains_labeled_insufficient": bool(found) if insufficient_ids else None,
+            }
+        rows.append({
+            "question_id": question["id"],
+            "answerability": question["answerability"],
+            "labeled_insufficient_chunk_ids": insufficient_ids,
+            "has_explicit_insufficient_labels": bool(insufficient_ids),
+            "sufficient_answer_retrieved": None,
+            "sufficiency_status": "manual_only; no sufficient-answer label exists",
+            "methods": method_results,
+        })
+    return {
+        "status": "explicit_insufficient_labels_scored_where_available; answer sufficiency manual-only",
+        "insufficient_label_role": "related_but_insufficient",
+        "sufficient_answer_limitation": "required passages are not treated as a sufficient-answer label",
+        "retrieved_something_is_success": False,
+        "questions": rows,
+    }
 
 
 def _preview(text: str) -> str:
@@ -246,16 +285,19 @@ def print_report(
     settings: dict[str, Any],
     relevance_method: str,
     top_k: int,
+    review_record: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     bm25_metrics = summarize(bm25_reports, top_k)
     dense_metrics = summarize(dense_reports, top_k)
     hybrid_metrics = summarize(hybrid_reports, top_k)
-    print("PROVISIONAL BM25, DENSE, AND HYBRID RETRIEVAL COMPARISON")
+    print("BM25, DENSE, AND HYBRID RETRIEVAL COMPARISON")
     print(
         f"Corpus freeze: {settings['corpus_freeze_id']} | Dataset: {dataset.get('dataset_id')} "
         f"({dataset.get('review_status')}) | top_k={top_k}"
     )
-    print(f"Relevance: {relevance_method}")
+    print(f"Question counts: {settings['review']['question_counts']} | "
+          f"independent review validated: {settings['review']['independent_review_validated']}")
+    print(f"Question-set SHA-256: {settings['question_set_sha256']} | Relevance: {relevance_method}")
     print("BM25, cosine similarity, and RRF scores use different scales; compare ranking metrics, not raw scores.")
     _display_summary("BM25", bm25_metrics, top_k)
     _display_summary("Dense", dense_metrics, top_k)
@@ -267,12 +309,14 @@ def print_report(
         for name, report in (("BM25", bm25), ("Dense", dense), ("Hybrid", hybrid)):
             recall = "n/a" if report["recall"] is None else f"{report['recall']:.3f}"
             rr = "n/a" if report["reciprocal_rank"] is None else f"{report['reciprocal_rank']:.3f}"
+            ndcg = "n/a" if report["ndcg"] is None else f"{report['ndcg']:.3f}"
             print(
                 f"    {name}: {report['hit_status']} Recall@{top_k}={recall} "
-                f"RR={rr} retrieved={report['retrieved_ids']}"
+                f"RR={rr} nDCG@{top_k}={ndcg} retrieved={report['retrieved_ids']}"
             )
 
-    print("\nManual inspection only (unanswerable or unsupported questions; excluded from metrics):")
+    print("\nInsufficient-evidence diagnostic: only explicit related_but_insufficient labels are counted; "
+          "answer sufficiency remains manual-only.")
     for question, bm25, dense, hybrid in zip(questions, bm25_reports, dense_reports, hybrid_reports):
         if bm25["scored"]:
             continue
@@ -293,11 +337,16 @@ def print_report(
         "generated_at_utc": settings["generated_at_utc"],
         "dataset": {
             "dataset_id": dataset.get("dataset_id"),
-            "review_status": dataset.get("review_status"),
+            **settings["review"],
             "annotation_corpus_freeze_id": dataset.get("corpus_freeze_id"),
         },
         "settings": settings,
         "relevance_method": relevance_method,
+        "relevance_definition": "binary gain 1 per required evidence key; no graded or alternate relevance is inferred",
+        "insufficient_evidence_diagnostic": insufficient_passage_diagnostic(
+            review_record or {}, questions,
+            {"bm25": bm25_reports, "dense": dense_reports, "hybrid": hybrid_reports},
+        ),
         "score_scale_note": "BM25, dense similarity, and RRF fused scores are not directly comparable.",
         "metrics": {"bm25": bm25_metrics, "dense": dense_metrics, "hybrid": hybrid_metrics},
         "questions": [
@@ -321,6 +370,7 @@ def _machine_result(report: dict[str, Any]) -> dict[str, Any]:
         "hit_status": report["hit_status"],
         "recall_at_k": report["recall"],
         "reciprocal_rank": report["reciprocal_rank"],
+        "ndcg_at_k": report["ndcg"],
         "retrieved_ids": report["retrieved_ids"],
         "results": [
             {
@@ -338,10 +388,31 @@ def _machine_result(report: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def build_retrievers(chunks: list[dict[str, Any]], *, bm25_k1: float = 1.5, bm25_b: float = 0.75,
+                     model_name: str = DEFAULT_MODEL_NAME, model_revision: str = DEFAULT_MODEL_REVISION,
+                     batch_size: int = DEFAULT_BATCH_SIZE, max_seq_length: int | None = None,
+                     device: str | None = None, local_files_only: bool = False,
+                     hybrid_rrf_c: int = DEFAULT_RRF_C) -> tuple[Any, Any, Any]:
+    """Construct all comparison methods over the same validated chunk list."""
+    bm25 = BM25Retriever(chunks, k1=bm25_k1, b=bm25_b)
+    dense = DenseRetriever(
+        chunks,
+        model_name=model_name,
+        revision=model_revision,
+        batch_size=batch_size,
+        max_seq_length=max_seq_length,
+        device=device,
+        local_files_only=local_files_only,
+    )
+    return bm25, dense, HybridRetriever(bm25, dense, rrf_c=hybrid_rrf_c)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--top-k", type=int, default=5, help="maximum results per retriever (default: 5)")
     parser.add_argument("--questions", type=Path, default=DEFAULT_QUESTIONS_PATH, help="evaluation question set JSON")
+    parser.add_argument("--review-record", type=Path, default=DEFAULT_REVIEW_RECORD_PATH,
+                        help="review record used to validate/report review status")
     parser.add_argument("--corpus", type=Path, default=DEFAULT_CORPUS_PATH, help="frozen JSONL chunk corpus")
     parser.add_argument("--freeze", type=Path, default=DEFAULT_FREEZE_PATH, help="matching corpus freeze JSON")
     parser.add_argument(
@@ -391,17 +462,20 @@ def main(argv: list[str] | None = None) -> int:
             args.annotation_corpus,
             args.annotation_freeze,
         )
-        bm25 = BM25Retriever(chunks, k1=args.bm25_k1, b=args.bm25_b)
-        dense = DenseRetriever(
+        review_record = read_json_object(args.review_record, "Review record")
+        provenance = review_provenance(dataset, review_record)
+        bm25, dense, hybrid = build_retrievers(
             chunks,
+            bm25_k1=args.bm25_k1,
+            bm25_b=args.bm25_b,
             model_name=args.model_name,
-            revision=args.model_revision,
+            model_revision=args.model_revision,
             batch_size=args.batch_size,
             max_seq_length=args.max_seq_length,
             device=args.device,
             local_files_only=args.local_files_only,
+            hybrid_rrf_c=args.hybrid_rrf_c,
         )
-        hybrid = HybridRetriever(bm25, dense, rrf_c=args.hybrid_rrf_c)
         bm25_reports = score_results(questions, bm25, args.top_k)
         dense_reports = score_results(questions, dense, args.top_k)
         hybrid_reports = score_results(questions, hybrid, args.top_k)
@@ -411,8 +485,16 @@ def main(argv: list[str] | None = None) -> int:
     settings = {
         "generated_at_utc": datetime.now().astimezone(UTC).isoformat(),
         "corpus_freeze_id": freeze["freeze_id"],
-        "corpus_path": str(args.corpus),
+        "corpus_path": args.corpus.resolve().relative_to(ROOT).as_posix()
+        if args.corpus.resolve().is_relative_to(ROOT) else args.corpus.name,
         "top_k": args.top_k,
+        "question_set_sha256": provenance["question_set_sha256"],
+        "review": provenance,
+        "relevance": "binary required evidence; exact IDs for matching freezes; page overlap for permitted lineage mapping",
+        "package_versions": {
+            package: importlib.metadata.version(package)
+            for package in ("rank-bm25", "sentence-transformers", "numpy")
+        },
         "bm25": {
             "tokenizer": "Unicode NFKC then case-fold; regex lexical terms retain numeric and internal punctuation",
             "token_pattern": TOKEN_PATTERN.pattern,
@@ -429,6 +511,7 @@ def main(argv: list[str] | None = None) -> int:
             "normalize_embeddings": dense.normalize_embeddings,
             "similarity_method": dense.similarity_method,
             "requested_device": args.device,
+            "selected_device": str(getattr(dense._model, "device", "unknown")),
         },
         "hybrid": {
             "method": "Reciprocal Rank Fusion",
@@ -447,6 +530,7 @@ def main(argv: list[str] | None = None) -> int:
         settings,
         relevance_method,
         args.top_k,
+        review_record,
     )
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

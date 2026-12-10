@@ -46,6 +46,7 @@ def _validate_review_record(
     chunks: dict[str, dict[str, Any]],
     errors: list[str],
 ) -> bool:
+    initial_error_count = len(errors)
     record = _read_json(record_path, "review record", errors)
     if record is None:
         return False
@@ -65,6 +66,12 @@ def _validate_review_record(
     if record.get("independent_review_status") == "completed":
         if record.get("independent_reviewer") != "Jansen":
             errors.append("independent_reviewer must be Jansen")
+        if record.get("review_status") != "independently_reviewed" or labels.get("review_status") != "independently_reviewed":
+            errors.append("completed independent review requires independently_reviewed status in both files")
+    elif (record.get("review_status") != "reviewed_pending_independent"
+          or labels.get("review_status") != "partially_reviewed"
+          or record.get("independent_reviewer") not in (None, "")):
+        errors.append("pending independent review requires reviewed_pending_independent/partially_reviewed statuses and no independent reviewer")
     if labels.get("review_status") not in {"partially_reviewed", "independently_reviewed"}:
         errors.append("evaluation set has an invalid review_status")
 
@@ -91,6 +98,13 @@ def _validate_review_record(
             errors.append(f"{prefix} reviewer must be Julia")
         if entry.get("review_status") not in {"reviewed_pending_independent", "independently_reviewed"}:
             errors.append(f"{prefix} has an invalid review_status")
+        expected_entry_status = (
+            "independently_reviewed"
+            if record.get("independent_review_status") == "completed"
+            else "reviewed_pending_independent"
+        )
+        if entry.get("review_status") != expected_entry_status:
+            errors.append(f"{prefix} review_status conflicts with the record's independent-review state")
         if entry.get("decision") not in {"retained", "revised"}:
             errors.append(f"{prefix} decision must be retained or revised")
         for field in ("rationale", "unresolved_uncertainty"):
@@ -98,6 +112,10 @@ def _validate_review_record(
                 errors.append(f"{prefix} must include a non-empty {field}")
 
         annotation = annotation_by_id[question_id]
+        if annotation.get("review_status") != "draft_reviewed" or annotation.get("reviewer") != "Julia":
+            errors.append(
+                f"{prefix} has no matching Julia source-review state in the evaluation set"
+            )
         if not _same_projection(annotation, entry.get("revised")):
             errors.append(f"{prefix} revised values do not match the current annotation")
         prior = entry.get("prior")
@@ -159,7 +177,7 @@ def _validate_review_record(
     missing_entries = set(annotation_by_id) - set(entry_by_id)
     if missing_entries:
         errors.append(f"review record is missing question entries: {sorted(missing_entries)}")
-    return True
+    return len(errors) == initial_error_count
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -241,8 +259,9 @@ def main(argv: list[str] | None = None) -> int:
         else:
             errors.append(f"{prefix} has unknown review_status: {review_status!r}")
 
+    review_validated = False
     if args.review_record and labels is not None:
-        _validate_review_record(args.review_record, labels, questions, chunks, errors)
+        review_validated = _validate_review_record(args.review_record, labels, questions, chunks, errors)
 
     if errors:
         for error in errors:
@@ -254,8 +273,11 @@ def main(argv: list[str] | None = None) -> int:
         counts[question["answerability"]] += 1
     print(f"validated {len(questions)} evaluation questions")
     print("answerability:", ", ".join(f"{key}={value}" for key, value in counts.items()))
-    if args.review_record:
-        print("review record: Julia source-reviewed; Jansen independent review complete")
+    print(f"dataset: {labels.get('dataset_id')} | freeze: {labels.get('corpus_freeze_id')} | "
+          f"review status: {labels.get('review_status')}")
+    print("question counts: " + ", ".join(f"{key}={counts[key]}" for key in sorted(counts)))
+    print(f"Julia source review present: {all(q.get('review_status') == 'draft_reviewed' and q.get('reviewer') == 'Julia' for q in questions if isinstance(q, dict))}")
+    print(f"Jansen independent review validated: {review_validated}")
     return 0
 
 
