@@ -138,6 +138,28 @@ def test_retry_after_is_honored_within_a_bounded_delay(monkeypatch):
     assert answer.status == "answered" and delays == [3.25]
 
 
+def test_exponential_retry_delay_is_bounded_and_deterministic(monkeypatch):
+    monkeypatch.setenv("INSURAG_FALLBACK_PROVIDER", "")
+    monkeypatch.setenv("INSURAG_PROVIDER_RETRIES", "2")
+    delays = []
+    openai = FakeAdapter(
+        transient("timeout"),
+        transient("timeout"),
+        response_for("Death benefit is 200%.", "S1"),
+        '{"supported": [true]}',
+        provider="openai",
+    )
+    answer = generate_answer(
+        "What is it?",
+        P,
+        provider_adapters={"openai": openai},
+        sleeper=delays.append,
+        random_fn=lambda: 0.0,
+    )
+    assert answer.status == "answered" and answer.retry_count == 2
+    assert delays == [0.375, 0.75]
+
+
 def test_retry_delay_is_capped(monkeypatch):
     monkeypatch.setenv("INSURAG_FALLBACK_PROVIDER", "")
     delays = []
@@ -222,6 +244,23 @@ def test_non_retryable_auth_failure_does_not_fall_back():
     assert not gemini.calls
 
 
+@pytest.mark.parametrize(
+    "category", ["invalid_request", "unsupported_parameter", "content_refusal"]
+)
+def test_non_retryable_provider_errors_do_not_retry_or_fall_back(category):
+    openai = FakeAdapter(
+        ProviderFailure(category, retryable=False, failover_eligible=False),
+        provider="openai",
+    )
+    gemini = FakeAdapter(provider="gemini")
+    answer = generate_answer(
+        "What is it?", P, provider_adapters={"openai": openai, "gemini": gemini}
+    )
+    assert answer.status == "provider_error" and answer.error_code == category
+    assert answer.retry_count == 0
+    assert len(openai.calls) == 1 and not gemini.calls
+
+
 def test_both_providers_unavailable_returns_typed_unavailable_without_partial_answer():
     openai = FakeAdapter(transient(), transient(), provider="openai")
     gemini = FakeAdapter(transient(), transient(), provider="gemini")
@@ -275,6 +314,21 @@ def test_invalid_primary_output_is_not_retried_or_failed_over():
         answer.status == "validation_error" and answer.error_code == "malformed_output"
     )
     assert len(openai.calls) == 1 and not gemini.calls
+
+
+def test_unsupported_primary_claim_does_not_trigger_fallback():
+    openai = FakeAdapter(
+        response_for("The policy guarantees a 500 peso refund.", "S1"),
+        '{"supported": [false]}',
+        provider="openai",
+    )
+    gemini = FakeAdapter(provider="gemini")
+    answer = generate_answer(
+        "What is it?", P, provider_adapters={"openai": openai, "gemini": gemini}
+    )
+    assert answer.status == "validation_error" and answer.abstained
+    assert answer.error_code == "unsupported_claim"
+    assert len(openai.calls) == 2 and not gemini.calls
 
 
 def test_fallback_output_still_uses_claim_and_evidence_validation():

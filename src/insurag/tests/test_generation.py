@@ -65,6 +65,7 @@ def test_supported_claim_returns_resolved_citation(tmp_path, monkeypatch):
     assert answer.status == "answered"
     assert answer.cited_tags == ["S1"]
     assert answer.citations[0].passage_id == "iprotect-p2-c1"
+    assert answer.citations[0].source_id == "iprotect_primer"
     assert answer.citations[0].source_title == "iProtect Primer"
     assert answer.citations[0].location == {"page_start": 2, "page_end": 2}
 
@@ -90,6 +91,9 @@ def test_valid_tag_with_unsupported_claim_is_rejected(tmp_path, monkeypatch):
     [
         generated(claim("Death benefit is 200%.", "S9")),
         generated(claim("Death benefit is 200%.")),
+        generated(claim("Death benefit is 200%.", 1)),
+        generated(claim("Death benefit is 200%.", "S0")),
+        generated(claim("Death benefit is 200%.", "S2")),
         "not-json",
         json.dumps({"claims": "not-a-list", "limitations": [], "abstain": False}),
     ],
@@ -184,6 +188,31 @@ def test_screening_claim_is_only_accepted_when_evidence_supports_it(
     assert answer.abstained
 
 
+@pytest.mark.parametrize(
+    "claim_text",
+    [
+        "You are approved.",
+        "Your treatment is covered.",
+        "This policy is suitable for you.",
+        "You meet final eligibility requirements.",
+    ],
+)
+def test_screening_notes_cannot_prove_approval_coverage_suitability_or_eligibility(
+    claim_text, tmp_path, monkeypatch
+):
+    monkeypatch.setenv("INSURAG_GENERATION_LOG_PATH", str(tmp_path / "log.jsonl"))
+    answer = generate_answer(
+        "What does my screening mean?",
+        P,
+        screening_notes="All profile checks passed.",
+        client=fake_client(
+            generated(claim(claim_text, "S1")), '{"supported": [false]}'
+        ),
+    )
+    assert answer.abstained and answer.status == "validation_error"
+    assert answer.text == ABSTAIN_TEXT
+
+
 def test_passage_injection_is_delimited_as_untrusted_data(tmp_path, monkeypatch):
     monkeypatch.setenv("INSURAG_GENERATION_LOG_PATH", str(tmp_path / "log.jsonl"))
     injected = [
@@ -236,6 +265,30 @@ def test_logs_contain_no_question_notes_or_passage_text(tmp_path, monkeypatch):
     for private_text in ("private question 123", "private profile note", P[0].text):
         assert private_text not in log_text
     assert '"status": "answered"' in log_text
+
+
+def test_logs_exclude_prompts_provider_responses_and_secrets(tmp_path, monkeypatch):
+    log_path = tmp_path / "generation.jsonl"
+    monkeypatch.setenv("INSURAG_GENERATION_LOG_PATH", str(log_path))
+    monkeypatch.setenv("OPENAI_API_KEY", "secret-api-key-456")
+    provider_output = generated(claim("Death benefit is 200%. [private]", "S1"))
+    answer = generate_answer(
+        "private prompt question",
+        P,
+        screening_notes="private screening notes",
+        client=fake_client(provider_output, '{"supported": [true]}'),
+    )
+    log_text = log_path.read_text(encoding="utf-8")
+    for sensitive_value in (
+        "private prompt question",
+        "private screening notes",
+        P[0].text,
+        provider_output,
+        "Death benefit is 200%. [private]",
+        "secret-api-key-456",
+    ):
+        assert sensitive_value not in log_text
+    assert answer.status == "answered"
 
 
 def test_provider_exception_details_are_not_logged(tmp_path, monkeypatch):
