@@ -1,4 +1,5 @@
 from scripts.evaluate_generation import score_reviews
+from scripts.evaluate_generation import case_chunks, load_inputs
 
 
 def test_generation_evaluation_scores_only_explicit_human_judgments():
@@ -32,3 +33,25 @@ def test_generation_evaluation_scores_only_explicit_human_judgments():
     assert metrics["conflict_detection"] == 0.0
     assert metrics["temporal_accuracy"] == 1.0
     assert metrics["review_counts"]["claims"] == 2
+
+
+def test_answer_quality_rubrics_are_traceable_and_explicitly_pending_human_review():
+    dataset, chunks, legacy = load_inputs()
+    assert dataset["review_status"] == "answer_rubrics_pending"
+    assert dataset["cases"]
+    for case in dataset["cases"]:
+        assert case["required_factual_points"], case["id"]
+        assert case["claims_not_to_make"], case["id"]
+        assert "expected_behavior" in case
+        assert isinstance(case["expected_abstention"], bool)
+        assert case["manual_review_status"] == "pending"
+        assert case["review"] == {
+            "decision": None, "reviewer": None, "review_date": None, "notes": None,
+        }
+        current = {row["chunk_id"]: row for row in case_chunks(case, chunks, legacy)}
+        targets = case["expected_citation_targets"]
+        assert all(target["chunk_id"] in current for target in targets), case["id"]
+        for target in targets:
+            actual = current[target["chunk_id"]]
+            assert target["source_id"] == actual["source_id"]
+            assert target["location"] == actual["location"]
