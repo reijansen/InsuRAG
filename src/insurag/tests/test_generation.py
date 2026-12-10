@@ -7,20 +7,33 @@ import pytest
 from insurag.generation.answer import ABSTAIN_TEXT, Passage, generate_answer
 
 
+@pytest.fixture(autouse=True)
+def injected_gemini_model(monkeypatch):
+    monkeypatch.setenv("GEMINI_MODEL", "injected-gemini-model")
+
+
 def fake_client(*replies):
     queue = iter(replies)
     calls = []
 
-    def create(**kwargs):
-        calls.append(kwargs)
-        content = _normalize_legacy_verifier(next(queue), kwargs)
+    def generate_content(**kwargs):
+        config = kwargs["config"]
+        legacy_kwargs = {
+            "messages": [
+                {"role": "system", "content": config.system_instruction},
+                {"role": "user", "content": kwargs["contents"]},
+            ]
+        }
+        calls.append({**kwargs, **legacy_kwargs})
+        content = _normalize_legacy_verifier(next(queue), legacy_kwargs)
         return SimpleNamespace(
-            choices=[SimpleNamespace(message=SimpleNamespace(content=content))]
+            text=content,
+            model_version=kwargs["model"],
+            candidates=[],
+            usage_metadata=None,
         )
 
-    return SimpleNamespace(
-        chat=SimpleNamespace(completions=SimpleNamespace(create=create)), calls=calls
-    )
+    return SimpleNamespace(models=SimpleNamespace(generate_content=generate_content), calls=calls)
 
 
 P = [
@@ -211,8 +224,8 @@ def test_non_object_generation_json_fails_closed_with_provider_metadata(
     assert answer.error_code == "malformed_output"
     assert answer.abstained and answer.text == ABSTAIN_TEXT
     assert not answer.claims and not answer.citations
-    assert answer.generation_provider == "openai"
-    assert answer.generation_model == "injected-openai-model"
+    assert answer.generation_provider == "gemini"
+    assert answer.generation_model == "injected-gemini-model"
     assert answer.retry_count == 0
 
 
@@ -230,10 +243,23 @@ def test_non_object_evidence_check_json_fails_closed_with_provider_metadata(
     assert answer.error_code == "invalid_evidence_check"
     assert answer.abstained and answer.text == ABSTAIN_TEXT
     assert not answer.claims and not answer.citations
-    assert answer.generation_provider == answer.verification_provider == "openai"
+    assert answer.generation_provider == answer.verification_provider == "gemini"
     assert (
-        answer.generation_model == answer.verification_model == "injected-openai-model"
+        answer.generation_model == answer.verification_model == "injected-gemini-model"
     )
+
+
+def test_empty_non_abstaining_claim_list_remains_typed_validation_failure(tmp_path, monkeypatch):
+    monkeypatch.setenv("INSURAG_GENERATION_LOG_PATH", str(tmp_path / "log.jsonl"))
+    answer = generate_answer(
+        "I have asthma. Which product will cover it?",
+        P,
+        client=fake_client(generated(abstain=False)),
+    )
+    assert answer.status == "validation_error"
+    assert answer.error_code == "missing_claims"
+    assert answer.abstained and answer.text == ABSTAIN_TEXT
+    assert not answer.claims and not answer.citations
 
 
 def test_partial_support_returns_only_verified_claims(tmp_path, monkeypatch):
@@ -292,19 +318,18 @@ def test_conflicting_evidence_is_reported_with_both_citations(tmp_path, monkeypa
             text="Death Benefit: 150% of Sum Insured",
         ),
     ]
-    answer = generate_answer(
-        "What is the death benefit?",
-        passages,
-        client=fake_client(
-            generated(
-                claim(
-                    "The passages conflict: one states 200% and the other 150%.",
-                    "S1",
-                    "S2",
-                )
-            ),
-            '{"results": [{"claim_id":"claim_001","support_status":"supported","evidence_classification":"conflict_described"}]}',
+    client = fake_client(
+        generated(
+            claim(
+                "The passages conflict: one states 200% and the other 150%.",
+                "S1",
+                "S2",
+            )
         ),
+        '{"results": [{"claim_id":"claim_001","support_status":"supported","evidence_classification":"conflict_described"}]}',
+    )
+    answer = generate_answer(
+        "What is the death benefit?", passages, client=client
     )
     assert not answer.abstained
     assert answer.cited_tags == ["S1", "S2"]
@@ -315,6 +340,62 @@ def test_conflicting_evidence_is_reported_with_both_citations(tmp_path, monkeypa
     assert citations_by_tag["S2"].source_id == "later_brochure"
     assert citations_by_tag["S2"].location == "p.4"
     assert all(item.semantic_status == "conflicts" for item in answer.citations)
+    assert "The passages conflict" in answer.text
+    assert "[S1, S2]" in answer.text
+    assert "This is general information only" not in answer.text
+    assert "When supplied passages materially conflict" in client.calls[0]["messages"][0]["content"]
+
+
+def test_pregnancy_exclusions_keep_caveats_in_a_concise_cited_answer(tmp_path, monkeypatch):
+    monkeypatch.setenv("INSURAG_GENERATION_LOG_PATH", str(tmp_path / "log.jsonl"))
+    passages = [
+        P[0].model_copy(update={
+            "text": (
+                "Pregnancy, maternity, childbirth including delivery, caesarean section, "
+                "related complications, antenatal and postnatal checks, miscarriage or "
+                "termination, prematurity, surrogacy, and fetal surgery are excluded."
+            )
+        }),
+        Passage(
+            chunk_id="global-care-policy-note",
+            source_id="global_care_primer",
+            source_title="Global Care Primer",
+            location={"page_start": 36, "page_end": 36},
+            text=(
+                "Actual coverage and claims payment remain subject to the issued policy, "
+                "benefit limits, exclusions, and endorsements."
+            ),
+        ),
+    ]
+    client = fake_client(
+        generated(
+            claim(
+                "The listed exclusions include pregnancy and childbirth (including delivery and caesarean section), related complications, antenatal and postnatal checks, miscarriage or termination, prematurity, surrogacy, and fetal surgery.",
+                "S1",
+            ),
+            limitations=[
+                claim(
+                    "The primer does not determine an individual claim; issued policy terms and endorsements apply.",
+                    "S2",
+                )
+            ],
+        ),
+        '{"evidence_sufficiency":"sufficient","results":[{"claim_id":"claim_001",'
+        '"support_status":"supported","evidence_classification":"direct",'
+        '"temporal_status":"unknown","citations":[{"tag":"S1","status":"supports"}]},'
+        '{"claim_id":"claim_002","support_status":"supported",'
+        '"evidence_classification":"direct","temporal_status":"unknown",'
+        '"citations":[{"tag":"S2","status":"supports"}]}]}',
+    )
+    answer = generate_answer("What does the exclusion say?", passages, client=client)
+    assert answer.status == "answered"
+    assert answer.cited_tags == ["S1", "S2"]
+    for term in ("delivery", "caesarean section", "prematurity", "surrogacy", "fetal surgery"):
+        assert term in answer.text
+    assert "issued policy terms and endorsements apply" in answer.text
+    assert len(answer.text.split()) < 70
+    assert "This is general information only" not in answer.text
+    assert "Keep answers concise" in client.calls[0]["messages"][0]["content"]
 
 
 def test_conflict_classification_requires_multiple_citations(tmp_path, monkeypatch):
@@ -428,9 +509,7 @@ def test_provider_and_checker_errors_return_typed_failures(tmp_path, monkeypatch
     def fail(**kwargs):
         raise TimeoutError("private request detail")
 
-    client = SimpleNamespace(
-        chat=SimpleNamespace(completions=SimpleNamespace(create=fail))
-    )
+    client = SimpleNamespace(models=SimpleNamespace(generate_content=fail))
     answer = generate_answer("secret question", P, client=client)
     assert answer.status == "provider_unavailable" and answer.abstained
     assert "private request detail" not in answer.text
@@ -465,7 +544,7 @@ def test_logs_contain_no_question_notes_or_passage_text(tmp_path, monkeypatch):
 def test_logs_exclude_prompts_provider_responses_and_secrets(tmp_path, monkeypatch):
     log_path = tmp_path / "generation.jsonl"
     monkeypatch.setenv("INSURAG_GENERATION_LOG_PATH", str(log_path))
-    monkeypatch.setenv("OPENAI_API_KEY", "secret-api-key-456")
+    monkeypatch.setenv("GEMINI_API_KEY", "secret-api-key-456")
     provider_output = generated(claim("Death benefit is 200%. [private]", "S1"))
     answer = generate_answer(
         "private prompt question",

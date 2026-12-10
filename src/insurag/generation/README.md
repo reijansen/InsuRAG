@@ -1,6 +1,6 @@
 # Grounded answer generation
 
-`answer.py` generates claim-based answers from supplied retrieval passages and can use OpenAI or Gemini. It does not perform retrieval or profile screening.
+`answer.py` generates claim-based answers from supplied retrieval passages using the Gemini API. It does not perform retrieval or profile screening.
 
 ## Architecture audit and grounding
 
@@ -20,25 +20,15 @@ The semantic support check remains model-based rather than a formal proof. It ma
 
 ## Provider configuration
 
-The defaults preserve current OpenAI-only deployments. Put keys in `.env` locally or in deployment secrets:
-
-```dotenv
-OPENAI_API_KEY=...
-OPENAI_MODEL=...
-INSURAG_PRIMARY_PROVIDER=openai
-```
-
-To enable Gemini as a fallback, add:
+Put the Google AI Studio API key in `.env` locally or in deployment secrets:
 
 ```dotenv
 GEMINI_API_KEY=...
-GEMINI_MODEL=...
-INSURAG_FALLBACK_PROVIDER=gemini
+GEMINI_MODEL=gemini-3.8-flash
+GEMINI_FALLBACK_MODEL=gemini-3.5-flash-lite
 ```
 
-`GOOGLE_API_KEY` is also accepted for Gemini credentials if `GEMINI_API_KEY` is unset.
-
-`INSURAG_PRIMARY_PROVIDER` and `INSURAG_FALLBACK_PROVIDER` accept `openai` or `gemini`. The fallback is disabled unless explicitly configured. Existing `OPENAI_API_KEY` and `OPENAI_MODEL` settings continue to work. If a configured provider is missing its model or key, generation returns a typed configuration error before sending a request; it does not silently bypass the misconfiguration.
+`GEMINI_MODEL` selects the primary model. `GEMINI_FALLBACK_MODEL` is optional and must differ from the primary; both requests use the same Gemini API key and project. `GOOGLE_API_KEY` is accepted if `GEMINI_API_KEY` is unset. If a required model or key is missing, generation returns a typed configuration error before sending a request.
 
 Optional bounds:
 
@@ -51,11 +41,11 @@ The adapters disable SDK-level retries so the project policy controls retry coun
 
 ## Retry and fallback behavior
 
-The primary is tried first. Transient timeouts, connection errors, service overload, and ordinary rate limits receive bounded retries using exponential backoff with jitter. `Retry-After` and Gemini retry-delay guidance are honored up to the configured delay cap. Provider-specific exhausted quota can fail over immediately when marked as non-retryable exhaustion.
+The primary model is tried first. Transient timeouts, connection errors, service overload, and ordinary rate limits receive bounded retries using exponential backoff with jitter. `Retry-After` and Gemini retry-delay guidance are honored up to the configured delay cap. Gemini exhausted quota can move to the fallback model without retrying.
 
-Invalid credentials, malformed requests, unsupported parameters, refusals, malformed model output, and unsupported claims do not trigger fallback. If both providers are unavailable, the function returns `provider_unavailable`; it never presents partial output as a generated answer. Generation and verification use the same provider/model for an accepted answer. If verification exhausts transient retries, the primary answer is discarded and the fallback regenerates and validates the full answer.
+Invalid credentials, malformed requests, unsupported parameters, refusals, malformed model output, and unsupported claims do not trigger model fallback. If both configured models are unavailable, the function returns `provider_unavailable`; it never presents partial output as a generated answer. Generation and verification use the same model for an accepted answer. If verification exhausts transient retries, the primary answer is discarded and the fallback model regenerates and validates the full answer.
 
-Fallback can improve availability, but providers can both be unavailable and may produce different answer quality or wording.
+Model fallback can help with model-specific service issues. It does not provide provider independence: both models share the same Gemini API key, project, billing, and potentially project-level quota limits, and may produce different answer quality or wording.
 
 ## Outcomes and logging
 
@@ -75,7 +65,7 @@ python -m pytest src/insurag/tests/test_generation.py src/insurag/tests/test_pro
 
 Before implementation, the focused generation/provider baseline was 63 passing fake-provider tests (2.50 seconds). This is a behavioral test baseline only. It is not a measure of answer correctness, real-provider latency, or token use. No live provider baseline was run. The existing reviewed 28-question dataset is a retrieval evaluation set and was not modified.
 
-`data/annotations/generation_eval_set.json` selects eight cases from that reviewed question set, including direct facts, a law, a waiting period, conflicting passages, an individual-coverage question, exclusions, a PhilHealth amount, and an unanswerable case. Source question IDs and supporting chunk IDs are retained. Its answer-level rubrics are explicitly pending human review; it is not a gold set and no answer-quality scores are reported.
+`data/annotations/generation_eval_set.json` selects eight cases from that reviewed question set, including direct facts, a law, a waiting period, conflicting passages, an individual-coverage question, exclusions, a PhilHealth amount, and an unanswerable case. Source question IDs and supporting chunk IDs are retained. Its answer rubrics have been reviewed by Jansen and independently reviewed by Julia; generated answers still need human review before answer-quality scores can be reported.
 
 Check corpus freeze consistency without provider calls:
 
@@ -86,15 +76,15 @@ python scripts/evaluate_generation.py
 To generate a review artifact using configured provider credentials (this makes provider calls):
 
 ```powershell
-python scripts/evaluate_generation.py --run --output scripts/outputs/generation-evaluation.json
+python scripts/evaluate_generation.py --run
 ```
 
-The artifact records raw structured answers and provider metadata. Answer correctness, claim support, citation precision/completeness, unsupported-claim rate, abstention accuracy, conflict detection, and temporal accuracy remain `null` until a human reviewer records claim-level and citation-level judgments. Keep the output private if evaluation questions or answers are sensitive.
+The default output is `scripts/outputs/generation-evaluation-v2.json`; it preserves earlier runs. The artifact separates `rubric_review_status` from `answer_review_status` and records the requested primary model alongside the models that generated and verified each answer. Answer correctness, claim support, citation precision/completeness, unsupported-claim rate, abstention accuracy, conflict detection, and temporal accuracy remain `null` until a human reviewer records claim-level and citation-level judgments. Keep the output private if evaluation questions or answers are sensitive.
 
 Review the `review` fields in the artifact, then calculate rates from those judgments:
 
 ```powershell
-python scripts/evaluate_generation.py --score scripts/outputs/generation-evaluation.json
+python scripts/evaluate_generation.py --score scripts/outputs/generation-evaluation-v2.json
 ```
 
 The scorer uses only explicit human boolean labels and reports review counts with each rate. Claims, citations, or cases without a completed review are excluded from that metric.
@@ -108,7 +98,7 @@ python -m pytest src/insurag/tests/test_generation.py src/insurag/tests/test_pro
 ## Remaining limits
 
 - Evidence entailment is model-based and depends on the configured model's judgment.
-- The fallback path provides no guarantee of service availability or equivalent responses.
+- The fallback model shares Gemini API availability, key, billing, and project-level quota; it does not protect against a Gemini-wide outage or project-wide quota exhaustion.
 - Gemini errors can vary in provider-specific detail; unknown errors fail closed instead of retrying.
 - Source applicability cannot be established when effective dates, amendment status, issuing authority, or supersession metadata are absent. No legal hierarchy engine is implemented.
 - There is no answer-level human-reviewed reference set yet; model self-checks are not used as ground truth.

@@ -15,9 +15,8 @@ from .base import (
     ProviderResponse,
 )
 from .gemini_adapter import GeminiAdapter
-from .openai_adapter import OpenAIAdapter
 
-SUPPORTED_PROVIDERS = {"openai", "gemini"}
+SUPPORTED_PROVIDER = "gemini"
 
 
 @dataclass(frozen=True)
@@ -86,52 +85,42 @@ def provider_plan(
     client=None,
     adapters: Mapping[str, ProviderAdapter] | None = None,
 ) -> list[ProviderSlot]:
-    """Validate configuration before making a request, then create primary/fallback adapters."""
+    """Create primary and optional fallback model slots for the Gemini API."""
     load_dotenv()
     adapters = dict(adapters or {})
     if client is not None:
-        model = os.getenv("OPENAI_MODEL") or "injected-openai-model"
-        return [ProviderSlot("openai", model, OpenAIAdapter(client=client))]
+        model = os.getenv("GEMINI_MODEL") or "injected-gemini-model"
+        return [ProviderSlot(SUPPORTED_PROVIDER, model, GeminiAdapter("", client=client))]
 
-    primary = os.getenv("INSURAG_PRIMARY_PROVIDER", "openai").strip().lower()
-    fallback = os.getenv("INSURAG_FALLBACK_PROVIDER", "").strip().lower()
-    if primary not in SUPPORTED_PROVIDERS or (
-        fallback and fallback not in SUPPORTED_PROVIDERS
-    ):
-        raise ProviderConfigurationError("unsupported_provider")
-    if fallback == primary:
-        raise ProviderConfigurationError("duplicate_provider")
-    provider_names = [primary] + ([fallback] if fallback else [])
-    slots = []
-    for name in provider_names:
-        model_var = "OPENAI_MODEL" if name == "openai" else "GEMINI_MODEL"
-        key_var = "OPENAI_API_KEY" if name == "openai" else "GEMINI_API_KEY"
-        model = os.getenv(model_var, "").strip()
-        api_key = (
-            os.getenv(key_var)
-            or (os.getenv("GOOGLE_API_KEY") if name == "gemini" else "")
-            or ""
-        ).strip()
-        if not model:
-            raise ProviderConfigurationError(f"missing_{model_var.lower()}")
-        if name not in adapters and not api_key:
-            raise ProviderConfigurationError(f"missing_{key_var.lower()}")
-        adapter = adapters.get(name)
-        if adapter is None:
-            timeout = _bounded_int(
-                "INSURAG_PROVIDER_TIMEOUT",
-                os.getenv("INSURAG_PROVIDER_TIMEOUT"),
-                45,
-                5,
-                120,
-            )
-            adapter = (
-                OpenAIAdapter(api_key, timeout=timeout)
-                if name == "openai"
-                else GeminiAdapter(api_key, timeout=timeout)
-            )
-        slots.append(ProviderSlot(name, model, adapter))
-    return slots
+    primary_model = os.getenv("GEMINI_MODEL", "").strip()
+    fallback_model = os.getenv("GEMINI_FALLBACK_MODEL", "").strip()
+    if not primary_model:
+        raise ProviderConfigurationError("missing_gemini_model")
+    if fallback_model and fallback_model == primary_model:
+        raise ProviderConfigurationError("duplicate_gemini_model")
+
+    shared_adapter = adapters.get(SUPPORTED_PROVIDER)
+    api_key = (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or "").strip()
+    models = [primary_model] + ([fallback_model] if fallback_model else [])
+    model_adapters = {
+        model: adapters.get(f"{SUPPORTED_PROVIDER}:{model}") or shared_adapter
+        for model in models
+    }
+    if any(adapter is None for adapter in model_adapters.values()) and not api_key:
+        raise ProviderConfigurationError("missing_gemini_api_key")
+    if any(adapter is None for adapter in model_adapters.values()):
+        timeout = _bounded_int(
+            "INSURAG_PROVIDER_TIMEOUT",
+            os.getenv("INSURAG_PROVIDER_TIMEOUT"),
+            45,
+            5,
+            120,
+        )
+        shared_adapter = GeminiAdapter(api_key, timeout=timeout)
+    return [
+        ProviderSlot(SUPPORTED_PROVIDER, model, model_adapters[model] or shared_adapter)
+        for model in models
+    ]
 
 
 def complete_with_retries(

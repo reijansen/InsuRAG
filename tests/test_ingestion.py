@@ -236,6 +236,23 @@ def test_split_legal_section_keeps_heading_location(tmp_path, tokenizer):
     assert all(chunk["location"]["section"] == "Section 4. Eligibility." for chunk in chunks)
 
 
+def test_legal_chunk_location_lists_each_section_heading_it_contains(tmp_path, tokenizer):
+    p = tmp_path / "law.json"
+    p.write_text(json.dumps({
+        "source_id": "law", "title": "Act", "document_type": "statute",
+        "pages": [{"page": 1, "text": (
+            "Section 1. Short Title. This Act has a title. "
+            "Section 2. Declaration of Policy. The following rights are protected."
+        )}],
+    }), encoding="utf-8")
+    chunks = build_law_chunks(p, FREEZE, tokenizer=tokenizer, chunk_size=100, overlap=0)
+    assert len(chunks) == 1
+    assert chunks[0]["location"]["section"] == (
+        "Section 1. Short Title. | Section 2. Declaration of Policy."
+    )
+    assert chunks[0]["chunk_id"] == "law-p001-c000"
+
+
 def test_table_rows_remain_structured_and_heading_is_retained(tokenizer, tmp_path):
     p = tmp_path / "benefits.json"
     p.write_text(json.dumps({"source_id": "html_benefits", "title": "Benefits", "document_type": "web_page",

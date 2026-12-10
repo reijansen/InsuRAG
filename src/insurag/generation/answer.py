@@ -29,7 +29,7 @@ from .providers.router import (
     retry_policy_from_env,
 )
 
-PROMPT_VERSION = "v4"
+PROMPT_VERSION = "v5"
 ABSTAIN_TEXT = (
     "I can't answer this from the documents I have. "
     "Please check with the insurer or a licensed professional."
@@ -38,7 +38,6 @@ UNAVAILABLE_TEXT = (
     "Answer generation is temporarily unavailable. Please try again later."
 )
 CONFIGURATION_TEXT = "Answer generation is not configured. Check the provider settings."
-DISCLAIMER = "This is general information only. Confirm with the insurer or a licensed professional."
 
 SYSTEM_PROMPT = """You explain insurance product documents in plain language.
 Return one JSON object with this shape:
@@ -55,6 +54,10 @@ Rules:
   Prefer citing the underlying passage for a screening result.
 - Answer directly and preserve conditions, exceptions, limits, and qualifications. Keep every
   material factual assertion traceable to one or more supplied passage tags.
+- Keep answers concise: combine closely related supported points without repeating the source
+  title or a generic disclaimer. Do not omit a material qualification to shorten an answer.
+- When supplied passages materially conflict, state the disagreement explicitly, summarize each
+  side with citations to both, and say that the supplied evidence does not resolve applicability.
 - State when evidence is missing, unclear, incomplete, or conflicting. Never resolve conflicts by
   preferring a newer publication, source title, or presumed authority. Do not claim current legal
   applicability unless supplied metadata establishes it; state when applicability is unknown.
@@ -167,6 +170,7 @@ class Answer(BaseModel):
     verification_provider: str | None = None
     verification_model: str | None = None
     final_provider: str | None = None
+    primary_model: str | None = None
     retry_count: int = 0
     failover_used: bool = False
     error_category: str | None = None
@@ -305,6 +309,7 @@ def _metadata(
     *,
     retries: int,
     failover: bool,
+    primary_model: str,
     error_category: str | None = None,
     failed_stage: str | None = None,
 ) -> dict[str, Any]:
@@ -320,6 +325,7 @@ def _metadata(
         else None,
         "verification_model": verification.model if verification else None,
         "final_provider": slot.name if generation and verification else None,
+        "primary_model": primary_model,
         "retry_count": retries,
         "failover_used": failover,
         "error_category": error_category,
@@ -356,6 +362,7 @@ def _attempt_answer(
     passages: list[Passage],
     screening_notes: str | None,
     model_name: str,
+    primary_model: str,
     policy: RetryPolicy,
     sleeper: Callable[[float], None],
     random_fn: Callable[[], float],
@@ -390,6 +397,7 @@ def _attempt_answer(
             "failover_used": failover,
             "generation_provider": slot.name,
             "generation_model": slot.model,
+            "primary_model": primary_model,
         }
         raise
 
@@ -399,6 +407,7 @@ def _attempt_answer(
         None,
         retries=retry_offset + generation_retries,
         failover=failover,
+        primary_model=primary_model,
         error_category=prior_error_category,
     )
     try:
@@ -627,6 +636,7 @@ def _attempt_answer(
             "generation_model": generated.model,
             "verification_provider": slot.name,
             "verification_model": slot.model,
+            "primary_model": primary_model,
         }
         raise
 
@@ -636,6 +646,7 @@ def _attempt_answer(
         checked,
         retries=retry_offset + generation_retries + verification_retries,
         failover=failover,
+        primary_model=primary_model,
         error_category=prior_error_category,
     )
     try:
@@ -815,7 +826,7 @@ def _attempt_answer(
     if temporal_caveat:
         answer_text += "\nThe supplied metadata does not establish whether these terms remain current."
     return Answer(
-        text=f"{answer_text}\n\n{DISCLAIMER}",
+        text=answer_text,
         claims=validated_claims,
         limitation_claims=validated_limitations,
         citations=citations,
@@ -842,7 +853,7 @@ def generate_answer(
     sleeper: Callable[[float], None] = time.sleep,
     random_fn: Callable[[], float] = random.random,
 ) -> Answer:
-    model = os.getenv("OPENAI_MODEL", "unset")
+    model = os.getenv("GEMINI_MODEL", "unset")
     if not passages:
         answer = _base_answer(
             ABSTAIN_TEXT,
@@ -862,7 +873,7 @@ def generate_answer(
             status="configuration_error",
             error_code=exc.category,
             limitations=[
-                "Check the configured provider names, model names, and API keys."
+                "Check the configured Gemini model names and API key."
             ],
         )
         _log(answer)
@@ -873,7 +884,7 @@ def generate_answer(
             model,
             status="configuration_error",
             error_code="missing_provider_dependency",
-            limitations=["Install the SDK for each configured provider."],
+            limitations=["Install the Google Gen AI SDK."],
         )
         _log(answer)
         return answer
@@ -889,6 +900,7 @@ def generate_answer(
                 passages=passages,
                 screening_notes=screening_notes,
                 model_name=slot.model,
+                primary_model=slots[0].model,
                 policy=policy,
                 sleeper=sleeper,
                 random_fn=random_fn,
@@ -952,6 +964,7 @@ def generate_answer(
             "retry_count": retries_before_slot,
             "failover_used": len(slots) > 1,
             "error_category": category,
+            "primary_model": slots[0].model,
         },
     )
     _log(answer)

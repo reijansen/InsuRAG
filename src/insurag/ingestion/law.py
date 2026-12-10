@@ -14,6 +14,23 @@ def clean(text: str) -> str:
     return normalize_lines(unicodedata.normalize("NFC", text))
 
 
+def _section_headings(text: str) -> list[str]:
+    lines = text.splitlines()
+    headings: list[str] = []
+    for index, line in enumerate(lines):
+        match = re.match(r"^\s*(Section\s+\d+(?:\.\d+)*\.)(.*)$", line, re.I)
+        if not match:
+            continue
+        prefix, remainder = match.groups()
+        title = remainder.strip()
+        if not title and index + 1 < len(lines):
+            title = lines[index + 1].strip()
+        if title:
+            title = title.split(".", 1)[0].strip()
+        headings.append(f"{prefix} {title}." if title else prefix)
+    return list(dict.fromkeys(headings))
+
+
 def _build_page_chunks(record_path, freeze_id: str, source_type: str, *, tokenizer=None,
                        chunk_size: int = DEFAULT_CHUNK_SIZE, overlap: int = DEFAULT_CHUNK_OVERLAP,
                        exclusions: list[dict] | None = None) -> list[dict]:
@@ -31,14 +48,14 @@ def _build_page_chunks(record_path, freeze_id: str, source_type: str, *, tokeniz
             continue
         active_heading = None
         for part in bounded_chunks(text, tokenizer, chunk_size=chunk_size, overlap=overlap):
-            heading = next((line.strip() for line in part.splitlines()
-                            if re.match(r"^(?:section\s+\d+|[IVX]+\.|\d+(?:\.\d+)*\.?\s)", line, re.I)), None)
-            if heading:
-                active_heading = heading[:160]
+            headings = [heading[:160] for heading in _section_headings(part)]
+            if headings:
+                active_heading = headings[-1]
             chunk_index = len(chunks)
             location = {"page_start": page_number, "page_end": page_number}
             if active_heading:
-                location["section"] = active_heading
+                unique_headings = list(dict.fromkeys(headings))
+                location["section"] = " | ".join(unique_headings) if unique_headings else active_heading
             chunks.append({
                 "chunk_id": f"{source_id}-p{page_number:03d}-c{chunk_index:03d}",
                 "source_id": source_id,

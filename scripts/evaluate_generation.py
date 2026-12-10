@@ -97,6 +97,22 @@ def _rate(values: list[bool]) -> float | None:
     return sum(values) / len(values) if values else None
 
 
+def answer_review_status(cases: list[dict[str, Any]]) -> str:
+    states = [
+        case.get("answer_review_status", case.get("manual_review_status", "pending"))
+        for case in cases
+    ]
+    if not states or all(state == "pending" for state in states):
+        return "pending"
+    if all(state == "independently_reviewed" for state in states):
+        return "independently_reviewed"
+    if all(state in {"reviewed", "independently_reviewed"} for state in states):
+        return "reviewed"
+    if any(state in {"reviewed", "independently_reviewed", "in_progress"} for state in states):
+        return "in_progress"
+    return "pending"
+
+
 def score_reviews(cases: list[dict[str, Any]]) -> dict[str, Any]:
     answer_correct: list[bool] = []
     claim_supported: list[bool] = []
@@ -154,7 +170,7 @@ def run() -> int:
     parser.add_argument(
         "--output",
         type=Path,
-        default=ROOT / "scripts/outputs/generation-evaluation.json",
+        default=ROOT / "scripts/outputs/generation-evaluation-v2.json",
     )
     parser.add_argument(
         "--score",
@@ -165,7 +181,10 @@ def run() -> int:
     if args.score:
         artifact = json.loads(args.score.read_text(encoding="utf-8"))
         artifact["metrics"] = score_reviews(artifact.get("cases", []))
-        artifact["review_status"] = "scored_from_human_reviews"
+        cases = artifact.get("cases", [])
+        artifact.setdefault("rubric_review_status", artifact.get("review_status"))
+        artifact.pop("review_status", None)
+        artifact["answer_review_status"] = answer_review_status(cases)
         args.score.write_text(
             json.dumps(artifact, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
@@ -179,11 +198,13 @@ def run() -> int:
             json.dumps(
                 {
                     "dataset_id": dataset["dataset_id"],
-                    "review_status": dataset["review_status"],
+                    "rubric_review_status": dataset["review_status"],
                     "corpus_freeze_id": dataset["corpus_freeze_id"],
                     "case_count": len(cases),
                     "provider_calls": 0,
-                    "note": "Use --run to call configured providers. No answer-level gold metrics are available until the pending human review is completed.",
+                    "rubric_review": dataset.get("rubric_review"),
+                    "answer_review_status": "pending",
+                    "note": "Rubrics are reviewed; generated answers still need human review before answer-quality metrics are available. Use --run to call configured providers.",
                 },
                 indent=2,
             )
@@ -201,7 +222,7 @@ def run() -> int:
                 "answerability": case["answerability"],
                 "expected_behavior": case["expected_behavior"],
                 "answer": answer.model_dump(mode="json"),
-                "manual_review_status": "pending",
+                "answer_review_status": "pending",
                 "review": {
                     "answer_correct": None,
                     "abstention_correct": None,
@@ -215,7 +236,8 @@ def run() -> int:
     artifact = {
         "dataset_id": dataset["dataset_id"],
         "corpus_freeze_id": dataset["corpus_freeze_id"],
-        "review_status": dataset["review_status"],
+        "rubric_review_status": dataset["review_status"],
+        "answer_review_status": "pending",
         "prompt_version": rows[0]["answer"]["prompt_version"] if rows else None,
         "cases": rows,
         "metrics": score_reviews(rows),

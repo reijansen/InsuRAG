@@ -66,7 +66,7 @@ class FakeAdapter:
         self.calls.append(kwargs)
         return ProviderResponse(
             content=self.responses.popleft(),
-            provider="openai",
+            provider="gemini",
             model=kwargs["model"],
             latency_ms=2,
             input_tokens=10,
@@ -103,15 +103,13 @@ def verification(
 
 
 def setup_provider(monkeypatch, adapter: FakeAdapter) -> None:
-    monkeypatch.setenv("OPENAI_MODEL", "fake-model")
-    monkeypatch.setenv("INSURAG_PRIMARY_PROVIDER", "openai")
-    monkeypatch.setenv("INSURAG_FALLBACK_PROVIDER", "")
+    monkeypatch.setenv("GEMINI_MODEL", "fake-model")
     monkeypatch.setenv("INSURAG_PROVIDER_RETRIES", "0")
     monkeypatch.setenv("INSURAG_GENERATION_LOG", "0")
     monkeypatch.setattr(
         "insurag.generation.answer.provider_plan",
         lambda **_: [
-            SimpleNamespace(name="openai", model="fake-model", adapter=adapter)
+            SimpleNamespace(name="gemini", model="fake-model", adapter=adapter)
         ],
     )
 

@@ -55,11 +55,11 @@ The dense retrieval libraries download model weights the first time a model is u
 
 ### Run the question-answering demo
 
-Copy `.env.example` to `.env`, set an LLM provider/model and API key, then launch:
+Copy `.env.example` to `.env`, set a Gemini API key and model, then launch:
 
 ```powershell
 Copy-Item .env.example .env
-# Edit .env and set OPENAI_MODEL and OPENAI_API_KEY (or configure Gemini).
+# Edit .env and set GEMINI_API_KEY and GEMINI_MODEL.
 python -m streamlit run app/streamlit_app.py
 ```
 

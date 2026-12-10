@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 import time
 from typing import Any
+from types import SimpleNamespace
 
 from .base import (
     ProviderFailure,
@@ -85,6 +86,9 @@ class GeminiAdapter:
                 retry_options=types.HttpRetryOptions(attempts=1),
             )
             client = genai.Client(api_key=api_key, http_options=http_options)
+            self._types = types
+        else:
+            self._types = None
         self.client = client
 
     def complete(
@@ -97,8 +101,6 @@ class GeminiAdapter:
         timeout,
         max_output_tokens=2048,
     ):
-        from google.genai import types
-
         system = "\n\n".join(
             item["content"] for item in messages if item["role"] == "system"
         )
@@ -110,7 +112,7 @@ class GeminiAdapter:
             response = self.client.models.generate_content(
                 model=model,
                 contents=prompt,
-                config=types.GenerateContentConfig(
+                config=(self._types.GenerateContentConfig if self._types else SimpleNamespace)(
                     system_instruction=system,
                     temperature=temperature,
                     response_mime_type="application/json",

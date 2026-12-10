@@ -36,7 +36,7 @@ python -m pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Edit `.env` and set a generation provider, model, and key. For OpenAI, set `INSURAG_PRIMARY_PROVIDER=openai`, `OPENAI_MODEL`, and `OPENAI_API_KEY`. For Gemini, set `INSURAG_PRIMARY_PROVIDER=gemini`, `GEMINI_MODEL`, and `GEMINI_API_KEY`. A fallback provider is optional; configure its model and key too. Keep `.env` private.
+Edit `.env` and set `GEMINI_API_KEY` and `GEMINI_MODEL`. `GEMINI_FALLBACK_MODEL` is optional; it uses the same API key and project. Keep `.env` private.
 
 Launch from the project root:
 
@@ -52,9 +52,8 @@ Settings and defaults are listed in `.env.example`.
 
 | Setting | Purpose |
 |---|---|
-| `INSURAG_PRIMARY_PROVIDER`, `INSURAG_FALLBACK_PROVIDER` | OpenAI/Gemini generation order |
-| `OPENAI_MODEL`, `GEMINI_MODEL`, provider API keys | Hosted generation configuration |
-| `INSURAG_PROVIDER_RETRIES`, `INSURAG_PROVIDER_TIMEOUT` | Bounded retries and provider timeout |
+| `GEMINI_MODEL`, `GEMINI_FALLBACK_MODEL`, `GEMINI_API_KEY` | Gemini generation and optional model fallback |
+| `INSURAG_PROVIDER_RETRIES`, `INSURAG_PROVIDER_TIMEOUT` | Bounded retries and Gemini request timeout |
 | `INSURAG_GENERATION_TEMPERATURE` | Temperature from 0 to 2; defaults to 0 |
 | `INSURAG_MAX_OUTPUT_TOKENS` | Output cap from 128 to 16,384; defaults to 2,048 |
 | `INSURAG_RETRIEVAL_STRATEGY` | Default `dense`, `bm25`, or `hybrid` strategy |

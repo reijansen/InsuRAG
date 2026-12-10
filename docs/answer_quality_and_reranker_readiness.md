@@ -4,17 +4,16 @@
 
 The app's request path is `QueryService.query` → retrieval and context selection → `generate_answer` → claim generation → semantic evidence verification → deterministic citation/provenance validation → Streamlit answer and source rendering. Generation is provider-adapted with bounded retry/fallback; an accepted answer uses the same provider for generation and verification. Citation identity and source metadata are checked in code, while semantic claim support still depends on the verifier model. The app preserves abstention, validation, provider, and conflict statuses.
 
-`data/annotations/generation_eval_set.json` is a separate eight-case answer-quality rubric set. It covers a definition, legal rights, a waiting period, conflicting policy descriptions, an individual health/coverage question, an exclusion with a contract caveat, a dated PhilHealth rate, and missing evidence. Each case records required points, claims to avoid, supplied evidence IDs, expected citation IDs/locations, expected behavior, and pending reviewer fields. This rubric packet is **not yet manually reviewed**; all review decisions remain null. Do not report answer-quality metrics from it until a reviewer confirms the rubrics and reviews generated answers.
+`data/annotations/generation_eval_set.json` is a separate eight-case answer-quality rubric set. It covers a definition, legal rights, a waiting period, conflicting policy descriptions, an individual health/coverage question, an exclusion with a contract caveat, a dated PhilHealth rate, and missing evidence. Each case records required points, claims to avoid, supplied evidence IDs, expected citation IDs/locations, and expected behavior. Jansen reviewed all eight rubrics and Julia independently reviewed them; both accepted them unchanged. Generated-answer judgments remain pending, so this is not yet a gold answer dataset and must not be used to claim generation quality.
 
 One citation target has a known metadata defect: the RA 11765 chunk contains Section 2 rights text while its stored section label says Section 1. The answer-quality review packet records that limitation instead of silently treating the location as precise. The chunk and corpus are unchanged.
 
 ### Reviewer procedure
 
-1. Confirm each expected point and citation target against the supplied chunk text and metadata.
-2. Record reviewer, date, decision, and notes in the case's `review` object. Mark a case approved only after the expected behavior and prohibited claims are checked.
-3. Generate the answer artifact only when provider use is explicitly intended; ordinary unit tests use mocks and do not call providers.
-4. Review each generated answer claim by claim. Fill `answer_correct`, `abstention_correct`, `conflict_detection_correct`, and `temporal_accuracy` when applicable; add one `claim_reviews` row per material claim and `citation_reviews` row per citation.
-5. Score only explicit boolean judgments with `python scripts/evaluate_generation.py --score <reviewed-answer-artifact.json>`. Report each denominator and the small sample size. Do not treat an LLM judge as a reference standard.
+1. The rubric review is complete: Jansen reviewed the expected points and citation targets, and Julia independently reviewed them; both accepted all eight unchanged.
+2. Generate the answer artifact only when provider use is explicitly intended; ordinary unit tests use mocks and do not call providers.
+3. Review each generated answer claim by claim. Fill `answer_correct`, `abstention_correct`, `conflict_detection_correct`, and `temporal_accuracy` when applicable; add one `claim_reviews` row per material claim and `citation_reviews` row per citation.
+4. Score only explicit boolean judgments with `python scripts/evaluate_generation.py --score <reviewed-answer-artifact.json>`. Report each denominator and the small sample size. Do not treat an LLM judge as a reference standard.
 
 The set is a formative, hand-reviewed sample, not a statistically representative estimate. It does not exhaust product variants, all legal updates, or all source conflicts. Retrieved evidence is deliberately supplied by fixed chunk IDs so answer review is separate from retrieval scoring.
 

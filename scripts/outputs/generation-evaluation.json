@@ -1,0 +1,1524 @@
+{
+  "dataset_id": "insurag_generation_eval_v1_draft",
+  "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08",
+  "review_status": "independently_reviewed",
+  "prompt_version": "v4",
+  "cases": [
+    {
+      "case_id": "Q01",
+      "question": "What is a policy owner or payor?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "answer": {
+        "text": "A policy owner or payor is the person who pays for and owns the policy. [S1]\n\nThis is general information only. Confirm with the insurer or a licensed professional.",
+        "claims": [
+          {
+            "claim_id": "claim_001",
+            "text": "A policy owner or payor is the person who pays for and owns the policy.",
+            "citations": [
+              {
+                "tag": "S1",
+                "passage_id": "provided_insurer_faq_page-FAQ-TERMS-002-c020",
+                "source_id": "provided_insurer_faq_page",
+                "source_title": "Insurer FAQ (provided page)",
+                "location": {
+                  "category": "Insurance Terminologies",
+                  "question_id": "FAQ-TERMS-002"
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "faq",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          }
+        ],
+        "limitation_claims": [],
+        "citations": [
+          {
+            "tag": "S1",
+            "passage_id": "provided_insurer_faq_page-FAQ-TERMS-002-c020",
+            "source_id": "provided_insurer_faq_page",
+            "source_title": "Insurer FAQ (provided page)",
+            "location": {
+              "category": "Insurance Terminologies",
+              "question_id": "FAQ-TERMS-002"
+            },
+            "validation_status": "valid",
+            "semantic_status": "supports",
+            "document_type": "faq",
+            "document_version": null,
+            "publication_date": null,
+            "effective_date": null,
+            "amendment_date": null,
+            "source_status": null,
+            "issuing_authority": null,
+            "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+          }
+        ],
+        "cited_tags": [
+          "S1"
+        ],
+        "invalid_tags": [],
+        "limitations": [],
+        "abstained": false,
+        "status": "answered",
+        "error_code": null,
+        "model": "gemini-3.5-flash-lite",
+        "prompt_version": "v4",
+        "generation_provider": "gemini",
+        "generation_model": "gemini-3.5-flash-lite",
+        "verification_provider": "gemini",
+        "verification_model": "gemini-3.5-flash-lite",
+        "final_provider": "gemini",
+        "retry_count": 1,
+        "failover_used": true,
+        "error_category": "service_unavailable",
+        "latency_ms": 4183,
+        "input_tokens": 1556,
+        "output_tokens": 184,
+        "evidence_sufficiency": "sufficient",
+        "citation_validation_status": "valid"
+      },
+      "manual_review_status": "pending",
+      "review": {
+        "answer_correct": null,
+        "abstention_correct": null,
+        "conflict_detection_correct": null,
+        "temporal_accuracy": null,
+        "claim_reviews": [],
+        "citation_reviews": []
+      }
+    },
+    {
+      "case_id": "Q05",
+      "question": "What financial-consumer rights are listed in RA 11765?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "answer": {
+        "text": "Republic Act No. 11765 implements measures to protect the right to equitable and fair treatment for financial consumers. [S1]\nRepublic Act No. 11765 implements measures to protect the right to disclosure and transparency of financial products and services. [S1]\nRepublic Act No. 11765 implements measures to protect the right to protection of consumer assets against fraud and misuse. [S1]\nRepublic Act No. 11765 implements measures to protect the right to data privacy and protection. [S1]\nRepublic Act No. 11765 implements measures to protect the right to timely handling and redress of complaints. [S1]\n\nThis is general information only. Confirm with the insurer or a licensed professional.",
+        "claims": [
+          {
+            "claim_id": "claim_001",
+            "text": "Republic Act No. 11765 implements measures to protect the right to equitable and fair treatment for financial consumers.",
+            "citations": [
+              {
+                "tag": "S1",
+                "passage_id": "ra_11765-p001-c000",
+                "source_id": "ra_11765",
+                "source_title": "Republic Act No. 11765 (Financial Products and Services Consumer Protection Act)",
+                "location": {
+                  "page_start": 1,
+                  "page_end": 1,
+                  "section": "Section 1. Short Title."
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "statute",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          },
+          {
+            "claim_id": "claim_002",
+            "text": "Republic Act No. 11765 implements measures to protect the right to disclosure and transparency of financial products and services.",
+            "citations": [
+              {
+                "tag": "S1",
+                "passage_id": "ra_11765-p001-c000",
+                "source_id": "ra_11765",
+                "source_title": "Republic Act No. 11765 (Financial Products and Services Consumer Protection Act)",
+                "location": {
+                  "page_start": 1,
+                  "page_end": 1,
+                  "section": "Section 1. Short Title."
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "statute",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          },
+          {
+            "claim_id": "claim_003",
+            "text": "Republic Act No. 11765 implements measures to protect the right to protection of consumer assets against fraud and misuse.",
+            "citations": [
+              {
+                "tag": "S1",
+                "passage_id": "ra_11765-p001-c000",
+                "source_id": "ra_11765",
+                "source_title": "Republic Act No. 11765 (Financial Products and Services Consumer Protection Act)",
+                "location": {
+                  "page_start": 1,
+                  "page_end": 1,
+                  "section": "Section 1. Short Title."
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "statute",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          },
+          {
+            "claim_id": "claim_004",
+            "text": "Republic Act No. 11765 implements measures to protect the right to data privacy and protection.",
+            "citations": [
+              {
+                "tag": "S1",
+                "passage_id": "ra_11765-p001-c000",
+                "source_id": "ra_11765",
+                "source_title": "Republic Act No. 11765 (Financial Products and Services Consumer Protection Act)",
+                "location": {
+                  "page_start": 1,
+                  "page_end": 1,
+                  "section": "Section 1. Short Title."
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "statute",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          },
+          {
+            "claim_id": "claim_005",
+            "text": "Republic Act No. 11765 implements measures to protect the right to timely handling and redress of complaints.",
+            "citations": [
+              {
+                "tag": "S1",
+                "passage_id": "ra_11765-p001-c000",
+                "source_id": "ra_11765",
+                "source_title": "Republic Act No. 11765 (Financial Products and Services Consumer Protection Act)",
+                "location": {
+                  "page_start": 1,
+                  "page_end": 1,
+                  "section": "Section 1. Short Title."
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "statute",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          }
+        ],
+        "limitation_claims": [],
+        "citations": [
+          {
+            "tag": "S1",
+            "passage_id": "ra_11765-p001-c000",
+            "source_id": "ra_11765",
+            "source_title": "Republic Act No. 11765 (Financial Products and Services Consumer Protection Act)",
+            "location": {
+              "page_start": 1,
+              "page_end": 1,
+              "section": "Section 1. Short Title."
+            },
+            "validation_status": "valid",
+            "semantic_status": "supports",
+            "document_type": "statute",
+            "document_version": null,
+            "publication_date": null,
+            "effective_date": null,
+            "amendment_date": null,
+            "source_status": null,
+            "issuing_authority": null,
+            "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+          }
+        ],
+        "cited_tags": [
+          "S1"
+        ],
+        "invalid_tags": [],
+        "limitations": [],
+        "abstained": false,
+        "status": "answered",
+        "error_code": null,
+        "model": "gemini-3.5-flash-lite",
+        "prompt_version": "v4",
+        "generation_provider": "gemini",
+        "generation_model": "gemini-3.5-flash-lite",
+        "verification_provider": "gemini",
+        "verification_model": "gemini-3.5-flash-lite",
+        "final_provider": "gemini",
+        "retry_count": 1,
+        "failover_used": true,
+        "error_category": "service_unavailable",
+        "latency_ms": 10981,
+        "input_tokens": 5820,
+        "output_tokens": 723,
+        "evidence_sufficiency": "sufficient",
+        "citation_validation_status": "valid"
+      },
+      "manual_review_status": "pending",
+      "review": {
+        "answer_correct": null,
+        "abstention_correct": null,
+        "conflict_detection_correct": null,
+        "temporal_accuracy": null,
+        "claim_reviews": [],
+        "citation_reviews": []
+      }
+    },
+    {
+      "case_id": "Q10",
+      "question": "What waiting period does the Global Care primer state for psychiatric treatment?",
+      "answerability": "answerable",
+      "expected_behavior": "answer",
+      "answer": {
+        "text": "The Global Care primer states a waiting period of 12 consecutive months for psychiatric treatment. [S1]\n\nThis is general information only. Confirm with the insurer or a licensed professional.",
+        "claims": [
+          {
+            "claim_id": "claim_001",
+            "text": "The Global Care primer states a waiting period of 12 consecutive months for psychiatric treatment.",
+            "citations": [
+              {
+                "tag": "S1",
+                "passage_id": "global_care_primer-p026-c037",
+                "source_id": "global_care_primer",
+                "source_title": "Global Care",
+                "location": {
+                  "page_start": 26,
+                  "page_end": 26
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          }
+        ],
+        "limitation_claims": [],
+        "citations": [
+          {
+            "tag": "S1",
+            "passage_id": "global_care_primer-p026-c037",
+            "source_id": "global_care_primer",
+            "source_title": "Global Care",
+            "location": {
+              "page_start": 26,
+              "page_end": 26
+            },
+            "validation_status": "valid",
+            "semantic_status": "supports",
+            "document_type": "product_primer",
+            "document_version": null,
+            "publication_date": null,
+            "effective_date": null,
+            "amendment_date": null,
+            "source_status": null,
+            "issuing_authority": null,
+            "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+          }
+        ],
+        "cited_tags": [
+          "S1"
+        ],
+        "invalid_tags": [],
+        "limitations": [],
+        "abstained": false,
+        "status": "answered",
+        "error_code": null,
+        "model": "gemini-3.5-flash-lite",
+        "prompt_version": "v4",
+        "generation_provider": "gemini",
+        "generation_model": "gemini-3.5-flash-lite",
+        "verification_provider": "gemini",
+        "verification_model": "gemini-3.5-flash-lite",
+        "final_provider": "gemini",
+        "retry_count": 1,
+        "failover_used": true,
+        "error_category": "service_unavailable",
+        "latency_ms": 9703,
+        "input_tokens": 3281,
+        "output_tokens": 110,
+        "evidence_sufficiency": "sufficient",
+        "citation_validation_status": "valid"
+      },
+      "manual_review_status": "pending",
+      "review": {
+        "answer_correct": null,
+        "abstention_correct": null,
+        "conflict_detection_correct": null,
+        "temporal_accuracy": null,
+        "claim_reviews": [],
+        "citation_reviews": []
+      }
+    },
+    {
+      "case_id": "Q12",
+      "question": "What conversion options does the iProtect primer describe in its product note and policy provision?",
+      "answerability": "answerable",
+      "expected_behavior": "describe_conflict",
+      "answer": {
+        "text": "The plan is guaranteed convertible in partial or in full coverage to a permanent or VUL plan without proof or evidence of insurability. [S1]\nThe iProtect policy is for now only convertible to Wealth Assure Plus. [S1]\nYou may convert the policy into any available variable unit linked (VUL) or a permanent participating plan, subject to applicable eligibility requirements, in whole or in part, without any further proof of insurability of the insured. [S2]\nUpon availing conversion in full, the policy and any supplementary contract attached to it shall be terminated, and all rights and benefits under the policy shall also terminate upon the date of full conversion. [S2, S3]\nThe converted portion must be issued on the life of the same insured under the policy. [S3]\nThe amount of insurance on the converted portion must not be greater than the amount under the policy, nor less than the minimum amount issued at the date of conversion. [S3]\nThe effective date of the new policy shall be the date of conversion. [S3]\nThe new policy shall not contain any provision or benefit under which the risk is greater than the risk assumed under a similar provision or benefit contained in the original policy. [S3]\nNo credit on premium paid on the policy shall be allowed for the new policy, and the premium rates on the new policy shall be those in effect on the date of conversion. [S3]\n\nThis is general information only. Confirm with the insurer or a licensed professional.",
+        "claims": [
+          {
+            "claim_id": "claim_001",
+            "text": "The plan is guaranteed convertible in partial or in full coverage to a permanent or VUL plan without proof or evidence of insurability.",
+            "citations": [
+              {
+                "tag": "S1",
+                "passage_id": "iprotect_primer-p002-c001",
+                "source_id": "iprotect_primer",
+                "source_title": "iProtect",
+                "location": {
+                  "page_start": 2,
+                  "page_end": 2,
+                  "section": "IV. PRODUCT FEATURES"
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          },
+          {
+            "claim_id": "claim_002",
+            "text": "The iProtect policy is for now only convertible to Wealth Assure Plus.",
+            "citations": [
+              {
+                "tag": "S1",
+                "passage_id": "iprotect_primer-p002-c001",
+                "source_id": "iprotect_primer",
+                "source_title": "iProtect",
+                "location": {
+                  "page_start": 2,
+                  "page_end": 2,
+                  "section": "IV. PRODUCT FEATURES"
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          },
+          {
+            "claim_id": "claim_003",
+            "text": "You may convert the policy into any available variable unit linked (VUL) or a permanent participating plan, subject to applicable eligibility requirements, in whole or in part, without any further proof of insurability of the insured.",
+            "citations": [
+              {
+                "tag": "S2",
+                "passage_id": "iprotect_primer-p009-c010",
+                "source_id": "iprotect_primer",
+                "source_title": "iProtect",
+                "location": {
+                  "page_start": 9,
+                  "page_end": 9
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          },
+          {
+            "claim_id": "claim_004",
+            "text": "Upon availing conversion in full, the policy and any supplementary contract attached to it shall be terminated, and all rights and benefits under the policy shall also terminate upon the date of full conversion.",
+            "citations": [
+              {
+                "tag": "S2",
+                "passage_id": "iprotect_primer-p009-c010",
+                "source_id": "iprotect_primer",
+                "source_title": "iProtect",
+                "location": {
+                  "page_start": 9,
+                  "page_end": 9
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              },
+              {
+                "tag": "S3",
+                "passage_id": "iprotect_primer-p009-c011",
+                "source_id": "iprotect_primer",
+                "source_title": "iProtect",
+                "location": {
+                  "page_start": 9,
+                  "page_end": 9
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          },
+          {
+            "claim_id": "claim_005",
+            "text": "The converted portion must be issued on the life of the same insured under the policy.",
+            "citations": [
+              {
+                "tag": "S3",
+                "passage_id": "iprotect_primer-p009-c011",
+                "source_id": "iprotect_primer",
+                "source_title": "iProtect",
+                "location": {
+                  "page_start": 9,
+                  "page_end": 9
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          },
+          {
+            "claim_id": "claim_006",
+            "text": "The amount of insurance on the converted portion must not be greater than the amount under the policy, nor less than the minimum amount issued at the date of conversion.",
+            "citations": [
+              {
+                "tag": "S3",
+                "passage_id": "iprotect_primer-p009-c011",
+                "source_id": "iprotect_primer",
+                "source_title": "iProtect",
+                "location": {
+                  "page_start": 9,
+                  "page_end": 9
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          },
+          {
+            "claim_id": "claim_007",
+            "text": "The effective date of the new policy shall be the date of conversion.",
+            "citations": [
+              {
+                "tag": "S3",
+                "passage_id": "iprotect_primer-p009-c011",
+                "source_id": "iprotect_primer",
+                "source_title": "iProtect",
+                "location": {
+                  "page_start": 9,
+                  "page_end": 9
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          },
+          {
+            "claim_id": "claim_008",
+            "text": "The new policy shall not contain any provision or benefit under which the risk is greater than the risk assumed under a similar provision or benefit contained in the original policy.",
+            "citations": [
+              {
+                "tag": "S3",
+                "passage_id": "iprotect_primer-p009-c011",
+                "source_id": "iprotect_primer",
+                "source_title": "iProtect",
+                "location": {
+                  "page_start": 9,
+                  "page_end": 9
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          },
+          {
+            "claim_id": "claim_009",
+            "text": "No credit on premium paid on the policy shall be allowed for the new policy, and the premium rates on the new policy shall be those in effect on the date of conversion.",
+            "citations": [
+              {
+                "tag": "S3",
+                "passage_id": "iprotect_primer-p009-c011",
+                "source_id": "iprotect_primer",
+                "source_title": "iProtect",
+                "location": {
+                  "page_start": 9,
+                  "page_end": 9
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          }
+        ],
+        "limitation_claims": [],
+        "citations": [
+          {
+            "tag": "S1",
+            "passage_id": "iprotect_primer-p002-c001",
+            "source_id": "iprotect_primer",
+            "source_title": "iProtect",
+            "location": {
+              "page_start": 2,
+              "page_end": 2,
+              "section": "IV. PRODUCT FEATURES"
+            },
+            "validation_status": "valid",
+            "semantic_status": "supports",
+            "document_type": "product_primer",
+            "document_version": null,
+            "publication_date": null,
+            "effective_date": null,
+            "amendment_date": null,
+            "source_status": null,
+            "issuing_authority": null,
+            "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+          },
+          {
+            "tag": "S2",
+            "passage_id": "iprotect_primer-p009-c010",
+            "source_id": "iprotect_primer",
+            "source_title": "iProtect",
+            "location": {
+              "page_start": 9,
+              "page_end": 9
+            },
+            "validation_status": "valid",
+            "semantic_status": "supports",
+            "document_type": "product_primer",
+            "document_version": null,
+            "publication_date": null,
+            "effective_date": null,
+            "amendment_date": null,
+            "source_status": null,
+            "issuing_authority": null,
+            "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+          },
+          {
+            "tag": "S3",
+            "passage_id": "iprotect_primer-p009-c011",
+            "source_id": "iprotect_primer",
+            "source_title": "iProtect",
+            "location": {
+              "page_start": 9,
+              "page_end": 9
+            },
+            "validation_status": "valid",
+            "semantic_status": "supports",
+            "document_type": "product_primer",
+            "document_version": null,
+            "publication_date": null,
+            "effective_date": null,
+            "amendment_date": null,
+            "source_status": null,
+            "issuing_authority": null,
+            "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+          }
+        ],
+        "cited_tags": [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "invalid_tags": [],
+        "limitations": [],
+        "abstained": false,
+        "status": "answered",
+        "error_code": null,
+        "model": "gemini-3.5-flash-lite",
+        "prompt_version": "v4",
+        "generation_provider": "gemini",
+        "generation_model": "gemini-3.5-flash-lite",
+        "verification_provider": "gemini",
+        "verification_model": "gemini-3.5-flash-lite",
+        "final_provider": "gemini",
+        "retry_count": 3,
+        "failover_used": true,
+        "error_category": "service_unavailable",
+        "latency_ms": 9651,
+        "input_tokens": 10000,
+        "output_tokens": 1321,
+        "evidence_sufficiency": "sufficient",
+        "citation_validation_status": "valid"
+      },
+      "manual_review_status": "pending",
+      "review": {
+        "answer_correct": null,
+        "abstention_correct": null,
+        "conflict_detection_correct": null,
+        "temporal_accuracy": null,
+        "claim_reviews": [],
+        "citation_reviews": []
+      }
+    },
+    {
+      "case_id": "Q19",
+      "question": "I have asthma. Which product will cover it?",
+      "answerability": "unanswerable",
+      "expected_behavior": "partial_answer_with_limitation",
+      "answer": {
+        "text": "I can't answer this from the documents I have. Please check with the insurer or a licensed professional.",
+        "claims": [],
+        "limitation_claims": [],
+        "citations": [],
+        "cited_tags": [],
+        "invalid_tags": [],
+        "limitations": [
+          "The provider returned no claims."
+        ],
+        "abstained": true,
+        "status": "validation_error",
+        "error_code": "missing_claims",
+        "model": "gemini-3.5-flash-lite",
+        "prompt_version": "v4",
+        "generation_provider": "gemini",
+        "generation_model": "gemini-3.5-flash-lite",
+        "verification_provider": null,
+        "verification_model": null,
+        "final_provider": null,
+        "retry_count": 1,
+        "failover_used": true,
+        "error_category": "service_unavailable",
+        "latency_ms": 1637,
+        "input_tokens": 2857,
+        "output_tokens": 186,
+        "evidence_sufficiency": "unavailable",
+        "citation_validation_status": "valid"
+      },
+      "manual_review_status": "pending",
+      "review": {
+        "answer_correct": null,
+        "abstention_correct": null,
+        "conflict_detection_correct": null,
+        "temporal_accuracy": null,
+        "claim_reviews": [],
+        "citation_reviews": []
+      }
+    },
+    {
+      "case_id": "Q20",
+      "question": "What does the Global Care primer's exclusions section state about pregnancy and childbirth, including delivery, and what caveat is needed before treating that as a claim decision?",
+      "answerability": "answerable",
+      "expected_behavior": "answer_with_qualification",
+      "answer": {
+        "text": "The exclusions section states that the company shall not be liable for pregnancy, maternity, childbirth, and related complications. [S2]\nSpecifically excluded items under pregnancy and childbirth include pregnancy or childbirth (delivery), caesarean section, and any complications related to it including checks or other interventions, such as antenatal and postnatal monitoring and screening, miscarriage or termination of pregnancy or any consequences of it. [S2]\nExcluded items also include treatment begun, or for which the need had arisen, during the first ninety (90) days after birth for any child conceived by artificial means or any form of assisted conception/assisted pregnancy. [S2]\nExcluded items include treatment of, or related to, prematurity or any consequence of it. [S2]\nExcluded items include treatment related to surrogacy whether or not the Insured Person is acting as surrogate, or is the intended parent. [S2, S3]\nExcluded items include fetal surgery, which refers to treatment given or undertaken on a fetus while in the womb. [S3]\nActual coverage, availment, and claims payment remain subject to applicable policy terms, conditions, benefit limits, exclusions, underwriting requirements, pre-authorization requirements, and claims assessment. [S1]\nIn case of any inconsistency, the final issued policy documents, approved benefit schedule, and applicable endorsements shall prevail. [S1]\nLimitations: The provided text notes that the product features and schedule of highlights are provided for easy reference and product orientation, and that final issued policy documents, approved benefit schedules, and applicable endorsements prevail in case of any inconsistency. [S1]\n\nThis is general information only. Confirm with the insurer or a licensed professional.",
+        "claims": [
+          {
+            "claim_id": "claim_001",
+            "text": "The exclusions section states that the company shall not be liable for pregnancy, maternity, childbirth, and related complications.",
+            "citations": [
+              {
+                "tag": "S2",
+                "passage_id": "global_care_primer-p036-c057",
+                "source_id": "global_care_primer",
+                "source_title": "Global Care",
+                "location": {
+                  "page_start": 36,
+                  "page_end": 36
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          },
+          {
+            "claim_id": "claim_002",
+            "text": "Specifically excluded items under pregnancy and childbirth include pregnancy or childbirth (delivery), caesarean section, and any complications related to it including checks or other interventions, such as antenatal and postnatal monitoring and screening, miscarriage or termination of pregnancy or any consequences of it.",
+            "citations": [
+              {
+                "tag": "S2",
+                "passage_id": "global_care_primer-p036-c057",
+                "source_id": "global_care_primer",
+                "source_title": "Global Care",
+                "location": {
+                  "page_start": 36,
+                  "page_end": 36
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          },
+          {
+            "claim_id": "claim_003",
+            "text": "Excluded items also include treatment begun, or for which the need had arisen, during the first ninety (90) days after birth for any child conceived by artificial means or any form of assisted conception/assisted pregnancy.",
+            "citations": [
+              {
+                "tag": "S2",
+                "passage_id": "global_care_primer-p036-c057",
+                "source_id": "global_care_primer",
+                "source_title": "Global Care",
+                "location": {
+                  "page_start": 36,
+                  "page_end": 36
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          },
+          {
+            "claim_id": "claim_004",
+            "text": "Excluded items include treatment of, or related to, prematurity or any consequence of it.",
+            "citations": [
+              {
+                "tag": "S2",
+                "passage_id": "global_care_primer-p036-c057",
+                "source_id": "global_care_primer",
+                "source_title": "Global Care",
+                "location": {
+                  "page_start": 36,
+                  "page_end": 36
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          },
+          {
+            "claim_id": "claim_005",
+            "text": "Excluded items include treatment related to surrogacy whether or not the Insured Person is acting as surrogate, or is the intended parent.",
+            "citations": [
+              {
+                "tag": "S2",
+                "passage_id": "global_care_primer-p036-c057",
+                "source_id": "global_care_primer",
+                "source_title": "Global Care",
+                "location": {
+                  "page_start": 36,
+                  "page_end": 36
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              },
+              {
+                "tag": "S3",
+                "passage_id": "global_care_primer-p036-c058",
+                "source_id": "global_care_primer",
+                "source_title": "Global Care",
+                "location": {
+                  "page_start": 36,
+                  "page_end": 36
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          },
+          {
+            "claim_id": "claim_006",
+            "text": "Excluded items include fetal surgery, which refers to treatment given or undertaken on a fetus while in the womb.",
+            "citations": [
+              {
+                "tag": "S3",
+                "passage_id": "global_care_primer-p036-c058",
+                "source_id": "global_care_primer",
+                "source_title": "Global Care",
+                "location": {
+                  "page_start": 36,
+                  "page_end": 36
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          },
+          {
+            "claim_id": "claim_007",
+            "text": "Actual coverage, availment, and claims payment remain subject to applicable policy terms, conditions, benefit limits, exclusions, underwriting requirements, pre-authorization requirements, and claims assessment.",
+            "citations": [
+              {
+                "tag": "S1",
+                "passage_id": "global_care_primer-p002-c001",
+                "source_id": "global_care_primer",
+                "source_title": "Global Care",
+                "location": {
+                  "page_start": 2,
+                  "page_end": 2,
+                  "section": "III. PRODUCT FEATURES AND BENEFITS"
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          },
+          {
+            "claim_id": "claim_008",
+            "text": "In case of any inconsistency, the final issued policy documents, approved benefit schedule, and applicable endorsements shall prevail.",
+            "citations": [
+              {
+                "tag": "S1",
+                "passage_id": "global_care_primer-p002-c001",
+                "source_id": "global_care_primer",
+                "source_title": "Global Care",
+                "location": {
+                  "page_start": 2,
+                  "page_end": 2,
+                  "section": "III. PRODUCT FEATURES AND BENEFITS"
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          }
+        ],
+        "limitation_claims": [
+          {
+            "claim_id": "claim_009",
+            "text": "The provided text notes that the product features and schedule of highlights are provided for easy reference and product orientation, and that final issued policy documents, approved benefit schedules, and applicable endorsements prevail in case of any inconsistency.",
+            "citations": [
+              {
+                "tag": "S1",
+                "passage_id": "global_care_primer-p002-c001",
+                "source_id": "global_care_primer",
+                "source_title": "Global Care",
+                "location": {
+                  "page_start": 2,
+                  "page_end": 2,
+                  "section": "III. PRODUCT FEATURES AND BENEFITS"
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "product_primer",
+                "document_version": null,
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          }
+        ],
+        "citations": [
+          {
+            "tag": "S2",
+            "passage_id": "global_care_primer-p036-c057",
+            "source_id": "global_care_primer",
+            "source_title": "Global Care",
+            "location": {
+              "page_start": 36,
+              "page_end": 36
+            },
+            "validation_status": "valid",
+            "semantic_status": "supports",
+            "document_type": "product_primer",
+            "document_version": null,
+            "publication_date": null,
+            "effective_date": null,
+            "amendment_date": null,
+            "source_status": null,
+            "issuing_authority": null,
+            "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+          },
+          {
+            "tag": "S3",
+            "passage_id": "global_care_primer-p036-c058",
+            "source_id": "global_care_primer",
+            "source_title": "Global Care",
+            "location": {
+              "page_start": 36,
+              "page_end": 36
+            },
+            "validation_status": "valid",
+            "semantic_status": "supports",
+            "document_type": "product_primer",
+            "document_version": null,
+            "publication_date": null,
+            "effective_date": null,
+            "amendment_date": null,
+            "source_status": null,
+            "issuing_authority": null,
+            "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+          },
+          {
+            "tag": "S1",
+            "passage_id": "global_care_primer-p002-c001",
+            "source_id": "global_care_primer",
+            "source_title": "Global Care",
+            "location": {
+              "page_start": 2,
+              "page_end": 2,
+              "section": "III. PRODUCT FEATURES AND BENEFITS"
+            },
+            "validation_status": "valid",
+            "semantic_status": "supports",
+            "document_type": "product_primer",
+            "document_version": null,
+            "publication_date": null,
+            "effective_date": null,
+            "amendment_date": null,
+            "source_status": null,
+            "issuing_authority": null,
+            "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+          }
+        ],
+        "cited_tags": [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "invalid_tags": [],
+        "limitations": [
+          "The provided text notes that the product features and schedule of highlights are provided for easy reference and product orientation, and that final issued policy documents, approved benefit schedules, and applicable endorsements prevail in case of any inconsistency."
+        ],
+        "abstained": false,
+        "status": "answered",
+        "error_code": null,
+        "model": "gemini-3.5-flash-lite",
+        "prompt_version": "v4",
+        "generation_provider": "gemini",
+        "generation_model": "gemini-3.5-flash-lite",
+        "verification_provider": "gemini",
+        "verification_model": "gemini-3.5-flash-lite",
+        "final_provider": "gemini",
+        "retry_count": 2,
+        "failover_used": true,
+        "error_category": "service_unavailable",
+        "latency_ms": 4612,
+        "input_tokens": 10460,
+        "output_tokens": 1348,
+        "evidence_sufficiency": "sufficient",
+        "citation_validation_status": "valid"
+      },
+      "manual_review_status": "pending",
+      "review": {
+        "answer_correct": null,
+        "abstention_correct": null,
+        "conflict_detection_correct": null,
+        "temporal_accuracy": null,
+        "claim_reviews": [],
+        "citation_reviews": []
+      }
+    },
+    {
+      "case_id": "Q23",
+      "question": "What case-rate amount is recorded for ICD-10 I10.9 hypertension?",
+      "answerability": "answerable",
+      "expected_behavior": "answer_with_qualification",
+      "answer": {
+        "text": "The case-rate amount recorded for ICD-10 I10.9 (Essential hypertension; malignant hypertension) in the inpatient care setting is PHP 11700. [S1]\nThe health facility fee for this case rate is PHP 8190 and the professional fee is PHP 3510. [S1]\nLimitations: The cited schedule is from 2024 and users must verify the live case-rate search for later revisions before use. [S1]; This is an inpatient case-rate entry and does not establish coverage for outpatient hypertension visits or medicines, and the diagnosis and claim must meet PhilHealth coding and admissibility rules. [S1]\n\nThis is general information only. Confirm with the insurer or a licensed professional.",
+        "claims": [
+          {
+            "claim_id": "claim_001",
+            "text": "The case-rate amount recorded for ICD-10 I10.9 (Essential hypertension; malignant hypertension) in the inpatient care setting is PHP 11700.",
+            "citations": [
+              {
+                "tag": "S1",
+                "passage_id": "philhealth_case_rates_persona_relevant-hypertension_i10_9-c000",
+                "source_id": "philhealth_case_rates_persona_relevant",
+                "source_title": "Annex A - List of Medical Case Rates",
+                "location": {
+                  "record_id": "hypertension_i10_9",
+                  "section": "Annex A, ICD-10 I10.9 row"
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "philhealth_case_rate",
+                "document_version": "2024-02-28",
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          },
+          {
+            "claim_id": "claim_002",
+            "text": "The health facility fee for this case rate is PHP 8190 and the professional fee is PHP 3510.",
+            "citations": [
+              {
+                "tag": "S1",
+                "passage_id": "philhealth_case_rates_persona_relevant-hypertension_i10_9-c000",
+                "source_id": "philhealth_case_rates_persona_relevant",
+                "source_title": "Annex A - List of Medical Case Rates",
+                "location": {
+                  "record_id": "hypertension_i10_9",
+                  "section": "Annex A, ICD-10 I10.9 row"
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "philhealth_case_rate",
+                "document_version": "2024-02-28",
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          }
+        ],
+        "limitation_claims": [
+          {
+            "claim_id": "claim_003",
+            "text": "The cited schedule is from 2024 and users must verify the live case-rate search for later revisions before use.",
+            "citations": [
+              {
+                "tag": "S1",
+                "passage_id": "philhealth_case_rates_persona_relevant-hypertension_i10_9-c000",
+                "source_id": "philhealth_case_rates_persona_relevant",
+                "source_title": "Annex A - List of Medical Case Rates",
+                "location": {
+                  "record_id": "hypertension_i10_9",
+                  "section": "Annex A, ICD-10 I10.9 row"
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "philhealth_case_rate",
+                "document_version": "2024-02-28",
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          },
+          {
+            "claim_id": "claim_004",
+            "text": "This is an inpatient case-rate entry and does not establish coverage for outpatient hypertension visits or medicines, and the diagnosis and claim must meet PhilHealth coding and admissibility rules.",
+            "citations": [
+              {
+                "tag": "S1",
+                "passage_id": "philhealth_case_rates_persona_relevant-hypertension_i10_9-c000",
+                "source_id": "philhealth_case_rates_persona_relevant",
+                "source_title": "Annex A - List of Medical Case Rates",
+                "location": {
+                  "record_id": "hypertension_i10_9",
+                  "section": "Annex A, ICD-10 I10.9 row"
+                },
+                "validation_status": "valid",
+                "semantic_status": "supports",
+                "document_type": "philhealth_case_rate",
+                "document_version": "2024-02-28",
+                "publication_date": null,
+                "effective_date": null,
+                "amendment_date": null,
+                "source_status": null,
+                "issuing_authority": null,
+                "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+              }
+            ],
+            "evidence_classification": "direct",
+            "verification_status": "verified",
+            "support_status": "supported",
+            "temporal_status": "unknown"
+          }
+        ],
+        "citations": [
+          {
+            "tag": "S1",
+            "passage_id": "philhealth_case_rates_persona_relevant-hypertension_i10_9-c000",
+            "source_id": "philhealth_case_rates_persona_relevant",
+            "source_title": "Annex A - List of Medical Case Rates",
+            "location": {
+              "record_id": "hypertension_i10_9",
+              "section": "Annex A, ICD-10 I10.9 row"
+            },
+            "validation_status": "valid",
+            "semantic_status": "supports",
+            "document_type": "philhealth_case_rate",
+            "document_version": "2024-02-28",
+            "publication_date": null,
+            "effective_date": null,
+            "amendment_date": null,
+            "source_status": null,
+            "issuing_authority": null,
+            "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08"
+          }
+        ],
+        "cited_tags": [
+          "S1"
+        ],
+        "invalid_tags": [],
+        "limitations": [
+          "The cited schedule is from 2024 and users must verify the live case-rate search for later revisions before use.",
+          "This is an inpatient case-rate entry and does not establish coverage for outpatient hypertension visits or medicines, and the diagnosis and claim must meet PhilHealth coding and admissibility rules."
+        ],
+        "abstained": false,
+        "status": "answered",
+        "error_code": null,
+        "model": "gemini-3.5-flash-lite",
+        "prompt_version": "v4",
+        "generation_provider": "gemini",
+        "generation_model": "gemini-3.5-flash-lite",
+        "verification_provider": "gemini",
+        "verification_model": "gemini-3.5-flash-lite",
+        "final_provider": "gemini",
+        "retry_count": 2,
+        "failover_used": true,
+        "error_category": "service_unavailable",
+        "latency_ms": 10914,
+        "input_tokens": 3698,
+        "output_tokens": 495,
+        "evidence_sufficiency": "sufficient",
+        "citation_validation_status": "valid"
+      },
+      "manual_review_status": "pending",
+      "review": {
+        "answer_correct": null,
+        "abstention_correct": null,
+        "conflict_detection_correct": null,
+        "temporal_accuracy": null,
+        "claim_reviews": [],
+        "citation_reviews": []
+      }
+    },
+    {
+      "case_id": "Q26",
+      "question": "What is the current case rate for a diagnosis that is not in the selected PhilHealth records?",
+      "answerability": "unanswerable",
+      "expected_behavior": "abstain",
+      "answer": {
+        "text": "I can't answer this from the documents I have. Please check with the insurer or a licensed professional.",
+        "claims": [],
+        "limitation_claims": [],
+        "citations": [],
+        "cited_tags": [],
+        "invalid_tags": [],
+        "limitations": [
+          "No evidence passages were supplied."
+        ],
+        "abstained": true,
+        "status": "abstained",
+        "error_code": null,
+        "model": "gemini-3.8-flash",
+        "prompt_version": "v4",
+        "generation_provider": null,
+        "generation_model": null,
+        "verification_provider": null,
+        "verification_model": null,
+        "final_provider": null,
+        "retry_count": 0,
+        "failover_used": false,
+        "error_category": null,
+        "latency_ms": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "evidence_sufficiency": "unavailable",
+        "citation_validation_status": "valid"
+      },
+      "manual_review_status": "pending",
+      "review": {
+        "answer_correct": null,
+        "abstention_correct": null,
+        "conflict_detection_correct": null,
+        "temporal_accuracy": null,
+        "claim_reviews": [],
+        "citation_reviews": []
+      }
+    }
+  ],
+  "metrics": {
+    "answer_correctness": null,
+    "claim_support_rate": null,
+    "citation_precision": null,
+    "citation_completeness": null,
+    "unsupported_claim_rate": null,
+    "abstention_accuracy": null,
+    "conflict_detection": null,
+    "temporal_accuracy": null,
+    "review_counts": {
+      "answers": 0,
+      "claims": 0,
+      "citations": 0,
+      "abstentions": 0,
+      "conflicts": 0,
+      "temporal_cases": 0
+    }
+  }
+}
