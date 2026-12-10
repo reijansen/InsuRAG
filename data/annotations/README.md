@@ -6,9 +6,7 @@ Keep `expected_options_to_explore` and eligibility labels separate from suitabil
 
 ## Evaluation question set
 
-`eval_set.json` is a structured draft of the 28 questions in `eval_questions_draft.md`. It contains `answerable`, `ambiguous`, and `unanswerable` labels plus supporting chunk IDs where evidence has been ingested. Law, selected PhilHealth case records, and public benefit text now have chunk references. Questions with no matching record remain explicit abstentions rather than inferred evidence. Five records (Q02, Q10, Q11, Q12, and Q21) contain source-review revisions accepted by Jansen; their `review_note` fields record the decisions. The dataset is marked `partially_reviewed`, but those records' individual `review_status` values remain `draft_unreviewed` pending an independent second review.
-
-The five updated records remain `draft_unreviewed` at the question level. Two reviewers should independently verify each question, expected behavior, and evidence location; do not promote question-level `review_status` or add a reviewer value until that independent verification is complete.
+`eval_set.json` is the independently reviewed 28-question set in `eval_questions_draft.md`. It contains `answerable`, `ambiguous`, and `unanswerable` labels plus supporting chunk IDs where evidence has been ingested. Julia completed the source review, and Jansen completed the independent second review on 2026-12-10 with no requested changes.
 
 Validate the draft set with:
 

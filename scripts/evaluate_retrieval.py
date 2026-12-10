@@ -1,4 +1,4 @@
-"""Evaluate provisional BM25 rankings against the draft question set."""
+"""Evaluate BM25 rankings against the independently reviewed question set."""
 from __future__ import annotations
 
 import argparse
@@ -133,7 +133,7 @@ def evaluate(questions: list[dict[str, Any]], retriever: BM25Retriever, top_k: i
 
 
 def print_report(reports: list[dict[str, Any]], top_k: int, freeze_id: str) -> None:
-    print("PROVISIONAL BM25 EVALUATION — evaluation labels are draft and unreviewed")
+    print("BM25 EVALUATION — evaluation labels passed independent review")
     print(f"Corpus freeze: {freeze_id}  |  top_k: {top_k}")
 
     scored_by_label: dict[str, list[dict[str, Any]]] = {label: [] for label in SCORED_LABELS}

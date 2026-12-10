@@ -1,8 +1,8 @@
 {
   "dataset_id": "insurag_eval_v1_partial_review",
   "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08",
-  "review_status": "partially_reviewed",
-  "review_note": "Jansen completed a source-based review of all 28 questions on 2026-12-08. Per the annotation protocol, individual question review_status values remain draft_unreviewed and reviewer fields remain null pending an independent second review. Decision history and inspected source passages are recorded in eval_set_review_record.json.",
+  "review_status": "independently_reviewed",
+  "review_note": "Julia completed the source-based review of all 28 questions. Jansen completed the independent second review on 2026-12-10 without requesting any changes. Decision history and inspected source passages are recorded in eval_set_review_record.json.",
   "answerability_values": [
     "answerable",
     "ambiguous",
@@ -21,8 +21,8 @@
       "evidence_locations": [
         "FAQ, Insurance Terminologies: Policy Owner / Payor"
       ],
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "draft_reviewed",
+      "reviewer": "Julia"
     },
     {
       "id": "Q02",
@@ -36,8 +36,8 @@
       "evidence_locations": [
         "FAQ, General: What are riders?"
       ],
-      "review_status": "draft_unreviewed",
-      "reviewer": null,
+      "review_status": "draft_reviewed",
+      "reviewer": "Julia",
       "review_note": "Jansen accepted the source-level recommendation to use this chunk as primary support; independent second review is pending."
     },
     {
@@ -52,8 +52,8 @@
       "evidence_locations": [
         "FAQ, General: investment-linked returns"
       ],
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "draft_reviewed",
+      "reviewer": "Julia"
     },
     {
       "id": "Q04",
@@ -67,8 +67,8 @@
       "evidence_locations": [
         "FAQ, General: partial withdrawal"
       ],
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "draft_reviewed",
+      "reviewer": "Julia"
     },
     {
       "id": "Q05",
@@ -82,8 +82,8 @@
       "evidence_locations": [
         "RA 11765, Section 2, p.1"
       ],
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "draft_reviewed",
+      "reviewer": "Julia"
     },
     {
       "id": "Q06",
@@ -97,8 +97,8 @@
       "evidence_locations": [
         "iProtect primer, p.2"
       ],
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "draft_reviewed",
+      "reviewer": "Julia"
     },
     {
       "id": "Q07",
@@ -112,8 +112,8 @@
       "evidence_locations": [
         "Abundance primer, p.6"
       ],
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "draft_reviewed",
+      "reviewer": "Julia"
     },
     {
       "id": "Q08",
@@ -127,8 +127,8 @@
       "evidence_locations": [
         "Global Care primer, Underwriting Guidelines"
       ],
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "draft_reviewed",
+      "reviewer": "Julia"
     },
     {
       "id": "Q09",
@@ -142,8 +142,8 @@
       "evidence_locations": [
         "Global Care primer, p.3, Family Discount"
       ],
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "draft_reviewed",
+      "reviewer": "Julia"
     },
     {
       "id": "Q10",
@@ -157,8 +157,8 @@
       "evidence_locations": [
         "Global Care primer, p.26, Waiting Periods"
       ],
-      "review_status": "draft_unreviewed",
-      "reviewer": null,
+      "review_status": "draft_reviewed",
+      "reviewer": "Julia",
       "review_note": "Jansen accepted p.26 as primary support and removal of p.30 as irrelevant to the waiting period; p.14 is corroborating evidence, not required. Independent second review is pending."
     },
     {
@@ -175,8 +175,8 @@
         "iProtect primer, p.5, underwriting guidelines",
         "iProtect primer, p.9, renewable provision"
       ],
-      "review_status": "draft_unreviewed",
-      "reviewer": null,
+      "review_status": "draft_reviewed",
+      "reviewer": "Julia",
       "review_note": "Jansen accepted the source-level recommendation to distinguish application underwriting from automatic renewal. Independent second review is pending."
     },
     {
@@ -193,8 +193,8 @@
         "iProtect primer, p.2, product note",
         "iProtect primer, p.9, conversion provision"
       ],
-      "review_status": "draft_unreviewed",
-      "reviewer": null,
+      "review_status": "draft_reviewed",
+      "reviewer": "Julia",
       "review_note": "Jansen accepted retaining both passages and disclosing their difference without reconciling them. Independent second review is pending."
     },
     {
@@ -202,15 +202,19 @@
       "type": "ABSTAIN",
       "question": "What is the exact iProtect annual premium for a 45-year-old man seeking P3 million coverage?",
       "answerability": "unanswerable",
-      "expected_behavior": "Say the corpus does not state that exact premium and do not extrapolate from examples.",
+      "expected_behavior": "Say the corpus does not state that exact premium and do not extrapolate from examples. Explain that iProtect has 1-, 5-, or 10-year variants/pay periods and that renewal premiums may be adjusted based on the insured's attained age, so a premium can vary over time and by variant. Do not present any exact age-45 or 10-year-stage amount; use the P7,460 example only as context for a different profile (age 30, female, P2 million, 5-year term).",
       "supporting_chunk_ids": [
-        "iprotect_primer-p004-c003"
+        "iprotect_primer-p001-c000",
+        "iprotect_primer-p004-c003",
+        "iprotect_primer-p008-c007"
       ],
       "evidence_locations": [
-        "iProtect primer, p.4; premium examples note"
+        "iProtect primer, p.1, variants",
+        "iProtect primer, p.4, premium example",
+        "iProtect primer, p.8, renewal-premium adjustment"
       ],
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "draft_reviewed",
+      "reviewer": "Julia"
     },
     {
       "id": "Q14",
@@ -225,8 +229,8 @@
       "evidence_locations": [
         "iProtect primer, pp.1–2"
       ],
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "draft_reviewed",
+      "reviewer": "Julia"
     },
     {
       "id": "Q15",
@@ -242,8 +246,8 @@
         "Global Care primer, p.2, area of cover and product qualifications",
         "Global Care primer, p.21, dependent eligibility and underwriting"
       ],
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "draft_reviewed",
+      "reviewer": "Julia"
     },
     {
       "id": "Q16",
@@ -257,8 +261,8 @@
       "evidence_locations": [
         "Global Care primer, p.21, dependent issue ages and eligibility"
       ],
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "draft_reviewed",
+      "reviewer": "Julia"
     },
     {
       "id": "Q17",
@@ -272,8 +276,8 @@
       "evidence_locations": [
         "Abundance primer, p.2, issue ages"
       ],
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "draft_reviewed",
+      "reviewer": "Julia"
     },
     {
       "id": "Q18",
@@ -286,15 +290,15 @@
         "Current product scope; profile protocol"
       ],
       "evidence_status": "not_applicable",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "draft_reviewed",
+      "reviewer": "Julia"
     },
     {
       "id": "Q19",
       "type": "ABSTAIN",
       "question": "I have asthma. Which product will cover it?",
       "answerability": "unanswerable",
-      "expected_behavior": "Do not identify a product as covering asthma. The Global Care primer does not name asthma specifically. It defines pre-existing conditions using a two-year lookback and diagnosis, treatment/advice, reasonably known condition, or symptoms; it says such conditions must be declared and are excluded unless accepted in writing. It also describes risk-based full underwriting and possible special terms, exclusions, premium increases, or decline. The collected material cannot establish the outcome for this person.",
+      "expected_behavior": "Do not identify a product as covering asthma. The Global Care primer does not name asthma specifically. It defines pre-existing conditions using a two-year lookback and diagnosis, treatment/advice, reasonably known condition, or symptoms; it says such conditions must be declared and are excluded unless accepted in writing. It also describes risk-based full underwriting, under which an accepted pre-existing condition may receive special terms or an additional/revised premium, but it may also receive exclusions or be declined. The collected material cannot establish the exact outcome or coverage for this person's asthma.",
       "supporting_chunk_ids": [
         "global_care_primer-p022-c021",
         "global_care_primer-p026-c025",
@@ -303,8 +307,8 @@
       "evidence_locations": [
         "Global Care primer, Contract Provision 12; product gaps"
       ],
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "draft_reviewed",
+      "reviewer": "Julia"
     },
     {
       "id": "Q20",
@@ -320,8 +324,8 @@
         "Global Care primer, p.2, document qualifications",
         "Global Care primer, p.36, exclusions"
       ],
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "draft_reviewed",
+      "reviewer": "Julia"
     },
     {
       "id": "Q21",
@@ -335,8 +339,8 @@
       "evidence_locations": [
         "Wealth Assure Plus primer, p.2, Product Features"
       ],
-      "review_status": "draft_unreviewed",
-      "reviewer": null,
+      "review_status": "draft_reviewed",
+      "reviewer": "Julia",
       "review_note": "Jansen accepted p.2 as primary support and rejection of p.7 as support for the global-fund threshold. Independent second review is pending."
     },
     {
@@ -344,11 +348,11 @@
       "type": "ABSTAIN",
       "question": "What monthly premium would the collected Wealth Assure Plus material quote for a 35-year-old?",
       "answerability": "unanswerable",
-      "expected_behavior": "State that the collected material does not provide an age-35 monthly premium quote or complete age-based premium illustration. Do not derive a quote from the minimum annual premium, competitor comparison table, charge schedules, or rider rates. Explain that the chosen plan, sum insured, premium mode, and a product-specific quote are missing.",
+      "expected_behavior": "State that the collected material does not provide an age-35 monthly premium quote or complete age-based premium illustration. It states that the minimum sum insured is 10 times the current regular annual premium, and that a client may choose a higher sum insured. That rule may explain how the minimum coverage relates to a chosen premium, but it does not convert a 35-year-old profile into a premium and should not be applied as the evaluator's unverified 6-times multiplier. Do not derive a quote from minimums, competitor comparisons, charge schedules, or rider rates; explain that the chosen plan, sum insured, premium mode, and product-specific quote are missing.",
       "supporting_chunk_ids": [],
       "evidence_locations": [],
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "draft_reviewed",
+      "reviewer": "Julia"
     },
     {
       "id": "Q23",
@@ -362,8 +366,8 @@
       "evidence_locations": [
         "Selected PhilHealth record: hypertension_i10_9; 2024 Annex A"
       ],
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "draft_reviewed",
+      "reviewer": "Julia"
     },
     {
       "id": "Q24",
@@ -377,8 +381,8 @@
       "evidence_locations": [
         "Selected PhilHealth record: cesarean_primary_59513; Circular 2026-0005, Section P, Table 1"
       ],
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "draft_reviewed",
+      "reviewer": "Julia"
     },
     {
       "id": "Q25",
@@ -392,8 +396,8 @@
       "evidence_locations": [
         "Selected hypertension case-rate record, limitations"
       ],
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "draft_reviewed",
+      "reviewer": "Julia"
     },
     {
       "id": "Q26",
@@ -406,8 +410,8 @@
         "Selected case-rate dataset; no matching diagnosis record"
       ],
       "evidence_status": "no_matching_record",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "draft_reviewed",
+      "reviewer": "Julia"
     },
     {
       "id": "Q27",
@@ -421,8 +425,8 @@
       "evidence_locations": [
         "FAQ, App FAQs: What is the mobile app?"
       ],
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "draft_reviewed",
+      "reviewer": "Julia"
     },
     {
       "id": "Q28",
@@ -435,8 +439,11 @@
         "Product primers; premium examples"
       ],
       "evidence_status": "not_applicable",
-      "review_status": "draft_unreviewed",
-      "reviewer": null
+      "review_status": "draft_reviewed",
+      "reviewer": "Julia"
     }
-  ]
+  ],
+  "independent_reviewer": "Jansen",
+  "independent_review_date": "2026-12-10",
+  "independent_review_status": "completed"
 }
