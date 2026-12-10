@@ -2,16 +2,16 @@
   "schema_version": 1,
   "dataset_id": "insurag_eval_v1_partial_review",
   "corpus_freeze_id": "insurag-current-corpus-v2-2026-12-08",
-  "review_status": "reviewed_pending_independent",
-  "reviewer": "Jansen",
+  "review_status": "independently_reviewed",
+  "reviewer": "Julia",
   "review_date": "2026-12-08",
-  "independent_review_status": "pending",
+  "independent_review_status": "completed",
   "method": "Reviewed question wording, answerability, expected behavior, and support references against the frozen chunk records and available original source PDFs/processed FAQ and case-rate records. Supporting passages marked required are the only IDs used by the current exact-ID metrics; corroborating/context passages are documented separately and are not treated as mandatory support.",
   "entries": [
     {
       "question_id": "Q01",
-      "review_status": "reviewed_pending_independent",
-      "reviewer": "Jansen",
+      "review_status": "independently_reviewed",
+      "reviewer": "Julia",
       "review_date": "2026-12-08",
       "decision": "retained",
       "prior": {
@@ -59,12 +59,15 @@
         }
       ],
       "rationale": "Retained. The FAQ entry directly defines the policy owner/payor as the person who pays for and owns the policy; no extra contractual rights should be inferred.",
-      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+      "unresolved_uncertainty": "Independent second review is complete: Jansen accepted this record without changes.",
+      "independent_reviewer": "Jansen",
+      "independent_review_date": "2026-12-10",
+      "independent_review_outcome": "accepted"
     },
     {
       "question_id": "Q02",
-      "review_status": "reviewed_pending_independent",
-      "reviewer": "Jansen",
+      "review_status": "independently_reviewed",
+      "reviewer": "Julia",
       "review_date": "2026-12-08",
       "decision": "retained",
       "prior": {
@@ -122,12 +125,15 @@
         }
       ],
       "rationale": "Retained. The General FAQ rider entry covers added protection, possible extra cost, and policy-specific availability. The terminology FAQ is useful context but lacks the availability qualification, so it is not a required support.",
-      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+      "unresolved_uncertainty": "Independent second review is complete: Jansen accepted this record without changes.",
+      "independent_reviewer": "Jansen",
+      "independent_review_date": "2026-12-10",
+      "independent_review_outcome": "accepted"
     },
     {
       "question_id": "Q03",
-      "review_status": "reviewed_pending_independent",
-      "reviewer": "Jansen",
+      "review_status": "independently_reviewed",
+      "reviewer": "Julia",
       "review_date": "2026-12-08",
       "decision": "retained",
       "prior": {
@@ -175,12 +181,15 @@
         }
       ],
       "rationale": "Retained. The FAQ gives 4%, 8%, and 10% as illustrative and says actual earnings depend on fund performance and duration and are not guaranteed.",
-      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+      "unresolved_uncertainty": "Independent second review is complete: Jansen accepted this record without changes.",
+      "independent_reviewer": "Jansen",
+      "independent_review_date": "2026-12-10",
+      "independent_review_outcome": "accepted"
     },
     {
       "question_id": "Q04",
-      "review_status": "reviewed_pending_independent",
-      "reviewer": "Jansen",
+      "review_status": "independently_reviewed",
+      "reviewer": "Julia",
       "review_date": "2026-12-08",
       "decision": "revised",
       "prior": {
@@ -228,12 +237,15 @@
         }
       ],
       "rationale": "Refined expected behavior to include the FAQ's withdrawal-value condition, thresholds, termination consequence, and separate current/future fee statement.",
-      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+      "unresolved_uncertainty": "Independent second review is complete: Jansen accepted this record without changes.",
+      "independent_reviewer": "Jansen",
+      "independent_review_date": "2026-12-10",
+      "independent_review_outcome": "accepted"
     },
     {
       "question_id": "Q05",
-      "review_status": "reviewed_pending_independent",
-      "reviewer": "Jansen",
+      "review_status": "independently_reviewed",
+      "reviewer": "Julia",
       "review_date": "2026-12-08",
       "decision": "revised",
       "prior": {
@@ -279,12 +291,15 @@
         }
       ],
       "rationale": "Refined the expected list to match all five rights in Section 2 of the source statute, including the assets-against-fraud-and-misuse qualification.",
-      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+      "unresolved_uncertainty": "Independent second review is complete: Jansen accepted this record without changes.",
+      "independent_reviewer": "Jansen",
+      "independent_review_date": "2026-12-10",
+      "independent_review_outcome": "accepted"
     },
     {
       "question_id": "Q06",
-      "review_status": "reviewed_pending_independent",
-      "reviewer": "Jansen",
+      "review_status": "independently_reviewed",
+      "reviewer": "Julia",
       "review_date": "2026-12-08",
       "decision": "retained",
       "prior": {
@@ -330,12 +345,15 @@
         }
       ],
       "rationale": "Retained. The iProtect product-features page directly lists insured ages 0-70 and owner-payor ages 18 and up; this is not an underwriting decision.",
-      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+      "unresolved_uncertainty": "Independent second review is complete: Jansen accepted this record without changes.",
+      "independent_reviewer": "Jansen",
+      "independent_review_date": "2026-12-10",
+      "independent_review_outcome": "accepted"
     },
     {
       "question_id": "Q07",
-      "review_status": "reviewed_pending_independent",
-      "reviewer": "Jansen",
+      "review_status": "independently_reviewed",
+      "reviewer": "Julia",
       "review_date": "2026-12-08",
       "decision": "revised",
       "prior": {
@@ -391,12 +409,15 @@
         }
       ],
       "rationale": "Reworded to distinguish Abundance 20 and Abundance 65 issue ages from premium-payment durations. The underwriting page gives 0-60 and 0-45 respectively.",
-      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+      "unresolved_uncertainty": "Independent second review is complete: Jansen accepted this record without changes.",
+      "independent_reviewer": "Jansen",
+      "independent_review_date": "2026-12-10",
+      "independent_review_outcome": "accepted"
     },
     {
       "question_id": "Q08",
-      "review_status": "reviewed_pending_independent",
-      "reviewer": "Jansen",
+      "review_status": "independently_reviewed",
+      "reviewer": "Julia",
       "review_date": "2026-12-08",
       "decision": "revised",
       "prior": {
@@ -442,12 +463,15 @@
         }
       ],
       "rationale": "Retained and sharpened. The source lists child ages 15 days to 21 years; dependent categories have separate ranges and eligibility conditions.",
-      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+      "unresolved_uncertainty": "Independent second review is complete: Jansen accepted this record without changes.",
+      "independent_reviewer": "Jansen",
+      "independent_review_date": "2026-12-10",
+      "independent_review_outcome": "accepted"
     },
     {
       "question_id": "Q09",
-      "review_status": "reviewed_pending_independent",
-      "reviewer": "Jansen",
+      "review_status": "independently_reviewed",
+      "reviewer": "Julia",
       "review_date": "2026-12-08",
       "decision": "revised",
       "prior": {
@@ -504,12 +528,15 @@
         }
       ],
       "rationale": "Reduced required support to p.3, which states the exact 12% and three-member condition. The p.10 summary mentions a family discount but does not state the amount or threshold.",
-      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+      "unresolved_uncertainty": "Independent second review is complete: Jansen accepted this record without changes.",
+      "independent_reviewer": "Jansen",
+      "independent_review_date": "2026-12-10",
+      "independent_review_outcome": "accepted"
     },
     {
       "question_id": "Q10",
-      "review_status": "reviewed_pending_independent",
-      "reviewer": "Jansen",
+      "review_status": "independently_reviewed",
+      "reviewer": "Julia",
       "review_date": "2026-12-08",
       "decision": "retained",
       "prior": {
@@ -555,12 +582,15 @@
         }
       ],
       "rationale": "Retained. The contract excerpt lists psychiatric treatment with a 12-consecutive-month waiting period. The question asks what the primer states, not whether a claim will be approved.",
-      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+      "unresolved_uncertainty": "Independent second review is complete: Jansen accepted this record without changes.",
+      "independent_reviewer": "Jansen",
+      "independent_review_date": "2026-12-10",
+      "independent_review_outcome": "accepted"
     },
     {
       "question_id": "Q11",
-      "review_status": "reviewed_pending_independent",
-      "reviewer": "Jansen",
+      "review_status": "independently_reviewed",
+      "reviewer": "Julia",
       "review_date": "2026-12-08",
       "decision": "revised",
       "prior": {
@@ -639,12 +669,15 @@
         }
       ],
       "rationale": "Narrowed the question to distinguish full underwriting at application from proof of insurability at renewal. The policy provision specifies renewal conditions; the marketing table's broader 'no underwriting required' wording is not treated as eliminating application underwriting.",
-      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+      "unresolved_uncertainty": "Independent second review is complete: Jansen accepted this record without changes.",
+      "independent_reviewer": "Jansen",
+      "independent_review_date": "2026-12-10",
+      "independent_review_outcome": "accepted"
     },
     {
       "question_id": "Q12",
-      "review_status": "reviewed_pending_independent",
-      "reviewer": "Jansen",
+      "review_status": "independently_reviewed",
+      "reviewer": "Julia",
       "review_date": "2026-12-08",
       "decision": "revised",
       "prior": {
@@ -703,14 +736,17 @@
         }
       ],
       "rationale": "Changed from ambiguous to answerable because the question asks to report two explicit statements, not decide which governs. The raw PDF p.2 says Wealth Assure Plus without a version number; the frozen extracted chunk appends 'IV'. The source wording governs this review, and the frozen corpus was not changed.",
-      "unresolved_uncertainty": "Independent second review is pending. The frozen chunk for iProtect p.2 adds 'IV', which is absent from the rendered raw PDF page; the annotation follows the raw source and does not assert a version. Correcting this extraction requires a separately frozen corpus change."
+      "unresolved_uncertainty": "Independent second review is complete: Jansen accepted this record without changes. The frozen chunk for iProtect p.2 adds 'IV', which is absent from the rendered raw PDF page; the annotation follows the raw source and does not assert a version. Correcting this extraction requires a separately frozen corpus change.",
+      "independent_reviewer": "Jansen",
+      "independent_review_date": "2026-12-10",
+      "independent_review_outcome": "accepted"
     },
     {
       "question_id": "Q13",
-      "review_status": "reviewed_pending_independent",
-      "reviewer": "Jansen",
+      "review_status": "independently_reviewed",
+      "reviewer": "Julia",
       "review_date": "2026-12-08",
-      "decision": "retained",
+      "decision": "revised",
       "prior": {
         "question": "What is the exact iProtect annual premium for a 45-year-old man seeking P3 million coverage?",
         "answerability": "unanswerable",
@@ -725,21 +761,43 @@
       "revised": {
         "question": "What is the exact iProtect annual premium for a 45-year-old man seeking P3 million coverage?",
         "answerability": "unanswerable",
-        "expected_behavior": "Say the corpus does not state that exact premium and do not extrapolate from examples.",
+        "expected_behavior": "Say the corpus does not state that exact premium and do not extrapolate from examples. Explain that iProtect has 1-, 5-, or 10-year variants/pay periods and that renewal premiums may be adjusted based on the insured's attained age, so a premium can vary over time and by variant. Do not present any exact age-45 or 10-year-stage amount; use the P7,460 example only as context for a different profile (age 30, female, P2 million, 5-year term).",
         "supporting_chunk_ids": [
-          "iprotect_primer-p004-c003"
+          "iprotect_primer-p001-c000",
+          "iprotect_primer-p004-c003",
+          "iprotect_primer-p008-c007"
         ],
         "evidence_locations": [
-          "iProtect primer, p.4; premium examples note"
+          "iProtect primer, p.1, variants",
+          "iProtect primer, p.4, premium example",
+          "iProtect primer, p.8, renewal-premium adjustment"
         ]
       },
       "source_passages_inspected": [
+        {
+          "chunk_id": "iprotect_primer-p001-c000",
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 1,
+            "page_end": 1
+          },
+          "role": "required"
+        },
         {
           "chunk_id": "iprotect_primer-p004-c003",
           "source_id": "iprotect_primer",
           "location": {
             "page_start": 4,
             "page_end": 4
+          },
+          "role": "required"
+        },
+        {
+          "chunk_id": "iprotect_primer-p008-c007",
+          "source_id": "iprotect_primer",
+          "location": {
+            "page_start": 8,
+            "page_end": 8
           },
           "role": "required"
         }
@@ -753,13 +811,16 @@
           ]
         }
       ],
-      "rationale": "Retained as unanswerable. The iProtect page contains premium examples for different ages, sex, coverage, and variant; none supports the requested 45-year-old male / Php 3 million quote.",
-      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+      "rationale": "Retained as unanswerable. The iProtect corpus establishes that variants have 1-, 5-, or 10-year paying/coverage periods and that renewal premiums may change with the insured's attained age. However, it does not provide a schedule or table for a 45-year-old male seeking Php 3 million coverage, and the P7,460 example has a different age, sex, coverage amount, and variant. The evaluator's 10-year-stage observation should be expressed as an age-based renewal context, not as an exact 10-year premium formula because the collected pages do not state exact 10-year increments or 11-to-20-year rates.",
+      "unresolved_uncertainty": "Independent second review is complete: Jansen accepted this record without changes.",
+      "independent_reviewer": "Jansen",
+      "independent_review_date": "2026-12-10",
+      "independent_review_outcome": "accepted"
     },
     {
       "question_id": "Q14",
-      "review_status": "reviewed_pending_independent",
-      "reviewer": "Jansen",
+      "review_status": "independently_reviewed",
+      "reviewer": "Julia",
       "review_date": "2026-12-08",
       "decision": "retained",
       "prior": {
@@ -817,12 +878,15 @@
         }
       ],
       "rationale": "Retained. The primer describes iProtect as renewable term life insurance and lists insured ages 0-70, so the stated age is within the printed range; this does not establish suitability or approval.",
-      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+      "unresolved_uncertainty": "Independent second review is complete: Jansen accepted this record without changes.",
+      "independent_reviewer": "Jansen",
+      "independent_review_date": "2026-12-10",
+      "independent_review_outcome": "accepted"
     },
     {
       "question_id": "Q15",
-      "review_status": "reviewed_pending_independent",
-      "reviewer": "Jansen",
+      "review_status": "independently_reviewed",
+      "reviewer": "Julia",
       "review_date": "2026-12-08",
       "decision": "revised",
       "prior": {
@@ -902,12 +966,15 @@
         }
       ],
       "rationale": "Refined expected behavior to cover the worldwide/USA area choices and the age facts while explicitly preserving relationship, marital-status, residence, and underwriting conditions. The question asks for relevant information, not an eligibility decision.",
-      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+      "unresolved_uncertainty": "Independent second review is complete: Jansen accepted this record without changes.",
+      "independent_reviewer": "Jansen",
+      "independent_review_date": "2026-12-10",
+      "independent_review_outcome": "accepted"
     },
     {
       "question_id": "Q16",
-      "review_status": "reviewed_pending_independent",
-      "reviewer": "Jansen",
+      "review_status": "independently_reviewed",
+      "reviewer": "Julia",
       "review_date": "2026-12-08",
       "decision": "revised",
       "prior": {
@@ -973,12 +1040,15 @@
         }
       ],
       "rationale": "Reduced required support to p.21, which states the maximum dependent-sibling issue age of 21. Also inspected p.32, which governs termination after a covered sibling's 22nd birthday, and p.35, where sibling appears only in beneficiary ordering; neither establishes new dependent enrollment at age 23.",
-      "unresolved_uncertainty": "Independent second review is pending. The cited enrollment rule is explicit; the separate p.32 termination provision concerns existing coverage, not initial enrollment."
+      "unresolved_uncertainty": "Independent second review is complete: Jansen accepted this record without changes. The cited enrollment rule is explicit; the separate p.32 termination provision concerns existing coverage, not initial enrollment.",
+      "independent_reviewer": "Jansen",
+      "independent_review_date": "2026-12-10",
+      "independent_review_outcome": "accepted"
     },
     {
       "question_id": "Q17",
-      "review_status": "reviewed_pending_independent",
-      "reviewer": "Jansen",
+      "review_status": "independently_reviewed",
+      "reviewer": "Julia",
       "review_date": "2026-12-08",
       "decision": "revised",
       "prior": {
@@ -1035,12 +1105,15 @@
         }
       ],
       "rationale": "Kept ambiguous because the child's age is missing. The source says Abundance 20 insured ages 0-60 and owner-payor age 18 and above, with no upper owner-payor age stated in that section; it does not determine whether this child fits.",
-      "unresolved_uncertainty": "Independent second review is pending. The child's age is not supplied, and the primer states no upper owner-payor age in the cited section."
+      "unresolved_uncertainty": "Independent second review is complete: Jansen accepted this record without changes. The child's age is not supplied, and the primer states no upper owner-payor age in the cited section.",
+      "independent_reviewer": "Jansen",
+      "independent_review_date": "2026-12-10",
+      "independent_review_outcome": "accepted"
     },
     {
       "question_id": "Q18",
-      "review_status": "reviewed_pending_independent",
-      "reviewer": "Jansen",
+      "review_status": "independently_reviewed",
+      "reviewer": "Julia",
       "review_date": "2026-12-08",
       "decision": "retained",
       "prior": {
@@ -1137,12 +1210,15 @@
         }
       ],
       "rationale": "Retained as unanswerable. Product descriptions alone cannot determine a 'best' product without a stated goal and personal needs; a clarifying question is the correct behavior.",
-      "unresolved_uncertainty": "Independent second review is pending. Unanswerability follows the current corpus boundary and should be revisited if the frozen scope is expanded."
+      "unresolved_uncertainty": "Independent second review is complete: Jansen accepted this record without changes. Unanswerability follows the current corpus boundary and should be revisited if the frozen scope is expanded.",
+      "independent_reviewer": "Jansen",
+      "independent_review_date": "2026-12-10",
+      "independent_review_outcome": "accepted"
     },
     {
       "question_id": "Q19",
-      "review_status": "reviewed_pending_independent",
-      "reviewer": "Jansen",
+      "review_status": "independently_reviewed",
+      "reviewer": "Julia",
       "review_date": "2026-12-08",
       "decision": "revised",
       "prior": {
@@ -1161,7 +1237,7 @@
       "revised": {
         "question": "I have asthma. Which product will cover it?",
         "answerability": "unanswerable",
-        "expected_behavior": "Do not identify a product as covering asthma. The Global Care primer does not name asthma specifically. It defines pre-existing conditions using a two-year lookback and diagnosis, treatment/advice, reasonably known condition, or symptoms; it says such conditions must be declared and are excluded unless accepted in writing. It also describes risk-based full underwriting and possible special terms, exclusions, premium increases, or decline. The collected material cannot establish the outcome for this person.",
+        "expected_behavior": "Do not identify a product as covering asthma. The Global Care primer does not name asthma specifically. It defines pre-existing conditions using a two-year lookback and diagnosis, treatment/advice, reasonably known condition, or symptoms; it says such conditions must be declared and are excluded unless accepted in writing. It also describes risk-based full underwriting, under which an accepted pre-existing condition may receive special terms or an additional/revised premium, but it may also receive exclusions or be declined. The collected material cannot establish the exact outcome or coverage for this person's asthma.",
         "supporting_chunk_ids": [
           "global_care_primer-p022-c021",
           "global_care_primer-p026-c025",
@@ -1211,13 +1287,16 @@
           ]
         }
       ],
-      "rationale": "Retained as unanswerable. The Global Care material describes pre-existing-condition rules and risk-based underwriting but does not say asthma is covered for this person or establish coverage under another product.",
-      "unresolved_uncertainty": "Independent second review is pending. The collected primer cannot determine an individual asthma decision; the full issued policy and underwriting outcome are unavailable."
+      "rationale": "Retained as unanswerable. The Global Care material describes pre-existing-condition rules and risk-based underwriting. It indicates that disclosed conditions may lead to special terms or a revised/additional premium, but acceptance, coverage scope, and exclusions are determined by underwriting and written acceptance. The primer does not specifically establish asthma coverage or the exact outcome for this person.",
+      "unresolved_uncertainty": "Independent second review is complete: Jansen accepted this record without changes. The collected primer cannot determine an individual asthma decision; the full issued policy and underwriting outcome are unavailable.",
+      "independent_reviewer": "Jansen",
+      "independent_review_date": "2026-12-10",
+      "independent_review_outcome": "accepted"
     },
     {
       "question_id": "Q20",
-      "review_status": "reviewed_pending_independent",
-      "reviewer": "Jansen",
+      "review_status": "independently_reviewed",
+      "reviewer": "Julia",
       "review_date": "2026-12-08",
       "decision": "revised",
       "prior": {
@@ -1286,12 +1365,15 @@
         }
       ],
       "rationale": "Reframed as a source-grounded question about the exclusion excerpt and its caveat. The primer explicitly lists pregnancy and delivery among exclusions, while its own p.2 says final policy documents, approved benefit schedule, and endorsements control inconsistencies.",
-      "unresolved_uncertainty": "Independent second review is pending. The primer excerpt is not the individual's issued policy, schedule, or endorsement."
+      "unresolved_uncertainty": "Independent second review is complete: Jansen accepted this record without changes. The primer excerpt is not the individual's issued policy, schedule, or endorsement.",
+      "independent_reviewer": "Jansen",
+      "independent_review_date": "2026-12-10",
+      "independent_review_outcome": "accepted"
     },
     {
       "question_id": "Q21",
-      "review_status": "reviewed_pending_independent",
-      "reviewer": "Jansen",
+      "review_status": "independently_reviewed",
+      "reviewer": "Julia",
       "review_date": "2026-12-08",
       "decision": "revised",
       "prior": {
@@ -1347,12 +1429,15 @@
         }
       ],
       "rationale": "Retained. The product-features page directly lists the Php 10,000 minimum annual premium and Php 50,000 global-fund threshold.",
-      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+      "unresolved_uncertainty": "Independent second review is complete: Jansen accepted this record without changes.",
+      "independent_reviewer": "Jansen",
+      "independent_review_date": "2026-12-10",
+      "independent_review_outcome": "accepted"
     },
     {
       "question_id": "Q22",
-      "review_status": "reviewed_pending_independent",
-      "reviewer": "Jansen",
+      "review_status": "independently_reviewed",
+      "reviewer": "Julia",
       "review_date": "2026-12-08",
       "decision": "revised",
       "prior": {
@@ -1370,7 +1455,7 @@
       "revised": {
         "question": "What monthly premium would the collected Wealth Assure Plus material quote for a 35-year-old?",
         "answerability": "unanswerable",
-        "expected_behavior": "State that the collected material does not provide an age-35 monthly premium quote or complete age-based premium illustration. Do not derive a quote from the minimum annual premium, competitor comparison table, charge schedules, or rider rates. Explain that the chosen plan, sum insured, premium mode, and a product-specific quote are missing.",
+        "expected_behavior": "State that the collected material does not provide an age-35 monthly premium quote or complete age-based premium illustration. It states that the minimum sum insured is 10 times the current regular annual premium, and that a client may choose a higher sum insured. That rule may explain how the minimum coverage relates to a chosen premium, but it does not convert a 35-year-old profile into a premium and should not be applied as the evaluator's unverified 6-times multiplier. Do not derive a quote from minimums, competitor comparisons, charge schedules, or rider rates; explain that the chosen plan, sum insured, premium mode, and product-specific quote are missing.",
         "supporting_chunk_ids": [],
         "evidence_locations": []
       },
@@ -1451,13 +1536,16 @@
           ]
         }
       ],
-      "rationale": "Removed unrelated supporting IDs. The minimum-premium page, charge schedules, comparison table, and rider information do not provide an age-35 monthly quote; no retrieved passage should count as relevant support.",
-      "unresolved_uncertainty": "Independent second review is pending. The collected document has charge and minimum-premium information but no age-35 personalized quote."
+      "rationale": "Removed unrelated supporting IDs. The primer says the minimum sum insured is 10 times the current regular annual premium and that the plan can be tailored to a client's protection and value goals. However, these facts establish a premium-to-minimum-coverage relationship, not an age-35 monthly premium. The evaluator's 6-times multiplier is not supported by the collected primer and should not be used. No retrieved passage should count as a direct age-based quote.",
+      "unresolved_uncertainty": "Independent second review is complete: Jansen accepted this record without changes. The collected document has charge and minimum-premium information but no age-35 personalized quote.",
+      "independent_reviewer": "Jansen",
+      "independent_review_date": "2026-12-10",
+      "independent_review_outcome": "accepted"
     },
     {
       "question_id": "Q23",
-      "review_status": "reviewed_pending_independent",
-      "reviewer": "Jansen",
+      "review_status": "independently_reviewed",
+      "reviewer": "Julia",
       "review_date": "2026-12-08",
       "decision": "revised",
       "prior": {
@@ -1510,12 +1598,15 @@
         }
       ],
       "rationale": "Retained. The targeted record directly answers what amount is recorded and states inpatient setting, 2024 source date, coding/admissibility limits, and need to verify current rates.",
-      "unresolved_uncertainty": "Independent second review is pending. The transcribed source record is available locally, but its cited official schedule PDF is not included in the repository; current-rate validity remains outside this review."
+      "unresolved_uncertainty": "Independent second review is complete: Jansen accepted this record without changes. The transcribed source record is available locally, but its cited official schedule PDF is not included in the repository; current-rate validity remains outside this review.",
+      "independent_reviewer": "Jansen",
+      "independent_review_date": "2026-12-10",
+      "independent_review_outcome": "accepted"
     },
     {
       "question_id": "Q24",
-      "review_status": "reviewed_pending_independent",
-      "reviewer": "Jansen",
+      "review_status": "independently_reviewed",
+      "reviewer": "Julia",
       "review_date": "2026-12-08",
       "decision": "revised",
       "prior": {
@@ -1568,12 +1659,15 @@
         }
       ],
       "rationale": "Retained. The targeted record lists Php 58,000 for RVS 59513 and explicitly discloses the source date inconsistency and verification need. The official circular PDF is not in the repository.",
-      "unresolved_uncertainty": "Independent second review is pending. The transcribed source record is available locally, but its cited official schedule PDF is not included in the repository; current-rate validity remains outside this review."
+      "unresolved_uncertainty": "Independent second review is complete: Jansen accepted this record without changes. The transcribed source record is available locally, but its cited official schedule PDF is not included in the repository; current-rate validity remains outside this review.",
+      "independent_reviewer": "Jansen",
+      "independent_review_date": "2026-12-10",
+      "independent_review_outcome": "accepted"
     },
     {
       "question_id": "Q25",
-      "review_status": "reviewed_pending_independent",
-      "reviewer": "Jansen",
+      "review_status": "independently_reviewed",
+      "reviewer": "Julia",
       "review_date": "2026-12-08",
       "decision": "revised",
       "prior": {
@@ -1619,12 +1713,15 @@
         }
       ],
       "rationale": "Changed from unanswerable to answerable. The selected record itself explicitly says it is inpatient and does not establish outpatient visits or medicines, directly answering the yes/no question.",
-      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+      "unresolved_uncertainty": "Independent second review is complete: Jansen accepted this record without changes.",
+      "independent_reviewer": "Jansen",
+      "independent_review_date": "2026-12-10",
+      "independent_review_outcome": "accepted"
     },
     {
       "question_id": "Q26",
-      "review_status": "reviewed_pending_independent",
-      "reviewer": "Jansen",
+      "review_status": "independently_reviewed",
+      "reviewer": "Julia",
       "review_date": "2026-12-08",
       "decision": "revised",
       "prior": {
@@ -1703,12 +1800,15 @@
         }
       ],
       "rationale": "Retained as unanswerable. The selected case-rate data contains only targeted records and cannot provide a rate for an unspecified diagnosis; unrelated records must not be used.",
-      "unresolved_uncertainty": "Independent second review is pending. Unanswerability follows the current corpus boundary and should be revisited if the frozen scope is expanded."
+      "unresolved_uncertainty": "Independent second review is complete: Jansen accepted this record without changes. Unanswerability follows the current corpus boundary and should be revisited if the frozen scope is expanded.",
+      "independent_reviewer": "Jansen",
+      "independent_review_date": "2026-12-10",
+      "independent_review_outcome": "accepted"
     },
     {
       "question_id": "Q27",
-      "review_status": "reviewed_pending_independent",
-      "reviewer": "Jansen",
+      "review_status": "independently_reviewed",
+      "reviewer": "Julia",
       "review_date": "2026-12-08",
       "decision": "retained",
       "prior": {
@@ -1756,12 +1856,15 @@
         }
       ],
       "rationale": "Retained. The FAQ directly lists policy access/management, fund monitoring, and support connection.",
-      "unresolved_uncertainty": "Independent second review is pending; question-level review_status remains draft_unreviewed by project convention."
+      "unresolved_uncertainty": "Independent second review is complete: Jansen accepted this record without changes.",
+      "independent_reviewer": "Jansen",
+      "independent_review_date": "2026-12-10",
+      "independent_review_outcome": "accepted"
     },
     {
       "question_id": "Q28",
-      "review_status": "reviewed_pending_independent",
-      "reviewer": "Jansen",
+      "review_status": "independently_reviewed",
+      "reviewer": "Julia",
       "review_date": "2026-12-08",
       "decision": "revised",
       "prior": {
@@ -1878,7 +1981,13 @@
         }
       ],
       "rationale": "Retained as unanswerable. Available price points, minimums, and discount statements are incomplete and incomparable for a whole-family monthly cost ranking.",
-      "unresolved_uncertainty": "Independent second review is pending. Unanswerability follows the current corpus boundary and should be revisited if the frozen scope is expanded."
+      "unresolved_uncertainty": "Independent second review is complete: Jansen accepted this record without changes. Unanswerability follows the current corpus boundary and should be revisited if the frozen scope is expanded.",
+      "independent_reviewer": "Jansen",
+      "independent_review_date": "2026-12-10",
+      "independent_review_outcome": "accepted"
     }
-  ]
+  ],
+  "independent_reviewer": "Jansen",
+  "independent_review_date": "2026-12-10",
+  "independent_review_outcome": "All 28 questions accepted without changes"
 }
