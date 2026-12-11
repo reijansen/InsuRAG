@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sys
+import uuid
 from pathlib import Path
 from typing import Any
 
@@ -35,6 +36,12 @@ def start_new_chat() -> None:
     st.session_state.messages = []
     st.session_state.chat_context = ""
     st.session_state.suggested_prompt = None
+    st.session_state.pop("pending_retry_id", None)
+
+
+def retry_message(message_id: str) -> None:
+    """Queue a retry for the matching answer without adding another user turn."""
+    st.session_state.pending_retry_id = message_id
 
 
 def _format_location(location: Any) -> str:
@@ -43,9 +50,17 @@ def _format_location(location: Any) -> str:
     return json.dumps(location, ensure_ascii=False, sort_keys=True)
 
 
-def _show_result(result: QueryResult) -> None:
+def _show_result(result: QueryResult, *, message_id: str | None = None) -> None:
     if result.error_message:
         st.error(result.error_message, icon=":material/error:")
+        if message_id:
+            st.button(
+                "Try again",
+                icon=":material/refresh:",
+                key=f"retry-{message_id}",
+                on_click=retry_message,
+                args=(message_id,),
+            )
         return
 
     answer = result.answer
@@ -66,6 +81,7 @@ def _show_result(result: QueryResult) -> None:
     elif result.status == "partially_answered":
         st.warning(
             "Only the portions supported by the supplied evidence are included.",
+            title="Partial answer",
             icon=":material/info:",
         )
     elif result.status == "error":
@@ -79,6 +95,14 @@ def _show_result(result: QueryResult) -> None:
             messages.get(answer.status, "InsuRAG could not complete this request."),
             icon=":material/error:",
         )
+        if answer.status == "provider_unavailable" and message_id:
+            st.button(
+                "Try again",
+                icon=":material/refresh:",
+                key=f"retry-{message_id}",
+                on_click=retry_message,
+                args=(message_id,),
+            )
         return
 
     st.markdown(answer.text)
@@ -136,7 +160,7 @@ st.session_state.setdefault("messages", [])
 st.session_state.setdefault("chat_context", "")
 
 with st.sidebar:
-    st.image(str(LOGO_PATH), width=235)
+    st.image(str(LOGO_PATH), width=235, alt="InsuRAG")
     st.caption("Philippine Insurance Information")
     st.button(
         "New chat",
@@ -227,23 +251,42 @@ else:
     for message in st.session_state.messages:
         with st.chat_message(message["role"]):
             if message["role"] == "assistant":
-                _show_result(message["result"])
+                _show_result(
+                    message["result"], message_id=message.get("message_id")
+                )
             else:
                 st.write(message["content"])
 
     typed_question = st.chat_input(
         "Ask a question about the collected project materials"
     )
+    pending_retry_id = st.session_state.pop("pending_retry_id", None)
+    retry_target = next(
+        (
+            message
+            for message in st.session_state.messages
+            if message.get("role") == "assistant"
+            and message.get("message_id") == pending_retry_id
+        ),
+        None,
+    )
     submitted_question = (
-        typed_question if typed_question is not None else selected_suggestion
+        retry_target.get("question")
+        if retry_target is not None
+        else typed_question if typed_question is not None else selected_suggestion
     )
 
     if isinstance(submitted_question, str) and submitted_question.strip():
         question = submitted_question.strip()
         if suggestions_placeholder is not None:
             suggestions_placeholder.empty()
-        st.session_state.messages.append({"role": "user", "content": question})
-        context = st.session_state.chat_context
+        if retry_target is None:
+            st.session_state.messages.append({"role": "user", "content": question})
+        context = (
+            retry_target.get("context", "")
+            if retry_target is not None
+            else st.session_state.chat_context
+        )
         try:
             with st.spinner("Finding source passages and checking the answer…"):
                 result = get_query_service(
@@ -261,5 +304,16 @@ else:
                     "Check the corpus, model cache, and application settings, then retry."
                 ),
             )
-        st.session_state.messages.append({"role": "assistant", "result": result})
+        if retry_target is not None:
+            retry_target["result"] = result
+        else:
+            st.session_state.messages.append(
+                {
+                    "role": "assistant",
+                    "message_id": uuid.uuid4().hex,
+                    "question": question,
+                    "context": context,
+                    "result": result,
+                }
+            )
         st.rerun()

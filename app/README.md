@@ -24,6 +24,10 @@ flowchart LR
 
 `src/insurag/application.py` validates input, applies context to the retrieval query, enriches hits from canonical frozen-corpus records, selects whole passages within the context budget, and returns execution metadata. The context text is not given to generation. Retrieval, structured generation, claim verification, provider fallback, and citation validation remain in their existing modules. `app/runtime.py` loads configuration and caches the retriever; the embedding model initializes only when the user submits a question.
 
+Dense and hybrid retrieval persist corpus embeddings under `.cache/insurag/embeddings` by default. The cache key includes the corpus freeze and ordered chunk content, model and revision, device, batch size, maximum sequence length, prefix, normalization, and dtype. A valid local cache avoids re-encoding the corpus after a process restart; the model itself still has to load into memory. Set `INSURAG_EMBEDDING_CACHE_PATH` to relocate the cache, or leave it blank to disable persistence. Cache files are local derived artifacts and are gitignored.
+
+Query result metadata records corpus and retriever initialization, corpus signature, cache lookup, retrieval, context selection, generation, verification, and provider retry-wait timings. This separates local startup and retrieval costs from Gemini request time. `latency_ms` remains the existing request-level measure.
+
 ## Clean setup and launch (PowerShell)
 
 From the repository root:
@@ -52,7 +56,7 @@ Settings and defaults are listed in `.env.example`.
 
 | Setting | Purpose |
 |---|---|
-| `GEMINI_MODEL`, `GEMINI_FALLBACK_MODEL`, `GEMINI_API_KEY` | Gemini generation and optional model fallback |
+| `GEMINI_MODEL`, `GEMINI_FALLBACK_MODELS`, `GEMINI_API_KEY` | Gemini generation and ordered model fallback |
 | `INSURAG_PROVIDER_RETRIES`, `INSURAG_PROVIDER_TIMEOUT` | Bounded retries and Gemini request timeout |
 | `INSURAG_GENERATION_TEMPERATURE` | Temperature from 0 to 2; defaults to 0 |
 | `INSURAG_MAX_OUTPUT_TOKENS` | Output cap from 128 to 16,384; defaults to 2,048 |
@@ -62,6 +66,7 @@ Settings and defaults are listed in `.env.example`.
 | `INSURAG_MAX_QUESTION_CHARS` | Maximum question/context input length |
 | `INSURAG_EMBEDDING_MODEL`, `INSURAG_EMBEDDING_REVISION` | Dense model and pinned revision |
 | `INSURAG_EMBEDDING_BATCH_SIZE`, `INSURAG_EMBEDDING_DEVICE` | Dense initialization options |
+| `INSURAG_EMBEDDING_CACHE_PATH` | Persistent local corpus embedding cache; blank disables it |
 | `INSURAG_LOCAL_FILES_ONLY` | Disable model downloads when enabled |
 | `INSURAG_CORPUS_PATH`, `INSURAG_FREEZE_PATH` | Frozen corpus and freeze record paths |
 | `INSURAG_BM25_K1`, `INSURAG_BM25_B`, `INSURAG_HYBRID_RRF_C` | Existing retrieval settings |
@@ -75,7 +80,7 @@ The character cap is not a tokenizer-exact model context limit. Whole passages a
 3. Retrieved chunk IDs are deduplicated, then source text and citation metadata are taken from the freeze-validated canonical corpus.
 4. Whole passages are kept if they fit the configured serialized-context character cap; excluded passages are recorded.
 5. The existing generation pipeline creates structured claims, checks their evidence support, validates citation identifiers and provenance, and applies its existing conflict/abstention behavior.
-6. The UI displays the answer, status, validated citation metadata, and inspectable cited passage text. Retrieval scores are not presented as confidence. Errors are sanitized; raw provider exceptions, credentials, and filesystem paths are not shown.
+6. The UI displays the answer, status, validated citation metadata, and inspectable cited passage text. Retrieval scores are not presented as confidence. Errors are sanitized; raw provider exceptions, credentials, and filesystem paths are not shown. If all configured models are unavailable, **Try again** repeats the same question and context without creating a duplicate chat turn.
 
 ## Tests
 

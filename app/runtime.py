@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import time
 from pathlib import Path
 
 import streamlit as st
@@ -16,6 +17,7 @@ SECRET_ENV_NAMES = (
     "GEMINI_API_KEY",
     "GEMINI_MODEL",
     "GEMINI_FALLBACK_MODEL",
+    "GEMINI_FALLBACK_MODELS",
     "GOOGLE_API_KEY",
     "INSURAG_PROVIDER_RETRIES",
     "INSURAG_PROVIDER_TIMEOUT",
@@ -55,9 +57,19 @@ def get_query_service(strategy: str):
     from insurag.application import ApplicationConfig
 
     load_streamlit_secrets()
+    started = time.perf_counter()
     config = ApplicationConfig.from_env(retrieval_strategy=strategy)
-    return _cached_query_service(
+    signature_started = time.perf_counter()
+    corpus_signature = file_signature(config.corpus_path)
+    freeze_signature = file_signature(config.freeze_path)
+    signature_ms = round((time.perf_counter() - signature_started) * 1000, 2)
+    service = _cached_query_service(
         config,
-        file_signature(config.corpus_path),
-        file_signature(config.freeze_path),
+        corpus_signature,
+        freeze_signature,
     )
+    service.runtime_metadata = {
+        "corpus_signature_ms": signature_ms,
+        "service_cache_lookup_ms": round((time.perf_counter() - started) * 1000, 2),
+    }
+    return service

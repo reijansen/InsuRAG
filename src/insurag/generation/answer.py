@@ -307,6 +307,9 @@ class Answer(BaseModel):
     failover_used: bool = False
     error_category: str | None = None
     latency_ms: int = 0
+    generation_request_ms: float = 0.0
+    verification_request_ms: float = 0.0
+    provider_retry_wait_ms: float = 0.0
     input_tokens: int | None = None
     output_tokens: int | None = None
     evidence_sufficiency: Literal[
@@ -445,6 +448,9 @@ def _metadata(
     primary_model: str,
     error_category: str | None = None,
     failed_stage: str | None = None,
+    generation_request_ms: float = 0.0,
+    verification_request_ms: float = 0.0,
+    retry_wait_offset_ms: float = 0.0,
 ) -> dict[str, Any]:
     return {
         "generation_provider": slot.name
@@ -465,6 +471,12 @@ def _metadata(
         "error_category": error_category,
         "latency_ms": sum(
             item.latency_ms for item in (generation, verification) if item
+        ),
+        "generation_request_ms": generation_request_ms,
+        "verification_request_ms": verification_request_ms,
+        "provider_retry_wait_ms": retry_wait_offset_ms
+        + sum(
+            item.retry_wait_ms for item in (generation, verification) if item
         ),
         "input_tokens": _sum_usage(generation, verification, "input_tokens"),
         "output_tokens": _sum_usage(generation, verification, "output_tokens"),
@@ -502,6 +514,10 @@ def _attempt_answer(
     random_fn: Callable[[], float],
     retry_offset: int,
     provider_call_offset: int,
+    generation_elapsed_offset_ms: float,
+    verification_elapsed_offset_ms: float,
+    retry_wait_offset_ms: float,
+    clock: Callable[[], float],
     failover: bool,
     prior_error_category: str | None,
 ) -> Answer:
@@ -513,6 +529,7 @@ def _attempt_answer(
         },
         ensure_ascii=False,
     )
+    generation_started = clock()
     try:
         generated, generation_retries = complete_with_retries(
             slot,
@@ -531,6 +548,9 @@ def _attempt_answer(
         )
     except ProviderFailure as exc:
         exc.stage = "generation"
+        generation_request_ms = round(
+            max(0.0, clock() - generation_started) * 1000, 2
+        )
         exc.metrics = {
             "retry_count": retry_offset + exc.retries_used,
             "provider_call_count": provider_call_offset + exc.retries_used + 1,
@@ -538,8 +558,14 @@ def _attempt_answer(
             "generation_provider": slot.name,
             "generation_model": slot.model,
             "primary_model": primary_model,
+            "generation_request_ms": generation_elapsed_offset_ms
+            + generation_request_ms,
+            "verification_request_ms": verification_elapsed_offset_ms,
+            "provider_retry_wait_ms": retry_wait_offset_ms
+            + float(exc.metrics.get("retry_wait_ms", 0.0)),
         }
         raise
+    generation_request_ms = round(max(0.0, clock() - generation_started) * 1000, 2)
 
     metrics = _metadata(
         slot,
@@ -550,6 +576,9 @@ def _attempt_answer(
         failover=failover,
         primary_model=primary_model,
         error_category=prior_error_category,
+        generation_request_ms=generation_elapsed_offset_ms + generation_request_ms,
+        verification_request_ms=verification_elapsed_offset_ms,
+        retry_wait_offset_ms=retry_wait_offset_ms,
     )
     try:
         payload = _json_object(generated.content)
@@ -753,6 +782,7 @@ def _attempt_answer(
         ],
         "all_supplied_passages": evidence_records,
     }
+    verification_started = clock()
     try:
         checked, verification_retries = complete_with_retries(
             slot,
@@ -774,6 +804,9 @@ def _attempt_answer(
         )
     except ProviderFailure as exc:
         exc.stage = "verification"
+        verification_request_ms = round(
+            max(0.0, clock() - verification_started) * 1000, 2
+        )
         exc.metrics = {
             "retry_count": retry_offset + generation_retries + exc.retries_used,
             "provider_call_count": (
@@ -789,8 +822,18 @@ def _attempt_answer(
             "verification_provider": slot.name,
             "verification_model": slot.model,
             "primary_model": primary_model,
+            "generation_request_ms": generation_elapsed_offset_ms
+            + generation_request_ms,
+            "verification_request_ms": verification_elapsed_offset_ms
+            + verification_request_ms,
+            "provider_retry_wait_ms": retry_wait_offset_ms
+            + generated.retry_wait_ms
+            + float(exc.metrics.get("retry_wait_ms", 0.0)),
         }
         raise
+    verification_request_ms = round(
+        max(0.0, clock() - verification_started) * 1000, 2
+    )
 
     metrics = _metadata(
         slot,
@@ -803,6 +846,10 @@ def _attempt_answer(
         failover=failover,
         primary_model=primary_model,
         error_category=prior_error_category,
+        generation_request_ms=generation_elapsed_offset_ms + generation_request_ms,
+        verification_request_ms=verification_elapsed_offset_ms
+        + verification_request_ms,
+        retry_wait_offset_ms=retry_wait_offset_ms,
     )
     try:
         verification = _json_object(checked.content)
@@ -1008,6 +1055,7 @@ def generate_answer(
     provider_adapters: Mapping[str, ProviderAdapter] | None = None,
     sleeper: Callable[[float], None] = time.sleep,
     random_fn: Callable[[], float] = random.random,
+    clock: Callable[[], float] = time.perf_counter,
 ) -> Answer:
     model = os.getenv("GEMINI_MODEL", "unset")
     if not passages:
@@ -1049,6 +1097,9 @@ def generate_answer(
 
     retries_before_slot = 0
     provider_calls_before_slot = 0
+    generation_elapsed_before_slot_ms = 0.0
+    verification_elapsed_before_slot_ms = 0.0
+    retry_wait_before_slot_ms = 0.0
     prior_error_category = None
     last_failure: ProviderFailure | None = None
     for slot_index, slot in enumerate(slots):
@@ -1065,6 +1116,10 @@ def generate_answer(
                 random_fn=random_fn,
                 retry_offset=retries_before_slot,
                 provider_call_offset=provider_calls_before_slot,
+                generation_elapsed_offset_ms=generation_elapsed_before_slot_ms,
+                verification_elapsed_offset_ms=verification_elapsed_before_slot_ms,
+                retry_wait_offset_ms=retry_wait_before_slot_ms,
+                clock=clock,
                 failover=slot_index > 0,
                 prior_error_category=prior_error_category,
             )
@@ -1082,6 +1137,21 @@ def generate_answer(
                 provider_calls_before_slot,
                 int(exc.metrics.get("provider_call_count", provider_calls_before_slot)),
             )
+            generation_elapsed_before_slot_ms = float(
+                exc.metrics.get(
+                    "generation_request_ms", generation_elapsed_before_slot_ms
+                )
+            )
+            verification_elapsed_before_slot_ms = float(
+                exc.metrics.get(
+                    "verification_request_ms", verification_elapsed_before_slot_ms
+                )
+            )
+            retry_wait_before_slot_ms = float(
+                exc.metrics.get(
+                    "provider_retry_wait_ms", retry_wait_before_slot_ms
+                )
+            )
             if exc.failover_eligible and slot_index + 1 < len(slots):
                 prior_error_category = exc.category
                 continue
@@ -1096,6 +1166,9 @@ def generate_answer(
                     "provider_call_count": provider_calls_before_slot,
                     "failover_used": slot_index > 0,
                     "error_category": category,
+                    "generation_request_ms": generation_elapsed_before_slot_ms,
+                    "verification_request_ms": verification_elapsed_before_slot_ms,
+                    "provider_retry_wait_ms": retry_wait_before_slot_ms,
                 }
             )
             answer = _base_answer(
@@ -1165,6 +1238,9 @@ def _log(answer: Answer) -> None:
         "failover_used": answer.failover_used,
         "error_category": answer.error_category or answer.error_code,
         "latency_ms": answer.latency_ms,
+        "generation_request_ms": answer.generation_request_ms,
+        "verification_request_ms": answer.verification_request_ms,
+        "provider_retry_wait_ms": answer.provider_retry_wait_ms,
         "input_tokens": answer.input_tokens,
         "output_tokens": answer.output_tokens,
     }

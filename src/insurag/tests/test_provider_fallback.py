@@ -501,3 +501,4 @@ def test_retry_after_is_honored_but_capped_by_retry_policy():
     )
     assert response.content == "ok" and retries == 1
     assert delays == [8]
+    assert response.retry_wait_ms == 8000

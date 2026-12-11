@@ -49,6 +49,7 @@ class HybridRetriever:
         device: str | None = None,
         cache_folder: str | Path | None = None,
         local_files_only: bool = False,
+        embedding_cache_dir: str | Path | None = None,
     ) -> HybridRetriever:
         """Build both component indexes once from the same already-loaded chunks."""
         records = list(chunks)
@@ -61,6 +62,7 @@ class HybridRetriever:
             "device": device,
             "cache_folder": cache_folder,
             "local_files_only": local_files_only,
+            "embedding_cache_dir": embedding_cache_dir,
         }
         return cls(
             BM25Retriever(records, k1=bm25_k1, b=bm25_b),

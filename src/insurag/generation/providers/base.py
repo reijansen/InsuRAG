@@ -44,6 +44,7 @@ class ProviderResponse:
     latency_ms: int
     input_tokens: int | None = None
     output_tokens: int | None = None
+    retry_wait_ms: int = 0
 
 
 class ProviderAdapter(Protocol):

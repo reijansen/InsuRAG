@@ -169,6 +169,16 @@ def test_end_to_end_answer_retrieves_verifies_and_resolves_source_metadata(
     assert citation.corpus_freeze_id == "frozen-test-corpus"
     assert result.passage_ranks == {"benefit-p002-c001": 1}
     assert result.metadata["retrieval_strategy"] == "bm25"
+    for timing in (
+        "retrieval_ms",
+        "context_selection_ms",
+        "generation_and_verification_ms",
+        "generation_request_ms",
+        "verification_request_ms",
+        "provider_retry_wait_ms",
+    ):
+        assert isinstance(result.metadata[timing], (int, float))
+        assert result.metadata[timing] >= 0
     assert len(adapter.calls) == 2
     generation_input = json.loads(adapter.calls[0]["messages"][1]["content"])
     assert generation_input["question"] == "What is the benefit limit?"
@@ -177,6 +187,44 @@ def test_end_to_end_answer_retrieves_verifies_and_resolves_source_metadata(
         context.split("\n", 1)[1].rsplit("\n</EVIDENCE_DATA>", 1)[0]
     )
     assert evidence_data[0]["passage_id"] == "benefit-p002-c001"
+
+
+def test_query_result_includes_service_initialization_and_lookup_timings():
+    record = chunk("benefit-p002-c001")
+    service = service_for(
+        [record],
+        [],
+        generator=lambda *_: Answer(
+            text="I can't answer this from the documents I have.",
+            claims=[],
+            limitation_claims=[],
+            citations=[],
+            cited_tags=[],
+            invalid_tags=[],
+            limitations=[],
+            abstained=True,
+            status="abstained",
+            model="fake",
+            prompt_version="test",
+            evidence_sufficiency="unavailable",
+            citation_validation_status="valid",
+        ),
+    )
+    service.initialization_metadata = {
+        "query_service_initialization_ms": 12.0,
+        "corpus_embedding_cache": "hit",
+    }
+    service.runtime_metadata = {
+        "corpus_signature_ms": 2.0,
+        "service_cache_lookup_ms": 3.0,
+    }
+
+    result = service.query("Not found?")
+
+    assert result.metadata["query_service_initialization_ms"] == 12.0
+    assert result.metadata["corpus_embedding_cache"] == "hit"
+    assert result.metadata["corpus_signature_ms"] == 2.0
+    assert result.metadata["service_cache_lookup_ms"] == 3.0
 
 
 def test_empty_retrieval_abstains_without_provider_request(monkeypatch) -> None:
@@ -442,3 +490,181 @@ def test_optional_context_focuses_retrieval_without_rewriting_generation_questio
     ]
     assert generation_questions == ["What is documented?"]
     assert result.question == "What is documented?"
+
+
+def ui_answer(
+    status: str,
+    *,
+    evidence_sufficiency: str = "unavailable",
+    text: str = "A checked answer from the supplied passages.",
+) -> Answer:
+    return Answer(
+        text=text,
+        claims=[],
+        limitation_claims=[],
+        citations=[],
+        cited_tags=[],
+        invalid_tags=[],
+        limitations=[],
+        abstained=status in {
+            "abstained",
+            "validation_error",
+            "provider_error",
+            "provider_unavailable",
+            "configuration_error",
+        },
+        status=status,
+        model="fake-model",
+        prompt_version="test",
+        evidence_sufficiency=evidence_sufficiency,
+        citation_validation_status="valid",
+    )
+
+
+@pytest.mark.parametrize(
+    ("answer_status", "result_status", "sufficiency", "alert_text"),
+    [
+        (
+            "partially_answered",
+            "partially_answered",
+            "partially_sufficient",
+            "Only the portions supported",
+        ),
+        (
+            "abstained",
+            "insufficient_evidence",
+            "unavailable",
+            "materials do not establish",
+        ),
+        (
+            "answered",
+            "conflicting_evidence",
+            "conflicting",
+            "sources conflict",
+        ),
+        (
+            "provider_unavailable",
+            "error",
+            "unavailable",
+            "temporarily unavailable",
+        ),
+        (
+            "validation_error",
+            "error",
+            "unavailable",
+            "did not pass evidence or citation validation",
+        ),
+        (
+            "configuration_error",
+            "error",
+            "unavailable",
+            "not configured",
+        ),
+    ],
+)
+def test_streamlit_displays_pipeline_answer_states(
+    answer_status: str,
+    result_status: str,
+    sufficiency: str,
+    alert_text: str,
+) -> None:
+    from streamlit.testing.v1 import AppTest
+
+    answer = ui_answer(answer_status, evidence_sufficiency=sufficiency)
+    result = QueryResult(
+        question="A test question?", status=result_status, answer=answer
+    )
+
+    class StubService:
+        def query(self, question: str, *, top_k=None, context=None):
+            return result
+
+    app_file = str(ROOT / "app" / "streamlit_app.py")
+    with patch("app.runtime.get_query_service", return_value=StubService()):
+        at = AppTest.from_file(app_file).run()
+        at.chat_input[0].set_value("A test question?").run()
+
+    assert not at.exception
+    rendered_alerts = " ".join(
+        str(element.value)
+        for collection in (at.info, at.warning, at.error)
+        for element in collection
+    )
+    assert alert_text in rendered_alerts
+    if answer_status in {"validation_error", "provider_unavailable", "configuration_error"}:
+        assert not any("checked answer" in item.value for item in at.markdown)
+
+
+def test_streamlit_retry_reuses_question_context_without_duplicate_turn() -> None:
+    from streamlit.testing.v1 import AppTest
+
+    unavailable = ui_answer("provider_unavailable")
+    recovered = ui_answer("answered", evidence_sufficiency="sufficient")
+    results = [
+        QueryResult(
+            question="Which terms are documented?",
+            status="error",
+            answer=unavailable,
+        ),
+        QueryResult(
+            question="Which terms are documented?",
+            status="answered",
+            answer=recovered,
+        ),
+    ]
+    calls: list[tuple[str, str | None]] = []
+
+    class StubService:
+        def query(self, question: str, *, top_k=None, context=None):
+            calls.append((question, context))
+            return results.pop(0)
+
+    app_file = str(ROOT / "app" / "streamlit_app.py")
+    with patch("app.runtime.get_query_service", return_value=StubService()):
+        at = AppTest.from_file(app_file).run()
+        at.text_area(key="chat_context").set_value("Focus on exclusions").run()
+        at.chat_input[0].set_value("Which terms are documented?").run()
+        assert not at.exception
+        assistant_message = next(
+            item
+            for item in at.session_state["messages"]
+            if item.get("role") == "assistant"
+        )
+        at.button(key=f"retry-{assistant_message['message_id']}").click().run()
+
+    assert not at.exception
+    assert calls == [
+        ("Which terms are documented?", "Focus on exclusions"),
+        ("Which terms are documented?", "Focus on exclusions"),
+    ]
+    messages = at.session_state["messages"]
+    assert [item["role"] for item in messages] == ["user", "assistant"]
+    assert messages[-1]["result"].status == "answered"
+    assert any("checked answer" in item.value for item in at.markdown)
+
+
+def test_streamlit_ignores_blank_question_without_query_or_provider_call() -> None:
+    from streamlit.testing.v1 import AppTest
+
+    calls = 0
+
+    class StubService:
+        def query(self, *_args, **_kwargs):
+            nonlocal calls
+            calls += 1
+            raise AssertionError("blank input must not query")
+
+    app_file = str(ROOT / "app" / "streamlit_app.py")
+    with patch("app.runtime.get_query_service", return_value=StubService()):
+        at = AppTest.from_file(app_file).run()
+        at.chat_input[0].set_value("   ").run()
+
+    assert not at.exception
+    assert calls == 0
+    assert at.session_state["messages"] == []
+
+
+def test_runtime_secrets_include_plural_gemini_fallback_configuration() -> None:
+    from app.runtime import SECRET_ENV_NAMES
+
+    assert "GEMINI_FALLBACK_MODELS" in SECRET_ENV_NAMES

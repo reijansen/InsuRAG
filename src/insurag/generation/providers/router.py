@@ -4,7 +4,7 @@ import os
 import random
 import time
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from dotenv import load_dotenv
 
@@ -171,6 +171,7 @@ def complete_with_retries(
     random_fn: Callable[[], float] = random.random,
 ) -> tuple[ProviderResponse, int]:
     retries_used = 0
+    retry_wait_ms = 0.0
     while True:
         try:
             response = slot.adapter.complete(
@@ -187,17 +188,26 @@ def complete_with_retries(
                 raise ProviderFailure(
                     "malformed_response", retryable=False, failover_eligible=False
                 )
-            return response, retries_used
+            return replace(response, retry_wait_ms=round(retry_wait_ms, 2)), retries_used
         except ProviderFailure as failure:
             if not failure.retryable or retries_used >= policy.retries:
                 failure.retries_used = retries_used
+                failure.metrics = {
+                    **failure.metrics,
+                    "retry_wait_ms": retry_wait_ms,
+                }
                 raise
             exponential = min(policy.max_delay, policy.base_delay * (2**retries_used))
             jittered = exponential * (0.75 + 0.5 * max(0.0, min(1.0, random_fn())))
             delay = failure.retry_after if failure.retry_after is not None else jittered
-            sleeper(max(0.0, min(policy.max_delay, delay)))
+            wait_seconds = max(0.0, min(policy.max_delay, delay))
+            sleeper(wait_seconds)
+            retry_wait_ms += wait_seconds * 1000
             retries_used += 1
         except Exception as exc:
             raise ProviderFailure(
-                "provider_error", retryable=False, failover_eligible=False
+                "provider_error",
+                retryable=False,
+                failover_eligible=False,
+                metrics={"retry_wait_ms": retry_wait_ms},
             ) from exc

@@ -36,6 +36,8 @@ ResultStatus = Literal[
 ]
 DEFAULT_CONTEXT_MAX_CHARS = 18000
 MAX_QUESTION_CHARS = 2000
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_EMBEDDING_CACHE_PATH = PROJECT_ROOT / ".cache" / "insurag" / "embeddings"
 
 
 class ApplicationConfigurationError(ValueError):
@@ -80,6 +82,7 @@ class ApplicationConfig:
     embedding_revision: str = DEFAULT_MODEL_REVISION
     embedding_batch_size: int = DEFAULT_BATCH_SIZE
     embedding_device: str | None = None
+    embedding_cache_path: Path | None = DEFAULT_EMBEDDING_CACHE_PATH
     local_files_only: bool = False
     bm25_k1: float = 1.5
     bm25_b: float = 0.75
@@ -126,6 +129,12 @@ class ApplicationConfig:
             "yes",
             "on",
         }
+        cache_setting = os.getenv(
+            "INSURAG_EMBEDDING_CACHE_PATH", str(DEFAULT_EMBEDDING_CACHE_PATH)
+        ).strip()
+        cache_path = Path(cache_setting) if cache_setting else None
+        if cache_path is not None and not cache_path.is_absolute():
+            cache_path = PROJECT_ROOT / cache_path
         return cls(
             retrieval_strategy=strategy,  # type: ignore[arg-type]
             top_k=selected_top_k,
@@ -145,6 +154,7 @@ class ApplicationConfig:
                 "INSURAG_EMBEDDING_BATCH_SIZE", DEFAULT_BATCH_SIZE, 1, 256
             ),
             embedding_device=os.getenv("INSURAG_EMBEDDING_DEVICE") or None,
+            embedding_cache_path=cache_path,
             local_files_only=local_only,
             bm25_k1=_env_float("INSURAG_BM25_K1", 1.5, 0.01, 100.0),
             bm25_b=_env_float("INSURAG_BM25_B", 0.75, 0.0, 1.0),
@@ -175,11 +185,15 @@ class QueryService:
         retriever: Any,
         chunks: list[dict[str, Any]],
         generator: Callable[..., Answer] = generate_answer,
+        clock: Callable[[], float] = time.perf_counter,
+        initialization_metadata: dict[str, Any] | None = None,
     ) -> None:
         self.config = config
         self.retriever = retriever
         self._chunks_by_id = {chunk["chunk_id"]: chunk for chunk in chunks}
         self._generator = generator
+        self._clock = clock
+        self.initialization_metadata = initialization_metadata or {}
         self.corpus_freeze_id = chunks[0].get("corpus_freeze_id") if chunks else None
 
     def query(
@@ -189,7 +203,7 @@ class QueryService:
         top_k: int | None = None,
         context: str | None = None,
     ) -> QueryResult:
-        started = time.perf_counter()
+        started = self._clock()
         selected_top_k = self.config.top_k if top_k is None else top_k
         if (
             isinstance(selected_top_k, bool)
@@ -219,15 +233,25 @@ class QueryService:
             else normalized_question
         )
 
+        retrieval_started = self._clock()
         try:
             retrieved = self.retriever.search(retrieval_query, top_k=selected_top_k)
             candidates, ranks = self._to_passages(retrieved)
         except Exception:  # noqa: BLE001 - return a sanitized query-level failure for any retriever exception.
-            return self._error(normalized_question, "retrieval_failed", started)
+            return self._error(
+                normalized_question,
+                "retrieval_failed",
+                started,
+                metadata={"retrieval_ms": self._elapsed_ms(retrieval_started)},
+            )
+        retrieval_ms = self._elapsed_ms(retrieval_started)
 
+        selection_started = self._clock()
         selected, selected_ranks, excluded = select_evidence_context(
             candidates, ranks, self.config.context_max_chars
         )
+        context_selection_ms = self._elapsed_ms(selection_started)
+        generation_started = self._clock()
         try:
             answer = self._generator(normalized_question, selected)
         except Exception:  # noqa: BLE001 - provider failures must not leak raw exception details.
@@ -238,7 +262,15 @@ class QueryService:
                 passages=selected,
                 passage_ranks=selected_ranks,
                 excluded_passages=excluded,
+                metadata={
+                    "retrieval_ms": retrieval_ms,
+                    "context_selection_ms": context_selection_ms,
+                    "generation_and_verification_ms": self._elapsed_ms(
+                        generation_started
+                    ),
+                },
             )
+        generation_and_verification_ms = self._elapsed_ms(generation_started)
 
         if answer.evidence_sufficiency == "conflicting":
             status = "conflicting_evidence"
@@ -267,7 +299,7 @@ class QueryService:
             warnings.append(
                 "At least one answer claim has unresolved or historical source applicability."
             )
-        latency_ms = round((time.perf_counter() - started) * 1000)
+        latency_ms = self._elapsed_ms(started)
         return QueryResult(
             question=normalized_question,
             status=status,
@@ -289,6 +321,15 @@ class QueryService:
                 "retry_count": answer.retry_count,
                 "failover_used": answer.failover_used,
                 "latency_ms": latency_ms,
+                "request_processing_ms": latency_ms,
+                "retrieval_ms": retrieval_ms,
+                "context_selection_ms": context_selection_ms,
+                "generation_and_verification_ms": generation_and_verification_ms,
+                **self.initialization_metadata,
+                **getattr(self, "runtime_metadata", {}),
+                "generation_request_ms": answer.generation_request_ms,
+                "verification_request_ms": answer.verification_request_ms,
+                "provider_retry_wait_ms": answer.provider_retry_wait_ms,
                 "input_tokens": answer.input_tokens,
                 "output_tokens": answer.output_tokens,
                 "citation_validation_status": answer.citation_validation_status,
@@ -364,6 +405,7 @@ class QueryService:
         passages: list[Passage] | None = None,
         passage_ranks: dict[str, int] | None = None,
         excluded_passages: list[dict[str, str]] | None = None,
+        metadata: dict[str, Any] | None = None,
     ) -> QueryResult:
         messages = {
             "invalid_question": "Enter a question using plain text.",
@@ -386,10 +428,16 @@ class QueryService:
                 "retrieval_strategy": self.config.retrieval_strategy,
                 "top_k": self.config.top_k,
                 "error_code": code,
-                "latency_ms": round((time.perf_counter() - started) * 1000),
+                "latency_ms": self._elapsed_ms(started),
                 "corpus_freeze_id": self.corpus_freeze_id,
+                **self.initialization_metadata,
+                **getattr(self, "runtime_metadata", {}),
+                **(metadata or {}),
             },
         )
+
+    def _elapsed_ms(self, started: float) -> float:
+        return round(max(0.0, self._clock() - started) * 1000, 2)
 
 
 def select_evidence_context(
@@ -429,12 +477,16 @@ def select_evidence_context(
 def build_query_service(config: ApplicationConfig | None = None) -> QueryService:
     """Load and validate the frozen corpus, then build one configured retriever."""
     config = config or ApplicationConfig.from_env()
+    initialization_started = time.perf_counter()
+    corpus_started = time.perf_counter()
     try:
         chunks = load_chunks(config.corpus_path, config.freeze_path)
     except (OSError, ValueError, TypeError) as exc:
         raise ApplicationConfigurationError(
             "The frozen corpus could not be loaded or validated"
         ) from exc
+    corpus_load_ms = round((time.perf_counter() - corpus_started) * 1000, 2)
+    retriever_started = time.perf_counter()
     strategy = config.retrieval_strategy
     if strategy == "bm25":
         retriever = BM25Retriever(chunks, k1=config.bm25_k1, b=config.bm25_b)
@@ -446,6 +498,7 @@ def build_query_service(config: ApplicationConfig | None = None) -> QueryService
             batch_size=config.embedding_batch_size,
             device=config.embedding_device,
             local_files_only=config.local_files_only,
+            embedding_cache_dir=config.embedding_cache_path,
         )
     elif strategy == "hybrid":
         retriever = HybridRetriever.from_chunks(
@@ -458,7 +511,23 @@ def build_query_service(config: ApplicationConfig | None = None) -> QueryService
             batch_size=config.embedding_batch_size,
             device=config.embedding_device,
             local_files_only=config.local_files_only,
+            embedding_cache_dir=config.embedding_cache_path,
         )
     else:
         raise ApplicationConfigurationError("Unsupported retrieval strategy")
-    return QueryService(config=config, retriever=retriever, chunks=chunks)
+    retriever_build_ms = round((time.perf_counter() - retriever_started) * 1000, 2)
+    initialization_metadata = {
+        "corpus_load_ms": corpus_load_ms,
+        "retriever_build_ms": retriever_build_ms,
+        "query_service_initialization_ms": round(
+            (time.perf_counter() - initialization_started) * 1000, 2
+        ),
+        **getattr(retriever, "performance_metadata", {}),
+        **getattr(getattr(retriever, "dense", None), "performance_metadata", {}),
+    }
+    return QueryService(
+        config=config,
+        retriever=retriever,
+        chunks=chunks,
+        initialization_metadata=initialization_metadata,
+    )
